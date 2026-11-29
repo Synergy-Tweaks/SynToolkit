@@ -136,7 +136,7 @@ namespace SynToolkit.Services
 
             if (localAccount)
             {
-                return "Local Account";
+                return "SynergyOS User";
             }
 
             if (!string.Equals(domain, Environment.MachineName, StringComparison.OrdinalIgnoreCase))
@@ -179,7 +179,7 @@ namespace SynToolkit.Services
                     {
                         1 => "Microsoft Account",
                         2 => "Work or school account",
-                        0 => "Local Account",
+                        0 => "SynergyOS User",
                         _ => null
                     };
                 }

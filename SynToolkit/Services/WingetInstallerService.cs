@@ -825,7 +825,7 @@ namespace SynToolkit.Services
         private static HttpClient CreateManifestClient()
         {
             HttpClient client = new();
-            client.DefaultRequestHeaders.UserAgent.ParseAdd("SynToolkit/1.7");
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("SynToolkit/1.8");
             client.DefaultRequestHeaders.Accept.ParseAdd("application/octet-stream");
             return client;
         }
@@ -833,7 +833,7 @@ namespace SynToolkit.Services
         private static HttpClient CreateManifestCatalogClient()
         {
             HttpClient client = new();
-            client.DefaultRequestHeaders.UserAgent.ParseAdd("SynToolkit/1.7");
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("SynToolkit/1.8");
             client.DefaultRequestHeaders.Accept.ParseAdd("text/html");
             return client;
         }

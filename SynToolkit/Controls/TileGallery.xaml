@@ -138,9 +138,9 @@
                     Spacing="12">
                     <local:HeaderTile
                         x:Name="UpdateNotesTile"
-                        AutomationProperties.HelpText="Open local release notes for SynToolkit 1.7.0"
+                        AutomationProperties.HelpText="Open local release notes for SynToolkit 1.8.0"
                         Click="UpdateNotesTile_Click"
-                        ToolTipService.ToolTip="Open SynToolkit 1.7.0 update notes">
+                        ToolTipService.ToolTip="Open SynToolkit 1.8.0 update notes">
                         <local:HeaderTile.Source>
                             <Image
                                 Width="56"
@@ -225,17 +225,17 @@
             x:Name="UpdateNotesDialog"
             CloseButtonText="Close"
             DefaultButton="Close"
-            Title="SynToolkit 1.7.0 Update Notes">
+            Title="SynToolkit 1.8.0 Update Notes">
             <ScrollViewer MaxHeight="420" VerticalScrollBarVisibility="Auto">
                 <StackPanel MaxWidth="500" Spacing="18">
                     <StackPanel Spacing="4">
                         <TextBlock
                             FontSize="16"
                             FontWeight="SemiBold"
-                            Text="SynToolkit 1.7.0" />
+                            Text="SynToolkit 1.8.0" />
                         <TextBlock
                             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                            Text="This release brings more of your everyday setup into SynToolkit, so games, sound, power, and SynergyOS tweaks are easier to manage in one place. A set of install, layout, and stability fixes comes along with it."
+                            Text="This release focuses on cleanup and maintenance tools: a rebuilt Uninstaller, a stronger Drives Cleaner, updated power plans, clearer NVIDIA tweak status, and a round of stability fixes across the app."
                             TextWrapping="Wrap" />
                     </StackPanel>
 
@@ -255,69 +255,31 @@
                             VerticalAlignment="Top"
                             FontSize="16"
                             Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                            Glyph="&#xE7FC;" />
-                        <StackPanel Grid.Column="1" Spacing="2">
-                            <TextBlock FontWeight="SemiBold" Text="Games Tab" />
-                            <TextBlock
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                Text="Import the games you already own and launch them straight from SynToolkit. Discord Rich Presence has been updated to show when you start a game from this tab."
-                                TextWrapping="Wrap" />
-                        </StackPanel>
-                    </Grid>
-
-                    <Grid ColumnSpacing="12">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="28" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-                        <FontIcon
-                            VerticalAlignment="Top"
-                            FontSize="16"
-                            Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                            Glyph="&#xE767;" />
-                        <StackPanel Grid.Column="1" Spacing="2">
-                            <TextBlock FontWeight="SemiBold" Text="Audio Mixer" />
-                            <TextBlock
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                Text="A new Audio Mixer tab gives you volume and playback controls without leaving SynToolkit."
-                                TextWrapping="Wrap" />
-                        </StackPanel>
-                    </Grid>
-
-                    <Grid ColumnSpacing="12">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="28" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-                        <FontIcon
-                            VerticalAlignment="Top"
-                            FontSize="16"
-                            Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                            Glyph="&#xE9D9;" />
-                        <StackPanel Grid.Column="1" Spacing="2">
-                            <TextBlock FontWeight="SemiBold" Text="Tweaks Tab" />
-                            <TextBlock
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                Text="See which tweaks SynergyOS applies, then change them with toggles and extra options. Settings that used to be spread across the app now sit together here."
-                                TextWrapping="Wrap" />
-                        </StackPanel>
-                    </Grid>
-
-                    <Grid ColumnSpacing="12">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="28" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-                        <FontIcon
-                            VerticalAlignment="Top"
-                            FontSize="16"
-                            Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
                             Glyph="&#xE894;" />
                         <StackPanel Grid.Column="1" Spacing="2">
-                            <TextBlock FontWeight="SemiBold" Text="Uninstaller Tab" />
+                            <TextBlock FontWeight="SemiBold" Text="Uninstaller Queue" />
                             <TextBlock
                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                Text="Scan the desktop apps installed on this PC and remove them with each app's own uninstaller."
+                                Text="Multi-select Win32 and Store apps, confirm risky removals, then uninstall them one by one with live progress, cancel-after-current, and a summary of what succeeded or failed."
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="28" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <FontIcon
+                            VerticalAlignment="Top"
+                            FontSize="16"
+                            Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                            Glyph="&#xEDA2;" />
+                        <StackPanel Grid.Column="1" Spacing="2">
+                            <TextBlock FontWeight="SemiBold" Text="Drives Cleaner" />
+                            <TextBlock
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Text="A rebuilt cleaner finds leftover folders and browser caches more carefully, skips recent or tiny folders, and leaves .NET single-file unpack folders alone."
                                 TextWrapping="Wrap" />
                         </StackPanel>
                     </Grid>
@@ -333,124 +295,10 @@
                             Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
                             Glyph="&#xE945;" />
                         <StackPanel Grid.Column="1" Spacing="2">
-                            <TextBlock FontWeight="SemiBold" Text="Power Plans" />
+                            <TextBlock FontWeight="SemiBold" Text="Kwanteks Power Plans" />
                             <TextBlock
                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                Text="Create and modify power plans, and explore the settings on the plans that come preinstalled. You can also import a plan or switch the active one from the desktop right-click menu."
-                                TextWrapping="Wrap" />
-                        </StackPanel>
-                    </Grid>
-
-                    <Grid ColumnSpacing="12">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="28" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-                        <FontIcon
-                            VerticalAlignment="Top"
-                            FontSize="16"
-                            Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                            Glyph="&#xE7F4;" />
-                        <StackPanel Grid.Column="1" Spacing="2">
-                            <TextBlock FontWeight="SemiBold" Text="GPU Drivers" />
-                            <TextBlock
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                Text="The GPU tab should now support driver downloads and let you optimize those drivers from the app."
-                                TextWrapping="Wrap" />
-                        </StackPanel>
-                    </Grid>
-
-                    <Grid ColumnSpacing="12">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="28" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-                        <FontIcon
-                            VerticalAlignment="Top"
-                            FontSize="16"
-                            Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                            Glyph="&#xE90F;" />
-                        <StackPanel Grid.Column="1" Spacing="2">
-                            <TextBlock FontWeight="SemiBold" Text="More Tweaks" />
-                            <TextBlock
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                Text="New options include a Steam WebHelper toggle, a Multimedia Class Scheduler choice of Default, Optimized, or Disabled, and a quality-of-life taskbar tweak."
-                                TextWrapping="Wrap" />
-                        </StackPanel>
-                    </Grid>
-
-                    <Grid ColumnSpacing="12">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="28" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-                        <FontIcon
-                            VerticalAlignment="Top"
-                            FontSize="16"
-                            Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                            Glyph="&#xE8C7;" />
-                        <StackPanel Grid.Column="1" Spacing="2">
-                            <TextBlock FontWeight="SemiBold" Text="Right-Click Shortcut" />
-                            <TextBlock
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                Text="Add an Open SynToolkit shortcut when you right-click the desktop or a folder background. On Windows 11 it appears under Show more options."
-                                TextWrapping="Wrap" />
-                        </StackPanel>
-                    </Grid>
-
-                    <Grid ColumnSpacing="12">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="28" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-                        <FontIcon
-                            VerticalAlignment="Top"
-                            FontSize="16"
-                            Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                            Glyph="&#xE8F1;" />
-                        <StackPanel Grid.Column="1" Spacing="2">
-                            <TextBlock FontWeight="SemiBold" Text="New Home Tiles" />
-                            <TextBlock
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                Text="Home has new tiles for bug reports, the GitHub repository, and more, so those links are easier to open."
-                                TextWrapping="Wrap" />
-                        </StackPanel>
-                    </Grid>
-
-                    <Grid ColumnSpacing="12">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="28" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-                        <FontIcon
-                            VerticalAlignment="Top"
-                            FontSize="16"
-                            Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                            Glyph="&#xE91B;" />
-                        <StackPanel Grid.Column="1" Spacing="2">
-                            <TextBlock FontWeight="SemiBold" Text="Fall Wallpaper" />
-                            <TextBlock
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                Text="One new Fall wallpaper is included and ready to apply."
-                                TextWrapping="Wrap" />
-                        </StackPanel>
-                    </Grid>
-
-                    <Grid ColumnSpacing="12">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="28" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-                        <FontIcon
-                            VerticalAlignment="Top"
-                            FontSize="16"
-                            Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                            Glyph="&#xE946;" />
-                        <StackPanel Grid.Column="1" Spacing="2">
-                            <TextBlock FontWeight="SemiBold" Text="SynergyOS Update Notice" />
-                            <TextBlock
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                Text="SynToolkit should let you know if your SynergyOS install is out of date. Detection has been improved, and it still needs testing."
+                                Text="The single Kwanteks plan is replaced by Desktop, Desktop OLED, Laptop, and Laptop OLED variants, with matching names and active-plan detection."
                                 TextWrapping="Wrap" />
                         </StackPanel>
                     </Grid>
@@ -471,12 +319,12 @@
                             VerticalAlignment="Top"
                             FontSize="16"
                             Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                            Glyph="&#xE7BA;" />
+                            Glyph="&#xE8F1;" />
                         <StackPanel Grid.Column="1" Spacing="2">
-                            <TextBlock FontWeight="SemiBold" Text="Needs Attention" />
+                            <TextBlock FontWeight="SemiBold" Text="Uninstaller Layout and Icons" />
                             <TextBlock
                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                Text="The Needs Attention icon switches to a checkmark when nothing needs attention. Ignore a warning for a length of time you choose, and use the button at the top right to ignore checks or restore the ones you hid."
+                                Text="Cards use a consistent two-to-four column layout with vertical scrolling, single-line names with tooltips, clearer source badges, and crisp app icons with a clean fallback glyph."
                                 TextWrapping="Wrap" />
                         </StackPanel>
                     </Grid>
@@ -490,12 +338,12 @@
                             VerticalAlignment="Top"
                             FontSize="16"
                             Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                            Glyph="&#xE706;" />
+                            Glyph="&#xE7F4;" />
                         <StackPanel Grid.Column="1" Spacing="2">
-                            <TextBlock FontWeight="SemiBold" Text="Interface Polish" />
+                            <TextBlock FontWeight="SemiBold" Text="NVIDIA Tweak Status" />
                             <TextBlock
                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                Text="The sidebar takes up less room, and light mode visuals have been improved."
+                                Text="Applied NVIDIA performance tweaks now show an Active status so you can see what is already in place."
                                 TextWrapping="Wrap" />
                         </StackPanel>
                     </Grid>
@@ -509,12 +357,31 @@
                             VerticalAlignment="Top"
                             FontSize="16"
                             Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                            Glyph="&#xE8B9;" />
+                            Glyph="&#xE70F;" />
                         <StackPanel Grid.Column="1" Spacing="2">
-                            <TextBlock FontWeight="SemiBold" Text="Game Cover Art" />
+                            <TextBlock FontWeight="SemiBold" Text="Power Plan Editing" />
                             <TextBlock
                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                Text="Cover art picked up during a Games tab scan should show more reliably. This is a potential improvement and may not cover every title."
+                                Text="Rename plans and edit descriptions more reliably, and the settings dialog grows when the window is maximized."
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="28" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <FontIcon
+                            VerticalAlignment="Top"
+                            FontSize="16"
+                            Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                            Glyph="&#xE77B;" />
+                        <StackPanel Grid.Column="1" Spacing="2">
+                            <TextBlock FontWeight="SemiBold" Text="Account Label" />
+                            <TextBlock
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Text="Local accounts now show as SynergyOS User under your name in the navigation pane."
                                 TextWrapping="Wrap" />
                         </StackPanel>
                     </Grid>
@@ -535,12 +402,12 @@
                             VerticalAlignment="Top"
                             FontSize="16"
                             Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                            Glyph="&#xE896;" />
+                            Glyph="&#xE73E;" />
                         <StackPanel Grid.Column="1" Spacing="2">
-                            <TextBlock FontWeight="SemiBold" Text="App Installs" />
+                            <TextBlock FontWeight="SemiBold" Text="Detection and Registry Edge Cases" />
                             <TextBlock
                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                Text="Battle.net, Spotify, and Visual C++ now install correctly."
+                                Text="DMA remapping, NTFS optimization, dark titlebars, restore-point type, settings context menu wiring, and non-ASCII interactive-user installs all behave more correctly."
                                 TextWrapping="Wrap" />
                         </StackPanel>
                     </Grid>
@@ -554,50 +421,12 @@
                             VerticalAlignment="Top"
                             FontSize="16"
                             Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                            Glyph="&#xE74D;" />
+                            Glyph="&#xE8FD;" />
                         <StackPanel Grid.Column="1" Spacing="2">
-                            <TextBlock FontWeight="SemiBold" Text="Games Remove Button" />
+                            <TextBlock FontWeight="SemiBold" Text="Installer Package Safety" />
                             <TextBlock
                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                Text="The Remove button on the Games tab is no longer cut off."
-                                TextWrapping="Wrap" />
-                        </StackPanel>
-                    </Grid>
-
-                    <Grid ColumnSpacing="12">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="28" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-                        <FontIcon
-                            VerticalAlignment="Top"
-                            FontSize="16"
-                            Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                            Glyph="&#xE783;" />
-                        <StackPanel Grid.Column="1" Spacing="2">
-                            <TextBlock FontWeight="SemiBold" Text="Tab Crash Fixes" />
-                            <TextBlock
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                Text="Tabs that were crashing after the recent additions have been fixed."
-                                TextWrapping="Wrap" />
-                        </StackPanel>
-                    </Grid>
-
-                    <Grid ColumnSpacing="12">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="28" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-                        <FontIcon
-                            VerticalAlignment="Top"
-                            FontSize="16"
-                            Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                            Glyph="&#xE189;" />
-                        <StackPanel Grid.Column="1" Spacing="2">
-                            <TextBlock FontWeight="SemiBold" Text="Audio Mixer Sources" />
-                            <TextBlock
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                Text="The Audio Mixer can find playback sources again, and it shows one source at a time."
+                                Text="Store package names are validated and checksums are required before install continues."
                                 TextWrapping="Wrap" />
                         </StackPanel>
                     </Grid>
