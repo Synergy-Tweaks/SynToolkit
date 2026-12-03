@@ -56,7 +56,7 @@ namespace SynToolkit
         private int _resourcesDisposed;
 
         public static string Version { get; set; }
-        internal const string AppChannel = "Beta";
+        internal const string AppChannel = "Stable";
         public static bool IsReturningUser { get; private set; }
         public static string DisplayUserName { get; private set; } = "there";
         public static string WelcomeGreetingFormat { get; private set; } = "Welcome back, {0}";
