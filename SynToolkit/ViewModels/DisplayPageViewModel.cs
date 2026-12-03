@@ -946,13 +946,10 @@ public sealed partial class DisplayPageViewModel : ObservableObject
             return;
 
         if (startedNewChain)
-
-
-            if (startedNewChain)
-            {
-                ClearScaleRevert();
-                _temporaryApplied = false;
-            }
+        {
+            ClearScaleRevert();
+            _temporaryApplied = false;
+        }
 
         ConsumePositionStage();
 
