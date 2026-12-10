@@ -15,6 +15,7 @@ namespace SynToolkit.Services.ConfigurationServices
     public sealed class PrintingConfigurationService : IConfigurationService
     {
         private const string SynToolkitStoreKey = @"HKLM\SOFTWARE\SynToolkit\Services\Printing";
+        private const string ServicesRegistryPath = @"SYSTEM\CurrentControlSet\Services";
 
         // SynergyOS 2. Configuration\Print\*.bat
         private static readonly string[] ServiceNames =
@@ -94,7 +95,30 @@ namespace SynToolkit.Services.ConfigurationServices
         }
 
         private static IReadOnlyList<string> GetInstalledServices() =>
-            ServiceNames.Where(ServiceHelper.ServiceExists).ToArray();
+            ServiceNames
+                .SelectMany(ResolveInstalledNames)
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToArray();
+
+        // Per-user services register as "<name>_<suffix>" and the suffix differs on every machine,
+        // so prefer those instances over the bare template name.
+        private static IEnumerable<string> ResolveInstalledNames(string serviceName)
+        {
+            using RegistryKey servicesKey = Registry.LocalMachine.OpenSubKey(ServicesRegistryPath);
+            if (servicesKey is not null)
+            {
+                string prefix = serviceName + "_";
+                string[] perUserNames = servicesKey.GetSubKeyNames()
+                    .Where(name => name.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+                    .ToArray();
+                if (perUserNames.Length > 0)
+                {
+                    return perUserNames;
+                }
+            }
+
+            return ServiceHelper.ServiceExists(serviceName) ? new[] { serviceName } : Array.Empty<string>();
+        }
 
         private static void EnsureAnyServiceIsInstalled(IReadOnlyCollection<string> installedServices)
         {
