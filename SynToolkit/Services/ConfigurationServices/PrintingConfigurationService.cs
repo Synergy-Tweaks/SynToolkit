@@ -1,4 +1,4 @@
-using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Win32;
 using SynToolkit.Stores;
 using SynToolkit.Utils;
@@ -15,6 +15,7 @@ namespace SynToolkit.Services.ConfigurationServices
     public sealed class PrintingConfigurationService : IConfigurationService
     {
         private const string SynToolkitStoreKey = @"HKLM\SOFTWARE\SynToolkit\Services\Printing";
+        private const string ServicesRegistryPath = @"SYSTEM\CurrentControlSet\Services";
 
         // SynergyOS 2. Configuration\Print\*.bat
         private static readonly string[] ServiceNames =
@@ -38,6 +39,15 @@ namespace SynToolkit.Services.ConfigurationServices
             IReadOnlyList<string> installedServices = GetInstalledServices();
             EnsureAnyServiceIsInstalled(installedServices);
 
+            // Snapshots left behind by an interrupted Enable would restore a stale start type.
+            if (IsEnabled())
+            {
+                foreach (string serviceName in installedServices)
+                {
+                    ClearSnapshot(serviceName);
+                }
+            }
+
             foreach (string serviceName in installedServices)
             {
                 CaptureOriginalState(serviceName);
@@ -45,8 +55,8 @@ namespace SynToolkit.Services.ConfigurationServices
 
             foreach (string serviceName in installedServices)
             {
-                ServiceHelper.SetStartupType(serviceName, ServiceStartMode.Disabled);
-                ServiceHelper.StopService(serviceName, TimeSpan.FromSeconds(15));
+                SetStartupType(serviceName, ServiceStartMode.Disabled);
+                TryRunServiceAction(() => ServiceHelper.StopService(serviceName, TimeSpan.FromSeconds(15)));
             }
 
             _configurationStore.CurrentSetting = IsEnabled();
@@ -64,15 +74,15 @@ namespace SynToolkit.Services.ConfigurationServices
 
             foreach ((string serviceName, ServiceSnapshot snapshot) in restoreStates)
             {
-                ServiceHelper.SetStartupType(serviceName, snapshot.StartMode);
+                SetStartupType(serviceName, snapshot.StartMode);
                 if (snapshot.StartMode == ServiceStartMode.Automatic)
                 {
-                    ServiceHelper.SetDelayedAutoStart(serviceName, snapshot.DelayedAutoStart);
+                    TryRunServiceAction(() => ServiceHelper.SetDelayedAutoStart(serviceName, snapshot.DelayedAutoStart));
                 }
 
                 if (snapshot.WasRunning && snapshot.StartMode != ServiceStartMode.Disabled)
                 {
-                    ServiceHelper.StartService(serviceName, TimeSpan.FromSeconds(15));
+                    TryRunServiceAction(() => ServiceHelper.StartService(serviceName, TimeSpan.FromSeconds(15)));
                 }
             }
 
@@ -89,12 +99,97 @@ namespace SynToolkit.Services.ConfigurationServices
             IReadOnlyList<string> installedServices = GetInstalledServices();
             EnsureAnyServiceIsInstalled(installedServices);
             return installedServices.All(serviceName =>
-                ServiceHelper.TryGetStartupType(serviceName, out ServiceStartMode startMode) &&
+                TryGetStartupType(serviceName, out ServiceStartMode startMode) &&
                 startMode != ServiceStartMode.Disabled);
         }
 
+        // Per-user services ("<name>_<suffix>") cannot be opened through the service control manager,
+        // so fall back to the registry value the SCM reads the next time the service starts.
+        private static void SetStartupType(string serviceName, ServiceStartMode startMode)
+        {
+            try
+            {
+                ServiceHelper.SetStartupType(serviceName, startMode);
+            }
+            catch (Exception exception) when (exception is System.ComponentModel.Win32Exception or InvalidOperationException)
+            {
+                using RegistryKey serviceKey = Registry.LocalMachine.OpenSubKey(
+                    $@"{ServicesRegistryPath}\{serviceName}",
+                    writable: true);
+                serviceKey?.SetValue("Start", ToRegistryStart(startMode), RegistryValueKind.DWord);
+            }
+        }
+
+        private static bool TryGetStartupType(string serviceName, out ServiceStartMode startMode)
+        {
+            if (ServiceHelper.TryGetStartupType(serviceName, out startMode))
+            {
+                return true;
+            }
+
+            using RegistryKey serviceKey = Registry.LocalMachine.OpenSubKey($@"{ServicesRegistryPath}\{serviceName}");
+            if (serviceKey?.GetValue("Start") is int startValue)
+            {
+                startMode = startValue switch
+                {
+                    0 => ServiceStartMode.Boot,
+                    1 => ServiceStartMode.System,
+                    2 => ServiceStartMode.Automatic,
+                    4 => ServiceStartMode.Disabled,
+                    _ => ServiceStartMode.Manual
+                };
+                return true;
+            }
+
+            return false;
+        }
+
+        private static int ToRegistryStart(ServiceStartMode startMode) => startMode switch
+        {
+            ServiceStartMode.Boot => 0,
+            ServiceStartMode.System => 1,
+            ServiceStartMode.Automatic => 2,
+            ServiceStartMode.Disabled => 4,
+            _ => 3
+        };
+
+        private static void TryRunServiceAction(Action action)
+        {
+            try
+            {
+                action();
+            }
+            catch (Exception exception) when (exception is System.ComponentModel.Win32Exception or InvalidOperationException or System.TimeoutException)
+            {
+                // Per-user services reject start/stop requests; the start type still applies at next boot.
+            }
+        }
+
         private static IReadOnlyList<string> GetInstalledServices() =>
-            ServiceNames.Where(ServiceHelper.ServiceExists).ToArray();
+            ServiceNames
+                .SelectMany(ResolveInstalledNames)
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToArray();
+
+        // Per-user services register as "<name>_<suffix>" and the suffix differs on every machine,
+        // so prefer those instances over the bare template name.
+        private static IEnumerable<string> ResolveInstalledNames(string serviceName)
+        {
+            using RegistryKey servicesKey = Registry.LocalMachine.OpenSubKey(ServicesRegistryPath);
+            if (servicesKey is not null)
+            {
+                string prefix = serviceName + "_";
+                string[] perUserNames = servicesKey.GetSubKeyNames()
+                    .Where(name => name.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+                    .ToArray();
+                if (perUserNames.Length > 0)
+                {
+                    return perUserNames;
+                }
+            }
+
+            return ServiceHelper.ServiceExists(serviceName) ? new[] { serviceName } : Array.Empty<string>();
+        }
 
         private static void EnsureAnyServiceIsInstalled(IReadOnlyCollection<string> installedServices)
         {
@@ -195,3 +290,4 @@ namespace SynToolkit.Services.ConfigurationServices
             bool DelayedAutoStart);
     }
 }
+
