@@ -99,6 +99,7 @@ namespace SynToolkit.HostBuilder
                 services.AddKeyedSingleton<ConfigurationStore>("TaskViewButton");
                 services.AddKeyedSingleton<ConfigurationStore>("SearchBoxTaskbar");
                 services.AddKeyedSingleton<ConfigurationStore>("StartRecommended");
+                services.AddKeyedSingleton<ConfigurationStore>("StartMenuAllPrograms");
                 services.AddKeyedSingleton<ConfigurationStore>("ShowFileExtensions");
                 services.AddKeyedSingleton<ConfigurationStore>("AeroShake");
                 services.AddKeyedSingleton<ConfigurationStore>("NetworkLatency");

@@ -384,6 +384,7 @@ namespace SynToolkit.HostBuilder
                 ["TaskViewButton"] = new(App.GetValueFromItemList("TaskViewButton"), "TaskViewButton", ConfigurationType.TweaksInterfaceSubMenu),
                 ["SearchBoxTaskbar"] = new(App.GetValueFromItemList("SearchBoxTaskbar"), "SearchBoxTaskbar", ConfigurationType.TweaksInterfaceSubMenu),
                 ["StartRecommended"] = new(App.GetValueFromItemList("StartRecommended"), "StartRecommended", ConfigurationType.TweaksInterfaceSubMenu),
+                ["StartMenuAllPrograms"] = new(App.GetValueFromItemList("StartMenuAllPrograms"), "StartMenuAllPrograms", ConfigurationType.TweaksInterfaceSubMenu, "ms-appx:///assets/Icons/Theme.png"),
                 ["ShowFileExtensions"] = new(App.GetValueFromItemList("ShowFileExtensions"), "ShowFileExtensions", ConfigurationType.TweaksInterfaceSubMenu),
                 ["AeroShake"] = new(App.GetValueFromItemList("AeroShake"), "AeroShake", ConfigurationType.TweaksInterfaceSubMenu),
                 ["AmdDriverTelemetry"] = new(App.GetValueFromItemList("AmdDriverTelemetry"), "AmdDriverTelemetry", ConfigurationType.AmdGpuTweaksSubMenu, "ms-appx:///assets/Icons/Gpu.png"),

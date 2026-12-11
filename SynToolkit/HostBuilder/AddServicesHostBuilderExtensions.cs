@@ -138,6 +138,7 @@ namespace SynToolkit.HostBuilder
                 services.AddKeyedTransient<IConfigurationService, TaskViewButtonConfigurationService>("TaskViewButton");
                 services.AddKeyedTransient<IConfigurationService, SearchBoxTaskbarConfigurationService>("SearchBoxTaskbar");
                 services.AddKeyedTransient<IConfigurationService, StartRecommendedConfigurationService>("StartRecommended");
+                services.AddKeyedTransient<IConfigurationService, StartMenuAllProgramsConfigurationService>("StartMenuAllPrograms");
                 services.AddKeyedTransient<IConfigurationService, ShowFileExtensionsConfigurationService>("ShowFileExtensions");
                 services.AddKeyedTransient<IConfigurationService, AeroShakeConfigurationService>("AeroShake");
                 services.AddKeyedTransient<IConfigurationService, NetworkLatencyConfigurationService>("NetworkLatency");
