@@ -1017,6 +1017,8 @@
   "SearchBoxTaskbarDescription": "แสดงหรือซ่อนช่องค้นหาบนทาสก์บาร์",
   "StartRecommended": "Start Recommended Section",
   "StartRecommendedDescription": "แสดงหรือซ่อนส่วน Recommended ในเมนู Start",
+  "StartMenuAllPrograms": "รายการ All apps ใน Start menu",
+  "StartMenuAllProgramsDescription": "แสดงรายการ All apps ในเมนู Start โดยล้างนโยบาย NoStartMenuMorePrograms (ปิดสวิตช์เพื่อซ่อนรายการ)",
   "ShowFileExtensions": "Show File Extensions",
   "ShowFileExtensionsDescription": "แสดงนามสกุลไฟล์ใน File Explorer เสมอ",
   "AeroShake": "Aero Shake",

@@ -1017,6 +1017,8 @@
   "SearchBoxTaskbarDescription": "Show or hide the search box on the taskbar.",
   "StartRecommended": "Start Recommended Section",
   "StartRecommendedDescription": "Show or hide the Recommended section in the Start menu.",
+  "StartMenuAllPrograms": "Start Menu All apps List",
+  "StartMenuAllProgramsDescription": "Show the All apps list in the Start menu by clearing the NoStartMenuMorePrograms policy. Turn off to hide the list.",
   "ShowFileExtensions": "Show File Extensions",
   "ShowFileExtensionsDescription": "Always show file extensions in File Explorer.",
   "AeroShake": "Aero Shake",
