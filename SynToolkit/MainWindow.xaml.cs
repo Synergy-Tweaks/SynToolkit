@@ -13,6 +13,7 @@ using Microsoft.UI.Dispatching;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Animation;
 using Microsoft.UI.Xaml.Media.Imaging;
@@ -69,9 +70,11 @@ namespace SynToolkit
             AppWindow.TitleBar.PreferredTheme = TitleBarTheme.UseDefaultAppMode;
             ExtendsContentIntoTitleBar = true;
             ApplyWindowIcon();
+            ApplyWinterTheme(WinterThemeHelper.IsEnabled);
 
             LoadText();
             LoadExperiments();
+            RegisterSearchShortcut();
 
             // Setup root list
             RootList = new List<IConfigurationItem>();
@@ -1179,6 +1182,59 @@ namespace SynToolkit
             }
         }
 
+        /// <summary>
+        /// Ctrl+F jumps to the title-bar search from anywhere in the app.
+        /// </summary>
+        private void RegisterSearchShortcut()
+        {
+            KeyboardAccelerator accelerator = new()
+            {
+                Key = global::Windows.System.VirtualKey.F,
+                Modifiers = global::Windows.System.VirtualKeyModifiers.Control,
+            };
+            accelerator.Invoked += (_, args) =>
+            {
+                FocusSearchBox();
+                args.Handled = true;
+            };
+            RootGrid.KeyboardAccelerators.Add(accelerator);
+
+            // Accelerators registered on the window root are not always reached, so the
+            // bubbling key event is the backstop that makes Ctrl+F dependable.
+            RootGrid.AddHandler(UIElement.KeyDownEvent, new KeyEventHandler(OnRootKeyDown), true);
+        }
+
+        private void OnRootKeyDown(object sender, KeyRoutedEventArgs e)
+        {
+            if (e.Key != global::Windows.System.VirtualKey.F)
+            {
+                return;
+            }
+
+            var control = Microsoft.UI.Input.InputKeyboardSource.GetKeyStateForCurrentThread(global::Windows.System.VirtualKey.Control);
+            if (!control.HasFlag(global::Windows.UI.Core.CoreVirtualKeyStates.Down))
+            {
+                return;
+            }
+
+            FocusSearchBox();
+            e.Handled = true;
+        }
+
+        private void FocusSearchBox()
+        {
+            SearchBox.Focus(FocusState.Keyboard);
+        }
+
+        /// <summary>
+        /// Switches the seasonal winter decoration on or off without a restart.
+        /// </summary>
+        public void ApplyWinterTheme(bool enabled)
+        {
+            WinterBackdropLayer.Visibility = enabled ? Visibility.Visible : Visibility.Collapsed;
+            WinterTitleBadge.Visibility = enabled ? Visibility.Visible : Visibility.Collapsed;
+        }
+
         private void SetWindowPosSize()
         {
             int screenWidth = GetSystemMetrics(SM_CXSCREEN);
@@ -1276,9 +1332,40 @@ namespace SynToolkit
         }
 
         #region Search experiment
+        /// <summary>
+        /// Placeholder row shown when nothing matches; it must never navigate.
+        /// </summary>
+        private static readonly string NoSearchResultsPlaceholder = App.GetValueFromItemList("Search_NoResults");
+
         private void AutoSuggestBox_SuggestionChosen(AutoSuggestBox sender, AutoSuggestBoxSuggestionChosenEventArgs args)
         {
-            var configItem = RootList.Where(item => item.Name == args.SelectedItem.ToString()).FirstOrDefault();
+            ActivateSearchResult(args.SelectedItem?.ToString());
+        }
+
+        private void SearchBox_QuerySubmitted(AutoSuggestBox sender, AutoSuggestBoxQuerySubmittedEventArgs args)
+        {
+            if (args.ChosenSuggestion is string chosen)
+            {
+                ActivateSearchResult(chosen);
+                return;
+            }
+
+            // Enter without picking a row: open the first match so typing a
+            // setting name and pressing Enter is enough.
+            if (sender.ItemsSource is System.Collections.IEnumerable suggestions)
+            {
+                ActivateSearchResult(suggestions.Cast<object>().FirstOrDefault() as string);
+            }
+        }
+
+        private void ActivateSearchResult(string name)
+        {
+            if (string.IsNullOrWhiteSpace(name) || name == NoSearchResultsPlaceholder)
+            {
+                return;
+            }
+
+            var configItem = RootList.Where(item => item.Name == name).FirstOrDefault();
             if (configItem is null) return;
             
             string type = configItem.Type.ToString();
@@ -1339,7 +1426,7 @@ namespace SynToolkit
             }
             
             // Clear the search box after selection
-            sender.Text = string.Empty;
+            SearchBox.Text = string.Empty;
         }
 
         private void AutoSuggestBox_TextChanged(AutoSuggestBox sender, AutoSuggestBoxTextChangedEventArgs args)
@@ -1363,7 +1450,7 @@ namespace SynToolkit
                 }
                 if (suitableItems.Count == 0)
                 {
-                    suitableItems.Add("No results found");
+                    suitableItems.Add(NoSearchResultsPlaceholder);
                 }
                 sender.ItemsSource = suitableItems;
             }

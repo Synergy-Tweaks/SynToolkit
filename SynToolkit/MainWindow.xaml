@@ -52,6 +52,14 @@
                         VerticalAlignment="Center"
                         Style="{StaticResource CaptionTextBlockStyle}"
                         Text="SynToolkit" />
+                    <TextBlock
+                        x:Name="WinterTitleBadge"
+                        Margin="6,-1,0,0"
+                        VerticalAlignment="Center"
+                        Foreground="#FF9AD8F7"
+                        Text="&#x2744;"
+                        ToolTipService.ToolTip="Winter theme"
+                        Visibility="Collapsed" />
                     </StackPanel>
             </TitleBar.LeftHeader>
             <TitleBar.Content>
@@ -59,6 +67,7 @@
                     x:Name="SearchBox"
                     AutomationProperties.Name="Basic AutoSuggestBox"
                     SuggestionChosen="AutoSuggestBox_SuggestionChosen"
+                    QuerySubmitted="SearchBox_QuerySubmitted"
                     HorizontalAlignment="Stretch"
                     VerticalAlignment="Center"
                     Width="320"
@@ -479,6 +488,12 @@
                 </NavigationViewItem>
             </NavigationView.FooterMenuItems>
         </NavigationView>
+        <!-- Winter layer spans the pane and the content so the whole shell gets the theme. -->
+        <controls:WinterBackdrop
+            x:Name="WinterBackdropLayer"
+            Grid.Column="1"
+            Grid.RowSpan="2"
+            Visibility="Collapsed" />
         <VisualStateManager.VisualStateGroups>
             <VisualStateGroup x:Name="TitleBarStates">
                 <VisualState x:Name="Default" />

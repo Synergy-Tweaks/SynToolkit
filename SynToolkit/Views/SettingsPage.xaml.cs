@@ -1,4 +1,4 @@
-using SynToolkit.Models;
+﻿using SynToolkit.Models;
 using SynToolkit.Services;
 using SynToolkit.Services.SynergyOsUpdate;
 using SynToolkit.Services.SynToolkitUpdate;
@@ -68,6 +68,9 @@ namespace SynToolkit.Views
             // change must never be interpreted as a user preference change.
             BackgroundToggle.IsOn = KeepBackground_State;
             BackgroundToggle.Toggled += KeepBackground_Toggled;
+
+            WinterThemeToggle.IsOn = WinterThemeHelper.IsEnabled;
+            WinterThemeToggle.Toggled += WinterThemeToggle_Toggled;
 
             DiscordRpcToggle.IsOn = DiscordRpc_State;
             DiscordRpcToggle.Toggled += DiscordRpc_Toggled;
@@ -143,6 +146,8 @@ namespace SynToolkit.Views
                 TitleTxt.Text = App.GetValueFromItemList("Settings");
                 BehaviorHeader.Text = App.GetValueFromItemList("Behavior");
                 BackgroundDescription.Header = App.GetValueFromItemList("Settings_BackgroundDesc");
+                WinterThemeCard.Header = App.GetValueFromItemList("Settings_WinterTheme");
+                WinterThemeCard.Description = App.GetValueFromItemList("Settings_WinterThemeDesc");
                 DiscordRpcCard.Header = App.GetValueFromItemList("Settings_DiscordRpc");
                 DiscordRpcCard.Description = App.GetValueFromItemList("Settings_DiscordRpcDesc");
                 ContextMenuCard.Header = App.GetValueFromItemList("Settings_ContextMenu");
@@ -195,7 +200,7 @@ namespace SynToolkit.Views
                 SystemInformationSnapshot snapshot = detector.Detect();
 
                 WindowsIdentityText.Text = WindowsVersionService.FormatDetected(WindowsVersionService.Current)
-                    + $" • {snapshot.Architecture}";
+                    + $" â€¢ {snapshot.Architecture}";
 
                 if (snapshot.CustomWindowsBuild is not null)
                 {
@@ -233,6 +238,21 @@ namespace SynToolkit.Views
         private void KeepBackground_Toggled(object sender, RoutedEventArgs e)
         {
             SettingsBehaviorHelper.KeepBackground_Toggled(sender, e);
+        }
+
+        private void WinterThemeToggle_Toggled(object sender, RoutedEventArgs e)
+        {
+            if (sender is not ToggleSwitch toggle) return;
+
+            try
+            {
+                WinterThemeHelper.SetEnabled(toggle.IsOn);
+                (App.m_window as MainWindow)?.ApplyWinterTheme(toggle.IsOn);
+            }
+            catch (Exception ex)
+            {
+                App.logger.Error($"Failed to save winter theme state: {ex.Message}");
+            }
         }
 
         private void DiscordRpc_Toggled(object sender, RoutedEventArgs e)
@@ -747,3 +767,4 @@ namespace SynToolkit.Views
 
     }
 }
+
