@@ -20,6 +20,26 @@
     </Page.Resources>
 
     <Grid Margin="24,8,24,24" RowSpacing="10">
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup x:Name="InfoCardLayoutStates">
+                <VisualState x:Name="WideInfoCard">
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowWidth="1400" />
+                    </VisualState.StateTriggers>
+                </VisualState>
+                <VisualState x:Name="NarrowInfoCard">
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowWidth="0" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Target="InfoActionsPanel.(Grid.Row)" Value="1" />
+                        <Setter Target="InfoActionsPanel.(Grid.Column)" Value="0" />
+                        <Setter Target="InfoActionsPanel.(Grid.ColumnSpan)" Value="3" />
+                        <Setter Target="InfoActionsPanel.HorizontalAlignment" Value="Left" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
@@ -51,12 +71,16 @@
                 BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
                 BorderThickness="1"
                 CornerRadius="8">
-                <Grid ColumnSpacing="12">
+                <Grid x:Name="InfoCardGrid" ColumnSpacing="12" RowSpacing="8">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="2*" />
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
                     <StackPanel Spacing="3">
                         <TextBlock
                             FontSize="14"
@@ -66,7 +90,8 @@
                             FontFamily="Consolas"
                             FontSize="11"
                             Foreground="{ThemeResource TextFillColorTertiaryBrush}"
-                            Text="{x:Bind ViewModel.DriverClassPath, Mode=OneWay}" />
+                            Text="{x:Bind ViewModel.DriverClassPath, Mode=OneWay}"
+                            TextTrimming="CharacterEllipsis" />
                         <TextBlock
                             FontSize="11"
                             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
@@ -84,6 +109,7 @@
                         </Border>
                     </StackPanel>
                     <StackPanel
+                        x:Name="InfoSummaryPanel"
                         Grid.Column="1"
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center">
@@ -99,6 +125,7 @@
                             Text="Active" />
                     </StackPanel>
                     <StackPanel
+                        x:Name="InfoActionsPanel"
                         Grid.Column="2"
                         Orientation="Horizontal"
                         Spacing="8"
