@@ -36,6 +36,13 @@
                         </controls:SettingsCard.HeaderIcon>
                         <ToggleSwitch x:Name="BackgroundToggle" />
                     </controls:SettingsCard>
+                    <!--  Winter theme toggle  -->
+                    <controls:SettingsCard x:Name="WinterThemeCard" Style="{StaticResource ConfigurationSettingsCardTemplate}">
+                        <controls:SettingsCard.HeaderIcon>
+                            <FontIcon FontFamily="Segoe UI Symbol" Glyph="&#x2744;" />
+                        </controls:SettingsCard.HeaderIcon>
+                        <ToggleSwitch x:Name="WinterThemeToggle" />
+                    </controls:SettingsCard>
                     <!--  Discord RPC toggle  -->
                     <controls:SettingsCard x:Name="DiscordRpcCard" Style="{StaticResource ConfigurationSettingsCardTemplate}">
                         <controls:SettingsCard.HeaderIcon>

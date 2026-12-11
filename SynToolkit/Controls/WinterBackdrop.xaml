@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="SynToolkit.Controls.WinterBackdrop"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    IsHitTestVisible="False"
+    mc:Ignorable="d">
+
+    <Grid x:Name="Root">
+        <Grid.Background>
+            <!--  Low-alpha ice tint so page content stays readable in both themes.  -->
+            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Offset="0" Color="#146FB6E8" />
+                <GradientStop Offset="0.45" Color="#059DC8EA" />
+                <GradientStop Offset="1" Color="#14A9D6FF" />
+            </LinearGradientBrush>
+        </Grid.Background>
+        <Grid x:Name="SnowLayer" IsHitTestVisible="False" />
+        <Rectangle
+            Width="320"
+            HorizontalAlignment="Left"
+            IsHitTestVisible="False">
+            <!--  Frost that hugs the navigation pane so the shell edge reads as winter too.  -->
+            <Rectangle.Fill>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Offset="0" Color="#2E6FB6E8" />
+                    <GradientStop Offset="0.75" Color="#0F6FB6E8" />
+                    <GradientStop Offset="1" Color="#006FB6E8" />
+                </LinearGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+    </Grid>
+</UserControl>
+
