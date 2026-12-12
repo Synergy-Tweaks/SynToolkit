@@ -50,6 +50,7 @@
     <None Remove="Controls\HeaderTile.xaml" />
     <None Remove="Controls\HomePageHeaderImage.xaml" />
     <None Remove="Controls\TileGallery.xaml" />
+    <None Remove="Controls\WinterBackdrop.xaml" />
     <None Remove="FWindow.xaml" />
     <None Remove="IncompatibleVersionWindow.xaml" />
     <None Remove="LoadingWindow.xaml" />
@@ -209,6 +210,9 @@
     <PRIResource Remove="Themes\**" />
   </ItemGroup>-->
   <ItemGroup>
+    <Page Update="Controls\WinterBackdrop.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Update="Views\CustomViews\EdgeRemoverPage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>

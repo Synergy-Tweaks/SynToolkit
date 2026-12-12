@@ -17,26 +17,25 @@ namespace SynToolkit.Utils
             {
                 try
                 {
-                    return RegistryHelper.IsMatch(SettingsKey, ValueName, 1);
+                    // Missing value means default on; only an explicit 0 turns it off.
+                    if (!RegistryHelper.TryReadValue(SettingsKey, ValueName, out object value) || value is null)
+                    {
+                        return true;
+                    }
+
+                    return !Equals(System.Convert.ToInt32(value, System.Globalization.CultureInfo.InvariantCulture), 0);
                 }
                 catch (System.Exception exception)
                 {
                     App.logger?.Warn(exception, "Unable to read the winter theme preference.");
-                    return false;
+                    return true;
                 }
             }
         }
 
         public static void SetEnabled(bool enabled)
         {
-            if (enabled)
-            {
-                RegistryHelper.SetValue(SettingsKey, ValueName, 1, RegistryValueKind.DWord);
-            }
-            else
-            {
-                RegistryHelper.DeleteValue(SettingsKey, ValueName);
-            }
+            RegistryHelper.SetValue(SettingsKey, ValueName, enabled ? 1 : 0, RegistryValueKind.DWord);
         }
     }
 }
