@@ -851,7 +851,7 @@ namespace SynToolkit
         {
             System.Version assemblyVersion = Assembly.GetExecutingAssembly().GetName().Version;
             string versionNumber = assemblyVersion is null
-                ? "1.8.0"
+                ? "1.9.0"
                 : $"{assemblyVersion.Major}.{assemblyVersion.Minor}.{assemblyVersion.Build}";
 
             return $"{versionNumber} {AppChannel}";

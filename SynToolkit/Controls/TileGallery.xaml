@@ -138,9 +138,9 @@
                     Spacing="12">
                     <local:HeaderTile
                         x:Name="UpdateNotesTile"
-                        AutomationProperties.HelpText="Open local release notes for SynToolkit 1.8.0"
+                        AutomationProperties.HelpText="Open local release notes for SynToolkit 1.9.0"
                         Click="UpdateNotesTile_Click"
-                        ToolTipService.ToolTip="Open SynToolkit 1.8.0 update notes">
+                        ToolTipService.ToolTip="Open SynToolkit 1.9.0 update notes">
                         <local:HeaderTile.Source>
                             <Image
                                 Width="56"
@@ -225,14 +225,14 @@
             x:Name="UpdateNotesDialog"
             CloseButtonText="Close"
             DefaultButton="Close"
-            Title="SynToolkit 1.8.0 Update Notes">
+            Title="SynToolkit 1.9.0 Update Notes">
             <ScrollViewer MaxHeight="420" VerticalScrollBarVisibility="Auto">
                 <StackPanel MaxWidth="500" Spacing="18">
                     <StackPanel Spacing="4">
                         <TextBlock
                             FontSize="16"
                             FontWeight="SemiBold"
-                            Text="SynToolkit 1.8.0" />
+                            Text="SynToolkit 1.9.0" />
                         <TextBlock
                             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                             Text="This release focuses on cleanup and maintenance tools: a rebuilt Uninstaller, a stronger Drives Cleaner, updated power plans, clearer NVIDIA tweak status, and a round of stability fixes across the app."
