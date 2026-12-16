@@ -167,18 +167,6 @@ namespace SynToolkit.ViewModels
                 new("Vesktop", "Communication", "A desktop Discord client with Vencord built in.", "ms-appx:///assets/Icons/Installers/vencord.svg", "https://vencord.dev/download/", "Vencord.Vesktop", ["Vesktop"]),
 
                 // Gaming
-                new("Steam", "Gaming", "PC games, updates, and your game library.", "ms-appx:///assets/Icons/Installers/steam.svg", "https://store.steampowered.com/about/", "Valve.Steam", ["Steam"]),
-                new("Epic Games Launcher", "Gaming", "Epic Games Store library and game launcher.", "ms-appx:///assets/Icons/Installers/epic-games.svg", "https://store.epicgames.com/download", "EpicGames.EpicGamesLauncher", ["Epic Games Launcher"]),
-                new("EA app", "Gaming", "Electronic Arts games, downloads, updates, and friends.", "ms-appx:///assets/Icons/Installers/ea-app.svg", "https://www.ea.com/ea-app", "ElectronicArts.EADesktop", ["EA app"]),
-                new("Battle.net", "Gaming", "Blizzard games, updates, friends, and news.", "ms-appx:///assets/Icons/Installers/battle-net.svg", "https://download.battle.net/", "Blizzard.BattleNet", ["Battle.net"]),
-                new("Riot Games / League", "Gaming", "Riot Client and League of Legends for the EU West region.", "ms-appx:///assets/Icons/Installers/riot-games.svg", "https://www.leagueoflegends.com/download/", "RiotGames.LeagueOfLegends.EUW", ["Riot Client", "League of Legends"]),
-                new("Ubisoft Connect", "Gaming", "Ubisoft games, rewards, friends, and updates.", "ms-appx:///assets/Icons/Installers/ubisoft.svg", "https://ubisoftconnect.com/", "Ubisoft.Connect", ["Ubisoft Connect"]),
-                new("GOG Galaxy", "Gaming", "DRM-free games and connected game libraries.", "ms-appx:///assets/Icons/Installers/gog-galaxy.svg", "https://www.gog.com/galaxy", "GOG.Galaxy", ["GOG GALAXY"]),
-                new("Rockstar Games Launcher", "Gaming", "Rockstar games, cloud saves, updates, and store access.", "ms-appx:///assets/Icons/Installers/rockstar-games.svg", "https://socialclub.rockstargames.com/rockstar-games-launcher", "RockstarGames.Launcher", ["Rockstar Games Launcher"]),
-                new("Amazon Games", "Gaming", "Claim, install, and manage games from Amazon.", "ms-appx:///assets/Icons/Installers/amazon-games.svg", "https://www.amazongames.com/", "Amazon.Games", ["Amazon Games"]),
-                new("Playnite", "Gaming", "Open-source library manager for all your PC games.", "ms-appx:///assets/Icons/Installers/playnite.svg", "https://playnite.link/download.html", "Playnite.Playnite", ["Playnite"]),
-                new("Prism Launcher", "Gaming", "Open-source Minecraft launcher with instance management.", "ms-appx:///assets/Icons/Installers/prism-launcher.svg", "https://prismlauncher.org/download/", "PrismLauncher.PrismLauncher", ["Prism Launcher"]),
-                new("Heroic Games Launcher", "Gaming", "Open-source launcher for Epic, GOG, and Amazon libraries.", "ms-appx:///assets/Icons/Installers/heroic-games.svg", "https://heroicgameslauncher.com/downloads", "HeroicGamesLauncher.HeroicGamesLauncher", ["Heroic"]),
                 new("CurseForge", "Gaming", "Discover and manage mods and add-ons for popular games.", "ms-appx:///assets/Icons/Installers/curseforge.svg", "https://www.curseforge.com/download/app", "Overwolf.CurseForge", ["CurseForge"]),
 
                 // Utilities
@@ -220,6 +208,7 @@ namespace SynToolkit.ViewModels
                 new("NVIDIA App", "System", App.GetValueFromItemList("Installer_NvidiaAppDescription"), "ms-appx:///assets/Icons/Nvidia.png", "https://www.nvidia.com/en-us/software/nvidia-app/", "Manual.NvidiaApp", ["NVIDIA App"], isManualOnly: true),
                 new("NVIDIA Control Panel", "System", App.GetValueFromItemList("Installer_NvidiaControlPanelDescription"), "ms-appx:///assets/Icons/Nvidia.png", "https://apps.microsoft.com/detail/9NF8H0H7WMLT", "9NF8H0H7WMLT", ["NVIDIA Control Panel"], packageSource: "msstore"),
                 new("AMD Software: Adrenalin Edition", "System", App.GetValueFromItemList("Installer_AmdAdrenalinDescription"), "ms-appx:///assets/Icons/Amd.png", "https://www.amd.com/en/products/software/adrenalin.html", "Manual.AmdAdrenalin", ["AMD Software", "AMD Adrenalin Edition"], isManualOnly: true),
+                new("mVolt+", "System", "NVIDIA GPU tuning for voltage, clocks, power, and fan curves.", "ms-appx:///assets/Icons/Nvidia.png", "https://github.com/b00nz/mVolt/releases/latest", "b00nz.mVolt", ["mVolt"]),
 
                 // Community modifications require their official, visible setup flow.
                 new("SpotX", "Community", "Community Spotify customization and patching tool.", "ms-appx:///assets/Icons/Installers/spotx.svg", "https://github.com/SpotX-Official/SpotX", "Community.SpotX", [], isManualOnly: true),
