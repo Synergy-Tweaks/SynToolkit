@@ -36,6 +36,7 @@
                             Text="SynToolkit" />
                         <TextBlock
                             x:Name="smallHeaderText"
+                            FontFamily="ms-appx:///Assets/Fonts/Prompt-SemiBold.ttf#Prompt SemiBold"
                             FontSize="52"
                             Text="{Binding}" />
                     </StackPanel>
@@ -58,6 +59,7 @@
                 <TextBlock
                     x:Name="title"
                     VerticalAlignment="Center"
+                    FontFamily="ms-appx:///Assets/Fonts/Prompt-SemiBold.ttf#Prompt SemiBold"
                     FontSize="24"
                     Style="{StaticResource TitleTextBlockStyle}"
                     Text="{Binding}" />
