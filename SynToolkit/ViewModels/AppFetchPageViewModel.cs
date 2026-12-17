@@ -43,7 +43,7 @@ namespace SynToolkit.ViewModels
         public ObservableCollection<InstallerQueueItemViewModel> InstallQueue { get; } = new();
 
         public IReadOnlyList<string> Categories { get; } =
-            ["All", "Browser", "Communication", "Gaming", "Utility", "Media", "Creator", "Development", "Productivity", "System", "Community"];
+            ["All", "Browser", "Communication", "Gaming", "Utility", "Media", "Creator", "Development", "Productivity", "System", "Community", "Rust Made Alternatives"];
 
         public IReadOnlyList<string> AvailabilityFilters { get; } =
             [
@@ -227,7 +227,23 @@ namespace SynToolkit.ViewModels
                     isEssential: false,
                     requiresElevation: true,
                     expectedSha256: null,
-                    warningMessage: "ProcessX is not digitally signed. Windows SmartScreen may show a warning when you first run it.")
+                    warningMessage: "ProcessX is not digitally signed. Windows SmartScreen may show a warning when you first run it."),
+
+                // Rust-made alternatives (GitHub setup installers)
+                FeaturedInstallerViewModel.CreateGitHubSetupApp(
+                    "Argus",
+                    "Rust Made Alternatives",
+                    "A fast, modern Windows task manager built with Rust and GPUI. An alternative to Task Manager.",
+                    "ms-appx:///assets/Icons/Installers/argus.svg",
+                    "Ray-lea",
+                    "Argus",
+                    @"^Argus_.+_x64-setup\.exe$",
+                    ["Argus"],
+                    silentArguments: "/S",
+                    homepageUrl: "https://argustask.com",
+                    categories: ["Utility", "System"],
+                    minimumWindowsBuild: 19045,
+                    requireX64: true)
             };
 
         [ObservableProperty]
@@ -293,14 +309,17 @@ namespace SynToolkit.ViewModels
             FeaturedInstallers.Clear();
             foreach (FeaturedInstallerViewModel installer in _allFeaturedInstallers.Where(
                 installer => (!ShowSelectedOnly || installer.IsSelected) &&
-                    (SelectedCategory == "All" || installer.Category == SelectedCategory) &&
+                    (SelectedCategory == "All" ||
+                        installer.Categories.Any(category =>
+                            category.Equals(SelectedCategory, StringComparison.OrdinalIgnoreCase))) &&
                     (SelectedAvailabilityFilter == AvailabilityFilters[0] ||
                         (SelectedAvailabilityFilter == AvailabilityFilters[1] && installer.AvailabilityState is InstallerAvailabilityState.Installed or InstallerAvailabilityState.UpdateAvailable) ||
                         (SelectedAvailabilityFilter == AvailabilityFilters[2] && installer.AvailabilityState == InstallerAvailabilityState.NotInstalled) ||
                         (SelectedAvailabilityFilter == AvailabilityFilters[3] && installer.AvailabilityState == InstallerAvailabilityState.UpdateAvailable)) &&
                     (searchTerm.Length == 0 ||
                         installer.Name.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) ||
-                        installer.Category.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) ||
+                        installer.Categories.Any(category =>
+                            category.Contains(searchTerm, StringComparison.OrdinalIgnoreCase)) ||
                         installer.Description.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) ||
                         installer.PackageIdentifier.Contains(searchTerm, StringComparison.OrdinalIgnoreCase))))
             {
@@ -434,17 +453,89 @@ namespace SynToolkit.ViewModels
 
             try
             {
-                // Check status of non-portable, non-manual apps via WinGet
+                // Check status of non-portable, non-manual, non-GitHub-setup apps via WinGet
                 IReadOnlyList<CuratedPackageStatus> statuses =
                     await _wingetInstallerService.DetectPackageStatusesAsync(
                         _allFeaturedInstallers
-                            .Where(installer => !installer.IsManualOnly && !installer.IsPortableApp)
+                            .Where(installer =>
+                                !installer.IsManualOnly &&
+                                !installer.IsPortableApp &&
+                                !installer.IsGitHubSetupApp)
                             .Select(installer => new CuratedPackageProbe(
                                 installer.PackageIdentifier,
                                 installer.InstalledDisplayNamePrefixes,
                                 installer.PackageSource))
                             .ToList(),
                         cancellationToken);
+
+                // GitHub setup apps: detect via uninstall registry, compare to GitHub latest.
+                Dictionary<string, CuratedPackageStatus> gitHubSetupStatuses = new(StringComparer.OrdinalIgnoreCase);
+                Dictionary<string, string> gitHubSetupUnavailableReasons = new(StringComparer.OrdinalIgnoreCase);
+                IReadOnlyList<FeaturedInstallerViewModel> gitHubSetupInstallers = _allFeaturedInstallers
+                    .Where(installer => installer.IsGitHubSetupApp && installer.GitHubSetupDefinition != null)
+                    .ToList();
+                if (gitHubSetupInstallers.Count > 0)
+                {
+                    IReadOnlyList<CuratedPackageStatus> setupStatuses =
+                        await _wingetInstallerService.DetectPackageStatusesAsync(
+                            gitHubSetupInstallers
+                                .Select(installer => new CuratedPackageProbe(
+                                    installer.PackageIdentifier,
+                                    installer.InstalledDisplayNamePrefixes,
+                                    "msstore"))
+                                .ToList(),
+                            cancellationToken);
+
+                    foreach (CuratedPackageStatus setupStatus in setupStatuses)
+                    {
+                        gitHubSetupStatuses[setupStatus.PackageIdentifier] = setupStatus;
+                    }
+
+                    foreach (FeaturedInstallerViewModel installer in gitHubSetupInstallers)
+                    {
+                        if (!gitHubSetupStatuses.TryGetValue(installer.PackageIdentifier, out CuratedPackageStatus? setupStatus) ||
+                            installer.GitHubSetupDefinition is null)
+                        {
+                            continue;
+                        }
+
+                        string? unavailableReason =
+                            PortableAppService.GetGitHubSetupUnavailableReason(installer.GitHubSetupDefinition);
+                        if (!string.IsNullOrWhiteSpace(unavailableReason) && !setupStatus.IsInstalled)
+                        {
+                            gitHubSetupUnavailableReasons[installer.PackageIdentifier] = unavailableReason;
+                            continue;
+                        }
+
+                        string? availableVersion = await _portableAppService.GetLatestReleaseTagAsync(
+                            installer.GitHubSetupDefinition.GitHubOwner,
+                            installer.GitHubSetupDefinition.GitHubRepo,
+                            cancellationToken);
+
+                        bool isUpdateAvailable = false;
+                        bool isUpdateCheckComplete = false;
+                        if (setupStatus.IsInstalled &&
+                            !string.IsNullOrWhiteSpace(availableVersion) &&
+                            !string.IsNullOrWhiteSpace(setupStatus.InstalledVersion))
+                        {
+                            string normalizedInstalled = setupStatus.InstalledVersion.TrimStart('v', 'V');
+                            string normalizedAvailable = availableVersion.TrimStart('v', 'V');
+                            isUpdateCheckComplete = true;
+                            isUpdateAvailable = !string.Equals(
+                                normalizedInstalled,
+                                normalizedAvailable,
+                                StringComparison.OrdinalIgnoreCase);
+                        }
+
+                        gitHubSetupStatuses[installer.PackageIdentifier] = new CuratedPackageStatus(
+                            setupStatus.PackageIdentifier,
+                            setupStatus.IsInstalled,
+                            isUpdateAvailable,
+                            setupStatus.InstalledVersion,
+                            availableVersion,
+                            isUpdateCheckComplete || !setupStatus.IsInstalled);
+                    }
+                }
 
                 Dictionary<string, CuratedPackageStatus> statusesByIdentifier = statuses.ToDictionary(
                     status => status.PackageIdentifier,
@@ -509,6 +600,39 @@ namespace SynToolkit.ViewModels
                             installer.HasDesktopShortcut =
                                 installer.PortableAppDefinition != null &&
                                 _portableAppService.DesktopShortcutExists(installer.PortableAppDefinition);
+                            continue;
+                        }
+
+                        if (installer.IsGitHubSetupApp)
+                        {
+                            if (gitHubSetupUnavailableReasons.TryGetValue(
+                                    installer.PackageIdentifier,
+                                    out string? unavailableReason))
+                            {
+                                installer.ApplyAvailabilityState(
+                                    InstallerAvailabilityState.Unavailable,
+                                    unavailableReason: unavailableReason);
+                                continue;
+                            }
+
+                            if (!gitHubSetupStatuses.TryGetValue(
+                                    installer.PackageIdentifier,
+                                    out CuratedPackageStatus? setupStatus))
+                            {
+                                installer.ApplyAvailabilityState(InstallerAvailabilityState.Unavailable);
+                                continue;
+                            }
+
+                            InstallerAvailabilityState setupAvailabilityState = !setupStatus.IsInstalled
+                                ? InstallerAvailabilityState.NotInstalled
+                                : setupStatus.IsUpdateAvailable
+                                    ? InstallerAvailabilityState.UpdateAvailable
+                                    : InstallerAvailabilityState.Installed;
+                            installer.ApplyAvailabilityState(
+                                setupAvailabilityState,
+                                setupStatus.InstalledVersion,
+                                setupStatus.AvailableVersion,
+                                setupStatus.IsUpdateCheckComplete);
                             continue;
                         }
 
@@ -802,6 +926,43 @@ namespace SynToolkit.ViewModels
                             failedCount++;
                             OnPropertyChanged(nameof(CanRetryFailed));
                         }
+                        continue;
+                    }
+
+                    if (queueItem.Installer.IsGitHubSetupApp && queueItem.Installer.GitHubSetupDefinition != null)
+                    {
+                        PortableAppInstallResult setupResult = await _portableAppService.InstallGitHubSetupAsync(
+                            queueItem.Installer.GitHubSetupDefinition,
+                            new Progress<double>(value =>
+                            {
+                                queueItem.Progress = value * 100;
+                                queueItem.Detail = value < 0.8
+                                    ? $"Downloading {value * 100:0}%"
+                                    : value < 0.9 ? "Verifying" : "Installing";
+                            }),
+                            cancellationToken);
+
+                        if (setupResult.Succeeded)
+                        {
+                            queueItem.State = InstallerQueueState.Completed;
+                            queueItem.Detail = wasUpdate ? "Updated" : "Installed";
+                            queueItem.DetailToolTip = setupResult.Message;
+                            queueItem.Installer.ApplyAvailabilityState(
+                                InstallerAvailabilityState.Installed,
+                                setupResult.InstalledVersion,
+                                setupResult.InstalledVersion);
+                            queueItem.Installer.IsSelected = false;
+                            if (wasUpdate) updatedCount++; else installedCount++;
+                        }
+                        else
+                        {
+                            queueItem.State = InstallerQueueState.Failed;
+                            queueItem.Detail = "Download, verification, or setup failed";
+                            queueItem.DetailToolTip = setupResult.Message;
+                            failedCount++;
+                            OnPropertyChanged(nameof(CanRetryFailed));
+                        }
+
                         continue;
                     }
 

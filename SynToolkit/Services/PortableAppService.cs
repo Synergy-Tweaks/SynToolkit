@@ -12,6 +12,7 @@ using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -230,6 +231,186 @@ namespace SynToolkit.Services
             {
                 App.logger.Error(exception, "[PortableApp] Failed to install {AppName}", definition.AppName);
                 return new PortableAppInstallResult(false, exception.Message);
+            }
+        }
+
+        /// <summary>
+        /// Downloads a machine-wide setup from GitHub releases, verifies SHA256SUMS.txt,
+        /// and runs the installer silently with elevation when required.
+        /// </summary>
+        public async Task<PortableAppInstallResult> InstallGitHubSetupAsync(
+            GitHubSetupDefinition definition,
+            IProgress<double>? progress = null,
+            CancellationToken cancellationToken = default)
+        {
+            ArgumentNullException.ThrowIfNull(definition);
+
+            string? platformBlockReason = GetGitHubSetupUnavailableReason(definition);
+            if (!string.IsNullOrWhiteSpace(platformBlockReason))
+            {
+                return new PortableAppInstallResult(false, platformBlockReason);
+            }
+
+            string tempDirectory = Path.Combine(Path.GetTempPath(), "SynToolkit", "GitHubSetup", Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(tempDirectory);
+
+            try
+            {
+                progress?.Report(0.05);
+                GitHubRelease release = await GetLatestReleaseAsync(
+                    definition.GitHubOwner,
+                    definition.GitHubRepo,
+                    cancellationToken);
+
+                GitHubAsset? setupAsset = release.Assets?.FirstOrDefault(asset =>
+                    !string.IsNullOrWhiteSpace(asset.Name) &&
+                    Regex.IsMatch(asset.Name, definition.AssetNamePattern, RegexOptions.IgnoreCase | RegexOptions.CultureInvariant));
+
+                if (setupAsset == null || string.IsNullOrWhiteSpace(setupAsset.BrowserDownloadUrl) || string.IsNullOrWhiteSpace(setupAsset.Name))
+                {
+                    return new PortableAppInstallResult(
+                        false,
+                        $"No release asset matching '{definition.AssetNamePattern}' was found.");
+                }
+
+                GitHubAsset? sumsAsset = release.Assets?.FirstOrDefault(asset =>
+                    asset.Name?.Equals(definition.Sha256SumsAssetName, StringComparison.OrdinalIgnoreCase) == true);
+
+                if (sumsAsset == null || string.IsNullOrWhiteSpace(sumsAsset.BrowserDownloadUrl))
+                {
+                    return new PortableAppInstallResult(
+                        false,
+                        $"Release asset '{definition.Sha256SumsAssetName}' was missing, so the installer was not run.");
+                }
+
+                string setupPath = Path.Combine(tempDirectory, setupAsset.Name);
+                string sumsPath = Path.Combine(tempDirectory, definition.Sha256SumsAssetName);
+
+                progress?.Report(0.1);
+                await DownloadFileAsync(setupAsset.BrowserDownloadUrl, setupPath, progress, cancellationToken);
+
+                long downloadedSize = new FileInfo(setupPath).Length;
+                if (setupAsset.Size > 0 && downloadedSize != setupAsset.Size)
+                {
+                    TryDeleteFile(setupPath);
+                    return new PortableAppInstallResult(
+                        false,
+                        $"Download incomplete: expected {setupAsset.Size} bytes, got {downloadedSize}.");
+                }
+
+                progress?.Report(0.82);
+                await DownloadFileAsync(sumsAsset.BrowserDownloadUrl, sumsPath, progress: null, cancellationToken);
+
+                string? expectedSha256 = await TryReadSha256FromSumsFileAsync(sumsPath, setupAsset.Name, cancellationToken);
+                if (string.IsNullOrWhiteSpace(expectedSha256))
+                {
+                    TryDeleteFile(setupPath);
+                    return new PortableAppInstallResult(
+                        false,
+                        $"No SHA-256 entry for '{setupAsset.Name}' was found in {definition.Sha256SumsAssetName}.");
+                }
+
+                string actualSha256 = await ComputeSha256Async(setupPath, cancellationToken);
+                if (!actualSha256.Equals(expectedSha256, StringComparison.OrdinalIgnoreCase))
+                {
+                    TryDeleteFile(setupPath);
+                    return new PortableAppInstallResult(
+                        false,
+                        $"SHA-256 verification failed. Expected: {expectedSha256}, Got: {actualSha256}");
+                }
+
+                progress?.Report(0.9);
+                int exitCode = await RunElevatedSetupAsync(
+                    setupPath,
+                    definition.SilentArguments,
+                    cancellationToken);
+
+                if (exitCode != 0)
+                {
+                    // 1223 = ERROR_CANCELLED (UAC prompt declined).
+                    string message = unchecked((uint)exitCode) == 1223
+                        ? "Installation was cancelled at the elevation prompt."
+                        : $"Installer exited with code {exitCode}.";
+                    return new PortableAppInstallResult(false, message);
+                }
+
+                progress?.Report(1.0);
+                return new PortableAppInstallResult(
+                    true,
+                    $"Installed {definition.AppName} {release.TagName}",
+                    release.TagName);
+            }
+            catch (OperationCanceledException)
+            {
+                throw;
+            }
+            catch (HttpRequestException exception)
+            {
+                App.logger.Error(exception, "[GitHubSetup] Network error installing {AppName}", definition.AppName);
+                string message = exception.StatusCode == System.Net.HttpStatusCode.Forbidden
+                    ? "GitHub rate limit or access was denied. Try again later."
+                    : $"Network error: {exception.Message}";
+                return new PortableAppInstallResult(false, message);
+            }
+            catch (Exception exception)
+            {
+                App.logger.Error(exception, "[GitHubSetup] Failed to install {AppName}", definition.AppName);
+                return new PortableAppInstallResult(false, exception.Message);
+            }
+            finally
+            {
+                try
+                {
+                    if (Directory.Exists(tempDirectory))
+                    {
+                        Directory.Delete(tempDirectory, recursive: true);
+                    }
+                }
+                catch
+                {
+                    // Temp leftovers are fine; avoid failing a successful install over cleanup.
+                }
+            }
+        }
+
+        /// <summary>
+        /// Returns a platform block reason, or null when the GitHub setup app can install here.
+        /// </summary>
+        public static string? GetGitHubSetupUnavailableReason(GitHubSetupDefinition definition)
+        {
+            ArgumentNullException.ThrowIfNull(definition);
+
+            if (definition.RequireX64 &&
+                (!Environment.Is64BitOperatingSystem || !Environment.Is64BitProcess))
+            {
+                return "Requires 64-bit Windows (x64).";
+            }
+
+            if (WindowsVersionService.Build < definition.MinimumWindowsBuild)
+            {
+                return $"Requires Windows 10 build {definition.MinimumWindowsBuild} or newer.";
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        /// Reads the latest GitHub release tag for update comparisons.
+        /// </summary>
+        public async Task<string?> GetLatestReleaseTagAsync(
+            string owner,
+            string repo,
+            CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                GitHubRelease release = await GetLatestReleaseAsync(owner, repo, cancellationToken);
+                return release.TagName;
+            }
+            catch (Exception exception)
+            {
+                App.logger.Debug(exception, "[GitHubSetup] Unable to read latest release for {Owner}/{Repo}.", owner, repo);
+                return null;
             }
         }
 
@@ -772,6 +953,83 @@ namespace SynToolkit.Services
             return Convert.ToHexString(hash).ToLowerInvariant();
         }
 
+        private static async Task<string?> TryReadSha256FromSumsFileAsync(
+            string sumsPath,
+            string assetName,
+            CancellationToken cancellationToken)
+        {
+            string[] lines = await File.ReadAllLinesAsync(sumsPath, cancellationToken);
+            foreach (string line in lines)
+            {
+                if (string.IsNullOrWhiteSpace(line) || line.TrimStart().StartsWith('#'))
+                {
+                    continue;
+                }
+
+                // Formats: "<hash>  <file>" or "<hash> *<file>"
+                Match match = Regex.Match(
+                    line.Trim(),
+                    @"^(?<hash>[A-Fa-f0-9]{64})\s+\*?(?<name>.+)$",
+                    RegexOptions.CultureInvariant);
+                if (!match.Success)
+                {
+                    continue;
+                }
+
+                string name = match.Groups["name"].Value.Trim().Trim('"');
+                if (name.Equals(assetName, StringComparison.OrdinalIgnoreCase) ||
+                    Path.GetFileName(name).Equals(assetName, StringComparison.OrdinalIgnoreCase))
+                {
+                    return match.Groups["hash"].Value.ToLowerInvariant();
+                }
+            }
+
+            return null;
+        }
+
+        private static async Task<int> RunElevatedSetupAsync(
+            string setupPath,
+            string silentArguments,
+            CancellationToken cancellationToken)
+        {
+            ProcessStartInfo startInfo = new()
+            {
+                FileName = setupPath,
+                Arguments = silentArguments,
+                UseShellExecute = true,
+                Verb = "runas",
+                WindowStyle = ProcessWindowStyle.Hidden
+            };
+
+            try
+            {
+                using Process process = Process.Start(startInfo)
+                    ?? throw new InvalidOperationException("The installer process could not be started.");
+                await process.WaitForExitAsync(cancellationToken);
+                return process.ExitCode;
+            }
+            catch (System.ComponentModel.Win32Exception exception) when (exception.NativeErrorCode == 1223)
+            {
+                // User cancelled the UAC prompt.
+                return 1223;
+            }
+        }
+
+        private static void TryDeleteFile(string path)
+        {
+            try
+            {
+                if (File.Exists(path))
+                {
+                    File.Delete(path);
+                }
+            }
+            catch
+            {
+                // Best-effort cleanup after a failed verification.
+            }
+        }
+
         private static async Task SaveInstallMetadataAsync(
             string appName,
             string version,
@@ -860,6 +1118,19 @@ namespace SynToolkit.Services
         string? ExpectedSha256 = null,
         bool RequiresElevation = false,
         bool CreateDesktopShortcut = true);
+
+    /// <summary>
+    /// Definition for a machine-wide setup downloaded from GitHub releases.
+    /// </summary>
+    public sealed record GitHubSetupDefinition(
+        string AppName,
+        string GitHubOwner,
+        string GitHubRepo,
+        string AssetNamePattern,
+        string SilentArguments = "/S",
+        string Sha256SumsAssetName = "SHA256SUMS.txt",
+        int MinimumWindowsBuild = 19045,
+        bool RequireX64 = true);
 
     /// <summary>
     /// Result of a portable app install/uninstall operation.
