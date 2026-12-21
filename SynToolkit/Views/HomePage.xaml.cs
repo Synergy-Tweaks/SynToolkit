@@ -295,7 +295,7 @@ namespace SynToolkit.Views
             var result = await dialog.ShowAsync();
             if (result == ContentDialogResult.Primary)
             {
-                RestartPCPrompt();
+                _ = RestartPCPrompt();
                 _viewModel.SetProfileCommand.Execute(this);
             }
         }
@@ -303,7 +303,7 @@ namespace SynToolkit.Views
         /// <summary>
         /// Prompts the user to restart their PC
         /// </summary>
-        private async void RestartPCPrompt()
+        private async Task RestartPCPrompt()
         {
             ContentDialog dialog = new ContentDialog();
 
@@ -315,14 +315,21 @@ namespace SynToolkit.Views
             dialog.DefaultButton = ContentDialogButton.Primary;
             dialog.PrimaryButtonCommand = new RelayCommand(ComputerStateHelper.RestartComputer);
 
-            var result = await dialog.ShowAsync();
-            if (result == ContentDialogResult.Primary)
+            try
             {
-                ComputerStateHelper.RestartComputer();
+                var result = await dialog.ShowAsync();
+                if (result == ContentDialogResult.Primary)
+                {
+                    ComputerStateHelper.RestartComputer();
+                }
+            }
+            catch (Exception exception)
+            {
+                App.logger.Error(exception, "[Home] The restart prompt could not be shown.");
             }
         }
 
-        private async void NewProfile()
+        private async Task NewProfile()
         {
             ContentDialog dialog = new ContentDialog();
 
@@ -334,18 +341,25 @@ namespace SynToolkit.Views
             dialog.Content = new NewProfilePage(_viewModel);
             dialog.DefaultButton = ContentDialogButton.Primary;
 
-            var result = await dialog.ShowAsync();
-
-            if (result == ContentDialogResult.Primary)
+            try
             {
-                _viewModel.AddProfileCommand.Execute(null);
+                var result = await dialog.ShowAsync();
+
+                if (result == ContentDialogResult.Primary)
+                {
+                    _viewModel.AddProfileCommand.Execute(null);
+                }
+            }
+            catch (Exception exception)
+            {
+                App.logger.Error(exception, "[Home] The new profile dialog could not be shown.");
             }
             Name = "";
         }
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-            NewProfile();
+            _ = NewProfile();
         }
 
         private void SetProfile_Loaded(object sender, RoutedEventArgs e)
