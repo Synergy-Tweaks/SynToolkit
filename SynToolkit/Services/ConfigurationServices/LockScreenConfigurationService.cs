@@ -1,3 +1,5 @@
+#nullable enable
+
 using System;
 using SynToolkit.Stores;
 using SynToolkit.Utils;
@@ -42,7 +44,7 @@ namespace SynToolkit.Services.ConfigurationServices
         {
             try
             {
-                object policy = RegistryHelper.GetValue(PERSONALIZATION_KEY_NAME, NO_LOCK_SCREEN_VALUE_NAME);
+                object? policy = RegistryHelper.GetValue(PERSONALIZATION_KEY_NAME, NO_LOCK_SCREEN_VALUE_NAME);
                 return !(policy is int noLockScreen && noLockScreen != 0);
             }
             catch (Exception exception)

@@ -1,3 +1,5 @@
+#nullable enable
+
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -47,7 +49,7 @@ namespace SynToolkit.Services.ConfigurationServices
         {
             try
             {
-                object value = RegistryHelper.GetValue(ADVANCED_KEY_NAME, SHOW_TYPE_OVERLAY_KEY_NAME);
+                object? value = RegistryHelper.GetValue(ADVANCED_KEY_NAME, SHOW_TYPE_OVERLAY_KEY_NAME);
                 return value is null || value is int enabled && enabled != 0;
             }
             catch (Exception exception)

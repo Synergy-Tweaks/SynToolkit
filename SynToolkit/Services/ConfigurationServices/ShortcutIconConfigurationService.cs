@@ -1,3 +1,5 @@
+#nullable enable
+
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -76,7 +78,7 @@ namespace SynToolkit.Services.ConfigurationServices
 
         public string Status()
         {
-            string shortcutIcon = RegistryHelper.GetValue(SHELL_ICONS_KEY_NAME, SHORTCUT_ICON_VALUE_NAME)?.ToString();
+            string? shortcutIcon = RegistryHelper.GetValue(SHELL_ICONS_KEY_NAME, SHORTCUT_ICON_VALUE_NAME)?.ToString();
             if (string.IsNullOrWhiteSpace(shortcutIcon))
             {
                 return options[0];

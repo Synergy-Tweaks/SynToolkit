@@ -1,3 +1,5 @@
+#nullable enable
+
 using Microsoft.Extensions.DependencyInjection;
 using SynToolkit.Stores;
 using SynToolkit.Utils;
@@ -73,7 +75,7 @@ namespace SynToolkit.Services.ConfigurationServices
 
         private static uint ReadPreservedTimeout(string valueName, uint fallback)
         {
-            object value = RegistryHelper.GetValue(SYNTOOLKIT_STORE_KEY_NAME, valueName);
+            object? value = RegistryHelper.GetValue(SYNTOOLKIT_STORE_KEY_NAME, valueName);
 
             try
             {

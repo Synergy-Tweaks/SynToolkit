@@ -1,3 +1,5 @@
+#nullable enable
+
 using Microsoft.Extensions.DependencyInjection;
 using SynToolkit.Stores;
 using SynToolkit.Utils;
@@ -44,7 +46,7 @@ namespace SynToolkit.Services.ConfigurationServices
         {
             try
             {
-                object value = RegistryHelper.GetValue(APPX_KEY_NAME, ALLOW_AUTOMATIC_APP_ARCHIVING_VALUE_NAME);
+                object? value = RegistryHelper.GetValue(APPX_KEY_NAME, ALLOW_AUTOMATIC_APP_ARCHIVING_VALUE_NAME);
                 // Microsoft documents 0=deny, 1=enable and 65535/not present as
                 // the default user-controlled behavior.
                 return value is null

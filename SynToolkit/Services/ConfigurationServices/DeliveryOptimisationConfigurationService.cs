@@ -1,3 +1,5 @@
+#nullable enable
+
 using SynToolkit.Stores;
 using SynToolkit.Utils;
 using Microsoft.Extensions.DependencyInjection;
@@ -45,7 +47,7 @@ namespace SynToolkit.Services.ConfigurationServices
         {
             try
             {
-                object value = RegistryHelper.GetValue(
+                object? value = RegistryHelper.GetValue(
                     DELIVERY_OPTIMIZATION_KEY_NAME, DO_DOWNLOAD_MODE_VALUE_NAME);
 
                 // The supported Windows default is LAN mode (1). Modes 1-3 use

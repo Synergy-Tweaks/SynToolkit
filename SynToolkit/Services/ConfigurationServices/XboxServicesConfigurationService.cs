@@ -1,3 +1,5 @@
+#nullable enable
+
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Win32;
 using SynToolkit.Stores;
@@ -179,7 +181,7 @@ namespace SynToolkit.Services.ConfigurationServices
                 return new ServiceSnapshot(ServiceStartMode.Manual, false, false);
             }
 
-            object storedMode = RegistryHelper.GetValue(
+            object? storedMode = RegistryHelper.GetValue(
                 SynToolkitStoreKey,
                 SnapshotStartModeValue(serviceName));
             if (storedMode is not int modeValue || !Enum.IsDefined(typeof(ServiceStartMode), modeValue))

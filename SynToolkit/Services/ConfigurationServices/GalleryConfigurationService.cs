@@ -1,3 +1,5 @@
+#nullable enable
+
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -48,7 +50,7 @@ namespace SynToolkit.Services.ConfigurationServices
         {
             try
             {
-                object value = RegistryHelper.GetValue(
+                object? value = RegistryHelper.GetValue(
                     LONG_STRING_KEY_NAME, IS_PINNED_TO_NAME_SPACE_TREE_VALUE_NAME);
                 // This key is a per-user override. When absent, Explorer uses the
                 // built-in pinned state on Windows builds that provide Gallery.

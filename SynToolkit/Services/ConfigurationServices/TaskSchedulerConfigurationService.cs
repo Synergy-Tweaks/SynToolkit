@@ -1,3 +1,5 @@
+#nullable enable
+
 using Microsoft.Win32;
 using SynToolkit.Stores;
 using SynToolkit.Utils;
@@ -89,7 +91,7 @@ namespace SynToolkit.Services.ConfigurationServices
                     "No saved Task Scheduler state exists, so SynToolkit will not guess its startup type. Disable then re-enable through the app to record one.");
             }
 
-            object storedMode = RegistryHelper.GetValue(SYNTOOLKIT_STORE_KEY, "StartMode");
+            object? storedMode = RegistryHelper.GetValue(SYNTOOLKIT_STORE_KEY, "StartMode");
             if (storedMode is not int modeValue || !Enum.IsDefined(typeof(ServiceStartMode), modeValue))
             {
                 throw new InvalidOperationException("The saved Task Scheduler state is invalid. Nothing was changed.");

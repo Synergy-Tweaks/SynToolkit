@@ -1,3 +1,5 @@
+#nullable enable
+
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -46,7 +48,7 @@ namespace SynToolkit.Services.ConfigurationServices
         {
             try
             {
-                object value = RegistryHelper.GetValue(FTH_KEY_NAME, "Enabled");
+                object? value = RegistryHelper.GetValue(FTH_KEY_NAME, "Enabled");
                 // Microsoft documents DWORD 0 as the system-wide FTH disable.
                 // Not configured retains Windows' normal self-managed behavior.
                 return value is null || value is int enabled && enabled != 0;

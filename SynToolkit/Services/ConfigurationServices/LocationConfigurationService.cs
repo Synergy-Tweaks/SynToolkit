@@ -1,3 +1,5 @@
+#nullable enable
+
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -61,7 +63,7 @@ namespace SynToolkit.Services.ConfigurationServices
         {
             try
             {
-                object policy = RegistryHelper.GetValue(
+                object? policy = RegistryHelper.GetValue(
                     LOCATION_AND_SENSORS_KEY_NAME, DISABLE_LOCATION_VALUE_NAME);
                 return !(policy is int disabled && disabled != 0)
                     && ServiceHelper.TryGetStartupType(LOCATION_SERVICE_NAME, out ServiceStartMode startupType)

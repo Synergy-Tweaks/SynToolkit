@@ -1,3 +1,5 @@
+#nullable enable
+
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -46,7 +48,7 @@ namespace SynToolkit.Services.ConfigurationServices
         {
             try
             {
-                object value = RegistryHelper.GetValue(KEY_KEY_NAME, SYSTEM_PINNED_VALUE_NAME);
+                object? value = RegistryHelper.GetValue(KEY_KEY_NAME, SYSTEM_PINNED_VALUE_NAME);
                 // Absence falls back to Explorer's built-in pinned Network item.
                 return RegistryHelper.KeyExists(MACHINE_NETWORK_CLSID_KEY_NAME)
                     && (value is null || value is int pinned && pinned != 0);

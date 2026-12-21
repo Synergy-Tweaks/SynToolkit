@@ -1,3 +1,5 @@
+#nullable enable
+
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -46,7 +48,7 @@ namespace SynToolkit.Services.ConfigurationServices
         {
             try
             {
-                object value = RegistryHelper.GetValue(EDGE_UI_KEY_NAME, ALLOW_EDGE_SWIPE_VALUE_NAME);
+                object? value = RegistryHelper.GetValue(EDGE_UI_KEY_NAME, ALLOW_EDGE_SWIPE_VALUE_NAME);
                 return value is null || value is int policy && policy != 0;
             }
             catch (Exception exception)

@@ -1,3 +1,5 @@
+#nullable enable
+
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -47,7 +49,7 @@ namespace SynToolkit.Services.ConfigurationServices
         {
             try
             {
-                string configuredPath = RegistryHelper.GetValue(WINDOWS_RUN_KEY_NAME, SECURITY_HEALTH_VALUE_NAME) as string;
+                string? configuredPath = RegistryHelper.GetValue(WINDOWS_RUN_KEY_NAME, SECURITY_HEALTH_VALUE_NAME) as string;
                 if (string.IsNullOrWhiteSpace(configuredPath))
                 {
                     return false;

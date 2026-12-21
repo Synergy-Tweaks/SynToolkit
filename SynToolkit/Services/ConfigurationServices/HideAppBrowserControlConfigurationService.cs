@@ -1,3 +1,5 @@
+#nullable enable
+
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -51,7 +53,7 @@ namespace SynToolkit.Services.ConfigurationServices
                     "SystemApps",
                     "Microsoft.Windows.SecHealthUI_cw5n1h2txyewy",
                     "SecHealthUI.exe");
-                object value = RegistryHelper.GetValue(APP_BROWSER_PROTECTION_KEY_NAME, "UILockdown");
+                object? value = RegistryHelper.GetValue(APP_BROWSER_PROTECTION_KEY_NAME, "UILockdown");
                 // UILockdown=1 hides the page. Missing or zero leaves it visible.
                 return System.IO.File.Exists(securityHealthUiPath)
                     && !(value is int hidden && hidden != 0);
