@@ -1,3 +1,5 @@
+#nullable enable
+
 using SynToolkit.Services;
 using SynToolkit.Services.ConfigurationServices;
 using SynToolkit.Stores;
@@ -46,8 +48,8 @@ namespace SynToolkit.Services.ConfigurationServices
         {
             try
             {
-                object noAutoUpdate = RegistryHelper.GetValue(AU_KEY_NAME, NO_AUTO_UPDATE_VALUE_NAME);
-                object auOptions = RegistryHelper.GetValue(AU_KEY_NAME, AU_OPTIONS_VALUE_NAME);
+                object? noAutoUpdate = RegistryHelper.GetValue(AU_KEY_NAME, NO_AUTO_UPDATE_VALUE_NAME);
+                object? auOptions = RegistryHelper.GetValue(AU_KEY_NAME, AU_OPTIONS_VALUE_NAME);
                 // Not configured uses Windows' automatic-update defaults. Values
                 // 3-5 retain automatic download/install behavior; 2 is notify-only.
                 return !(noAutoUpdate is int disabled && disabled != 0)

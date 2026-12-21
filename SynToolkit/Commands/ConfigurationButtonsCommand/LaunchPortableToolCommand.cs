@@ -1,3 +1,5 @@
+#nullable enable
+
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -10,19 +12,19 @@ namespace SynToolkit.Commands.ConfigurationButtonsCommand
     {
         private readonly string _fileName;
         private readonly IReadOnlyList<string> _arguments;
-        private readonly string _successMessage;
+        private readonly string? _successMessage;
 
         public LaunchPortableToolCommand(
             string fileName,
-            IReadOnlyList<string> arguments = null,
-            string successMessage = null)
+            IReadOnlyList<string>? arguments = null,
+            string? successMessage = null)
         {
             _fileName = fileName;
             _arguments = arguments ?? Array.Empty<string>();
             _successMessage = successMessage;
         }
 
-        protected override async Task ExecuteAsync(object parameter)
+        protected override async Task ExecuteAsync(object? parameter)
         {
             string toolPath = Path.Combine(
                 AppContext.BaseDirectory,
@@ -52,7 +54,7 @@ namespace SynToolkit.Commands.ConfigurationButtonsCommand
                 }
             }
 
-            App.ReportConfigurationActionSuccess(_successMessage);
+            App.ReportConfigurationActionSuccess(_successMessage ?? string.Empty);
         }
     }
 }

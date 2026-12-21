@@ -1,3 +1,5 @@
+#nullable enable
+
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,7 +12,7 @@ namespace SynToolkit.Commands.ConfigurationButtonsCommand
 {
     public class ResetWindowsUpdateDeferral : AsyncCommandBase
     {
-        protected override async Task ExecuteAsync(object parameter)
+        protected override async Task ExecuteAsync(object? parameter)
         {
             await Task.Run(() =>
             {

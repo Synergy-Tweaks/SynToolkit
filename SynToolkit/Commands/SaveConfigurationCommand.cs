@@ -1,3 +1,5 @@
+#nullable enable
+
 using SynToolkit.Models;
 using SynToolkit.Services.ConfigurationServices;
 using SynToolkit.Stores;
@@ -29,7 +31,7 @@ namespace SynToolkit.Commands
         /// </summary>
         /// <param name="parameter"></param>
         /// <returns></returns>
-        protected override async Task ExecuteAsync(object parameter)
+        protected override async Task ExecuteAsync(object? parameter)
         {
             bool currentSetting = _configurationStore.CurrentSetting;
 

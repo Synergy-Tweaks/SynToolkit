@@ -1,3 +1,5 @@
+#nullable enable
+
 using System.Management;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
@@ -48,10 +50,10 @@ public static class XhciDeviceHelper
     private static extern bool SetupDiEnumDeviceInfo(IntPtr deviceInfoSet, uint memberIndex, ref SP_DEVINFO_DATA deviceInfoData);
 
     [DllImport("setupapi.dll", CharSet = CharSet.Unicode, SetLastError = true)]
-    private static extern bool SetupDiGetDeviceRegistryProperty(IntPtr deviceInfoSet, ref SP_DEVINFO_DATA deviceInfoData, uint property, out uint propertyRegDataType, byte[] propertyBuffer, uint propertyBufferSize, out uint requiredSize);
+    private static extern bool SetupDiGetDeviceRegistryProperty(IntPtr deviceInfoSet, ref SP_DEVINFO_DATA deviceInfoData, uint property, out uint propertyRegDataType, byte[]? propertyBuffer, uint propertyBufferSize, out uint requiredSize);
 
     [DllImport("setupapi.dll", CharSet = CharSet.Unicode, SetLastError = true)]
-    private static extern bool SetupDiGetDeviceInstanceId(IntPtr deviceInfoSet, ref SP_DEVINFO_DATA deviceInfoData, char[] deviceInstanceId, uint deviceInstanceIdSize, out uint requiredSize);
+    private static extern bool SetupDiGetDeviceInstanceId(IntPtr deviceInfoSet, ref SP_DEVINFO_DATA deviceInfoData, char[]? deviceInstanceId, uint deviceInstanceIdSize, out uint requiredSize);
 
     [DllImport("setupapi.dll", SetLastError = true)]
     private static extern bool SetupDiDestroyDeviceInfoList(IntPtr deviceInfoSet);
@@ -252,10 +254,10 @@ public static class XhciDeviceHelper
     /// <summary>
     /// Gets the current IMOD state for a device (true = enabled, false = disabled)
     /// </summary>
-    public static bool GetImodState(XhciDeviceInfo device, ReadWriteHelper sharedHw = null)
+    public static bool GetImodState(XhciDeviceInfo device, ReadWriteHelper? sharedHw = null)
     {
         using var localHw = sharedHw == null ? new ReadWriteHelper() : null;
-        var hw = sharedHw ?? localHw;
+        ReadWriteHelper hw = sharedHw ?? localHw!; // one of the two is always created above
 
         if (device.BaseAddress == 0) return false;
 
@@ -379,7 +381,7 @@ public static class XhciDeviceHelper
         }
     }
 
-    private static JsonObject LoadSavedIntervals(string pnpDeviceId)
+    private static JsonObject? LoadSavedIntervals(string pnpDeviceId)
     {
         try
         {

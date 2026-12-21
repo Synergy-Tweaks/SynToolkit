@@ -1,3 +1,5 @@
+#nullable enable
+
 using Microsoft.Win32;
 using System;
 using System.Globalization;
@@ -8,13 +10,13 @@ namespace SynToolkit.Utils
 {
     public class RegistryHelper
     {
-        public static object GetValue(string keyPath, string valueName)
+        public static object? GetValue(string keyPath, string? valueName)
         {
-            TryReadValue(keyPath, valueName, out object value);
+            TryReadValue(keyPath, valueName, out object? value);
             return value;
         }
 
-        public static bool TryReadValue(string keyPath, string valueName, out object value)
+        public static bool TryReadValue(string keyPath, string? valueName, out object? value)
         {
             return TryReadValueWithKind(keyPath, valueName, out value, out _);
         }
@@ -25,21 +27,21 @@ namespace SynToolkit.Utils
         /// </summary>
         public static bool TryReadValueWithKind(
             string keyPath,
-            string valueName,
-            out object value,
+            string? valueName,
+            out object? value,
             out RegistryValueKind? valueKind)
         {
             value = null;
             valueKind = null;
             try
             {
-                using RegistryKey key = OpenKey(keyPath);
+                using RegistryKey? key = OpenKey(keyPath);
                 if (key is null)
                 {
                     return true;
                 }
 
-                object raw = key.GetValue(valueName, null, RegistryValueOptions.DoNotExpandEnvironmentNames);
+                object? raw = key.GetValue(valueName, null, RegistryValueOptions.DoNotExpandEnvironmentNames);
                 if (raw is null)
                 {
                     // Distinguish missing value from empty default: GetValueKind throws if absent.
@@ -77,9 +79,9 @@ namespace SynToolkit.Utils
             }
         }
 
-        public static void SetValue(string keyPath, string valueName, object value)
+        public static void SetValue(string keyPath, string? valueName, object value)
         {
-            using RegistryKey key = OpenKey(keyPath, true, true);
+            using RegistryKey? key = OpenKey(keyPath, true, true);
             if (key is null)
             {
                 throw new InvalidOperationException($"Unable to open or create writable registry key: {keyPath}");
@@ -89,9 +91,9 @@ namespace SynToolkit.Utils
             App.logger.Info($"[REGHELPER] Set registry value: {keyPath}\\{valueName} to {value}");
         }
 
-        public static void SetValue(string keyPath, string valueName, object value, RegistryValueKind valueKind)
+        public static void SetValue(string keyPath, string? valueName, object value, RegistryValueKind valueKind)
         {
-            using RegistryKey key = OpenKey(keyPath, true, true);
+            using RegistryKey? key = OpenKey(keyPath, true, true);
             if (key is null)
             {
                 throw new InvalidOperationException($"Unable to open or create writable registry key: {keyPath}");
@@ -110,12 +112,12 @@ namespace SynToolkit.Utils
 
         public static void DeleteValue(string keyPath, string valueName)
         {
-            using RegistryKey key = OpenKey(keyPath, true);
+            using RegistryKey? key = OpenKey(keyPath, true);
             key?.DeleteValue(valueName, false);
             App.logger.Info($"[REGHELPER] Deleted registry value: {keyPath}\\{valueName}");
         }
 
-        public static bool IsMatch(string keyPath, string valueName, object data)
+        public static bool IsMatch(string keyPath, string? valueName, object? data)
         {
             if (keyPath is null)
             {
@@ -129,7 +131,7 @@ namespace SynToolkit.Utils
                 _ => data
             };
 
-            if (!TryReadValue(keyPath, valueName, out object registryData))
+            if (!TryReadValue(keyPath, valueName, out object? registryData))
             {
                 // Access denied/corrupt registry state is unknown, never the
                 // same as a deliberately absent value.
@@ -150,7 +152,7 @@ namespace SynToolkit.Utils
             return registryData?.Equals(data) ?? data is null;
         }
 
-        private static RegistryKey OpenKey(string keyPath, bool writable = false, bool createIfMissing = false)
+        private static RegistryKey? OpenKey(string keyPath, bool writable = false, bool createIfMissing = false)
         {
             string[] split = keyPath.Split('\\');
 
@@ -180,7 +182,7 @@ namespace SynToolkit.Utils
             string parentKeyPath = string.Join('\\', split[..^1]);
             string targetKeyName = split[^1];
 
-            using RegistryKey key = OpenKey(parentKeyPath, true);
+            using RegistryKey? key = OpenKey(parentKeyPath, true);
             key?.DeleteSubKeyTree(targetKeyName, false);
             App.logger.Info($"[REGHELPER] Deleted registry key: {keyPath}");
         }
@@ -188,7 +190,7 @@ namespace SynToolkit.Utils
         {
             try
             {
-                using RegistryKey key = OpenKey(keyPath);
+                using RegistryKey? key = OpenKey(keyPath);
                 return key is not null;
             }
             catch (Exception exception)
@@ -198,7 +200,7 @@ namespace SynToolkit.Utils
             }
         }
 
-        private static bool TryConvertInteger(object value, out decimal number)
+        private static bool TryConvertInteger(object? value, out decimal number)
         {
             switch (value)
             {

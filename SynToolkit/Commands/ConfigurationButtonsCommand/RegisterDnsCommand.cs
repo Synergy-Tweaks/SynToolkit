@@ -1,3 +1,5 @@
+#nullable enable
+
 using System;
 using System.Threading.Tasks;
 using SynToolkit.Utils;
@@ -8,7 +10,7 @@ internal sealed class RegisterDnsCommand : AsyncCommandBase
 {
     private const int TimeoutMilliseconds = 30_000;
 
-    protected override async Task ExecuteAsync(object parameter)
+    protected override async Task ExecuteAsync(object? parameter)
     {
         CommandResult result = await Task.Run(() =>
             CommandPromptHelper.RunProcessResult("ipconfig.exe", ["/registerdns"], TimeoutMilliseconds));

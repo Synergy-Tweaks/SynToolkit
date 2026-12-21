@@ -1,3 +1,5 @@
+#nullable enable
+
 using Microsoft.Extensions.DependencyInjection;
 using SynToolkit.Stores;
 using SynToolkit.Utils;
@@ -74,8 +76,8 @@ namespace SynToolkit.Services.ConfigurationServices
 
         public bool IsEnabled()
         {
-            object enabledValue = RegistryHelper.GetValue(POWER_KEY_NAME, HIBERNATE_ENABLED_VALUE_NAME);
-            object hiberFileTypeValue = RegistryHelper.GetValue(POWER_KEY_NAME, HIBERFILE_TYPE_VALUE_NAME);
+            object? enabledValue = RegistryHelper.GetValue(POWER_KEY_NAME, HIBERNATE_ENABLED_VALUE_NAME);
+            object? hiberFileTypeValue = RegistryHelper.GetValue(POWER_KEY_NAME, HIBERFILE_TYPE_VALUE_NAME);
 
             // Absent keys (e.g. Modern Standby machines) mean hibernation is
             // off, not unreadable: only access failures throw (via GetValueKind).

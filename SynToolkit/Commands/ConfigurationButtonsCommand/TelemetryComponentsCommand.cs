@@ -1,3 +1,5 @@
+#nullable enable
+
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,7 +11,7 @@ namespace SynToolkit.Commands.ConfigurationButtonsCommand
 {
     internal class TelemetryComponentsCommand : AsyncCommandBase
     {
-        protected override async Task ExecuteAsync(object parameter)
+        protected override async Task ExecuteAsync(object? parameter)
         {
             await Task.Run(() => { ProcessHelper.StartShellExecute($@"{Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData)}\Synergy\Scripts\Troubleshooting\Telemetry Components.cmd"); });
         }
