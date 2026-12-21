@@ -1,0 +1,205 @@
+#nullable enable
+
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
+namespace SynToolkit.Services.TweakJournal;
+
+/// <summary>
+/// Persists the tweak journal as JSON. Every mutation rewrites the file atomically.
+/// </summary>
+public sealed class TweakJournalStore
+{
+    public const int DefaultMaxEntries = 500;
+
+    // NUL never appears in a registry value name, so it cannot collide with a real (Default) sibling.
+    private const string DefaultValueMarker = "\0default";
+
+    private static readonly JsonSerializerOptions JsonOptions = new()
+    {
+        WriteIndented = true,
+        PropertyNameCaseInsensitive = true,
+        Converters = { new JsonStringEnumConverter() }
+    };
+
+    private readonly object _sync = new();
+    private readonly string _journalPath;
+    private readonly int _maxEntries;
+    private readonly JournalDocument _document;
+
+    public TweakJournalStore()
+        : this(DefaultJournalPath(), DefaultMaxEntries)
+    {
+    }
+
+    public TweakJournalStore(string journalPath, int maxEntries = DefaultMaxEntries)
+    {
+        if (string.IsNullOrWhiteSpace(journalPath))
+        {
+            throw new ArgumentException("Journal path is required.", nameof(journalPath));
+        }
+
+        if (maxEntries < 1)
+        {
+            throw new ArgumentOutOfRangeException(nameof(maxEntries), "At least one entry must be kept.");
+        }
+
+        _journalPath = journalPath;
+        _maxEntries = maxEntries;
+        _document = LoadDocument();
+    }
+
+    public static string DefaultJournalPath()
+    {
+        return Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "SynToolkit",
+            "tweak-journal.json");
+    }
+
+    public void Append(JournalEntry entry)
+    {
+        ArgumentNullException.ThrowIfNull(entry);
+
+        lock (_sync)
+        {
+            _document.Entries.Add(entry);
+
+            foreach (RegistryChange change in entry.Changes)
+            {
+                string originalKey = BuildOriginalKey(change.KeyPath, change.ValueName);
+                if (!_document.OriginalValues.ContainsKey(originalKey))
+                {
+                    _document.OriginalValues[originalKey] = change.Before;
+                }
+            }
+
+            while (_document.Entries.Count > _maxEntries)
+            {
+                _document.Entries.RemoveAt(0);
+            }
+
+            SaveUnsafe();
+        }
+    }
+
+    /// <summary>Returns entries newest first.</summary>
+    public IReadOnlyList<JournalEntry> GetEntries()
+    {
+        lock (_sync)
+        {
+            List<JournalEntry> entries = new(_document.Entries);
+            entries.Reverse();
+            return entries;
+        }
+    }
+
+    public bool TryGetOriginal(string keyPath, string? valueName, out RegistryValueSnapshot? snapshot)
+    {
+        lock (_sync)
+        {
+            return _document.OriginalValues.TryGetValue(BuildOriginalKey(keyPath, valueName), out snapshot);
+        }
+    }
+
+    public bool SetBaselineIfMissing(JournalBaseline baseline)
+    {
+        ArgumentNullException.ThrowIfNull(baseline);
+
+        lock (_sync)
+        {
+            if (_document.Baseline is not null)
+            {
+                return false;
+            }
+
+            _document.Baseline = baseline;
+            SaveUnsafe();
+            return true;
+        }
+    }
+
+    public bool TryGetBaseline(out JournalBaseline? baseline)
+    {
+        lock (_sync)
+        {
+            baseline = _document.Baseline;
+            return baseline is not null;
+        }
+    }
+
+    internal static string BuildOriginalKey(string keyPath, string? valueName)
+    {
+        return keyPath + "|" + (valueName ?? DefaultValueMarker);
+    }
+
+    private JournalDocument LoadDocument()
+    {
+        if (!File.Exists(_journalPath))
+        {
+            return new JournalDocument();
+        }
+
+        string json = File.ReadAllText(_journalPath);
+        JournalDocument? document;
+        try
+        {
+            document = JsonSerializer.Deserialize<JournalDocument>(json, JsonOptions);
+        }
+        catch (JsonException exception)
+        {
+            Quarantine(exception, "Journal file is not valid JSON.");
+            return new JournalDocument();
+        }
+
+        if (document is null)
+        {
+            Quarantine(null, "Journal file is empty.");
+            return new JournalDocument();
+        }
+
+        if (document.Version > JournalDocument.CurrentVersion)
+        {
+            Quarantine(null, $"Journal file has unsupported version {document.Version}.");
+            return new JournalDocument();
+        }
+
+        document.Entries ??= new List<JournalEntry>();
+        document.OriginalValues = new Dictionary<string, RegistryValueSnapshot>(
+            document.OriginalValues ?? new Dictionary<string, RegistryValueSnapshot>(),
+            StringComparer.OrdinalIgnoreCase);
+        return document;
+    }
+
+    private void Quarantine(Exception? exception, string reason)
+    {
+        string backupPath = _journalPath + ".corrupt-" + DateTime.Now.ToString("yyyyMMddHHmmss");
+        File.Copy(_journalPath, backupPath, overwrite: true);
+
+        string message = $"[TWEAKJOURNAL] {reason} Starting fresh. Backup: {backupPath}";
+        if (exception is null)
+        {
+            App.logger.Warn(message);
+        }
+        else
+        {
+            App.logger.Warn(exception, message);
+        }
+    }
+
+    private void SaveUnsafe()
+    {
+        string? directory = Path.GetDirectoryName(_journalPath);
+        if (!string.IsNullOrEmpty(directory))
+        {
+            Directory.CreateDirectory(directory);
+        }
+
+        string temporaryPath = _journalPath + ".tmp";
+        File.WriteAllText(temporaryPath, JsonSerializer.Serialize(_document, JsonOptions));
+        File.Move(temporaryPath, _journalPath, overwrite: true);
+    }
+}

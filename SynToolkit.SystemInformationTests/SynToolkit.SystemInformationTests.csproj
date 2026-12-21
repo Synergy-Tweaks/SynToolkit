@@ -71,5 +71,9 @@
     <Compile Include="..\SynToolkit\Drives\Core\LeftoverFinder.cs" Link="Drives\Core\LeftoverFinder.cs" />
     <Compile Include="..\SynToolkit\Drives\Core\Env.cs" Link="Drives\Core\Env.cs" />
     <Compile Include="..\SynToolkit\Drives\Core\Native.cs" Link="Drives\Core\Native.cs" />
+    <Compile Include="..\SynToolkit\Services\TweakJournal\RegistryValueSnapshot.cs" Link="Services\TweakJournal\RegistryValueSnapshot.cs" />
+    <Compile Include="..\SynToolkit\Services\TweakJournal\TweakJournalModels.cs" Link="Services\TweakJournal\TweakJournalModels.cs" />
+    <Compile Include="..\SynToolkit\Services\TweakJournal\TweakJournalStore.cs" Link="Services\TweakJournal\TweakJournalStore.cs" />
+    <Compile Include="..\SynToolkit\Services\TweakJournal\TweakChangeScope.cs" Link="Services\TweakJournal\TweakChangeScope.cs" />
   </ItemGroup>
 </Project>

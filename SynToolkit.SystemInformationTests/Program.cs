@@ -133,6 +133,22 @@ internal static class Program
         Run("Display rotation flags match CCD values", DisplayModeTests.SwapsDimensionsMatchesCcdRotations);
         Run("Drives cache finder detects Chromium layouts", DrivesCoreTests.CacheFinderDetectsChromiumLayout);
         Run("Drives leftover finder excludes recent/small folders", DrivesCoreTests.LeftoverFinderSkipsRecentOrSmallFolders);
+        Run("Tweak journal snapshots round-trip every registry kind", TweakJournalTests.SnapshotRoundTripsEveryKind);
+        Run("Tweak journal entries persist with metadata", TweakJournalTests.EntriesPersistWithMetadata);
+        Run("Tweak journal backs up a corrupt file", TweakJournalTests.CorruptFileIsBackedUp);
+        Run("Tweak journal refuses a future version", TweakJournalTests.FutureVersionIsBackedUp);
+        Run("Tweak journal trims only the oldest entries", TweakJournalTests.TrimsOldestEntriesOnly);
+        Run("Tweak journal keeps the first original value", TweakJournalTests.FirstOriginalWins);
+        Run("Tweak journal stores the first baseline only", TweakJournalTests.BaselineIsSetOnce);
+        Run("Tweak journal separates default and empty value names", TweakJournalTests.DefaultAndEmptyValueNamesAreDistinct);
+        Run("Tweak change scope flows through await and Task.Run", TweakJournalTests.ScopeRecordsAcrossAwaitAndTaskRun);
+        Run("Tweak change records need an active scope", TweakJournalTests.RecordsWithoutScopeAreIgnored);
+        Run("An empty tweak change scope writes nothing", TweakJournalTests.EmptyScopeWritesNothing);
+        Run("Parallel tweak change scopes stay separate", TweakJournalTests.ParallelScopesStaySeparate);
+        Run("A failed tweak change scope keeps partial changes", TweakJournalTests.FailedScopeRecordsPartialChanges);
+        Run("Nested tweak change scopes commit once", TweakJournalTests.NestedScopesCommitOnce);
+        Run("Tweak journal serializes concurrent appends", TweakJournalTests.ConcurrentAppendsAreSerialized);
+        Run("Parallel records inside one tweak change scope are all kept", TweakJournalTests.ParallelRecordsInOneScopeAreAllKept);
 
         Console.WriteLine(_failures == 0
             ? "All SynToolkit service tests passed."
