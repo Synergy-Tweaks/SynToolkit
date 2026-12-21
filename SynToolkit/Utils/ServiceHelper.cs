@@ -1,3 +1,5 @@
+#nullable enable
+
 using System;
 using System.ComponentModel;
 using System.Runtime.InteropServices;
@@ -314,7 +316,7 @@ namespace SynToolkit.Utils
         }
 
         [DllImport("advapi32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
-        private static extern IntPtr OpenSCManager(string machineName, string databaseName, uint desiredAccess);
+        private static extern IntPtr OpenSCManager(string? machineName, string? databaseName, uint desiredAccess);
 
         [DllImport("advapi32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
         private static extern IntPtr OpenService(IntPtr serviceManager, string serviceName, uint desiredAccess);
@@ -326,13 +328,13 @@ namespace SynToolkit.Utils
             uint serviceType,
             uint startType,
             uint errorControl,
-            string binaryPathName,
-            string loadOrderGroup,
+            string? binaryPathName,
+            string? loadOrderGroup,
             IntPtr tagId,
-            string dependencies,
-            string serviceStartName,
-            string password,
-            string displayName);
+            string? dependencies,
+            string? serviceStartName,
+            string? password,
+            string? displayName);
 
         [DllImport("advapi32.dll", SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]

@@ -286,7 +286,7 @@ namespace SynToolkit.Services
 
                 string registryPath = $@"HKLM\{AccountPictureRegistryRoot}\{sid.Value}";
                 string? preferredPath = null;
-                if (RegistryHelper.TryReadValue(registryPath, "UserPicturePath", out object userPicturePath) &&
+                if (RegistryHelper.TryReadValue(registryPath, "UserPicturePath", out object? userPicturePath) &&
                     userPicturePath is string userPicturePathString &&
                     IsExistingImageFile(userPicturePathString))
                 {
@@ -295,7 +295,7 @@ namespace SynToolkit.Services
 
                 foreach (int resolution in ProfilePictureResolutionPreference)
                 {
-                    if (!RegistryHelper.TryReadValue(registryPath, $"Image{resolution}", out object value) ||
+                    if (!RegistryHelper.TryReadValue(registryPath, $"Image{resolution}", out object? value) ||
                         value is not string candidatePath ||
                         !IsExistingImageFile(candidatePath))
                     {
