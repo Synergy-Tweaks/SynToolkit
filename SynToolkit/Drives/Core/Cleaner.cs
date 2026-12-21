@@ -83,6 +83,7 @@ public static class Cleaner
                     }
                     catch
                     {
+                        // Best effort: locked entries stay and are reported by the caller.
                     }
                 }
 

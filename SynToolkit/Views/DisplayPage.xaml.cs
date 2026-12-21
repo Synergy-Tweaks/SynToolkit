@@ -252,7 +252,7 @@ public sealed partial class DisplayPage : Page
         foreach (var window in _identifyWindows.ToArray())
         {
             try { window.Close(); }
-            catch { }
+            catch (Exception exception) { App.logger.Debug(exception, "[Display] An identify overlay could not be closed."); }
         }
 
         _identifyWindows.Clear();

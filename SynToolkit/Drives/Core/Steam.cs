@@ -25,6 +25,7 @@ public static class Steam
         }
         catch
         {
+            // Best effort: an invalid library folder is ignored.
         }
 
         string fallback = Path.Combine(Env.ProgramFilesX86, "Steam");
@@ -53,6 +54,7 @@ public static class Steam
         }
         catch
         {
+            // Best effort: an unreadable library manifest is skipped.
         }
 
         return libraries
@@ -108,6 +110,7 @@ public static class Steam
                 }
                 catch
                 {
+                    // Best effort: an unreadable game entry is skipped.
                 }
             }
         }

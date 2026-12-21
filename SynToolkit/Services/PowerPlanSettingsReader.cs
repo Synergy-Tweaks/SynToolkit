@@ -318,8 +318,8 @@ namespace SynToolkit.Services
             finally
             {
                 try { File.Delete(tempPath); }
-                catch (IOException) { }
-                catch (UnauthorizedAccessException) { }
+                catch (IOException exception) { App.logger.Debug(exception, "[PowerPlanSettings] Inspected temp copy could not be deleted."); }
+                catch (UnauthorizedAccessException exception) { App.logger.Debug(exception, "[PowerPlanSettings] Inspected temp copy could not be deleted (access denied)."); }
             }
         }
 

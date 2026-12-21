@@ -52,6 +52,7 @@ public static class CacheFinder
         }
         catch
         {
+            // Best effort: unreadable cache folders are skipped.
         }
 
         return found;

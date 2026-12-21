@@ -487,9 +487,7 @@ namespace SynToolkit.Views
 
                 ApplySynergyOsStatusFromCheckResult(result);
             }
-            catch (OperationCanceledException)
-            {
-            }
+            catch (OperationCanceledException) { /* SynergyOS update check cancelled when the page closed */ }
             catch (Exception exception)
             {
                 App.logger.Debug(exception, "Manual SynergyOS update check failed.");
@@ -629,9 +627,7 @@ namespace SynToolkit.Views
 
                 ApplySynToolkitStatusFromCheckResult(result);
             }
-            catch (OperationCanceledException)
-            {
-            }
+            catch (OperationCanceledException) { /* SynToolkit update check cancelled when the page closed */ }
             catch (Exception exception)
             {
                 App.logger.Debug(exception, "Manual SynToolkit update check failed.");

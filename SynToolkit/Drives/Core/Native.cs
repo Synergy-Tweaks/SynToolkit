@@ -86,6 +86,7 @@ internal static class Native
         }
         catch
         {
+            // Best effort: unsupported or malformed shell queries return no value.
         }
 
         return null;

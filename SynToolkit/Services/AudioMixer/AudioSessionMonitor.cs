@@ -642,8 +642,9 @@ namespace SynToolkit.Services.AudioMixer
                     _queue.Add(action);
                 }
             }
-            catch (InvalidOperationException)
+            catch (InvalidOperationException exception)
             {
+                App.logger.Debug(exception, "[AudioMixer] A session event arrived after monitoring stopped.");
             }
         }
 
@@ -661,8 +662,9 @@ namespace SynToolkit.Services.AudioMixer
             {
                 action();
             }
-            catch
+            catch (Exception exception)
             {
+                App.logger.Debug(exception, "[AudioMixer] Optional session property read failed.");
             }
         }
 

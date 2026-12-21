@@ -83,9 +83,7 @@ namespace SynToolkit.Views
                         snapshot.Items.Count);
                 NeedsAttentionCallout.Visibility = Visibility.Visible;
             }
-            catch (OperationCanceledException)
-            {
-            }
+            catch (OperationCanceledException) { /* refresh cancelled when the page closed */ }
             catch (Exception exception)
             {
                 App.logger.Debug(exception, "[NeedsAttention] Home callout could not be refreshed.");
@@ -122,9 +120,7 @@ namespace SynToolkit.Views
                     ReleaseNotesError.Visibility = Visibility.Visible;
                 }
             }
-            catch (OperationCanceledException)
-            {
-            }
+            catch (OperationCanceledException) { /* release notes refresh cancelled when the page closed */ }
             catch (Exception ex)
             {
                 App.logger.Warn(ex, "Failed to load release notes on home page.");

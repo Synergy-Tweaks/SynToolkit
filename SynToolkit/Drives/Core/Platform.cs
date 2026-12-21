@@ -35,6 +35,7 @@ public static class Shell
         }
         catch
         {
+            // Best effort: the shell may refuse to launch the target.
         }
     }
 
@@ -57,6 +58,7 @@ public static class Shell
         }
         catch
         {
+            // Best effort: Explorer may refuse to open the folder.
         }
     }
 }

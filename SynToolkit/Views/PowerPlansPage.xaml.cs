@@ -427,7 +427,7 @@ namespace SynToolkit.Views
                     }
                 }
             }
-            catch (OperationCanceledException) { }
+            catch (OperationCanceledException) { /* the page lifetime ended or a newer save replaced this one */ }
             catch (Exception exception)
             {
                 App.logger.Error(exception, "Could not rename the active power plan.");
@@ -514,7 +514,7 @@ namespace SynToolkit.Views
                     await ShowPowerPlanEditorAsync(created, autoSave: true);
                 }
             }
-            catch (OperationCanceledException) { }
+            catch (OperationCanceledException) { /* the page lifetime ended before the editor opened */ }
             catch (Exception exception)
             {
                 App.logger.Error(exception, "Could not create a power plan.");
