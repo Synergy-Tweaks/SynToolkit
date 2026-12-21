@@ -1,4 +1,4 @@
-#nullable enable
+﻿#nullable enable
 
 using System;
 using System.Collections.Generic;
@@ -134,7 +134,7 @@ namespace SynToolkit.ViewModels
                 if (_currentLanguage == null && Languages.Count > 0)
                 {
                     _currentLanguage = Languages.FirstOrDefault(
-                        item => string.Equals(item.Key, App.DefaultLanguageKey, StringComparison.OrdinalIgnoreCase))
+                        item => string.Equals(item.Key, App.ActiveLanguageKey, StringComparison.OrdinalIgnoreCase))
                         ?? Languages.First();
                 }
             }
@@ -144,7 +144,7 @@ namespace SynToolkit.ViewModels
                 if (Languages.Count > 0)
                 {
                     _currentLanguage = Languages.FirstOrDefault(
-                        item => string.Equals(item.Key, App.DefaultLanguageKey, StringComparison.OrdinalIgnoreCase))
+                        item => string.Equals(item.Key, App.ActiveLanguageKey, StringComparison.OrdinalIgnoreCase))
                         ?? Languages.First();
                 }
             }
@@ -157,3 +157,4 @@ namespace SynToolkit.ViewModels
 
     }
 }
+

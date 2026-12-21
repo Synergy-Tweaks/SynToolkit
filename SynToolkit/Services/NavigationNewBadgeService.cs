@@ -44,6 +44,9 @@ namespace SynToolkit.Services
 
         private static HashSet<string> _seenTabIds = LoadSeenTabIds();
 
+        // Touching the static field forces the one-time file read on the calling thread.
+        internal static void WarmUp() => _ = _seenTabIds;
+
         public static string? GetTabIdForNavigationTag(string? navigationTag)
         {
             if (string.IsNullOrWhiteSpace(navigationTag))

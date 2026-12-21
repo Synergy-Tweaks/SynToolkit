@@ -332,22 +332,20 @@
                     TextWrapping="Wrap" />
             </StackPanel>
 
-            <ItemsControl
+            <ItemsRepeater
                 x:Name="BundledPlansListView"
                 Margin="0,0,36,18">
-                <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <StackPanel Spacing="4" />
-                    </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
+                <ItemsRepeater.Layout>
+                    <StackLayout Spacing="4" />
+                </ItemsRepeater.Layout>
+                <ItemsRepeater.ItemTemplate>
+                    <DataTemplate x:DataType="local:BundledPowerPlanItem">
                         <controls:SettingsCard
-                            Header="{Binding DisplayName}"
-                            Description="{Binding Description}"
+                            Header="{x:Bind DisplayName}"
+                            Description="{x:Bind Description}"
                             Margin="0,0,0,10"
-                            BorderBrush="{Binding BorderBrush}"
-                            BorderThickness="{Binding BorderThickness}"
+                            BorderBrush="{x:Bind BorderBrush}"
+                            BorderThickness="{x:Bind BorderThickness}"
                             Style="{StaticResource ConfigurationSettingsCardTemplate}">
                                 <controls:SettingsCard.HeaderIcon>
                                     <ImageIcon Source="ms-appx:///assets/Icons/Energy.png" />
@@ -355,27 +353,27 @@
                                 <StackPanel Orientation="Horizontal" Spacing="8">
                                     <Button
                                         Click="ImportBundledPlanButton_Click"
-                                        Content="{Binding ApplyButtonLabel}"
-                                        IsEnabled="{Binding IsApplyButtonEnabled}"
-                                        Tag="{Binding}"
-                                        Visibility="{Binding IsActive, Converter={StaticResource BoolToVisibilityInverseConverter}}" />
+                                        Content="{x:Bind ApplyButtonLabel}"
+                                        IsEnabled="{x:Bind IsApplyButtonEnabled}"
+                                        Tag="{x:Bind}"
+                                        Visibility="{x:Bind IsActive, Converter={StaticResource BoolToVisibilityInverseConverter}}" />
                                     <Button
                                         Click="ExploreBundledPlanButton_Click"
                                         Content="Explore settings"
-                                        Tag="{Binding}"
+                                        Tag="{x:Bind}"
                                         ToolTipService.ToolTip="Inspect this .pow file without activating it" />
                                     <ProgressRing
                                         Width="16"
                                         Height="16"
                                         VerticalAlignment="Center"
-                                        IsActive="{Binding IsApplying}"
-                                        Visibility="{Binding IsApplying, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                        IsActive="{x:Bind IsApplying}"
+                                        Visibility="{x:Bind IsApplying, Converter={StaticResource BoolToVisibilityConverter}}" />
                                     <Border
                                         Padding="8,4"
                                         VerticalAlignment="Center"
                                         Background="{ThemeResource AccentFillColorDefaultBrush}"
                                         CornerRadius="4"
-                                        Visibility="{Binding IsActive, Converter={StaticResource BoolToVisibilityConverter}}">
+                                        Visibility="{x:Bind IsActive, Converter={StaticResource BoolToVisibilityConverter}}">
                                         <TextBlock
                                             FontSize="12"
                                             FontWeight="SemiBold"
@@ -385,8 +383,8 @@
                                 </StackPanel>
                         </controls:SettingsCard>
                     </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
+                </ItemsRepeater.ItemTemplate>
+            </ItemsRepeater>
 
         </StackPanel>
     </ScrollViewer>

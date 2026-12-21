@@ -24,6 +24,8 @@ namespace SynToolkit.Services
         private const int ModifySettings = 12;
         private const int DescriptionCapacity = 256;
         private const int OperationTimeoutSeconds = 45;
+        private const int VerificationReadAttempts = 4;
+        private const int VerificationDelayMilliseconds = 500;
         private const string SystemRestoreKey = @"SOFTWARE\Microsoft\Windows NT\CurrentVersion\SystemRestore";
 
         private const uint ErrorSuccess = 0;
@@ -132,23 +134,19 @@ namespace SynToolkit.Services
                 return new RestorePointCreateResult(MapStatus(end.Status), null);
             }
 
-            HashSet<uint>? after = ReadSequenceNumbers();
-            if (existingSequences is not null && after is not null)
-            {
-                uint created = after.FirstOrDefault(sequence => !existingSequences.Contains(sequence));
-                if (created > 0)
-                {
-                    return new RestorePointCreateResult(RestorePointOperationStatus.Success, created);
-                }
+            uint? beginSequence = begin.SequenceNumber > 0 && begin.SequenceNumber <= uint.MaxValue
+                ? (uint)begin.SequenceNumber
+                : null;
 
-                if (begin.SequenceNumber > 0 &&
-                    !existingSequences.Contains((uint)begin.SequenceNumber) &&
-                    after.Contains((uint)begin.SequenceNumber))
-                {
-                    return new RestorePointCreateResult(RestorePointOperationStatus.Success, (uint)begin.SequenceNumber);
-                }
+            // Windows reports a skipped request by returning the sequence number of the existing point.
+            if (existingSequences is not null &&
+                beginSequence is uint existingSequence &&
+                existingSequences.Contains(existingSequence))
+            {
+                return ClassifyNoNewPoint(existingSequence);
             }
-            else
+
+            if (existingSequences is null)
             {
                 // Windows accepted the request, so a point probably exists; we just cannot prove it.
                 // Reporting Failed would invite a retry that duplicates the point or hits the 24h throttle.
@@ -156,10 +154,31 @@ namespace SynToolkit.Services
                 return new RestorePointCreateResult(RestorePointOperationStatus.Unverified, null);
             }
 
-            App.logger.Info(
-                "[RestorePoint] Windows accepted the request but no new restore point appeared. Frequency minutes: {Frequency}.",
-                ReadCreationFrequencyMinutes());
-            return new RestorePointCreateResult(RestorePointOperationStatus.Throttled, null);
+            HashSet<uint>? after = ReadSequenceNumbersWithRetry(existingSequences, cancellationToken);
+            if (after is null)
+            {
+                App.logger.Warn("[RestorePoint] Could not verify the new restore point; the restore-point list was unreadable.");
+                return new RestorePointCreateResult(RestorePointOperationStatus.Unverified, null);
+            }
+
+            // SRSetRestorePoint reports the new sequence number even when WMI lags behind.
+            if (beginSequence is uint newSequence)
+            {
+                if (!after.Contains(newSequence))
+                {
+                    App.logger.Info("[RestorePoint] WMI has not listed the new restore point yet; trusting SRSetRestorePoint.");
+                }
+
+                return new RestorePointCreateResult(RestorePointOperationStatus.Success, newSequence);
+            }
+
+            uint created = after.FirstOrDefault(sequence => !existingSequences.Contains(sequence));
+            if (created > 0)
+            {
+                return new RestorePointCreateResult(RestorePointOperationStatus.Success, created);
+            }
+
+            return ClassifyNoNewPoint();
         }
 
         private static List<RestorePointEntry> QueryRestorePoints()
@@ -196,6 +215,92 @@ namespace SynToolkit.Services
             catch (Exception exception)
             {
                 App.logger.Warn(exception, "[RestorePoint] Could not read restore point sequence numbers.");
+                return null;
+            }
+        }
+
+        private static HashSet<uint>? ReadSequenceNumbersWithRetry(HashSet<uint> existingSequences, CancellationToken cancellationToken)
+        {
+            HashSet<uint>? sequences = null;
+            for (int attempt = 0; attempt < VerificationReadAttempts; attempt++)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                sequences = ReadSequenceNumbers();
+                if (sequences is not null && sequences.Any(sequence => !existingSequences.Contains(sequence)))
+                {
+                    return sequences;
+                }
+
+                if (attempt + 1 < VerificationReadAttempts)
+                {
+                    Thread.Sleep(VerificationDelayMilliseconds);
+                }
+            }
+
+            return sequences;
+        }
+
+        private static RestorePointCreateResult ClassifyNoNewPoint(uint? existingSequence = null)
+        {
+            int frequency = ReadCreationFrequencyMinutes();
+            RestorePointEntry? lastPoint = FindLastRestorePoint(existingSequence);
+            bool skipped = existingSequence is > 0;
+            if (!skipped &&
+                frequency > 0 &&
+                lastPoint is not null &&
+                lastPoint.CreatedLocal != DateTime.MinValue)
+            {
+                skipped = DateTime.Now - lastPoint.CreatedLocal < TimeSpan.FromMinutes(frequency);
+            }
+
+            if (skipped)
+            {
+                App.logger.Info(
+                    "[RestorePoint] Windows skipped the new restore point. Last: {Last}; frequency minutes: {Frequency}.",
+                    lastPoint?.CreatedLocal,
+                    frequency);
+                return new RestorePointCreateResult(
+                    RestorePointOperationStatus.Throttled,
+                    null,
+                    lastPoint?.CreatedLocal,
+                    frequency);
+            }
+
+            App.logger.Warn(
+                "[RestorePoint] Windows accepted the request but no new restore point appeared. Last: {Last}; frequency minutes: {Frequency}.",
+                lastPoint?.CreatedLocal,
+                frequency);
+            return new RestorePointCreateResult(
+                RestorePointOperationStatus.Failed,
+                null,
+                lastPoint?.CreatedLocal,
+                frequency);
+        }
+
+        private static RestorePointEntry? FindLastRestorePoint(uint? sequenceNumber)
+        {
+            try
+            {
+                List<RestorePointEntry> points = QueryRestorePoints();
+                if (sequenceNumber is uint sequence)
+                {
+                    RestorePointEntry? match = points.FirstOrDefault(point => point.SequenceNumber == sequence);
+                    if (match is not null)
+                    {
+                        return match;
+                    }
+                }
+
+                return points
+                    .Where(point => point.CreatedLocal != DateTime.MinValue)
+                    .OrderByDescending(point => point.CreatedLocal)
+                    .ThenByDescending(point => point.SequenceNumber)
+                    .FirstOrDefault()
+                    ?? points.OrderByDescending(point => point.SequenceNumber).FirstOrDefault();
+            }
+            catch (Exception exception)
+            {
+                App.logger.Warn(exception, "[RestorePoint] Could not read the last restore point.");
                 return null;
             }
         }

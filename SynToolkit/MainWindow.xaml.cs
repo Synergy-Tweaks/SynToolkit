@@ -55,6 +55,7 @@ namespace SynToolkit
         public MainWindow()
         {
             this.InitializeComponent();
+            App.LogStartupMark("MainWindow InitializeComponent");
             BackdropHelper.ApplySafeMicaFallback(this, RootGrid);
 
             // Configure the existing presenter. Replacing it with OverlappedPresenter.Create()
@@ -75,6 +76,7 @@ namespace SynToolkit
             LoadText();
             LoadExperiments();
             RegisterSearchShortcut();
+            App.LogStartupMark("MainWindow text/experiments");
 
             // Setup root list
             RootList = new List<IConfigurationItem>();
@@ -104,11 +106,13 @@ namespace SynToolkit
                 RootList.Add(item);
             }
             App.RootList = this.RootList;
+            App.LogStartupMark("MainWindow RootList");
             App.CurrentCategory = "SynToolkit.Views.HomePage";
             SynchronizeNavigationSelection(Home);
             Navigate(
                 typeof(Views.HomePage),
                 new Microsoft.UI.Xaml.Media.Animation.EntranceNavigationTransitionInfo());
+            App.LogStartupMark("MainWindow HomePage navigate");
             SetTitleBar(AppTitleBar);
             SetWindowPosSize();
             InitializeAccountHeader();
@@ -128,6 +132,7 @@ namespace SynToolkit
 
         private void OnMainWindowActivated(object sender, WindowActivatedEventArgs e)
         {
+            App.LogStartupMark("MainWindow Activated event");
             if (e.WindowActivationState == WindowActivationState.Deactivated)
             {
                 return;

@@ -137,7 +137,7 @@ namespace SynToolkit.ViewModels
                 }
                 else
                 {
-                    ShowStatus(MessageFor(result.Status), SeverityFor(result.Status));
+                    ShowStatus(MessageFor(result), SeverityFor(result.Status));
                 }
 
                 if (result.Status is RestorePointOperationStatus.Success
@@ -213,6 +213,48 @@ namespace SynToolkit.ViewModels
             StatusMessage = message;
             StatusSeverity = severity;
             IsStatusOpen = !string.IsNullOrWhiteSpace(message);
+        }
+
+        private static string MessageFor(RestorePointCreateResult result) => result.Status switch
+        {
+            RestorePointOperationStatus.Throttled => ThrottledMessage(result),
+            _ => MessageFor(result.Status)
+        };
+
+        private static string ThrottledMessage(RestorePointCreateResult result)
+        {
+            if (result.LastRestorePointLocal is not DateTime last ||
+                last == DateTime.MinValue ||
+                result.FrequencyMinutes is not int frequency ||
+                frequency <= 0)
+            {
+                return Text("Restoration_Throttled");
+            }
+
+            string lastText = last.ToString("g", CultureInfo.CurrentCulture);
+            try
+            {
+                DateTime next = last.AddMinutes(frequency);
+                if (next > DateTime.Now)
+                {
+                    return string.Format(
+                        CultureInfo.CurrentCulture,
+                        Text("Restoration_ThrottledDetails"),
+                        lastText,
+                        frequency,
+                        next.ToString("g", CultureInfo.CurrentCulture));
+                }
+            }
+            catch (ArgumentOutOfRangeException)
+            {
+                // Fall back to the message without a next time.
+            }
+
+            return string.Format(
+                CultureInfo.CurrentCulture,
+                Text("Restoration_ThrottledRecent"),
+                lastText,
+                frequency);
         }
 
         private static string MessageFor(RestorePointOperationStatus status) => status switch
