@@ -1,3 +1,5 @@
+#nullable enable
+
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -84,13 +86,13 @@ namespace SynToolkit.Services.ConfigurationServices
             string subKeyPath = INCROP_SERVER_32_SECONDARY.Substring("HKCU\\".Length);
             RegistryView view = Environment.Is64BitOperatingSystem ? RegistryView.Registry64 : RegistryView.Registry32;
             using RegistryKey baseKey = RegistryKey.OpenBaseKey(RegistryHive.CurrentUser, view);
-            using RegistryKey key = baseKey.OpenSubKey(subKeyPath);
+            using RegistryKey? key = baseKey.OpenSubKey(subKeyPath);
             if (key is null)
             {
                 return false;
             }
 
-            object defaultValue = key.GetValue(string.Empty, null, RegistryValueOptions.DoNotExpandEnvironmentNames);
+            object? defaultValue = key.GetValue(string.Empty, null, RegistryValueOptions.DoNotExpandEnvironmentNames);
             return defaultValue is string text
                 && text.Length == 0
                 && key.ValueCount == 1

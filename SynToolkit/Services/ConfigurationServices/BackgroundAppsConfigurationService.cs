@@ -1,3 +1,5 @@
+#nullable enable
+
 using SynToolkit.Services;
 using SynToolkit.Services.ConfigurationServices;
 using SynToolkit.Stores;
@@ -52,11 +54,11 @@ namespace SynToolkit.Services.ConfigurationServices
         {
             try
             {
-                object policy = RegistryHelper.GetValue(
+                object? policy = RegistryHelper.GetValue(
                     APP_PRIVACY_KEY_NAME, LET_APPS_RUN_IN_BACKGROUND_VALUE_NAME);
-                object globalDisabled = RegistryHelper.GetValue(
+                object? globalDisabled = RegistryHelper.GetValue(
                     BACKGROUND_ACCESS_APPLICATION_KEY_NAME, GLOBAL_USER_DISABLED_VALUE_NAME);
-                object searchToggle = RegistryHelper.GetValue(
+                object? searchToggle = RegistryHelper.GetValue(
                     SEARCH_KEY_NAME, BACKGROUND_APP_GLOBAL_TOGGLE_VALUE_NAME);
 
                 // Per-app allow/deny lists intentionally remain untouched. This

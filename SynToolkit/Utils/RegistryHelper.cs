@@ -117,7 +117,7 @@ namespace SynToolkit.Utils
             App.logger.Info($"[REGHELPER] Deleted registry value: {keyPath}\\{valueName}");
         }
 
-        public static bool IsMatch(string keyPath, string? valueName, object data)
+        public static bool IsMatch(string keyPath, string? valueName, object? data)
         {
             if (keyPath is null)
             {

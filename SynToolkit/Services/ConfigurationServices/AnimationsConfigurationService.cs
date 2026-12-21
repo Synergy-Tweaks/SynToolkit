@@ -1,3 +1,5 @@
+#nullable enable
+
 using SynToolkit.Stores;
 using SynToolkit.Utils;
 using Microsoft.Extensions.DependencyInjection;
@@ -68,9 +70,9 @@ namespace SynToolkit.Services.ConfigurationServices
         {
             try
             {
-                object minAnimate = RegistryHelper.GetValue(WINDOW_METRICS_KEY_NAME, MIN_ANIMATE_VALUE_NAME);
-                object taskbarAnimations = RegistryHelper.GetValue(ADVANCED_KEY_NAME, TASKBAR_ANIMATIONS_VALUE_NAME);
-                object aeroPeek = RegistryHelper.GetValue(DWM_KEY_NAME, ENABLE_AERO_PEEK_VALUE_NAME);
+                object? minAnimate = RegistryHelper.GetValue(WINDOW_METRICS_KEY_NAME, MIN_ANIMATE_VALUE_NAME);
+                object? taskbarAnimations = RegistryHelper.GetValue(ADVANCED_KEY_NAME, TASKBAR_ANIMATIONS_VALUE_NAME);
+                object? aeroPeek = RegistryHelper.GetValue(DWM_KEY_NAME, ENABLE_AERO_PEEK_VALUE_NAME);
 
                 return (minAnimate is null || RegistryHelper.IsMatch(WINDOW_METRICS_KEY_NAME, MIN_ANIMATE_VALUE_NAME, 1))
                     && (taskbarAnimations is null || RegistryHelper.IsMatch(ADVANCED_KEY_NAME, TASKBAR_ANIMATIONS_VALUE_NAME, 1))

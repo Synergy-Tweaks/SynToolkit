@@ -1,3 +1,5 @@
+#nullable enable
+
 using SynToolkit.Stores;
 using SynToolkit.Utils;
 using Microsoft.Extensions.DependencyInjection;
@@ -142,7 +144,7 @@ namespace SynToolkit.Services.ConfigurationServices
             HashSet<string> requestedGroups = new(groupIdentifiers, StringComparer.OrdinalIgnoreCase);
             HashSet<string> discoveredGroups = new(StringComparer.OrdinalIgnoreCase);
             object policyObject = CreatePolicy();
-            object rulesObject = null;
+            object? rulesObject = null;
 
             try
             {
@@ -154,7 +156,7 @@ namespace SynToolkit.Services.ConfigurationServices
                     try
                     {
                         dynamic rule = ruleObject;
-                        string grouping = rule.Grouping as string;
+                        string? grouping = rule.Grouping as string;
                         if (grouping is null || !requestedGroups.Contains(grouping))
                         {
                             continue;
@@ -189,7 +191,7 @@ namespace SynToolkit.Services.ConfigurationServices
             bool allMatchingRulesHaveExpectedState = true;
 
             object policyObject = CreatePolicy();
-            object rulesObject = null;
+            object? rulesObject = null;
 
             try
             {
@@ -201,7 +203,7 @@ namespace SynToolkit.Services.ConfigurationServices
                     try
                     {
                         dynamic rule = ruleObject;
-                        string grouping = rule.Grouping as string;
+                        string? grouping = rule.Grouping as string;
                         if (grouping is null || !requestedGroups.Contains(grouping))
                         {
                             continue;
@@ -238,7 +240,7 @@ namespace SynToolkit.Services.ConfigurationServices
                 ?? throw new InvalidOperationException("Unable to create the Windows Firewall policy object.");
         }
 
-        private static void ReleaseComObject(object value)
+        private static void ReleaseComObject(object? value)
         {
             if (value is not null && Marshal.IsComObject(value))
             {

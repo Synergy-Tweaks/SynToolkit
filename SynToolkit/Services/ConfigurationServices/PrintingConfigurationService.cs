@@ -1,4 +1,6 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿#nullable enable
+
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Win32;
 using SynToolkit.Stores;
 using SynToolkit.Utils;
@@ -113,7 +115,7 @@ namespace SynToolkit.Services.ConfigurationServices
             }
             catch (Exception exception) when (exception is System.ComponentModel.Win32Exception or InvalidOperationException)
             {
-                using RegistryKey serviceKey = Registry.LocalMachine.OpenSubKey(
+                using RegistryKey? serviceKey = Registry.LocalMachine.OpenSubKey(
                     $@"{ServicesRegistryPath}\{serviceName}",
                     writable: true);
                 serviceKey?.SetValue("Start", ToRegistryStart(startMode), RegistryValueKind.DWord);
@@ -127,7 +129,7 @@ namespace SynToolkit.Services.ConfigurationServices
                 return true;
             }
 
-            using RegistryKey serviceKey = Registry.LocalMachine.OpenSubKey($@"{ServicesRegistryPath}\{serviceName}");
+            using RegistryKey? serviceKey = Registry.LocalMachine.OpenSubKey($@"{ServicesRegistryPath}\{serviceName}");
             if (serviceKey?.GetValue("Start") is int startValue)
             {
                 startMode = startValue switch
@@ -175,7 +177,7 @@ namespace SynToolkit.Services.ConfigurationServices
         // so prefer those instances over the bare template name.
         private static IEnumerable<string> ResolveInstalledNames(string serviceName)
         {
-            using RegistryKey servicesKey = Registry.LocalMachine.OpenSubKey(ServicesRegistryPath);
+            using RegistryKey? servicesKey = Registry.LocalMachine.OpenSubKey(ServicesRegistryPath);
             if (servicesKey is not null)
             {
                 string prefix = serviceName + "_";
@@ -243,7 +245,7 @@ namespace SynToolkit.Services.ConfigurationServices
                 return new ServiceSnapshot(ServiceStartMode.Automatic, false, false);
             }
 
-            object storedMode = RegistryHelper.GetValue(
+            object? storedMode = RegistryHelper.GetValue(
                 SynToolkitStoreKey,
                 SnapshotStartModeValue(serviceName));
             if (storedMode is not int modeValue || !Enum.IsDefined(typeof(ServiceStartMode), modeValue))
