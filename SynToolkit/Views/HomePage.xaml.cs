@@ -47,6 +47,7 @@ namespace SynToolkit.Views
 
         private async void HomePage_Loaded(object sender, RoutedEventArgs e)
         {
+            App.logger.Info("[Startup] HomePage loaded (+{0} ms)", App.StartupClock.ElapsedMilliseconds);
             if (_lifetimeCancellation.IsCancellationRequested)
             {
                 _lifetimeCancellation.Dispose();
