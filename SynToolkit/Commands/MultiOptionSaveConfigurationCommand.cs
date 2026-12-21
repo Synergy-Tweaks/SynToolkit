@@ -1,3 +1,5 @@
+#nullable enable
+
 using System;
 using System.Threading.Tasks;
 using SynToolkit.Services.ConfigurationServices;
@@ -25,7 +27,7 @@ namespace SynToolkit.Commands
         /// <summary>
         /// Saves the state of a MultiOptionConfigurationService
         /// </summary>
-        protected override async Task ExecuteAsync(object parameter)
+        protected override async Task ExecuteAsync(object? parameter)
         {
             int currentSetting = _configurationItemViewModel.Options.IndexOf(_configurationStore.CurrentSetting);
 

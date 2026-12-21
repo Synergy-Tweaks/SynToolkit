@@ -1,3 +1,5 @@
+#nullable enable
+
 using System;
 using System.Threading;
 using System.Threading.Tasks;
@@ -11,7 +13,7 @@ namespace SynToolkit.Commands.ConfigurationButtonsCommand
 {
     public class SetUpdateDeferralConfigurationButton : AsyncCommandBase
     {
-        protected override async Task ExecuteAsync(object parameter)
+        protected override async Task ExecuteAsync(object? parameter)
         {
             UpdateDeferralPage page = new UpdateDeferralPage();
             await Task.Run(() =>

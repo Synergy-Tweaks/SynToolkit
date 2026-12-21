@@ -1,3 +1,5 @@
+#nullable enable
+
 using System.Diagnostics;
 using System.Threading.Tasks;
 
@@ -5,7 +7,7 @@ namespace SynToolkit.Commands.ConfigurationButtonsCommand
 {
     public class RestartToBiosCommand : AsyncCommandBase
     {
-        protected override async Task ExecuteAsync(object parameter)
+        protected override async Task ExecuteAsync(object? parameter)
         {
             await Task.Run(() =>
             {

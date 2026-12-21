@@ -1,3 +1,5 @@
+#nullable enable
+
 using System;
 using System.Threading.Tasks;
 using SynToolkit.Utils;
@@ -10,7 +12,7 @@ internal sealed class RestartAudioServicesCommand : AsyncCommandBase
     private const string AudioEndpointBuilderServiceName = "AudioEndpointBuilder";
     private static readonly TimeSpan ServiceTimeout = TimeSpan.FromSeconds(30);
 
-    protected override async Task ExecuteAsync(object parameter)
+    protected override async Task ExecuteAsync(object? parameter)
     {
         await Task.Run(RestartAudioServices);
         App.ReportConfigurationActionSuccess(App.GetValueFromItemList("RestartAudioServicesSuccess"));
