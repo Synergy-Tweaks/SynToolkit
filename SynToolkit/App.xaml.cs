@@ -59,7 +59,6 @@ namespace SynToolkit
         private AudioMixerHotkeyService _audioMixerHotkeyService;
         private static volatile bool _activateRequested;
         private bool _hostStarted;
-        private static Task _startupDataTask;
         private int _shutdownStarted;
         private int _resourcesDisposed;
 
@@ -99,14 +98,10 @@ namespace SynToolkit
                 logger.Warn(exception, "[Startup] Unable to perform native DLL health check.");
             }
 
-            // Language files and the HKCU greeting state are independent of the host; load them on
-            // the pool while NLog, the DLL check and the host build run on this thread.
-            _startupDataTask = Task.Run(() =>
-            {
-                InitializeUserGreetingState();
-                LoadLangString();
-                SelectWelcomeGreeting();
-            });
+            // Must finish before Build(): ConfigureServices callbacks resolve localized names eagerly.
+            InitializeUserGreetingState();
+            LoadLangString();
+            SelectWelcomeGreeting();
             _host = CreateHostBuilder().Build();
             logger.Info("[HOST]: Building host");
             this.InitializeComponent();
@@ -299,7 +294,6 @@ namespace SynToolkit
             }
 
             _ = Task.Run(StartNamedPipeServer);
-            _startupDataTask?.Wait();
             Version = BuildDisplayVersion();
             if (!CompatibilityHelper.IsWindowsCompatible())
             {
