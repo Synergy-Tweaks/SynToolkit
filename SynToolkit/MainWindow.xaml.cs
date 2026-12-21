@@ -1102,7 +1102,19 @@ namespace SynToolkit
         /// </summary>
         /// <param name="type">type of content dialog</param>
         /// <exception cref="Exception"></exception>
-        public async void ContentDialogContoller(string type)
+        public async Task ContentDialogContoller(string type)
+        {
+            try
+            {
+                await ContentDialogCoreAsync(type);
+            }
+            catch (Exception exception)
+            {
+                App.logger.Error(exception, "[UI] A content dialog could not be shown.");
+            }
+        }
+
+        private async Task ContentDialogCoreAsync(string type)
         {
             string title = "", desc = "", primBtnTxt = "";
             ICommand command = null;

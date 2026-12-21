@@ -323,7 +323,7 @@ namespace SynToolkit
             s_window = new LoadingWindow();
             s_window.Activate();
 
-            InitializeVMAsync();
+            _ = InitializeVMAsync();
         }
 
         private static bool TryAcquireInstanceMutex()
@@ -685,7 +685,7 @@ namespace SynToolkit
         /// <summary>
         /// Starts the program and get all the required services for a faster load time
         /// </summary>
-        private async void InitializeVMAsync()
+        private async Task InitializeVMAsync()
         {
             try
             {
@@ -767,7 +767,7 @@ namespace SynToolkit
         public static void ContentDialogCaller(string type) 
         {
             var mainWindow = m_window as MainWindow;
-            mainWindow.ContentDialogContoller(type);
+            _ = mainWindow.ContentDialogContoller(type);
         }
 
         public static void ShowAudioMixer()

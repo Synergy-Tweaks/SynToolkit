@@ -128,8 +128,9 @@ public static partial class GpuDriverService
                     pnpId);
             }
         }
-        catch (ManagementException)
+        catch (ManagementException exception)
         {
+            App.logger.Debug(exception, "[GPU] Installed driver information could not be read.");
         }
     }
 
@@ -173,8 +174,9 @@ public static partial class GpuDriverService
                     pnpId);
             }
         }
-        catch (ManagementException)
+        catch (ManagementException exception)
         {
+            App.logger.Debug(exception, "[GPU] Best driver version lookup failed.");
         }
     }
 
@@ -226,8 +228,9 @@ public static partial class GpuDriverService
                     item["InfName"]?.ToString()?.Trim() ?? string.Empty);
             }
         }
-        catch (ManagementException)
+        catch (ManagementException exception)
         {
+            App.logger.Debug(exception, "[GPU] Installed INF details could not be read.");
         }
 
         return results;
@@ -931,8 +934,9 @@ public static partial class GpuDriverService
                 }
             }
         }
-        catch (ManagementException)
+        catch (ManagementException exception)
         {
+            App.logger.Debug(exception, "[GPU] Chassis type query failed.");
         }
 
         return false;

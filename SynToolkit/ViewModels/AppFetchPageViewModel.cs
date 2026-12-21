@@ -364,7 +364,7 @@ namespace SynToolkit.ViewModels
                     ApplyCatalogFilter();
                 }
             }
-            catch (OperationCanceledException) { }
+            catch (OperationCanceledException) { /* a newer keystroke replaced this debounce */ }
             finally
             {
                 if (ReferenceEquals(_catalogSearchCancellation, source))

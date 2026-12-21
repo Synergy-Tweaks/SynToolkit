@@ -75,6 +75,7 @@ public static class FileOps
         }
         catch
         {
+            // Best effort: file system failures are reported through the result.
         }
 
         return (bytes, files);
@@ -162,6 +163,7 @@ public static class FileOps
         }
         catch
         {
+            // Best effort: one stubborn entry must not stop the cleanup.
         }
 
         return new DeleteResult(freed, ok, failed);

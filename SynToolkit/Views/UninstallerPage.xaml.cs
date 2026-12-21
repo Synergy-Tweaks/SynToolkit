@@ -69,9 +69,7 @@ namespace SynToolkit.Views
                 await _viewModel.ScanAsync(_lifetimeCancellation.Token);
                 _ = LoadIconsAsync();
             }
-            catch (OperationCanceledException)
-            {
-            }
+            catch (OperationCanceledException) { /* navigation cancelled the installed-app scan */ }
         }
 
         /// <summary>
@@ -133,9 +131,7 @@ namespace SynToolkit.Views
                         app.SetIcon(icon);
                     }
                 }
-                catch (OperationCanceledException)
-                {
-                }
+                catch (OperationCanceledException) { /* navigation cancelled the icon load */ }
                 finally
                 {
                     gate.Release();
@@ -189,9 +185,7 @@ namespace SynToolkit.Views
                 UninstallBatchResult result = await _viewModel.RunUninstallQueueAsync(selectedApps, _lifetimeCancellation.Token);
                 await ShowQueueSummaryAsync(result);
             }
-            catch (OperationCanceledException)
-            {
-            }
+            catch (OperationCanceledException) { /* navigation cancelled the uninstall queue */ }
             catch (Exception exception)
             {
                 App.logger.Error(exception, "[Uninstaller] Queue uninstall failed.");

@@ -277,7 +277,7 @@ namespace SynToolkit.ViewModels
                 cancellationToken.ThrowIfCancellationRequested();
                 ApplyCpuLiveMetrics(metrics);
             }
-            catch (OperationCanceledException) { }
+            catch (OperationCanceledException) { /* the page stopped sampling live CPU counters */ }
             catch (Exception exception)
             {
                 App.logger.Debug(exception, "[Specs] Live CPU counters were unavailable.");

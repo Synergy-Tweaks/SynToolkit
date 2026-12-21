@@ -281,8 +281,9 @@ public static partial class GpuDriverService
                 return url;
             }
         }
-        catch
+        catch (Exception exception)
         {
+            App.logger.Debug(exception, "[GPU] AMD release notes download could not be resolved.");
         }
 
         return null;

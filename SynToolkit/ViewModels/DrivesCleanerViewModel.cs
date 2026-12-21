@@ -436,8 +436,9 @@ public partial class DrivesCleanerViewModel : ObservableObject
             };
             _ = Process.Start(startInfo);
         }
-        catch
+        catch (Exception exception)
         {
+            App.logger.Debug(exception, "[Drives] Cleaner could not be launched elevated.");
         }
     }
 

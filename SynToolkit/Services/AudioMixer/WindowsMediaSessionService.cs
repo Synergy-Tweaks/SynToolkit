@@ -412,8 +412,9 @@ namespace SynToolkit.Services.AudioMixer
                         return displayName;
                     }
                 }
-                catch
+                catch (Exception exception)
                 {
+                    App.logger.Debug(exception, "[AudioMixer] Media session display name could not be read.");
                 }
 
                 return ResolveFallbackSourceAppName(sourceAppId);
@@ -556,8 +557,9 @@ namespace SynToolkit.Services.AudioMixer
                         }
                     }
                 }
-                catch
+                catch (Exception exception)
                 {
+                    App.logger.Debug(exception, "[AudioMixer] Media session image path could not be read.");
                 }
             }
 
@@ -584,8 +586,9 @@ namespace SynToolkit.Services.AudioMixer
                     return versionInfo.FileDescription;
                 }
             }
-            catch
+            catch (Exception exception)
             {
+                App.logger.Debug(exception, "[AudioMixer] Media session app file description could not be read.");
             }
 
             return HumanizeProcessName(Path.GetFileNameWithoutExtension(executablePath));

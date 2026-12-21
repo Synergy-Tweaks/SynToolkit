@@ -83,6 +83,7 @@ public static class LeftoverFinder
             }
             catch
             {
+                // Best effort: unreadable leftover folders are skipped.
             }
         }
 
@@ -95,6 +96,7 @@ public static class LeftoverFinder
         }
         catch
         {
+            // Best effort: a missing vendor folder means there is nothing to match.
         }
 
         foreach (string root in new[] { Env.ProgramFiles, Env.ProgramFilesX86, Env.L("Programs") })
@@ -108,6 +110,7 @@ public static class LeftoverFinder
             }
             catch
             {
+                // Best effort: unreadable leftovers are skipped.
             }
         }
 
@@ -210,6 +213,7 @@ public static class LeftoverFinder
                 }
                 catch
                 {
+                    // Best effort: deleting a leftover is skipped when it is locked.
                 }
             }
         }

@@ -20,8 +20,9 @@ namespace SynToolkit.Services.AudioMixer
                     return SystemSoundsName;
                 }
             }
-            catch
+            catch (Exception exception)
             {
+                App.logger.Debug(exception, "[AudioMixer] System sounds session check failed.");
             }
 
             string? displayName = TryGet(() => session.DisplayName);
@@ -40,8 +41,9 @@ namespace SynToolkit.Services.AudioMixer
                     using Process process = Process.GetProcessById((int)processId);
                     return process.ProcessName + ".exe";
                 }
-                catch
+                catch (Exception exception)
                 {
+                    App.logger.Debug(exception, "[AudioMixer] Process name lookup failed for a session.");
                 }
             }
 

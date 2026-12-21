@@ -49,7 +49,7 @@ namespace SynToolkit.Views
             FeatureHeader.Text = App.GetValueFromItemList("FeatureHeader");
             QualityHeader.Text = App.GetValueFromItemList("QualityHeader");
         }
-        public async void ShowUpdateDeferralPrompt()
+        public async Task ShowUpdateDeferralPrompt()
         {
             await DispatcherQueue.EnqueueAsync(async () =>
             {

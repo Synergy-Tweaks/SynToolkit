@@ -159,7 +159,7 @@ namespace SynToolkit.Views
                 RenderRows();
                 RefreshSaveState();
             }
-            catch (OperationCanceledException) { }
+            catch (OperationCanceledException) { /* the dialog was closed or reloaded */ }
             catch (Exception exception)
             {
                 App.logger.Error(exception, "Unable to load editable power settings.");

@@ -235,8 +235,9 @@ namespace SynToolkit.Utils
                     File.Delete(path);
                 }
             }
-            catch
+            catch (Exception exception)
             {
+                App.logger.Debug(exception, "[InteractiveUser] Temporary helper file could not be deleted.");
             }
         }
 

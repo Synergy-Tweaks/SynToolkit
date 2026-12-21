@@ -145,6 +145,7 @@ public static class Scanner
             }
             catch
             {
+                // Best effort: an unreadable process must not fail the scan.
             }
         }
 
@@ -356,6 +357,7 @@ public static class Scanner
             }
             catch
             {
+                // Best effort: unreadable game folders are skipped.
             }
         }
 
@@ -399,6 +401,7 @@ public static class Scanner
             }
             catch
             {
+                // Best effort: unreadable app folders are skipped.
             }
         }
 

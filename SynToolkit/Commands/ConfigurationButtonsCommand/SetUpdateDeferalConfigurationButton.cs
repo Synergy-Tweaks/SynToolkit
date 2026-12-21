@@ -18,7 +18,7 @@ namespace SynToolkit.Commands.ConfigurationButtonsCommand
             {
                 // stupid hack idk why microsoft doesn't allow us to do a DispatcherQueue.EnqueueAsync
                 // in things other than pages and whatnot
-                page.ShowUpdateDeferralPrompt();
+                return page.ShowUpdateDeferralPrompt();
             });
         }
 

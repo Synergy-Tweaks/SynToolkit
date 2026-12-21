@@ -39,6 +39,7 @@ public static class Hibernation
         }
         catch
         {
+            // Best effort: the hibernation file may be absent or locked.
         }
 
         return 0;
