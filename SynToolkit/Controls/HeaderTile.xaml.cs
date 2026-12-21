@@ -1,3 +1,5 @@
+#nullable enable
+
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
@@ -9,7 +11,7 @@ namespace SynToolkit.Controls
 {
     public sealed partial class HeaderTile : UserControl
     {
-        public event RoutedEventHandler Click;
+        public event RoutedEventHandler? Click;
 
         public string Title
         {
@@ -66,7 +68,7 @@ namespace SynToolkit.Controls
                 return;
             }
 
-            if (!Uri.TryCreate(Link, UriKind.Absolute, out Uri linkUri))
+            if (!Uri.TryCreate(Link, UriKind.Absolute, out Uri? linkUri))
             {
                 App.logger.Warn("Header tile contains an invalid link: {Link}", Link);
                 return;

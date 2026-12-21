@@ -1,3 +1,5 @@
+#nullable enable
+
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -21,7 +23,7 @@ namespace SynToolkit.Views
 {
     public sealed partial class NewProfilePage : Page
     {
-        private static HomePageViewModel _viewModel;
+        private static HomePageViewModel? _viewModel;
         public NewProfilePage(HomePageViewModel homePageViewModel)
         {
             this.InitializeComponent();
@@ -36,7 +38,8 @@ namespace SynToolkit.Views
         }
         private void TextBox_TextChanged(object sender, TextChangedEventArgs e)
         {
-            _viewModel.Name = ProfileName.Text;
+            // The constructor assigns _viewModel before the page can raise TextChanged.
+            _viewModel!.Name = ProfileName.Text;
         }
     }
 }

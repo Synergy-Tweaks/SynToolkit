@@ -1,3 +1,5 @@
+#nullable enable
+
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using SynToolkit.Utils;
@@ -71,7 +73,7 @@ namespace SynToolkit
             // submitted instead of guessing with a fixed delay.
             TaskCompletionSource rendered = new(TaskCreationOptions.RunContinuationsAsynchronously);
             int frames = 0;
-            void OnRendering(object sender, object e)
+            void OnRendering(object? sender, object e)
             {
                 if (++frames >= 2)
                 {

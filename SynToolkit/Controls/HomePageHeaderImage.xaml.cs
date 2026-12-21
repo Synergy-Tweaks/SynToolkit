@@ -1,3 +1,5 @@
+#nullable enable
+
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using System.Numerics;
@@ -14,15 +16,15 @@ namespace SynToolkit.Controls
 {
     public sealed partial class HomePageHeaderImage : UserControl
     {
-        private Compositor _compositor;
-        private CompositionLinearGradientBrush _imageGridBottomGradientBrush;
-        private CompositionEffectBrush _imageGridEffectBrush;
-        private ExpressionAnimation _imageGridSizeAnimation;
-        private ExpressionAnimation _bottomGradientStartPointAnimation;
-        private SpriteVisual _imageGridSpriteVisual;
-        private CompositionSurfaceBrush _imageGridSurfaceBrush;
-        private Visual _imageGridVisual;
-        private CompositionVisualSurface _imageGridVisualSurface;
+        private Compositor? _compositor;
+        private CompositionLinearGradientBrush? _imageGridBottomGradientBrush;
+        private CompositionEffectBrush? _imageGridEffectBrush;
+        private ExpressionAnimation? _imageGridSizeAnimation;
+        private ExpressionAnimation? _bottomGradientStartPointAnimation;
+        private SpriteVisual? _imageGridSpriteVisual;
+        private CompositionSurfaceBrush? _imageGridSurfaceBrush;
+        private Visual? _imageGridVisual;
+        private CompositionVisualSurface? _imageGridVisualSurface;
         private const string GradientSizeKey = "GradientSize";
         public HomePageHeaderImage()
         {
@@ -116,7 +118,8 @@ namespace SynToolkit.Controls
 
         private ExpressionAnimation CreateExpressionAnimation(string target, string expression)
         {
-            var ani = _compositor.CreateExpressionAnimation(expression);
+            // Only called from OnLoaded, after _compositor has been assigned there.
+            var ani = _compositor!.CreateExpressionAnimation(expression);
             ani.SetReferenceParameter("Visual", _imageGridVisual);
             ani.Target = target;
             return ani;

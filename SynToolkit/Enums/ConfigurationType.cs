@@ -1,3 +1,5 @@
+#nullable enable
+
 using System;
 using System.ComponentModel;
 
@@ -52,7 +54,7 @@ namespace SynToolkit.Enums
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
-        public static string GetDescription(this Enum value)
+        public static string? GetDescription(this Enum value)
         {
             switch (value)
             {

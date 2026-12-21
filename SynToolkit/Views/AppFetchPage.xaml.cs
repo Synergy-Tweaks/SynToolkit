@@ -1,3 +1,5 @@
+#nullable enable
+
 using System;
 using System.Diagnostics;
 using System.IO;
@@ -21,7 +23,7 @@ namespace SynToolkit.Views
         private readonly AppFetchPageViewModel _viewModel;
         private CancellationTokenSource _lifetimeCancellation = new();
         private readonly StackLayout _installerListLayout = new() { Spacing = 12 };
-        private UniformGridLayout _installerGridLayout;
+        private UniformGridLayout? _installerGridLayout;
         private bool _hasLoadedInstallerStates;
         private bool _isListeningForUpdateCount;
 

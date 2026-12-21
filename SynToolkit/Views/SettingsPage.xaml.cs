@@ -1,4 +1,6 @@
-﻿using SynToolkit.Models;
+﻿#nullable enable
+
+using SynToolkit.Models;
 using SynToolkit.Services;
 using SynToolkit.Services.SynergyOsUpdate;
 using SynToolkit.Services.SynToolkitUpdate;
@@ -515,7 +517,7 @@ namespace SynToolkit.Views
         private void RefreshSynergyOsUpdateStatusText()
         {
             SynergyOsUpdateSettingsDocument snapshot = SynergyOsUpdateChecker.Default.Settings.Snapshot();
-            string installed = SynergyOsUpdateChecker.InstalledVersionProvider();
+            string? installed = SynergyOsUpdateChecker.InstalledVersionProvider();
 
             if (snapshot.CachedRelease is null && snapshot.LastSuccessfulCheckUtc is null)
             {
@@ -559,7 +561,7 @@ namespace SynToolkit.Views
                 return;
             }
 
-            SynergyOsCachedRelease latest = result.Latest ?? snapshot.CachedRelease;
+            SynergyOsCachedRelease? latest = result.Latest ?? snapshot.CachedRelease;
             SynergyOsUpdateAvailability status = result.Outcome switch
             {
                 SynergyOsUpdateCheckOutcome.NoReleases => SynergyOsUpdateAvailability.Unknown,
@@ -655,7 +657,7 @@ namespace SynToolkit.Views
         private void RefreshSynToolkitUpdateStatusText()
         {
             SynToolkitUpdateSettingsDocument snapshot = SynToolkitUpdateChecker.Default.Settings.Snapshot();
-            string installed = SynToolkitUpdateChecker.InstalledVersionProvider();
+            string? installed = SynToolkitUpdateChecker.InstalledVersionProvider();
 
             if (snapshot.CachedRelease is null && snapshot.LastSuccessfulCheckUtc is null)
             {
@@ -695,7 +697,7 @@ namespace SynToolkit.Views
                 return;
             }
 
-            SynToolkitCachedRelease latest = result.Latest ?? snapshot.CachedRelease;
+            SynToolkitCachedRelease? latest = result.Latest ?? snapshot.CachedRelease;
             SynToolkitUpdateAvailability status = result.Outcome switch
             {
                 SynToolkitUpdateCheckOutcome.NoReleases => SynToolkitUpdateAvailability.Unknown,

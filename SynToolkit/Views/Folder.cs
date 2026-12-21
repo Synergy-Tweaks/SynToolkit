@@ -1,3 +1,5 @@
+#nullable enable
+
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,6 +10,6 @@ namespace SynToolkit.Views
 {
     public class Folder
     {
-        public string Name { get; set; }
+        public string? Name { get; set; }
     }
 }
