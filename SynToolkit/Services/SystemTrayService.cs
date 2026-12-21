@@ -1,3 +1,5 @@
+#nullable enable
+
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using System;
@@ -120,8 +122,8 @@ namespace SynToolkit.Services
                 return new DrawingIcon(iconPath);
             }
 
-            string executablePath = Environment.ProcessPath;
-            DrawingIcon associatedIcon = string.IsNullOrWhiteSpace(executablePath)
+            string? executablePath = Environment.ProcessPath;
+            DrawingIcon? associatedIcon = string.IsNullOrWhiteSpace(executablePath)
                 ? null
                 : DrawingIcon.ExtractAssociatedIcon(executablePath);
 

@@ -1,3 +1,5 @@
+#nullable enable
+
 using Microsoft.Win32;
 
 namespace SynToolkit.Utils
@@ -18,7 +20,7 @@ namespace SynToolkit.Utils
                 try
                 {
                     // Missing value means default on; only an explicit 0 turns it off.
-                    if (!RegistryHelper.TryReadValue(SettingsKey, ValueName, out object value) || value is null)
+                    if (!RegistryHelper.TryReadValue(SettingsKey, ValueName, out object? value) || value is null)
                     {
                         return true;
                     }

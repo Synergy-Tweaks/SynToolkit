@@ -1,3 +1,5 @@
+#nullable enable
+
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,8 +10,8 @@ namespace SynToolkit.Models.ProfileModels
 {
     class ProfileModel
     {
-        public string Name { get; set; }
-        public List<string> Config { get; set; }
-        public List<KeyValuePair<string, string>> MultiConfig { get; set; }
+        public string? Name { get; set; }
+        public List<string>? Config { get; set; }
+        public List<KeyValuePair<string, string>>? MultiConfig { get; set; }
     }
 }

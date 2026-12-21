@@ -1,3 +1,5 @@
+#nullable enable
+
 using Microsoft.Dism;
 using System;
 using System.Collections.Generic;
@@ -41,7 +43,8 @@ namespace SynToolkit.Services
         public void DisableFeature(string featureName)
         {
             using DismSession session = DismApi.OpenOnlineSession();
-            DismApi.DisableFeature(session, featureName, null, false);
+            // DISM documents packageName as optional: a null package means the default Windows Foundation package.
+            DismApi.DisableFeature(session, featureName, null!, false);
         }
 
         public void RemoveProvisionedAppxPackage(string packageName)

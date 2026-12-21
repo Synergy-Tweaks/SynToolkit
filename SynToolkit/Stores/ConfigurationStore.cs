@@ -1,3 +1,5 @@
+#nullable enable
+
 using System;
 
 namespace SynToolkit.Stores
@@ -16,6 +18,6 @@ namespace SynToolkit.Stores
             }
         }
 
-        public event Action CurrentSettingChanged;
+        public event Action? CurrentSettingChanged;
     }
 }

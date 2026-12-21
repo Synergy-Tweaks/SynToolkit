@@ -1,3 +1,5 @@
+#nullable enable
+
 using DiscordRPC;
 using NLog;
 using SynToolkit.Utils;
@@ -12,8 +14,8 @@ namespace SynToolkit.Services
     public sealed class DiscordPresenceService : IDisposable
     {
         private static readonly Logger Logger = LogManager.GetCurrentClassLogger();
-        private DiscordRpcClient _client;
-        private RichPresence _presence;
+        private DiscordRpcClient? _client;
+        private RichPresence? _presence;
         private bool _isPlayingGame;
         private string _lastNavigationState = "Configuring Windows";
 
@@ -41,7 +43,7 @@ namespace SynToolkit.Services
                     return false;
                 }
 
-                Assets assets = null;
+                Assets? assets = null;
                 if (!string.IsNullOrWhiteSpace(largeImageKey))
                 {
                     assets = new Assets

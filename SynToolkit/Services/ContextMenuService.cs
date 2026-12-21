@@ -1,3 +1,5 @@
+#nullable enable
+
 using System;
 using System.IO;
 using System.Security;
@@ -42,7 +44,7 @@ public readonly record struct ContextMenuDetectionResult(ContextMenuState State,
 /// <param name="Success">Whether the operation completed successfully.</param>
 /// <param name="FailedStep">Description of the failed step if <see cref="Success"/> is false.</param>
 /// <param name="DetectedState">The state detected after the operation (used to revert UI on failure).</param>
-public readonly record struct ContextMenuOperationResult(bool Success, string FailedStep, ContextMenuDetectionResult DetectedState);
+public readonly record struct ContextMenuOperationResult(bool Success, string? FailedStep, ContextMenuDetectionResult DetectedState);
 
 /// <summary>
 /// Manages the SynToolkit Explorer context menu registration (opt-in toggle only).
