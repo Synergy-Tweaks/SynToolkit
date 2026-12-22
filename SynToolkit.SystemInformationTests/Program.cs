@@ -131,6 +131,7 @@ internal static class Program
         Run("Uninstaller queue tests", UninstallerQueueTests.RunAll);
         Run("Release notes preview tests", ReleaseNotesTextTests.RunAll);
         Run("Thai strings keep every English key and placeholder", ThaiStringsTests.MatchEnglish);
+        Run("Every language file is usable", ThaiStringsTests.EveryLanguageIsUsable);
         Run("Display rotation swaps only portrait modes", DisplayModeTests.RotationSwapsOnlyPortrait);
         Run("Display rotation flags match CCD values", DisplayModeTests.SwapsDimensionsMatchesCcdRotations);
         Run("Drives cache finder detects Chromium layouts", DrivesCoreTests.CacheFinderDetectsChromiumLayout);

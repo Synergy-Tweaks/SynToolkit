@@ -22,12 +22,49 @@ internal static class ThaiStringsTests
         }
     }
 
+    /// <summary>
+    /// Machine translation once returned the same text hundreds of times, which pushed a page off
+    /// screen. Placeholders that English does not have would make string.Format throw.
+    /// </summary>
+    public static void EveryLanguageIsUsable()
+    {
+        Dictionary<string, string> english = Load("en_us.json");
+        List<string> problems = new();
+
+        foreach (string path in Directory.GetFiles(LanguageDirectory(), "*_*.json"))
+        {
+            string fileName = Path.GetFileName(path);
+            foreach ((string key, string text) in Load(fileName))
+            {
+                if (!english.TryGetValue(key, out string? source))
+                {
+                    continue;
+                }
+
+                if (Regex.IsMatch(text, @"(\S.{0,20}?)\1{7,}") && !Regex.IsMatch(source, @"(\S.{0,20}?)\1{7,}"))
+                {
+                    problems.Add($"{fileName} {key}: repeated text");
+                }
+
+                if (Regex.Matches(text, @"\{\d+\}").Any(match => !source.Contains(match.Value, StringComparison.Ordinal)))
+                {
+                    problems.Add($"{fileName} {key}: unknown placeholder");
+                }
+            }
+        }
+
+        if (problems.Count > 0)
+        {
+            throw new InvalidOperationException(string.Join("; ", problems));
+        }
+    }
+
     private static string Placeholders(string text) =>
         string.Join(',', Regex.Matches(text, @"\{\d+\}").Select(match => match.Value).Distinct().Order());
 
-    private static Dictionary<string, string> Load(string fileName, [CallerFilePath] string sourcePath = "")
-    {
-        string path = Path.Combine(Path.GetDirectoryName(sourcePath)!, "..", "SynToolkit", "lang", fileName);
-        return JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(path))!;
-    }
+    private static Dictionary<string, string> Load(string fileName) =>
+        JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(Path.Combine(LanguageDirectory(), fileName)))!;
+
+    private static string LanguageDirectory([CallerFilePath] string sourcePath = "") =>
+        Path.Combine(Path.GetDirectoryName(sourcePath)!, "..", "SynToolkit", "lang");
 }
