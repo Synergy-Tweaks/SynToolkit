@@ -35,7 +35,7 @@
 
 </div>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/home-en-dark.webp"><img src="../docs/images/screenshots/home-en-light.webp" width="100%" alt="SynToolkit: الرئيسية"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/home-ar-dark.webp"><img src="../docs/images/screenshots/home-ar-light.webp" width="100%" alt="SynToolkit: الرئيسية"></picture>
 
 <br>
 
@@ -45,16 +45,16 @@
 
 <table>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/tweaks-en-dark.webp"><img src="../docs/images/screenshots/tweaks-en-light.webp" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>اضبط الأداء والشبكة والخصوصية والواجهة. كل خيار يشرح ما يفعله.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/history-en-dark.webp"><img src="../docs/images/screenshots/history-en-light.webp" width="100%" alt="SynToolkit: Tweak history"></picture><br><b>Tweak history</b><br>اعرف ما غيّرته ومتى، ثم تراجع عن تغيير واحد أو استعد القيمة الأصلية.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/tweaks-ar-dark.webp"><img src="../docs/images/screenshots/tweaks-ar-light.webp" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>اضبط الأداء والشبكة والخصوصية والواجهة. كل خيار يشرح ما يفعله.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/history-ar-dark.webp"><img src="../docs/images/screenshots/history-ar-light.webp" width="100%" alt="SynToolkit: Tweak history"></picture><br><b>Tweak history</b><br>اعرف ما غيّرته ومتى، ثم تراجع عن تغيير واحد أو استعد القيمة الأصلية.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/installer-en-dark.webp"><img src="../docs/images/screenshots/installer-en-light.webp" width="100%" alt="SynToolkit: التثبيت"></picture><br><b>التثبيت</b><br>ثبّت التطبيقات واحداً تلو الآخر أو ضمن قائمة انتظار. تأتي الحزم من كتالوج WinGet.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/power-plans-en-dark.webp"><img src="../docs/images/screenshots/power-plans-en-light.webp" width="100%" alt="SynToolkit: خطط الطاقة"></picture><br><b>خطط الطاقة</b><br>استورد خطط طاقة Windows وعدّلها وقارنها وفعّلها، مع إمكانية العودة إلى الخطة السابقة.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/installer-ar-dark.webp"><img src="../docs/images/screenshots/installer-ar-light.webp" width="100%" alt="SynToolkit: التثبيت"></picture><br><b>التثبيت</b><br>ثبّت التطبيقات واحداً تلو الآخر أو ضمن قائمة انتظار. تأتي الحزم من كتالوج WinGet.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/power-plans-ar-dark.webp"><img src="../docs/images/screenshots/power-plans-ar-light.webp" width="100%" alt="SynToolkit: خطط الطاقة"></picture><br><b>خطط الطاقة</b><br>استورد خطط طاقة Windows وعدّلها وقارنها وفعّلها، مع إمكانية العودة إلى الخطة السابقة.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/gpu-en-dark.webp"><img src="../docs/images/screenshots/gpu-en-light.webp" width="100%" alt="SynToolkit: كرت الشاشة"></picture><br><b>كرت الشاشة</b><br>نزّل برامج تشغيل NVIDIA وAMD، أو قلّص الحزمة قبل التثبيت، أو أزل البقايا.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/display-en-dark.webp"><img src="../docs/images/screenshots/display-en-light.webp" width="100%" alt="SynToolkit: Display"></picture><br><b>Display</b><br>رتّب الشاشات واضبط المقياس والدقة ومعدل التحديث والاتجاه وHDR.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/gpu-ar-dark.webp"><img src="../docs/images/screenshots/gpu-ar-light.webp" width="100%" alt="SynToolkit: كرت الشاشة"></picture><br><b>كرت الشاشة</b><br>نزّل برامج تشغيل NVIDIA وAMD، أو قلّص الحزمة قبل التثبيت، أو أزل البقايا.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/display-ar-dark.webp"><img src="../docs/images/screenshots/display-ar-light.webp" width="100%" alt="SynToolkit: Display"></picture><br><b>Display</b><br>رتّب الشاشات واضبط المقياس والدقة ومعدل التحديث والاتجاه وHDR.</td>
 </tr>
 </table>
 
@@ -77,7 +77,7 @@
 </tr>
 </table>
 
-<sub>تعرض اللقطات فرع <code>main</code> الحالي بالواجهة الإنجليزية. بعض الأجزاء، مثل القائمة المجمّعة وسجل التعديلات، غير موجودة في الإصدار 1.8.</sub>
+<sub>اللقطات من فرع <code>main</code> الحالي. تظهر النصوص غير المترجمة بالإنجليزية. بعض الأجزاء، مثل القائمة المجمّعة وسجل التعديلات، غير موجودة في الإصدار 1.8.</sub>
 
 ## ⏪ التراجع عن التغييرات
 

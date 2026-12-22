@@ -33,7 +33,7 @@
 
 </div>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/home-en-dark.webp"><img src="../docs/images/screenshots/home-en-light.webp" width="100%" alt="SynToolkit: Trang chủ"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/home-vi-dark.webp"><img src="../docs/images/screenshots/home-vi-light.webp" width="100%" alt="SynToolkit: Trang chủ"></picture>
 
 <br>
 
@@ -43,16 +43,16 @@ SynToolkit là ứng dụng WinUI 3 của [Kwanteks](https://github.com/kwanteks
 
 <table>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/tweaks-en-dark.webp"><img src="../docs/images/screenshots/tweaks-en-light.webp" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>Điều chỉnh hiệu năng, mạng, quyền riêng tư và giao diện. Mỗi mục đều có giải thích.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/history-en-dark.webp"><img src="../docs/images/screenshots/history-en-light.webp" width="100%" alt="SynToolkit: Tweak history"></picture><br><b>Tweak history</b><br>Xem bạn đã đổi gì và khi nào, rồi hoàn tác từng thay đổi hoặc khôi phục giá trị gốc.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/tweaks-vi-dark.webp"><img src="../docs/images/screenshots/tweaks-vi-light.webp" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>Điều chỉnh hiệu năng, mạng, quyền riêng tư và giao diện. Mỗi mục đều có giải thích.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/history-vi-dark.webp"><img src="../docs/images/screenshots/history-vi-light.webp" width="100%" alt="SynToolkit: Tweak history"></picture><br><b>Tweak history</b><br>Xem bạn đã đổi gì và khi nào, rồi hoàn tác từng thay đổi hoặc khôi phục giá trị gốc.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/installer-en-dark.webp"><img src="../docs/images/screenshots/installer-en-light.webp" width="100%" alt="SynToolkit: Trình cài đặt"></picture><br><b>Trình cài đặt</b><br>Cài từng ứng dụng hoặc cài theo hàng đợi. Các gói lấy từ danh mục WinGet.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/power-plans-en-dark.webp"><img src="../docs/images/screenshots/power-plans-en-light.webp" width="100%" alt="SynToolkit: Chế độ nguồn điện"></picture><br><b>Chế độ nguồn điện</b><br>Nhập, chỉnh sửa, so sánh và kích hoạt chế độ nguồn điện của Windows, có thể quay lại chế độ trước đó.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/installer-vi-dark.webp"><img src="../docs/images/screenshots/installer-vi-light.webp" width="100%" alt="SynToolkit: Trình cài đặt"></picture><br><b>Trình cài đặt</b><br>Cài từng ứng dụng hoặc cài theo hàng đợi. Các gói lấy từ danh mục WinGet.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/power-plans-vi-dark.webp"><img src="../docs/images/screenshots/power-plans-vi-light.webp" width="100%" alt="SynToolkit: Chế độ nguồn điện"></picture><br><b>Chế độ nguồn điện</b><br>Nhập, chỉnh sửa, so sánh và kích hoạt chế độ nguồn điện của Windows, có thể quay lại chế độ trước đó.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/gpu-en-dark.webp"><img src="../docs/images/screenshots/gpu-en-light.webp" width="100%" alt="SynToolkit: GPU"></picture><br><b>GPU</b><br>Tải trình điều khiển NVIDIA và AMD, lược bớt gói trước khi cài hoặc xóa phần còn sót lại.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/display-en-dark.webp"><img src="../docs/images/screenshots/display-en-light.webp" width="100%" alt="SynToolkit: Display"></picture><br><b>Display</b><br>Sắp xếp màn hình và đặt tỷ lệ, độ phân giải, tần số quét, hướng và HDR.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/gpu-vi-dark.webp"><img src="../docs/images/screenshots/gpu-vi-light.webp" width="100%" alt="SynToolkit: GPU"></picture><br><b>GPU</b><br>Tải trình điều khiển NVIDIA và AMD, lược bớt gói trước khi cài hoặc xóa phần còn sót lại.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/display-vi-dark.webp"><img src="../docs/images/screenshots/display-vi-light.webp" width="100%" alt="SynToolkit: Display"></picture><br><b>Display</b><br>Sắp xếp màn hình và đặt tỷ lệ, độ phân giải, tần số quét, hướng và HDR.</td>
 </tr>
 </table>
 
@@ -75,7 +75,7 @@ SynToolkit là ứng dụng WinUI 3 của [Kwanteks](https://github.com/kwanteks
 </tr>
 </table>
 
-<sub>Ảnh chụp màn hình là nhánh <code>main</code> hiện tại với giao diện tiếng Anh. Một số phần, như menu theo nhóm và lịch sử tweak, chưa có trong bản 1.8.</sub>
+<sub>Ảnh chụp màn hình là nhánh <code>main</code> hiện tại. Phần chưa dịch hiển thị bằng tiếng Anh. Một số phần, như menu theo nhóm và lịch sử tweak, chưa có trong bản 1.8.</sub>
 
 ## ⏪ Hoàn tác thay đổi
 

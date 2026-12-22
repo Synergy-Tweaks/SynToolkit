@@ -33,7 +33,7 @@
 
 </div>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/home-en-dark.webp"><img src="../docs/images/screenshots/home-en-light.webp" width="100%" alt="SynToolkit: Accueil"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/home-fr-dark.webp"><img src="../docs/images/screenshots/home-fr-light.webp" width="100%" alt="SynToolkit: Accueil"></picture>
 
 <br>
 
@@ -43,16 +43,16 @@ SynToolkit est une application WinUI 3 de [Kwanteks](https://github.com/kwanteks
 
 <table>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/tweaks-en-dark.webp"><img src="../docs/images/screenshots/tweaks-en-light.webp" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>Réglez les performances, le réseau, la confidentialité et l'interface. Chaque option explique ce qu'elle fait.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/history-en-dark.webp"><img src="../docs/images/screenshots/history-en-light.webp" width="100%" alt="SynToolkit: Tweak history"></picture><br><b>Tweak history</b><br>Voyez ce que vous avez modifié et quand, puis annulez un changement ou rétablissez la valeur d'origine.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/tweaks-fr-dark.webp"><img src="../docs/images/screenshots/tweaks-fr-light.webp" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>Réglez les performances, le réseau, la confidentialité et l'interface. Chaque option explique ce qu'elle fait.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/history-fr-dark.webp"><img src="../docs/images/screenshots/history-fr-light.webp" width="100%" alt="SynToolkit: Tweak history"></picture><br><b>Tweak history</b><br>Voyez ce que vous avez modifié et quand, puis annulez un changement ou rétablissez la valeur d'origine.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/installer-en-dark.webp"><img src="../docs/images/screenshots/installer-en-light.webp" width="100%" alt="SynToolkit: Installateur"></picture><br><b>Installateur</b><br>Installez les applications une par une ou en file d'attente. Les paquets viennent du catalogue WinGet.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/power-plans-en-dark.webp"><img src="../docs/images/screenshots/power-plans-en-light.webp" width="100%" alt="SynToolkit: Modes d'alimentation"></picture><br><b>Modes d'alimentation</b><br>Importez, modifiez, comparez et activez des modes d'alimentation Windows, avec retour possible au précédent.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/installer-fr-dark.webp"><img src="../docs/images/screenshots/installer-fr-light.webp" width="100%" alt="SynToolkit: Installateur"></picture><br><b>Installateur</b><br>Installez les applications une par une ou en file d'attente. Les paquets viennent du catalogue WinGet.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/power-plans-fr-dark.webp"><img src="../docs/images/screenshots/power-plans-fr-light.webp" width="100%" alt="SynToolkit: Modes d'alimentation"></picture><br><b>Modes d'alimentation</b><br>Importez, modifiez, comparez et activez des modes d'alimentation Windows, avec retour possible au précédent.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/gpu-en-dark.webp"><img src="../docs/images/screenshots/gpu-en-light.webp" width="100%" alt="SynToolkit: GPU"></picture><br><b>GPU</b><br>Téléchargez les pilotes NVIDIA et AMD, allégez le paquet avant l'installation ou supprimez les restes.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/display-en-dark.webp"><img src="../docs/images/screenshots/display-en-light.webp" width="100%" alt="SynToolkit: Display"></picture><br><b>Display</b><br>Disposez vos écrans et réglez l'échelle, la résolution, la fréquence, l'orientation et le HDR.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/gpu-fr-dark.webp"><img src="../docs/images/screenshots/gpu-fr-light.webp" width="100%" alt="SynToolkit: GPU"></picture><br><b>GPU</b><br>Téléchargez les pilotes NVIDIA et AMD, allégez le paquet avant l'installation ou supprimez les restes.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/display-fr-dark.webp"><img src="../docs/images/screenshots/display-fr-light.webp" width="100%" alt="SynToolkit: Display"></picture><br><b>Display</b><br>Disposez vos écrans et réglez l'échelle, la résolution, la fréquence, l'orientation et le HDR.</td>
 </tr>
 </table>
 
@@ -75,7 +75,7 @@ SynToolkit est une application WinUI 3 de [Kwanteks](https://github.com/kwanteks
 </tr>
 </table>
 
-<sub>Les captures montrent la branche <code>main</code> actuelle avec l'interface en anglais. Certaines parties, comme le menu groupé et l'historique des tweaks, ne sont pas dans la version 1.8.</sub>
+<sub>Les captures montrent la branche <code>main</code> actuelle. Les textes non traduits apparaissent en anglais. Certaines parties, comme le menu groupé et l'historique des tweaks, ne sont pas dans la version 1.8.</sub>
 
 ## ⏪ Annuler un changement
 

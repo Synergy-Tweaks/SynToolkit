@@ -33,7 +33,7 @@
 
 </div>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/home-en-dark.webp"><img src="../docs/images/screenshots/home-en-light.webp" width="100%" alt="SynToolkit: Hem"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/home-sv-dark.webp"><img src="../docs/images/screenshots/home-sv-light.webp" width="100%" alt="SynToolkit: Hem"></picture>
 
 <br>
 
@@ -43,16 +43,16 @@ SynToolkit är en WinUI 3-app av [Kwanteks](https://github.com/kwanteks) inom [S
 
 <table>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/tweaks-en-dark.webp"><img src="../docs/images/screenshots/tweaks-en-light.webp" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>Justera prestanda, nätverk, integritet och gränssnitt. Varje inställning förklarar vad den gör.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/history-en-dark.webp"><img src="../docs/images/screenshots/history-en-light.webp" width="100%" alt="SynToolkit: Tweak history"></picture><br><b>Tweak history</b><br>Se vad du ändrat och när, och ångra en ändring eller återställ ursprungsvärdet.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/tweaks-sv-dark.webp"><img src="../docs/images/screenshots/tweaks-sv-light.webp" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>Justera prestanda, nätverk, integritet och gränssnitt. Varje inställning förklarar vad den gör.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/history-sv-dark.webp"><img src="../docs/images/screenshots/history-sv-light.webp" width="100%" alt="SynToolkit: Tweak history"></picture><br><b>Tweak history</b><br>Se vad du ändrat och när, och ångra en ändring eller återställ ursprungsvärdet.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/installer-en-dark.webp"><img src="../docs/images/screenshots/installer-en-light.webp" width="100%" alt="SynToolkit: Installationsprogram"></picture><br><b>Installationsprogram</b><br>Installera appar en i taget eller i kö. Paketen kommer från WinGet-katalogen.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/power-plans-en-dark.webp"><img src="../docs/images/screenshots/power-plans-en-light.webp" width="100%" alt="SynToolkit: Strömscheman"></picture><br><b>Strömscheman</b><br>Importera, redigera, jämför och aktivera strömscheman i Windows, med möjlighet att gå tillbaka till det förra.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/installer-sv-dark.webp"><img src="../docs/images/screenshots/installer-sv-light.webp" width="100%" alt="SynToolkit: Installationsprogram"></picture><br><b>Installationsprogram</b><br>Installera appar en i taget eller i kö. Paketen kommer från WinGet-katalogen.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/power-plans-sv-dark.webp"><img src="../docs/images/screenshots/power-plans-sv-light.webp" width="100%" alt="SynToolkit: Strömscheman"></picture><br><b>Strömscheman</b><br>Importera, redigera, jämför och aktivera strömscheman i Windows, med möjlighet att gå tillbaka till det förra.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/gpu-en-dark.webp"><img src="../docs/images/screenshots/gpu-en-light.webp" width="100%" alt="SynToolkit: GPU"></picture><br><b>GPU</b><br>Ladda ner drivrutiner för NVIDIA och AMD, banta paketet före installation eller ta bort rester.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/display-en-dark.webp"><img src="../docs/images/screenshots/display-en-light.webp" width="100%" alt="SynToolkit: Display"></picture><br><b>Display</b><br>Ordna bildskärmar och ställ in skala, upplösning, uppdateringsfrekvens, orientering och HDR.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/gpu-sv-dark.webp"><img src="../docs/images/screenshots/gpu-sv-light.webp" width="100%" alt="SynToolkit: GPU"></picture><br><b>GPU</b><br>Ladda ner drivrutiner för NVIDIA och AMD, banta paketet före installation eller ta bort rester.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/display-sv-dark.webp"><img src="../docs/images/screenshots/display-sv-light.webp" width="100%" alt="SynToolkit: Display"></picture><br><b>Display</b><br>Ordna bildskärmar och ställ in skala, upplösning, uppdateringsfrekvens, orientering och HDR.</td>
 </tr>
 </table>
 
@@ -75,7 +75,7 @@ SynToolkit är en WinUI 3-app av [Kwanteks](https://github.com/kwanteks) inom [S
 </tr>
 </table>
 
-<sub>Skärmbilderna visar den aktuella grenen <code>main</code> med engelskt gränssnitt. Vissa delar, som den grupperade menyn och tweak-historiken, finns inte i version 1.8.</sub>
+<sub>Skärmbilderna visar den aktuella grenen <code>main</code>. Text som inte är översatt visas på engelska. Vissa delar, som den grupperade menyn och tweak-historiken, finns inte i version 1.8.</sub>
 
 ## ⏪ Ångra ändringar
 

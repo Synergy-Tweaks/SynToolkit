@@ -33,7 +33,7 @@
 
 </div>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/home-en-dark.webp"><img src="../docs/images/screenshots/home-en-light.webp" width="100%" alt="SynToolkit: 홈"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/home-ko-dark.webp"><img src="../docs/images/screenshots/home-ko-light.webp" width="100%" alt="SynToolkit: 홈"></picture>
 
 <br>
 
@@ -43,16 +43,16 @@ SynToolkit은 [Synergy-Tweaks](https://github.com/Synergy-Tweaks)의 [Kwanteks](
 
 <table>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/tweaks-en-dark.webp"><img src="../docs/images/screenshots/tweaks-en-light.webp" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>성능, 네트워크, 개인 정보, 인터페이스를 조정합니다. 항목마다 설명이 있습니다.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/history-en-dark.webp"><img src="../docs/images/screenshots/history-en-light.webp" width="100%" alt="SynToolkit: Tweak history"></picture><br><b>Tweak history</b><br>언제 무엇을 바꿨는지 확인하고, 변경을 하나씩 취소하거나 원래 값으로 복원합니다.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/tweaks-ko-dark.webp"><img src="../docs/images/screenshots/tweaks-ko-light.webp" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>성능, 네트워크, 개인 정보, 인터페이스를 조정합니다. 항목마다 설명이 있습니다.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/history-ko-dark.webp"><img src="../docs/images/screenshots/history-ko-light.webp" width="100%" alt="SynToolkit: Tweak history"></picture><br><b>Tweak history</b><br>언제 무엇을 바꿨는지 확인하고, 변경을 하나씩 취소하거나 원래 값으로 복원합니다.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/installer-en-dark.webp"><img src="../docs/images/screenshots/installer-en-light.webp" width="100%" alt="SynToolkit: 설치 관리자"></picture><br><b>설치 관리자</b><br>앱을 하나씩 또는 대기열로 설치합니다. 패키지는 WinGet 카탈로그에서 가져옵니다.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/power-plans-en-dark.webp"><img src="../docs/images/screenshots/power-plans-en-light.webp" width="100%" alt="SynToolkit: 전원 관리 옵션"></picture><br><b>전원 관리 옵션</b><br>Windows 전원 관리 옵션을 가져오고, 편집하고, 비교하고, 활성화합니다. 이전 옵션으로 돌아갈 수도 있습니다.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/installer-ko-dark.webp"><img src="../docs/images/screenshots/installer-ko-light.webp" width="100%" alt="SynToolkit: 설치 관리자"></picture><br><b>설치 관리자</b><br>앱을 하나씩 또는 대기열로 설치합니다. 패키지는 WinGet 카탈로그에서 가져옵니다.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/power-plans-ko-dark.webp"><img src="../docs/images/screenshots/power-plans-ko-light.webp" width="100%" alt="SynToolkit: 전원 관리 옵션"></picture><br><b>전원 관리 옵션</b><br>Windows 전원 관리 옵션을 가져오고, 편집하고, 비교하고, 활성화합니다. 이전 옵션으로 돌아갈 수도 있습니다.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/gpu-en-dark.webp"><img src="../docs/images/screenshots/gpu-en-light.webp" width="100%" alt="SynToolkit: GPU"></picture><br><b>GPU</b><br>NVIDIA와 AMD 드라이버를 내려받고, 설치 전에 불필요한 부분을 빼거나 남은 파일을 제거합니다.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/display-en-dark.webp"><img src="../docs/images/screenshots/display-en-light.webp" width="100%" alt="SynToolkit: Display"></picture><br><b>Display</b><br>모니터를 배치하고 배율, 해상도, 새로 고침 빈도, 방향, HDR을 설정합니다.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/gpu-ko-dark.webp"><img src="../docs/images/screenshots/gpu-ko-light.webp" width="100%" alt="SynToolkit: GPU"></picture><br><b>GPU</b><br>NVIDIA와 AMD 드라이버를 내려받고, 설치 전에 불필요한 부분을 빼거나 남은 파일을 제거합니다.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/display-ko-dark.webp"><img src="../docs/images/screenshots/display-ko-light.webp" width="100%" alt="SynToolkit: Display"></picture><br><b>Display</b><br>모니터를 배치하고 배율, 해상도, 새로 고침 빈도, 방향, HDR을 설정합니다.</td>
 </tr>
 </table>
 
@@ -75,7 +75,7 @@ SynToolkit은 [Synergy-Tweaks](https://github.com/Synergy-Tweaks)의 [Kwanteks](
 </tr>
 </table>
 
-<sub>스크린샷은 현재 <code>main</code> 브랜치의 영어 화면입니다. 그룹 메뉴와 tweak 기록 등 일부는 1.8 버전에 없습니다.</sub>
+<sub>스크린샷은 현재 <code>main</code> 브랜치의 화면입니다. 아직 번역되지 않은 텍스트는 영어로 표시됩니다. 그룹 메뉴와 tweak 기록 등 일부는 1.8 버전에 없습니다.</sub>
 
 ## ⏪ 변경 되돌리기
 

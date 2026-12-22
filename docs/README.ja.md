@@ -33,7 +33,7 @@
 
 </div>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/home-en-dark.webp"><img src="../docs/images/screenshots/home-en-light.webp" width="100%" alt="SynToolkit: ホーム"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/home-ja-dark.webp"><img src="../docs/images/screenshots/home-ja-light.webp" width="100%" alt="SynToolkit: ホーム"></picture>
 
 <br>
 
@@ -43,16 +43,16 @@ SynToolkit は [Synergy-Tweaks](https://github.com/Synergy-Tweaks) の [Kwanteks
 
 <table>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/tweaks-en-dark.webp"><img src="../docs/images/screenshots/tweaks-en-light.webp" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>パフォーマンス、ネットワーク、プライバシー、インターフェイスを調整できます。各項目に説明があります。</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/history-en-dark.webp"><img src="../docs/images/screenshots/history-en-light.webp" width="100%" alt="SynToolkit: Tweak history"></picture><br><b>Tweak history</b><br>いつ何を変更したかを確認し、変更を 1 件ずつ取り消すか、元の値に戻せます。</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/tweaks-ja-dark.webp"><img src="../docs/images/screenshots/tweaks-ja-light.webp" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>パフォーマンス、ネットワーク、プライバシー、インターフェイスを調整できます。各項目に説明があります。</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/history-ja-dark.webp"><img src="../docs/images/screenshots/history-ja-light.webp" width="100%" alt="SynToolkit: Tweak history"></picture><br><b>Tweak history</b><br>いつ何を変更したかを確認し、変更を 1 件ずつ取り消すか、元の値に戻せます。</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/installer-en-dark.webp"><img src="../docs/images/screenshots/installer-en-light.webp" width="100%" alt="SynToolkit: インストーラー"></picture><br><b>インストーラー</b><br>アプリを 1 つずつ、またはキューにまとめてインストールできます。パッケージは WinGet カタログから取得します。</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/power-plans-en-dark.webp"><img src="../docs/images/screenshots/power-plans-en-light.webp" width="100%" alt="SynToolkit: 電源プラン"></picture><br><b>電源プラン</b><br>Windows の電源プランをインポート、編集、比較、有効化できます。以前のプランにも戻せます。</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/installer-ja-dark.webp"><img src="../docs/images/screenshots/installer-ja-light.webp" width="100%" alt="SynToolkit: インストーラー"></picture><br><b>インストーラー</b><br>アプリを 1 つずつ、またはキューにまとめてインストールできます。パッケージは WinGet カタログから取得します。</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/power-plans-ja-dark.webp"><img src="../docs/images/screenshots/power-plans-ja-light.webp" width="100%" alt="SynToolkit: 電源プラン"></picture><br><b>電源プラン</b><br>Windows の電源プランをインポート、編集、比較、有効化できます。以前のプランにも戻せます。</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/gpu-en-dark.webp"><img src="../docs/images/screenshots/gpu-en-light.webp" width="100%" alt="SynToolkit: GPU"></picture><br><b>GPU</b><br>NVIDIA と AMD のドライバーをダウンロードし、インストール前に不要な部分を削ったり、残ったファイルを削除したりできます。</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/display-en-dark.webp"><img src="../docs/images/screenshots/display-en-light.webp" width="100%" alt="SynToolkit: Display"></picture><br><b>Display</b><br>モニターの配置、拡大率、解像度、リフレッシュレート、向き、HDR を設定できます。</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/gpu-ja-dark.webp"><img src="../docs/images/screenshots/gpu-ja-light.webp" width="100%" alt="SynToolkit: GPU"></picture><br><b>GPU</b><br>NVIDIA と AMD のドライバーをダウンロードし、インストール前に不要な部分を削ったり、残ったファイルを削除したりできます。</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/display-ja-dark.webp"><img src="../docs/images/screenshots/display-ja-light.webp" width="100%" alt="SynToolkit: Display"></picture><br><b>Display</b><br>モニターの配置、拡大率、解像度、リフレッシュレート、向き、HDR を設定できます。</td>
 </tr>
 </table>
 
@@ -75,7 +75,7 @@ SynToolkit は [Synergy-Tweaks](https://github.com/Synergy-Tweaks) の [Kwanteks
 </tr>
 </table>
 
-<sub>スクリーンショットは現在の <code>main</code> ブランチの英語表示です。グループ化されたメニューや tweak の履歴など、バージョン 1.8 にはまだ含まれない部分があります。</sub>
+<sub>スクリーンショットは現在の <code>main</code> ブランチのものです。未翻訳の部分は英語で表示されます。グループ化されたメニューや tweak の履歴など、バージョン 1.8 にはまだ含まれない部分があります。</sub>
 
 ## ⏪ 変更を元に戻す
 

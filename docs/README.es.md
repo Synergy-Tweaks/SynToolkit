@@ -33,7 +33,7 @@
 
 </div>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/home-en-dark.webp"><img src="../docs/images/screenshots/home-en-light.webp" width="100%" alt="SynToolkit: Inicio"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/home-es-dark.webp"><img src="../docs/images/screenshots/home-es-light.webp" width="100%" alt="SynToolkit: Inicio"></picture>
 
 <br>
 
@@ -43,16 +43,16 @@ SynToolkit es una aplicación WinUI 3 de [Kwanteks](https://github.com/kwanteks)
 
 <table>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/tweaks-en-dark.webp"><img src="../docs/images/screenshots/tweaks-en-light.webp" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>Ajusta el rendimiento, la red, la privacidad y la interfaz. Cada opción explica lo que hace.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/history-en-dark.webp"><img src="../docs/images/screenshots/history-en-light.webp" width="100%" alt="SynToolkit: Tweak history"></picture><br><b>Tweak history</b><br>Consulta qué cambiaste y cuándo, y deshaz un cambio o recupera el valor original.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/tweaks-es-dark.webp"><img src="../docs/images/screenshots/tweaks-es-light.webp" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>Ajusta el rendimiento, la red, la privacidad y la interfaz. Cada opción explica lo que hace.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/history-es-dark.webp"><img src="../docs/images/screenshots/history-es-light.webp" width="100%" alt="SynToolkit: Tweak history"></picture><br><b>Tweak history</b><br>Consulta qué cambiaste y cuándo, y deshaz un cambio o recupera el valor original.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/installer-en-dark.webp"><img src="../docs/images/screenshots/installer-en-light.webp" width="100%" alt="SynToolkit: Instalador"></picture><br><b>Instalador</b><br>Instala aplicaciones una a una o en cola. Los paquetes vienen del catálogo de WinGet.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/power-plans-en-dark.webp"><img src="../docs/images/screenshots/power-plans-en-light.webp" width="100%" alt="SynToolkit: Planes de energía"></picture><br><b>Planes de energía</b><br>Importa, edita, compara y activa planes de energía de Windows, con opción de volver al anterior.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/installer-es-dark.webp"><img src="../docs/images/screenshots/installer-es-light.webp" width="100%" alt="SynToolkit: Instalador"></picture><br><b>Instalador</b><br>Instala aplicaciones una a una o en cola. Los paquetes vienen del catálogo de WinGet.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/power-plans-es-dark.webp"><img src="../docs/images/screenshots/power-plans-es-light.webp" width="100%" alt="SynToolkit: Planes de energía"></picture><br><b>Planes de energía</b><br>Importa, edita, compara y activa planes de energía de Windows, con opción de volver al anterior.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/gpu-en-dark.webp"><img src="../docs/images/screenshots/gpu-en-light.webp" width="100%" alt="SynToolkit: GPU"></picture><br><b>GPU</b><br>Descarga controladores de NVIDIA y AMD, reduce el paquete antes de instalarlo o elimina restos.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/display-en-dark.webp"><img src="../docs/images/screenshots/display-en-light.webp" width="100%" alt="SynToolkit: Display"></picture><br><b>Display</b><br>Organiza los monitores y ajusta escala, resolución, frecuencia, orientación y HDR.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/gpu-es-dark.webp"><img src="../docs/images/screenshots/gpu-es-light.webp" width="100%" alt="SynToolkit: GPU"></picture><br><b>GPU</b><br>Descarga controladores de NVIDIA y AMD, reduce el paquete antes de instalarlo o elimina restos.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/display-es-dark.webp"><img src="../docs/images/screenshots/display-es-light.webp" width="100%" alt="SynToolkit: Display"></picture><br><b>Display</b><br>Organiza los monitores y ajusta escala, resolución, frecuencia, orientación y HDR.</td>
 </tr>
 </table>
 
@@ -75,7 +75,7 @@ SynToolkit es una aplicación WinUI 3 de [Kwanteks](https://github.com/kwanteks)
 </tr>
 </table>
 
-<sub>Las capturas muestran la rama <code>main</code> actual con la interfaz en inglés. Algunas partes, como el menú agrupado y el historial de tweaks, no están en la versión 1.8.</sub>
+<sub>Las capturas muestran la rama <code>main</code> actual. Los textos sin traducir aparecen en inglés. Algunas partes, como el menú agrupado y el historial de tweaks, no están en la versión 1.8.</sub>
 
 ## ⏪ Deshacer cambios
 

@@ -33,7 +33,7 @@
 
 </div>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/home-en-dark.webp"><img src="../docs/images/screenshots/home-en-light.webp" width="100%" alt="SynToolkit: Ana Sayfa"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/home-tr-dark.webp"><img src="../docs/images/screenshots/home-tr-light.webp" width="100%" alt="SynToolkit: Ana Sayfa"></picture>
 
 <br>
 
@@ -43,16 +43,16 @@ SynToolkit, [Synergy-Tweaks](https://github.com/Synergy-Tweaks) çatısı altın
 
 <table>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/tweaks-en-dark.webp"><img src="../docs/images/screenshots/tweaks-en-light.webp" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>Performans, ağ, gizlilik ve arayüz ayarlarını değiştirin. Her seçenek ne yaptığını açıklar.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/history-en-dark.webp"><img src="../docs/images/screenshots/history-en-light.webp" width="100%" alt="SynToolkit: Tweak history"></picture><br><b>Tweak history</b><br>Neyi ne zaman değiştirdiğinizi görün, bir değişikliği geri alın veya özgün değeri geri yükleyin.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/tweaks-tr-dark.webp"><img src="../docs/images/screenshots/tweaks-tr-light.webp" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>Performans, ağ, gizlilik ve arayüz ayarlarını değiştirin. Her seçenek ne yaptığını açıklar.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/history-tr-dark.webp"><img src="../docs/images/screenshots/history-tr-light.webp" width="100%" alt="SynToolkit: Tweak history"></picture><br><b>Tweak history</b><br>Neyi ne zaman değiştirdiğinizi görün, bir değişikliği geri alın veya özgün değeri geri yükleyin.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/installer-en-dark.webp"><img src="../docs/images/screenshots/installer-en-light.webp" width="100%" alt="SynToolkit: Yükleyici"></picture><br><b>Yükleyici</b><br>Uygulamaları tek tek veya sırayla kurun. Paketler WinGet kataloğundan gelir.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/power-plans-en-dark.webp"><img src="../docs/images/screenshots/power-plans-en-light.webp" width="100%" alt="SynToolkit: Güç Planları"></picture><br><b>Güç Planları</b><br>Windows güç planlarını içe aktarın, düzenleyin, karşılaştırın ve etkinleştirin; gerekirse öncekine dönün.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/installer-tr-dark.webp"><img src="../docs/images/screenshots/installer-tr-light.webp" width="100%" alt="SynToolkit: Yükleyici"></picture><br><b>Yükleyici</b><br>Uygulamaları tek tek veya sırayla kurun. Paketler WinGet kataloğundan gelir.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/power-plans-tr-dark.webp"><img src="../docs/images/screenshots/power-plans-tr-light.webp" width="100%" alt="SynToolkit: Güç Planları"></picture><br><b>Güç Planları</b><br>Windows güç planlarını içe aktarın, düzenleyin, karşılaştırın ve etkinleştirin; gerekirse öncekine dönün.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/gpu-en-dark.webp"><img src="../docs/images/screenshots/gpu-en-light.webp" width="100%" alt="SynToolkit: Ekran Kartı (GPU)"></picture><br><b>Ekran Kartı (GPU)</b><br>NVIDIA ve AMD sürücülerini indirin, kurmadan önce paketi sadeleştirin veya kalıntıları kaldırın.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/display-en-dark.webp"><img src="../docs/images/screenshots/display-en-light.webp" width="100%" alt="SynToolkit: Display"></picture><br><b>Display</b><br>Monitörleri yerleştirin; ölçek, çözünürlük, yenileme hızı, yön ve HDR ayarlarını yapın.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/gpu-tr-dark.webp"><img src="../docs/images/screenshots/gpu-tr-light.webp" width="100%" alt="SynToolkit: Ekran Kartı (GPU)"></picture><br><b>Ekran Kartı (GPU)</b><br>NVIDIA ve AMD sürücülerini indirin, kurmadan önce paketi sadeleştirin veya kalıntıları kaldırın.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/display-tr-dark.webp"><img src="../docs/images/screenshots/display-tr-light.webp" width="100%" alt="SynToolkit: Display"></picture><br><b>Display</b><br>Monitörleri yerleştirin; ölçek, çözünürlük, yenileme hızı, yön ve HDR ayarlarını yapın.</td>
 </tr>
 </table>
 
@@ -75,7 +75,7 @@ SynToolkit, [Synergy-Tweaks](https://github.com/Synergy-Tweaks) çatısı altın
 </tr>
 </table>
 
-<sub>Ekran görüntüleri güncel <code>main</code> dalını İngilizce arayüzle gösterir. Gruplanmış menü ve tweak geçmişi gibi bazı bölümler 1.8 sürümünde yoktur.</sub>
+<sub>Ekran görüntüleri güncel <code>main</code> dalını gösterir. Henüz çevrilmemiş metinler İngilizce görünür. Gruplanmış menü ve tweak geçmişi gibi bazı bölümler 1.8 sürümünde yoktur.</sub>
 
 ## ⏪ Geri alma
 
