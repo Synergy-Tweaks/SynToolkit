@@ -10,9 +10,6 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using SynToolkit.Services;
-using SynToolkit.Utils;
-using SynToolkit.ViewModels;
-using Windows.System;
 
 namespace SynToolkit.Views;
 
@@ -207,36 +204,18 @@ public sealed partial class NeedsAttentionPage : Page
 
         try
         {
-            switch (item.Action)
+            NeedsAttentionActionResult result = await NeedsAttentionActions.RunAsync(item, _lifetimeCancellation.Token);
+            if (result.Message is null)
             {
-                case NeedsAttentionAction.OpenDrivesCleaner:
-                    (App.m_window as MainWindow)?.NavigateToPage(typeof(DrivesCleanerPage), "SynToolkit.Views.DrivesCleanerPage");
-                    break;
-                case NeedsAttentionAction.CreateRestorePoint:
-                    (App.m_window as MainWindow)?.NavigateToPage(typeof(ConfigPage), "Troubleshooting");
-                    break;
-                case NeedsAttentionAction.SyncWindowsClock:
-                    await RunActionAsync(() => NeedsAttentionService.SyncWindowsClockAsync(_lifetimeCancellation.Token),
-                        App.GetValueFromItemList("NeedsAttention_ClockSynchronized"));
-                    break;
-                case NeedsAttentionAction.OpenInstaller:
-                    (App.m_window as MainWindow)?.NavigateToPage(
-                        typeof(AppFetchPage),
-                        "SynToolkit.Views.AppFetchPage",
-                        new InstallerNavigationRequest(item.ActionTarget ?? string.Empty));
-                    break;
-                case NeedsAttentionAction.OpenGraphicsDriverPage:
-                    if (Uri.TryCreate(item.ActionTarget, UriKind.Absolute, out Uri? driverUri))
-                    {
-                        await Launcher.LaunchUriAsync(driverUri);
-                    }
-                    break;
-                case NeedsAttentionAction.OpenDeviceManager:
-                    ProcessHelper.StartShellExecute("devmgmt.msc");
-                    break;
-                case NeedsAttentionAction.OpenSettings:
-                    (App.m_window as MainWindow)?.NavigateToPage(typeof(SettingsPage), "SettingsPage");
-                    break;
+                return;
+            }
+
+            ActionInfoBar.Message = result.Message;
+            ActionInfoBar.Severity = result.Succeeded ? InfoBarSeverity.Success : InfoBarSeverity.Error;
+            ActionInfoBar.IsOpen = true;
+            if (result.Succeeded)
+            {
+                await LoadItemsAsync(forceRefresh: true);
             }
         }
         catch (OperationCanceledException)
@@ -353,16 +332,4 @@ public sealed partial class NeedsAttentionPage : Page
     }
 
     private sealed record NeedsAttentionIgnoreDurationOption(NeedsAttentionIgnoreDuration Duration, string Label);
-
-    private async Task RunActionAsync(Func<Task<string?>> action, string successMessage)
-    {
-        string? error = await action();
-        ActionInfoBar.Message = error ?? successMessage;
-        ActionInfoBar.Severity = error is null ? InfoBarSeverity.Success : InfoBarSeverity.Error;
-        ActionInfoBar.IsOpen = true;
-        if (error is null)
-        {
-            await LoadItemsAsync(forceRefresh: true);
-        }
-    }
 }

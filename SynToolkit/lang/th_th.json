@@ -1248,5 +1248,19 @@
   "DrivesCleaner_CleanButton": "ล้าง {0}",
   "DrivesCleaner_PickSomething": "เลือกรายการก่อน",
   "DrivesCleaner_HiddenMore": "อีก {0} รายการ",
-  "DrivesCleaner_DriveFree": "ว่าง {0} จาก {1}"
+  "DrivesCleaner_DriveFree": "ว่าง {0} จาก {1}",
+  "Nav_GroupDevices": "อุปกรณ์",
+  "Nav_GroupApps": "แอปและพื้นที่",
+  "Nav_GroupWindows": "ปรับแต่ง Windows",
+  "Home_StatusChecking": "กำลังตรวจสอบเครื่อง...",
+  "Home_StatusReady": "เครื่องพร้อมใช้งาน",
+  "Home_StatusCount": "มี {0} เรื่องที่ควรดู",
+  "Home_ReadyTitle": "ไม่พบปัญหา",
+  "Home_ReadyQuickDescription": "นี่คือการตรวจเบื้องต้น การตรวจทั้งหมดจะรวมเวลาของ Windows และอัปเดตแอปด้วย",
+  "Home_ReadyFullDescription": "ตรวจทั้งหมดแล้ว ไม่มีเรื่องที่ต้องดู",
+  "Home_FullCheck": "ตรวจทั้งหมด",
+  "Home_ViewAll": "ดูทั้งหมด",
+  "Home_RecentTweaks": "Tweak ที่เพิ่งเปลี่ยน",
+  "Home_NewsTitle": "มีอะไรใหม่",
+  "Home_NoProfiles": "คุณยังไม่ได้บันทึกโปรไฟล์"
 }

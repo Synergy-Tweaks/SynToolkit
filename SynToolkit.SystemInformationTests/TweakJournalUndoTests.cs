@@ -252,6 +252,31 @@ internal static class TweakJournalUndoTests
         });
     }
 
+    public static void LatestChangesInPlaceSkipUndoneOnes()
+    {
+        WithTestKey((store, key, raw) =>
+        {
+            void Set(string tweak, int value) =>
+                Apply(store, tweak, () => RegistryHelper.SetValue(key, tweak, value));
+            string Latest() => string.Join(",", TweakJournalUndo.GetLatestChangesInPlace(store).Select(entry => entry.TweakKey));
+
+            Set("A", 1);
+            Guid firstA = Newest(store);
+            Set("A", 2);
+            Set("B", 1);
+            Equal("B,A", Latest(), "Each tweak must be listed once, newest first.");
+
+            TweakJournalUndo.Undo(store, Newest(store));
+            Equal("A", Latest(), "An undone tweak must not be listed.");
+
+            TweakJournalUndo.Undo(store, store.GetEntries().First(entry => entry.TweakKey == "A").Id);
+            Equal(firstA, TweakJournalUndo.GetLatestChangesInPlace(store).Single().Id, "Undoing one change must reveal the one before it.");
+
+            TweakJournalUndo.RestoreOriginal(store, "A");
+            Equal(string.Empty, Latest(), "A restored tweak must not be listed.");
+        });
+    }
+
     public static void ServicesAreConfiguredBeforeTheyStart()
     {
         WithTestKey((store, key, raw) =>
