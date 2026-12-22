@@ -52,8 +52,8 @@
                 IsOpen="{x:Bind ViewModel.ReadOnlyBarOpen, Mode=OneWay}"
                 IsClosable="False"
                 Severity="Warning"
-                Title="Administrator access required"
-                Message="SynToolkit is not running as administrator. Checks and reads still work, but write actions are disabled." />
+                Title="Administrator access required" local:LocalizedText.TitleKey="NvidiaPerformanceTweaksPageTitle031CC7A3EC82"
+                Message="SynToolkit is not running as administrator. Checks and reads still work, but write actions are disabled." local:LocalizedText.MessageKey="NvidiaPerformanceTweaksPageMessageD705ED318ED2" />
 
             <InfoBar
                 Grid.Row="0"
@@ -95,7 +95,7 @@
                         <TextBlock
                             FontSize="11"
                             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                            Text="Driver key selected by INF match"
+                            Text="Driver key selected by INF match" local:LocalizedText.TextKey="NvidiaPerformanceTweaksPageText3EE067C0DB0F"
                             Visibility="{x:Bind ViewModel.DriverClassMatchedByInf, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}" />
                         <Border
                             Padding="8,3"
@@ -105,7 +105,7 @@
                             <TextBlock
                                 FontSize="11"
                                 Foreground="{ThemeResource SystemFillColorAttentionBrush}"
-                                Text="Restart required for active driver state" />
+                                Text="Restart required for active driver state" local:LocalizedText.TextKey="NvidiaPerformanceTweaksPageText351CABE45E3E" />
                         </Border>
                     </StackPanel>
                     <StackPanel
@@ -122,7 +122,7 @@
                             FontSize="11"
                             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                             HorizontalAlignment="Center"
-                            Text="Active" />
+                            Text="Active" local:LocalizedText.TextKey="NvidiaPerformanceTweaksPageText92340695899B" />
                     </StackPanel>
                     <StackPanel
                         x:Name="InfoActionsPanel"
@@ -132,16 +132,16 @@
                         VerticalAlignment="Center">
                         <Button
                             Click="CheckAllButton_Click"
-                            Content="Check all" />
+                            Content="Check all" local:LocalizedText.ContentKey="NvidiaPerformanceTweaksPageContentB9E81709A10D" />
                         <Button
                             Click="VerifyButton_Click"
-                            Content="Verify" />
+                            Content="Verify" local:LocalizedText.ContentKey="NvidiaPerformanceTweaksPageContentEEA2745E2867" />
                         <Button
                             Click="ExportRegButton_Click"
-                            Content="Export applied .reg" />
+                            Content="Export applied .reg" local:LocalizedText.ContentKey="NvidiaPerformanceTweaksPageContent5D8BC10BF9BA" />
                         <Button
                             Click="RestoreOriginalsButton_Click"
-                            Content="Restore all originals" />
+                            Content="Restore all originals" local:LocalizedText.ContentKey="NvidiaPerformanceTweaksPageContentC033856C1894" />
                         <ProgressRing
                             Width="18"
                             Height="18"
@@ -158,7 +158,7 @@
                 </Grid.ColumnDefinitions>
                 <TextBox
                     Grid.Column="0"
-                    PlaceholderText="Search tweak, description, or registry target"
+                    PlaceholderText="Search tweak, description, or registry target" local:LocalizedText.PlaceholderTextKey="NvidiaPerformanceTweaksPagePlaceholderTextABAFFAB72874"
                     Text="{x:Bind ViewModel.SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                 <ComboBox
                     Grid.Column="1"
@@ -197,11 +197,11 @@
                                         <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
                                             <Button
                                                 Click="ApplyGroupButton_Click"
-                                                Content="Apply group"
+                                                Content="Apply group" local:LocalizedText.ContentKey="NvidiaPerformanceTweaksPageContent286BBEBFD31F"
                                                 Tag="{x:Bind Group}" />
                                             <Button
                                                 Click="RevertGroupButton_Click"
-                                                Content="Revert group"
+                                                Content="Revert group" local:LocalizedText.ContentKey="NvidiaPerformanceTweaksPageContent405D1D078DA0"
                                                 Tag="{x:Bind Group}" />
                                         </StackPanel>
                                     </Grid>
@@ -226,7 +226,7 @@
                         IsClosable="False"
                         Margin="0,8,0,0"
                         Severity="Informational"
-                        Title="NVIDIA GPU not found"
+                        Title="NVIDIA GPU not found" local:LocalizedText.TitleKey="NvidiaPerformanceTweaksPageTitle72E9E54B3A50"
                         Message="{x:Bind ViewModel.NoNvidiaMessage, Mode=OneWay}" />
                 </StackPanel>
             </ScrollViewer>

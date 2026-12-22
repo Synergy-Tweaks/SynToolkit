@@ -38,7 +38,7 @@
 
         <StackPanel Grid.Row="0" Margin="0,24,0,0" Spacing="8">
             <TextBlock
-                Style="{StaticResource TitleTextBlockStyle}"
+                Style="{StaticResource PageTitleTextStyle}"
                 Text="Uninstaller" local:LocalizedText.TextKey="UninstallerPageTitle" />
             <TextBlock
                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
@@ -56,7 +56,7 @@
 
         <controls:SettingsCard
             Grid.Row="2"
-            Description="Reads installed Win32 + Appx packages and prepares each app's uninstall command." 
+            Description="Reads installed Win32 + Appx packages and prepares each app's uninstall command." local:LocalizedText.DescriptionKey="UninstallerPageDescription0BBEE5DDE729" 
             Header="Installed apps"
             local:LocalizedText.HeaderKey="UninstallerPageScan">
             <controls:SettingsCard.HeaderIcon>
@@ -97,7 +97,7 @@
                 Grid.Column="1"
                 Margin="8,0,0,0"
                 VerticalAlignment="Center"
-                Content="Select all"
+                Content="Select all" local:LocalizedText.ContentKey="UninstallerPageContent1FC9A387654D"
                 IsChecked="{Binding SelectAllFilteredState, Mode=TwoWay}"
                 IsEnabled="{Binding CanEditSelection, Mode=OneWay}"
                 IsThreeState="True" />
@@ -111,7 +111,7 @@
                 Grid.Column="3"
                 Margin="14,0,0,0"
                 Click="UninstallSelectedButton_Click"
-                Content="Uninstall Selected"
+                Content="Uninstall Selected" local:LocalizedText.ContentKey="UninstallerPageContentCE0D14198450"
                 IsEnabled="{Binding CanUninstallSelected, Mode=OneWay}"
                 Style="{StaticResource AccentButtonStyle}" />
         </Grid>
@@ -136,7 +136,7 @@
                     <Button
                         Grid.Column="1"
                         Click="CancelQueueButton_Click"
-                        Content="Cancel"
+                        Content="Cancel" local:LocalizedText.ContentKey="UninstallerPageContent19766ED6CCB2"
                         IsEnabled="{Binding IsUninstallQueueRunning, Mode=OneWay}" />
                 </Grid>
             </StackPanel>
@@ -148,7 +148,7 @@
             IsOpen="{Binding HasQueueSummary, Mode=OneWay}"
             Message="{Binding QueueSummaryText, Mode=OneWay}"
             Severity="{Binding QueueSummaryHasFailures, Mode=OneWay, Converter={StaticResource BoolToSeverityConverter}}"
-            Title="Uninstall summary" />
+            Title="Uninstall summary" local:LocalizedText.TitleKey="UninstallerPageTitle86419904F480" />
 
         <TextBlock
             Grid.Row="6"

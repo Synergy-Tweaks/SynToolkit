@@ -94,7 +94,7 @@ namespace SynToolkit.Services.Uninstaller
                 using StorageItemThumbnail? thumbnail = await file.GetThumbnailAsync(
                     ThumbnailMode.SingleItem,
                     RequestedThumbnailPx,
-                    ThumbnailOptions.ResizeThumbnail | ThumbnailOptions.UseCurrentScale)
+                    ThumbnailOptions.ResizeThumbnail)
                     .AsTask(cancellationToken);
 
                 if (thumbnail is null || thumbnail.Size == 0)

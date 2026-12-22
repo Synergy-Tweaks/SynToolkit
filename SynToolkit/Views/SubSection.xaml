@@ -17,7 +17,7 @@
         <Thickness x:Key="BreadcrumbBarChevronPadding">1,0</Thickness>
     </Page.Resources>
 
-    <Grid Margin="55,0,0,0">
+    <Grid Margin="36,0,0,0">
         <Grid.RowDefinitions>
             <RowDefinition Height="auto" />
             <RowDefinition Height="*" />
@@ -29,8 +29,8 @@
                         <BreadcrumbBarItem.ContentTemplate>
                             <DataTemplate>
                                 <TextBlock
-                                    Margin="0,24,0,30"
-                                    Style="{StaticResource TitleTextBlockStyle}"
+                                    Margin="0,24,30,16"
+                                    Style="{StaticResource PageTitleTextStyle}"
                                     Text="{Binding Name}" />
                             </DataTemplate>
                         </BreadcrumbBarItem.ContentTemplate>
@@ -78,7 +78,7 @@
                                         <MenuFlyoutItem
                                             Click="MenuFlyoutItem_Click"
                                             Tag="{Binding Key}"
-                                            Text="Favorite" />
+                                            Text="Favorite" local:LocalizedText.TextKey="SubSectionTextEA713ECD8537" />
                                     </MenuFlyout>
                                 </controls:SettingsCard.ContextFlyout>
                                 <ComboBox
@@ -106,7 +106,7 @@
                                             <MenuFlyoutItem
                                                 Click="MenuFlyoutItem_Click"
                                                 Tag="{Binding Key}"
-                                                Text="Favorite" />
+                                                Text="Favorite" local:LocalizedText.TextKey="SubSectionTextEA713ECD8537" />
                                         </MenuFlyout>
                                     </controls:SettingsCard.ContextFlyout>
                                     <ToggleSwitch
@@ -133,7 +133,7 @@
                                         <MenuFlyoutItem
                                             Click="MenuFlyoutItem_Click"
                                             Tag="{Binding Key}"
-                                            Text="Favorite" />
+                                            Text="Favorite" local:LocalizedText.TextKey="SubSectionTextEA713ECD8537" />
                                     </MenuFlyout>
                                 </controls:SettingsCard.ContextFlyout>
                                 <Button Command="{Binding ExecuteCommandCommand}" Content="{Binding Name}" />
@@ -159,7 +159,7 @@
                                         <MenuFlyoutItem
                                             Click="MenuFlyoutItem_Click"
                                             Tag="{Binding Key}"
-                                            Text="Favorite" />
+                                            Text="Favorite" local:LocalizedText.TextKey="SubSectionTextEA713ECD8537" />
                                     </MenuFlyout>
                                 </controls:SettingsCard.ContextFlyout>
                             </controls:SettingsCard>

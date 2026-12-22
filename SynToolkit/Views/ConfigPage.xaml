@@ -18,7 +18,7 @@
         <x:Double x:Key="BreadcrumbBarChevronFontSize">30</x:Double>
     </Page.Resources>
 
-    <Grid x:Name="MainGrid" Margin="55,0,0,0">
+    <Grid x:Name="MainGrid" Margin="36,0,0,0">
         <Grid.Resources>
             <DataTemplate x:Key="ConfigurationItemTemplate" x:DataType="viewmodel:ConfigurationItemViewModel">
                 <Grid>
@@ -32,7 +32,7 @@
                                 <MenuFlyoutItem
                                     Click="MenuFlyoutItem_Click"
                                     Tag="{Binding Key}"
-                                    Text="Favorite" />
+                                    Text="Favorite" local:LocalizedText.TextKey="ConfigPageTextEA713ECD8537" />
                             </MenuFlyout>
                         </controls:SettingsCard.ContextFlyout>
                         <ToggleSwitch
@@ -67,7 +67,7 @@
                             <MenuFlyoutItem
                                 Click="MenuFlyoutItem_Click"
                                 Tag="{Binding Key}"
-                                Text="Favorite" />
+                                Text="Favorite" local:LocalizedText.TextKey="ConfigPageTextEA713ECD8537" />
                         </MenuFlyout>
                     </controls:SettingsCard.ContextFlyout>
                     <ComboBox
@@ -90,7 +90,7 @@
                             <MenuFlyoutItem
                                 Click="MenuFlyoutItem_Click"
                                 Tag="{Binding Key}"
-                                Text="Favorite" />
+                                Text="Favorite" local:LocalizedText.TextKey="ConfigPageTextEA713ECD8537" />
                         </MenuFlyout>
                     </controls:SettingsCard.ContextFlyout>
                     <Button
@@ -115,7 +115,7 @@
                             <MenuFlyoutItem
                                 Click="MenuFlyoutItem_Click"
                                 Tag="{Binding Key}"
-                                Text="Favorite" />
+                                Text="Favorite" local:LocalizedText.TextKey="ConfigPageTextEA713ECD8537" />
                         </MenuFlyout>
                     </controls:SettingsCard.ContextFlyout>
                 </controls:SettingsCard>
@@ -141,7 +141,7 @@
                             <DataTemplate>
                                 <TextBlock
                                     Margin="0,24,30,8"
-                                    Style="{StaticResource TitleTextBlockStyle}"
+                                    Style="{StaticResource PageTitleTextStyle}"
                                     Text="{Binding Name}" />
                             </DataTemplate>
                         </BreadcrumbBarItem.ContentTemplate>

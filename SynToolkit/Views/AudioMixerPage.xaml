@@ -23,10 +23,10 @@
     </Page.Resources>
 
     <ScrollViewer>
-        <StackPanel Margin="55,0,0,48">
+        <StackPanel Margin="36,0,0,48">
             <TextBlock
                 Margin="0,24,36,8"
-                Style="{StaticResource TitleTextBlockStyle}"
+                Style="{StaticResource PageTitleTextStyle}"
                 Text="Audio Mixer"
                 local:LocalizedText.TextKey="AudioMixerPage_Title" />
             <TextBlock
@@ -148,7 +148,7 @@
                                     x:Name="PreviousTrackButton"
                                     Command="{Binding SkipPreviousCommand}"
                                     IsEnabled="{Binding CanSkipPrevious, Mode=OneWay}"
-                                    ToolTipService.ToolTip="Previous track">
+                                    ToolTipService.ToolTip="Previous track" local:LocalizedText.ToolTipKey="AudioMixerPageToolTipC50A886D0DC5">
                                     <FontIcon FontSize="16" Glyph="&#xE892;" />
                                 </Button>
                                 <Button
@@ -161,7 +161,7 @@
                                     x:Name="NextTrackButton"
                                     Command="{Binding SkipNextCommand}"
                                     IsEnabled="{Binding CanSkipNext, Mode=OneWay}"
-                                    ToolTipService.ToolTip="Next track">
+                                    ToolTipService.ToolTip="Next track" local:LocalizedText.ToolTipKey="AudioMixerPageToolTipF930A5DF6B51">
                                     <FontIcon FontSize="16" Glyph="&#xE893;" />
                                 </Button>
                             </StackPanel>

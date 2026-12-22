@@ -3,6 +3,7 @@
 using CommunityToolkit.WinUI.Controls;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Documents;
 
 namespace SynToolkit.Views
 {
@@ -15,6 +16,7 @@ namespace SynToolkit.Views
         public static readonly DependencyProperty TitleKeyProperty = CreateProperty("TitleKey", ApplyTitle);
         public static readonly DependencyProperty MessageKeyProperty = CreateProperty("MessageKey", ApplyMessage);
         public static readonly DependencyProperty PlaceholderTextKeyProperty = CreateProperty("PlaceholderTextKey", ApplyPlaceholderText);
+        public static readonly DependencyProperty ToolTipKeyProperty = CreateProperty("ToolTipKey", ApplyToolTip);
 
         public static void SetTextKey(DependencyObject element, string value) => element.SetValue(TextKeyProperty, value);
         public static string GetTextKey(DependencyObject element) => (string)element.GetValue(TextKeyProperty);
@@ -30,6 +32,8 @@ namespace SynToolkit.Views
         public static string GetMessageKey(DependencyObject element) => (string)element.GetValue(MessageKeyProperty);
         public static void SetPlaceholderTextKey(DependencyObject element, string value) => element.SetValue(PlaceholderTextKeyProperty, value);
         public static string GetPlaceholderTextKey(DependencyObject element) => (string)element.GetValue(PlaceholderTextKeyProperty);
+        public static void SetToolTipKey(DependencyObject element, string value) => element.SetValue(ToolTipKeyProperty, value);
+        public static string GetToolTipKey(DependencyObject element) => (string)element.GetValue(ToolTipKeyProperty);
 
         private static DependencyProperty CreateProperty(string name, PropertyChangedCallback callback) =>
             DependencyProperty.RegisterAttached(name, typeof(string), typeof(LocalizedText), new PropertyMetadata(null, callback));
@@ -42,6 +46,7 @@ namespace SynToolkit.Views
             string text = Text(args);
             if (sender is TextBlock textBlock) textBlock.Text = text;
             if (sender is MenuFlyoutItem menuItem) menuItem.Text = text;
+            if (sender is Run run) run.Text = text;
         }
 
         private static void ApplyContent(DependencyObject sender, DependencyPropertyChangedEventArgs args)
@@ -53,6 +58,9 @@ namespace SynToolkit.Views
         {
             if (sender is SettingsCard card) card.Header = Text(args);
             if (sender is SettingsExpander expander) expander.Header = Text(args);
+            if (sender is TextBox textBox) textBox.Header = Text(args);
+            if (sender is ComboBox comboBox) comboBox.Header = Text(args);
+            if (sender is ToggleSwitch toggleSwitch) toggleSwitch.Header = Text(args);
         }
 
         private static void ApplyDescription(DependencyObject sender, DependencyPropertyChangedEventArgs args)
@@ -75,6 +83,10 @@ namespace SynToolkit.Views
         {
             if (sender is AutoSuggestBox autoSuggestBox) autoSuggestBox.PlaceholderText = Text(args);
             if (sender is TextBox textBox) textBox.PlaceholderText = Text(args);
+            if (sender is ComboBox comboBox) comboBox.PlaceholderText = Text(args);
         }
+
+        private static void ApplyToolTip(DependencyObject sender, DependencyPropertyChangedEventArgs args) =>
+            ToolTipService.SetToolTip(sender, Text(args));
     }
 }

@@ -32,12 +32,12 @@
                     <Button
                         Command="{x:Bind PlayCommand}"
                         CommandParameter="{x:Bind}"
-                        Content="Play"
+                        Content="Play" local:LocalizedText.ContentKey="GamesPageContent436E61016E26"
                         Style="{StaticResource AccentButtonStyle}" />
                     <Button
                         Command="{x:Bind RemoveCommand}"
                         CommandParameter="{x:Bind}"
-                        Content="Remove" />
+                        Content="Remove" local:LocalizedText.ContentKey="GamesPageContentC3812FC4ACB8" />
                 </StackPanel>
             </controls:SettingsCard>
         </DataTemplate>
@@ -85,7 +85,7 @@
                                 Command="{x:Bind PlayCommand}"
                                 CommandParameter="{x:Bind}"
                                 Style="{StaticResource AccentButtonStyle}"
-                                ToolTipService.ToolTip="Play">
+                                ToolTipService.ToolTip="Play" local:LocalizedText.ToolTipKey="GamesPageToolTip436E61016E26">
                                 <FontIcon FontSize="18" Glyph="&#xE768;" />
                             </Button>
                         </Border>
@@ -119,7 +119,7 @@
                         BorderThickness="0"
                         Command="{x:Bind RemoveCommand}"
                         CommandParameter="{x:Bind}"
-                        ToolTipService.ToolTip="Remove">
+                        ToolTipService.ToolTip="Remove" local:LocalizedText.ToolTipKey="GamesPageToolTipC3812FC4ACB8">
                         <FontIcon FontSize="14" Glyph="&#xE74D;" />
                     </Button>
                 </Grid>
@@ -128,24 +128,17 @@
     </Page.Resources>
 
     <ScrollViewer>
-        <StackPanel Margin="55,0,0,48">
+        <StackPanel Margin="36,0,0,48">
             <Grid Margin="0,24,36,8">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <StackPanel Orientation="Horizontal" Spacing="12">
-                    <Image
-                        Width="36"
-                        Height="36"
-                        VerticalAlignment="Center"
-                        Source="ms-appx:///assets/Icons/Games.png" />
-                    <TextBlock
-                        VerticalAlignment="Center"
-                        Style="{StaticResource TitleTextBlockStyle}"
-                        Text="Games"
-                        local:LocalizedText.TextKey="Games" />
-                </StackPanel>
+                <TextBlock
+                    VerticalAlignment="Center"
+                    Style="{StaticResource PageTitleTextStyle}"
+                    Text="Games"
+                    local:LocalizedText.TextKey="Games" />
                 <StackPanel
                     Grid.Column="1"
                     VerticalAlignment="Center"
@@ -178,9 +171,9 @@
                 BorderThickness="1"
                 CornerRadius="6">
                 <TextBlock TextWrapping="Wrap">
-                    <Run Text="Powered by " />
+                    <Run Text="Powered by " local:LocalizedText.TextKey="GamesPageTextC9F53FCAAEF5" />
                     <Hyperlink NavigateUri="https://github.com/JosefNemec/Playnite">Playnite</Hyperlink>
-                    <Run Text=" — detection logic ported from Playnite's MIT-licensed library plugins." />
+                    <Run Text=" — detection logic ported from Playnite's MIT-licensed library plugins." local:LocalizedText.TextKey="GamesPageTextAAB5F2C1EC1D" />
                 </TextBlock>
             </Border>
 
@@ -199,7 +192,7 @@
                 IsOpen="{x:Bind ViewModel.HasError, Mode=OneWay}"
                 Message="{x:Bind ViewModel.StatusMessage, Mode=OneWay}"
                 Severity="Error"
-                Title="Games" />
+                Title="Games" local:LocalizedText.TitleKey="GamesPageTitleD9DAE78103AD" />
 
             <Grid Margin="0,0,36,18">
                 <Grid.ColumnDefinitions>
@@ -226,7 +219,7 @@
                             Height="32"
                             Padding="0"
                             Click="ListViewButton_Click"
-                            ToolTipService.ToolTip="List view">
+                            ToolTipService.ToolTip="List view" local:LocalizedText.ToolTipKey="GamesPageToolTip5D8C3E1B635E">
                             <FontIcon FontSize="14" Glyph="&#xE762;" />
                         </Button>
                         <Button
@@ -235,7 +228,7 @@
                             Height="32"
                             Padding="0"
                             Click="GridViewButton_Click"
-                            ToolTipService.ToolTip="Grid view">
+                            ToolTipService.ToolTip="Grid view" local:LocalizedText.ToolTipKey="GamesPageToolTip47DA4E5507B6">
                             <FontIcon FontSize="14" Glyph="&#xE80A;" />
                         </Button>
                     </StackPanel>

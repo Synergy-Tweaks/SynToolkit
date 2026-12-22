@@ -18,7 +18,7 @@
         <local:ImageSourceConverter x:Key="ImageSourceConverter" />
     </Page.Resources>
 
-    <Grid Margin="55,0,0,0">
+    <Grid Margin="36,0,0,0">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
@@ -29,7 +29,7 @@
         <TextBlock
             Grid.Row="0"
             Margin="0,24,36,8"
-            Style="{StaticResource TitleTextBlockStyle}"
+            Style="{StaticResource PageTitleTextStyle}"
             Text="Specs" local:LocalizedText.TextKey="SpecsPageTitle" />
         <TextBlock
             Grid.Row="1"

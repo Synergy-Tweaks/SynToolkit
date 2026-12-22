@@ -53,7 +53,7 @@
                         FontSize="11"
                         FontWeight="SemiBold"
                         Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
-                        Text="Active" />
+                        Text="Active" views:LocalizedText.TextKey="TweakCardText92340695899B" />
                 </Border>
                 <!--  Any other state (Not set, Different, Partial, Restart pending).  -->
                 <Border
@@ -92,7 +92,7 @@
                 <TextBlock
                     FontSize="12"
                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                    Text="Current:" />
+                    Text="Current:" views:LocalizedText.TextKey="TweakCardTextC09F632874C2" />
                 <TextBlock
                     FontSize="12"
                     Foreground="{x:Bind Item.StatusText, Mode=OneWay, Converter={StaticResource NvidiaCurrentValueBrushConverter}}"
@@ -103,35 +103,35 @@
                 <Button
                     AutomationProperties.Name="Apply tweak"
                     Click="ApplyButton_Click"
-                    Content="Apply"
+                    Content="Apply" views:LocalizedText.ContentKey="TweakCardContent31E392D1C037"
                     IsEnabled="{x:Bind Item.CanWrite, Mode=OneWay}"
-                    ToolTipService.ToolTip="Apply the recommended value(s)."
+                    ToolTipService.ToolTip="Apply the recommended value(s)." views:LocalizedText.ToolTipKey="TweakCardToolTipC545F27F8B10"
                     Visibility="{x:Bind Item.IsNotActive, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
                 <Button
                     AutomationProperties.Name="Revert tweak"
                     Click="RevertButton_Click"
-                    Content="Revert"
+                    Content="Revert" views:LocalizedText.ContentKey="TweakCardContent0026C5053478"
                     IsEnabled="{x:Bind Item.CanWrite, Mode=OneWay}"
-                    ToolTipService.ToolTip="Revert this tweak to original value(s) when available." />
+                    ToolTipService.ToolTip="Revert this tweak to original value(s) when available." views:LocalizedText.ToolTipKey="TweakCardToolTipC0BC83ECF22F" />
                 <DropDownButton
                     AutomationProperties.Name="More tweak actions"
                     Content="..."
-                    ToolTipService.ToolTip="More actions">
+                    ToolTipService.ToolTip="More actions" views:LocalizedText.ToolTipKey="TweakCardToolTipF8D46C2570E7">
                     <DropDownButton.Flyout>
                         <MenuFlyout>
                             <MenuFlyoutItem
                                 Click="CheckButton_Click"
-                                Text="Check" />
+                                Text="Check" views:LocalizedText.TextKey="TweakCardText9D60841E0A78" />
                             <MenuFlyoutItem
                                 Click="CustomValueButton_Click"
-                                Text="Custom value..."
+                                Text="Custom value..." views:LocalizedText.TextKey="TweakCardText216C5868E627"
                                 Visibility="{x:Bind Item.SupportsCustomValue, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}" />
                             <MenuFlyoutItem
                                 Click="CopyPathButton_Click"
-                                Text="Copy registry path" />
+                                Text="Copy registry path" views:LocalizedText.TextKey="TweakCardTextCB329A35FF71" />
                             <MenuFlyoutItem
                                 Click="OpenRegeditButton_Click"
-                                Text="Open in Regedit" />
+                                Text="Open in Regedit" views:LocalizedText.TextKey="TweakCardText78719D5AD4BF" />
                         </MenuFlyout>
                     </DropDownButton.Flyout>
                 </DropDownButton>

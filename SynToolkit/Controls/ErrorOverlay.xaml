@@ -40,8 +40,8 @@
                         TextWrapping="Wrap" />
                 </ScrollViewer>
                 <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" Spacing="8">
-                    <Button Command="{Binding CopyErrorLogCommand}" Content="Copy log" Style="{StaticResource AccentButtonStyle}" />
-                    <Button Command="{Binding CloseErrorCommand}" Content="Close" Style="{StaticResource DefaultButtonStyle}" />
+                    <Button Command="{Binding CopyErrorLogCommand}" Content="Copy log" views:LocalizedText.ContentKey="ErrorOverlayContent99D7297AA0B8" Style="{StaticResource AccentButtonStyle}" />
+                    <Button Command="{Binding CloseErrorCommand}" Content="Close" views:LocalizedText.ContentKey="ErrorOverlayContent7D9EB7ACB13E" Style="{StaticResource DefaultButtonStyle}" />
                 </StackPanel>
             </StackPanel>
         </Border>

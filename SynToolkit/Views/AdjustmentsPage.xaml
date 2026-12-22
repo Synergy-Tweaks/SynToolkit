@@ -71,7 +71,7 @@
                                     VerticalAlignment="Top"
                                     Click="DeleteCustomWallpaperButton_Click"
                                     CornerRadius="14"
-                                    ToolTipService.ToolTip="Remove from Your Wallpapers"
+                                    ToolTipService.ToolTip="Remove from Your Wallpapers" local:LocalizedText.ToolTipKey="AdjustmentsPageToolTip022174723DE5"
                                     Visibility="{Binding IsDeletable, Converter={StaticResource BoolToVisibilityConverter}}"
                                     Opacity="0">
                                     <Image Source="ms-appx:///Assets/Icons/Trash.gif" Width="18" Height="18" Stretch="Uniform" />
@@ -128,10 +128,10 @@
     </Page.Resources>
 
     <ScrollViewer>
-        <StackPanel Margin="55,0,0,48">
+        <StackPanel Margin="36,0,0,48">
             <TextBlock
                 Margin="0,24,36,8"
-                Style="{StaticResource TitleTextBlockStyle}"
+                Style="{StaticResource PageTitleTextStyle}"
                 Text="Customizations" local:LocalizedText.TextKey="AdjustmentsPageText5732BA5E3133" />
             <TextBlock
                 Margin="0,0,36,24"
@@ -245,7 +245,7 @@
                                 x:Name="RestorePreviousButton"
                                 Click="RestorePreviousButton_Click"
                                 Content="Restore Previous" local:LocalizedText.ContentKey="AdjustmentsPageContent206EA86EC9EA"
-                                ToolTipService.ToolTip="Undo the last wallpaper change" />
+                                ToolTipService.ToolTip="Undo the last wallpaper change" local:LocalizedText.ToolTipKey="AdjustmentsPageToolTip94C281390264" />
                             <Button
                                 x:Name="RefreshWallpapersButton"
                                 Click="RefreshWallpapersButton_Click"

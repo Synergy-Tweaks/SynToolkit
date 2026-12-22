@@ -27,7 +27,7 @@
             Severity="{Binding StatusSeverity, Mode=OneWay}" />
         <TextBox
             x:Name="DescriptionBox"
-            Header="Description"
+            Header="Description" local:LocalizedText.HeaderKey="RestorationPanelHeader526E0087CC3F"
             IsEnabled="{Binding CanEditDescription, Mode=OneWay}"
             MaxLength="255"
             Text="{Binding Description, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />

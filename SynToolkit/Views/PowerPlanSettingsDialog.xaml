@@ -3,6 +3,7 @@
     x:Class="SynToolkit.Views.PowerPlanSettingsDialog"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:views="using:SynToolkit.Views"
     Opened="Dialog_Opened"
     Closed="Dialog_Closed">
 
@@ -29,7 +30,7 @@
                 VerticalAlignment="Center"
                 FontSize="20"
                 FontWeight="SemiBold"
-                Text="Power settings" />
+                Text="Power settings" views:LocalizedText.TextKey="PowerPlanSettingsDialogText5B5CCEB86B97" />
             <Button
                 Width="32"
                 Height="32"
@@ -40,7 +41,7 @@
                 BorderThickness="0"
                 Click="CloseViewerButton_Click"
                 Padding="0"
-                ToolTipService.ToolTip="Close power settings">
+                ToolTipService.ToolTip="Close power settings" views:LocalizedText.ToolTipKey="PowerPlanSettingsDialogToolTipCEA68FC7C13B">
                 <FontIcon FontSize="12" Glyph="&#xE8BB;" />
             </Button>
         </Grid>
@@ -48,7 +49,7 @@
         <TextBlock
             Grid.Row="1"
             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-            Text="Inspect every setting in a .pow file before activating it."
+            Text="Inspect every setting in a .pow file before activating it." views:LocalizedText.TextKey="PowerPlanSettingsDialogText7831A553F763"
             TextWrapping="Wrap" />
 
         <Grid Grid.Row="2" ColumnSpacing="8">
@@ -61,15 +62,15 @@
                 Grid.Column="0"
                 HorizontalAlignment="Stretch"
                 DisplayMemberPath="DisplayName"
-                Header="Power plan"
-                PlaceholderText="Choose a bundled plan"
+                Header="Power plan" views:LocalizedText.HeaderKey="PowerPlanSettingsDialogHeader25B2290D4BB7"
+                PlaceholderText="Choose a bundled plan" views:LocalizedText.PlaceholderTextKey="PowerPlanSettingsDialogPlaceholderTextE30971315591"
                 SelectionChanged="PlanPicker_SelectionChanged" />
             <Button
                 Grid.Column="1"
                 VerticalAlignment="Bottom"
                 Click="BrowsePowButton_Click"
-                Content="Choose .pow file"
-                ToolTipService.ToolTip="Inspect a power plan stored elsewhere on your computer" />
+                Content="Choose .pow file" views:LocalizedText.ContentKey="PowerPlanSettingsDialogContentDA8A46A0C381"
+                ToolTipService.ToolTip="Inspect a power plan stored elsewhere on your computer" views:LocalizedText.ToolTipKey="PowerPlanSettingsDialogToolTip88E6A4A93532" />
         </Grid>
 
         <Grid Grid.Row="3" ColumnSpacing="20">
@@ -81,13 +82,13 @@
             <ToggleSwitch
                 x:Name="CompareToggle"
                 Grid.Column="0"
-                Header="Compare with current plan"
+                Header="Compare with current plan" views:LocalizedText.HeaderKey="PowerPlanSettingsDialogHeaderB7D262773D63"
                 Toggled="CompareToggle_Toggled" />
             <CheckBox
                 x:Name="DifferencesOnlyBox"
                 Grid.Column="1"
                 VerticalAlignment="Bottom"
-                Content="Differences only"
+                Content="Differences only" views:LocalizedText.ContentKey="PowerPlanSettingsDialogContent200A0154A2AF"
                 Checked="DifferencesOnlyBox_Changed"
                 Unchecked="DifferencesOnlyBox_Changed"
                 Visibility="Collapsed" />
@@ -97,7 +98,7 @@
             x:Name="SettingsSearchBox"
             Grid.Row="4"
             AutomationProperties.Name="Search power settings"
-            PlaceholderText="Search setting, category, description, or GUID"
+            PlaceholderText="Search setting, category, description, or GUID" views:LocalizedText.PlaceholderTextKey="PowerPlanSettingsDialogPlaceholderText32C39E56DDDF"
             TextChanged="SettingsSearchBox_TextChanged" />
 
         <Grid Grid.Row="5" ColumnSpacing="10">
@@ -110,7 +111,7 @@
                 Grid.Column="0"
                 VerticalAlignment="Center"
                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                Text="Choose a plan to inspect." />
+                Text="Choose a plan to inspect." views:LocalizedText.TextKey="PowerPlanSettingsDialogTextE8140CD45D4B" />
             <ProgressRing
                 x:Name="LoadingRing"
                 Grid.Column="1"
@@ -127,14 +128,14 @@
                 IsClosable="True"
                 IsOpen="False"
                 Severity="Error"
-                Title="Could not read this plan" />
+                Title="Could not read this plan" views:LocalizedText.TitleKey="PowerPlanSettingsDialogTitle9A2F77C7F7E5" />
 
             <TextBlock
                 x:Name="EmptyMessage"
                 HorizontalAlignment="Center"
                 VerticalAlignment="Center"
                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                Text="Choose a plan to inspect."
+                Text="Choose a plan to inspect." views:LocalizedText.TextKey="PowerPlanSettingsDialogTextE8140CD45D4B"
                 TextAlignment="Center"
                 TextWrapping="Wrap" />
 
@@ -152,7 +153,7 @@
                         Grid.Row="0"
                         Margin="8,0,0,0"
                         FontWeight="SemiBold"
-                        Text="Categories" />
+                        Text="Categories" views:LocalizedText.TextKey="PowerPlanSettingsDialogTextB8B1D894C683" />
                     <ListView
                         x:Name="CategoryList"
                         Grid.Row="1"
@@ -187,7 +188,7 @@
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center"
                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                    Text="No settings match. Try another category or search term."
+                    Text="No settings match. Try another category or search term." views:LocalizedText.TextKey="PowerPlanSettingsDialogText6D8532BAD44A"
                     TextAlignment="Center"
                     TextWrapping="Wrap"
                     Visibility="Collapsed" />
@@ -216,18 +217,18 @@
                                 <ColumnDefinition Width="150" />
                                 <ColumnDefinition Width="150" />
                             </Grid.ColumnDefinitions>
-                            <TextBlock Grid.Column="0" FontWeight="SemiBold" Text="Setting" />
+                            <TextBlock Grid.Column="0" FontWeight="SemiBold" Text="Setting" views:LocalizedText.TextKey="PowerPlanSettingsDialogText818CD8D91AEA" />
                             <TextBlock
                                 x:Name="CurrentColumnHeader"
                                 Grid.Column="1"
                                 FontWeight="SemiBold"
-                                Text="Current plan"
+                                Text="Current plan" views:LocalizedText.TextKey="PowerPlanSettingsDialogText37CA715F53B6"
                                 Visibility="Collapsed" />
                             <TextBlock
                                 x:Name="SelectedColumnHeader"
                                 Grid.Column="2"
                                 FontWeight="SemiBold"
-                                Text="Plan value" />
+                                Text="Plan value" views:LocalizedText.TextKey="PowerPlanSettingsDialogText6A1A2AB55F8A" />
                         </Grid>
                     </ListView.Header>
                     <ListView.ItemTemplate>
@@ -260,7 +261,7 @@
                                                 <TextBlock
                                                     Foreground="{ThemeResource SystemFillColorAttentionBrush}"
                                                     FontSize="12"
-                                                    Text="Changed"
+                                                    Text="Changed" views:LocalizedText.TextKey="PowerPlanSettingsDialogText2A6141E43BE0"
                                                     Visibility="{Binding DifferenceVisibility}" />
                                             </StackPanel>
                                             <TextBlock
