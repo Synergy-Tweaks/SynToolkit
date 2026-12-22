@@ -149,6 +149,16 @@ internal static class Program
         Run("Nested tweak change scopes commit once", TweakJournalTests.NestedScopesCommitOnce);
         Run("Tweak journal serializes concurrent appends", TweakJournalTests.ConcurrentAppendsAreSerialized);
         Run("Parallel records inside one tweak change scope are all kept", TweakJournalTests.ParallelRecordsInOneScopeAreAllKept);
+        Run("Tweak journal wiring: Set value captures previous value", TweakJournalWiringTests.SetValueCapturesPreviousValue);
+        Run("Tweak journal wiring: Deletes are captured", TweakJournalWiringTests.DeletesAreCaptured);
+        Run("Tweak journal wiring: Key deletion survives reload", TweakJournalWiringTests.KeyDeletionSurvivesReload);
+        Run("Tweak journal wiring: Writes outside scope are not journaled", TweakJournalWiringTests.WritesOutsideScopeAreNotJournaled);
+        Run("Tweak journal wiring: Hook keeps unsigned conversions", TweakJournalWiringTests.HookKeepsUnsignedConversions);
+        Run("Tweak journal wiring: Broken journal never blocks tweak", TweakJournalWiringTests.BrokenJournalNeverBlocksTweak);
+        Run("Tweak journal wiring: Tweak failure is journaled and rethrown", TweakJournalWiringTests.TweakFailureIsJournaledAndRethrown);
+        Run("Tweak journal wiring: Unreadable values are noted not guessed", TweakJournalWiringTests.UnreadableValuesAreNotedNotGuessed);
+        Run("Tweak journal wiring: Parallel writes are all captured", TweakJournalWiringTests.ParallelWritesAreAllCaptured);
+        Run("Tweak journal wiring: Work outliving the scope is ignored", TweakJournalWiringTests.WorkOutlivingTheScopeIsIgnored);
 
         Console.WriteLine(_failures == 0
             ? "All SynToolkit service tests passed."

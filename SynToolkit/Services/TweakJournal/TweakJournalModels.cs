@@ -22,6 +22,9 @@ public sealed class RegistryChange
     public string? ValueName { get; set; }
 
     public RegistryValueSnapshot Before { get; set; } = new();
+
+    /// <summary>The whole key was deleted. Its contents are not captured, so Before is unused.</summary>
+    public bool KeyDeleted { get; set; }
 }
 
 public sealed class JournalEntry
@@ -39,6 +42,9 @@ public sealed class JournalEntry
     public string? FailureMessage { get; set; }
 
     public List<RegistryChange> Changes { get; set; } = new();
+
+    /// <summary>Changes the tweak made that the journal could not capture and undo cannot restore.</summary>
+    public List<string> UnjournaledNotes { get; set; } = new();
 }
 
 public sealed class JournalBaseline

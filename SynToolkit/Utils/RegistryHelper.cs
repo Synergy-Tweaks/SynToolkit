@@ -1,6 +1,7 @@
 #nullable enable
 
 using Microsoft.Win32;
+using SynToolkit.Services.TweakJournal;
 using System;
 using System.Globalization;
 using System.IO;
@@ -81,6 +82,7 @@ namespace SynToolkit.Utils
 
         public static void SetValue(string keyPath, string? valueName, object value)
         {
+            TweakJournalCapture.CaptureValueBeforeWrite(keyPath, valueName);
             using RegistryKey? key = OpenKey(keyPath, true, true);
             if (key is null)
             {
@@ -93,6 +95,7 @@ namespace SynToolkit.Utils
 
         public static void SetValue(string keyPath, string? valueName, object value, RegistryValueKind valueKind)
         {
+            TweakJournalCapture.CaptureValueBeforeWrite(keyPath, valueName);
             using RegistryKey? key = OpenKey(keyPath, true, true);
             if (key is null)
             {
@@ -112,6 +115,7 @@ namespace SynToolkit.Utils
 
         public static void DeleteValue(string keyPath, string valueName)
         {
+            TweakJournalCapture.CaptureValueBeforeWrite(keyPath, valueName);
             using RegistryKey? key = OpenKey(keyPath, true);
             key?.DeleteValue(valueName, false);
             App.logger.Info($"[REGHELPER] Deleted registry value: {keyPath}\\{valueName}");
@@ -177,6 +181,7 @@ namespace SynToolkit.Utils
 
         public static void DeleteKey(string keyPath)
         {
+            TweakJournalCapture.CaptureKeyDeletion(keyPath);
             string[] split = keyPath.Split('\\');
 
             string parentKeyPath = string.Join('\\', split[..^1]);
@@ -244,6 +249,7 @@ namespace SynToolkit.Utils
                 throw new System.IO.FileNotFoundException("The registry payload is missing.", regFilePath);
             }
 
+            TweakChangeScope.MarkUnjournaled($"reg import: {regFilePath}");
             CommandResult result = CommandPromptHelper.RunProcessResult(
                 "reg.exe",
                 ["import", regFilePath],

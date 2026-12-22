@@ -70,6 +70,11 @@ public sealed class TweakJournalStore
 
             foreach (RegistryChange change in entry.Changes)
             {
+                if (change.KeyDeleted)
+                {
+                    continue;
+                }
+
                 string originalKey = BuildOriginalKey(change.KeyPath, change.ValueName);
                 if (!_document.OriginalValues.ContainsKey(originalKey))
                 {
