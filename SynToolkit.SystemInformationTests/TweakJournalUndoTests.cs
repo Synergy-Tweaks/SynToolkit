@@ -234,7 +234,7 @@ internal static class TweakJournalUndoTests
             }
 
             Apply(store, "Plain", () => RegistryHelper.SetValue(key, "Plain", 1));
-            TweakJournalUndo.Undo(store, Newest(store), Restart);
+            TweakJournalUndo.Undo(store, Newest(store), restartExplorer: Restart);
             Equal(0, restarts, "A tweak that left Explorer alone must be undone the same way.");
 
             Apply(store, "Shell", () =>
@@ -243,13 +243,91 @@ internal static class TweakJournalUndoTests
                 TweakChangeScope.MarkExplorerRestart();
             });
             Guid shell = Newest(store);
-            TweakJournalUndo.Undo(new TweakJournalStore(PathOf(store)), shell, Restart);
+            TweakJournalUndo.Undo(new TweakJournalStore(PathOf(store)), shell, restartExplorer: Restart);
             Equal(1, restarts, "The Explorer restart must be remembered after a reload.");
 
             Apply(store, "Shell", () => RegistryHelper.SetValue(key, "Shell", 2));
-            TweakJournalUndo.RestoreOriginal(store, "Shell", Restart);
+            TweakJournalUndo.RestoreOriginal(store, "Shell", restartExplorer: Restart);
             Equal(2, restarts, "Restoring the original must restart Explorer too.");
         });
+    }
+
+    public static void ServicesAreConfiguredBeforeTheyStart()
+    {
+        WithTestKey((store, key, raw) =>
+        {
+            FakeServices services = new();
+            ServiceState parent = new(2, DelayedAutoStart: true, WasRunning: true);
+            ServiceState child = new(3, DelayedAutoStart: false, WasRunning: false);
+            Apply(store, "Services", () =>
+            {
+                TweakChangeScope.TryRecordService("Parent", parent);
+                TweakChangeScope.TryRecordService("PARENT", new ServiceState(4, false, false));
+                RegistryHelper.SetValue(key, "State", 0);
+                TweakChangeScope.TryRecordService("Child", child);
+            });
+
+            Equal(3, store.GetEntries().Single().Changes.Count, "Only a service's first state in a scope matters.");
+            TweakJournalUndo.Undo(new TweakJournalStore(PathOf(store)), Newest(store), services);
+            Equal(
+                $"config Child {child};config Parent {parent};run Parent {parent};run Child {child}",
+                string.Join(";", services.Calls),
+                "Every service must be configured before any is started, after a reload too.");
+            Equal(0, raw.ValueCount, "Registry changes in the same entry must be undone as well.");
+        });
+    }
+
+    public static void ServiceOriginalsAreKept()
+    {
+        WithTestKey((store, key, raw) =>
+        {
+            ServiceState original = new(3, false, true);
+            Apply(store, "Service", () => TweakChangeScope.TryRecordService("Svc", original));
+            Apply(store, "Service", () => TweakChangeScope.TryRecordService("Svc", new ServiceState(4, false, false)));
+
+            FakeServices services = new();
+            TweakJournalUndo.RestoreOriginal(new TweakJournalStore(PathOf(store)), "Service", services);
+            Equal($"config Svc {original};run Svc {original}", string.Join(";", services.Calls), "The first state must be restored once.");
+        });
+    }
+
+    public static void ServiceConflictsBlockUndo()
+    {
+        WithTestKey((store, key, raw) =>
+        {
+            Apply(store, "First", () => TweakChangeScope.TryRecordService("Svc", new ServiceState(2, false, true)));
+            Guid first = Newest(store);
+            Apply(store, "Second", () => TweakChangeScope.TryRecordService("SVC", new ServiceState(4, false, false)));
+            Status(TweakUndoStatus.ChangedLater, store, first);
+            Status(TweakUndoStatus.Ready, store, Newest(store));
+
+            Apply(store, "Start value", () => TweakChangeScope.TryRecord(
+                @"HKLM\SYSTEM\CurrentControlSet\Services\Svc", "Start", RegistryValueSnapshot.FromRaw(true, RegistryValueKind.DWord, 3)));
+            Status(TweakUndoStatus.ChangedLater, store, store.GetEntries()[1].Id);
+        });
+    }
+
+    public static void ServiceUndoNeedsARestorer()
+    {
+        WithTestKey((store, key, raw) =>
+        {
+            Apply(store, "Service", () =>
+            {
+                RegistryHelper.SetValue(key, "Backup", 1);
+                TweakChangeScope.TryRecordService("Svc", new ServiceState(2, false, true));
+            });
+            Throws(() => TweakJournalUndo.Undo(store, Newest(store)));
+            Equal<object?>(1, raw.GetValue("Backup"), "Nothing may be restored when services cannot be.");
+        });
+    }
+
+    private sealed class FakeServices : IServiceRestorer
+    {
+        public List<string> Calls { get; } = new();
+
+        public void RestoreConfiguration(string serviceName, ServiceState state) => Calls.Add($"config {serviceName} {state}");
+
+        public void RestoreRunState(string serviceName, ServiceState state) => Calls.Add($"run {serviceName} {state}");
     }
 
     private static void Apply(TweakJournalStore store, string tweak, Action apply)

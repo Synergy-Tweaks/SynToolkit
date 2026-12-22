@@ -97,6 +97,31 @@ public sealed class TweakChangeScope : IDisposable
         });
     }
 
+    /// <summary>
+    /// Records a service before its first change in this scope; later changes to it are covered by that state.
+    /// Returns false when no scope is active.
+    /// </summary>
+    public static bool TryRecordService(string serviceName, ServiceState before)
+    {
+        ArgumentNullException.ThrowIfNull(before);
+
+        TweakChangeScope? scope = Current;
+        if (scope is null)
+        {
+            return false;
+        }
+
+        lock (scope._changes)
+        {
+            if (!scope._changes.Exists(change => string.Equals(change.ServiceName, serviceName, StringComparison.OrdinalIgnoreCase)))
+            {
+                scope._changes.Add(new RegistryChange { ServiceName = serviceName, ServiceBefore = before });
+            }
+        }
+
+        return true;
+    }
+
     /// <summary>Notes a change the journal cannot capture. Does nothing when no scope is active.</summary>
     public static void MarkUnjournaled(string reason)
     {

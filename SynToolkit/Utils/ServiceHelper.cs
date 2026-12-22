@@ -81,7 +81,7 @@ namespace SynToolkit.Utils
         /// <param name="startupType">Startup type of the service</param>
         public static void SetStartupType(string serviceName, ServiceStartMode startupType)
         {
-            TweakChangeScope.MarkUnjournaled($"service startup type: {serviceName}");
+            CaptureBeforeChange(serviceName);
             IntPtr serviceManager = OpenSCManager(null, null, SC_MANAGER_CONNECT);
             if (serviceManager == IntPtr.Zero)
             {
@@ -134,7 +134,7 @@ namespace SynToolkit.Utils
 
         public static void SetDelayedAutoStart(string serviceName, bool delayed)
         {
-            TweakChangeScope.MarkUnjournaled($"service delayed start: {serviceName}");
+            CaptureBeforeChange(serviceName);
             if (!TryGetStartupType(serviceName, out ServiceStartMode startupType)
                 || startupType != ServiceStartMode.Automatic)
             {
@@ -262,6 +262,7 @@ namespace SynToolkit.Utils
                 return;
             }
 
+            CaptureBeforeChange(serviceName);
             if (serviceController.Status != ServiceControllerStatus.StartPending)
             {
                 serviceController.Start();
@@ -286,6 +287,7 @@ namespace SynToolkit.Utils
                 return;
             }
 
+            CaptureBeforeChange(serviceName);
             if (serviceController.Status != ServiceControllerStatus.StopPending)
             {
                 serviceController.Stop();
@@ -309,6 +311,29 @@ namespace SynToolkit.Utils
         public static bool IsStartupTypeMatch(string serviceName, ServiceStartMode startupType)
         {
             return TryGetStartupType(serviceName, out ServiceStartMode actual) && actual == startupType;
+        }
+
+        // Journaling must never stop a tweak, so a service that cannot be read only blocks undo.
+        private static void CaptureBeforeChange(string serviceName)
+        {
+            if (!TweakChangeScope.IsActive)
+            {
+                return;
+            }
+
+            try
+            {
+                using ServiceController serviceController = new(serviceName);
+                TweakChangeScope.TryRecordService(serviceName, new ServiceState(
+                    (int)serviceController.StartType,
+                    GetDelayedAutoStart(serviceName),
+                    serviceController.Status is ServiceControllerStatus.Running or ServiceControllerStatus.StartPending));
+            }
+            catch (Exception exception)
+            {
+                App.logger.Warn(exception, $"[TWEAKJOURNAL] Unable to capture service {serviceName}.");
+                TweakChangeScope.MarkUnjournaled($"service: {serviceName}");
+            }
         }
 
         [StructLayout(LayoutKind.Sequential)]

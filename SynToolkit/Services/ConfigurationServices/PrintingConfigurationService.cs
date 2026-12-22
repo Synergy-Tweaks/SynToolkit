@@ -1,5 +1,6 @@
 ﻿#nullable enable
 
+using SynToolkit.Services.TweakJournal;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Win32;
 using SynToolkit.Stores;
@@ -115,6 +116,8 @@ namespace SynToolkit.Services.ConfigurationServices
             }
             catch (Exception exception) when (exception is System.ComponentModel.Win32Exception or InvalidOperationException)
             {
+                // Undo goes through the service control manager, which has just refused this service.
+                TweakChangeScope.MarkUnjournaled($"protected service: {serviceName}");
                 using RegistryKey? serviceKey = Registry.LocalMachine.OpenSubKey(
                     $@"{ServicesRegistryPath}\{serviceName}",
                     writable: true);

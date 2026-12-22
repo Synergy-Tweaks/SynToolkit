@@ -1080,7 +1080,7 @@
   "TweakHistory_RestoredOriginal": "Restored original",
   "TweakHistory_Failed": "This change did not finish.",
   "TweakHistory_AlreadyUndone": "Already undone.",
-  "TweakHistory_NotRestorable": "Cannot be undone here because this tweak also changes things the history does not record, such as services.",
+  "TweakHistory_NotRestorable": "Cannot be undone here because this tweak also changes things the history does not record, such as boot settings.",
   "TweakHistory_ChangedLater": "Undo the newer change to the same settings first.",
   "TweakHistory_UndoConfirmTitle": "Undo this change?",
   "TweakHistory_UndoConfirm": "{0} will return to how it was just before this change.",
