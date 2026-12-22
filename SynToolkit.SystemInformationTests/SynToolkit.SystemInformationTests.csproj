@@ -79,6 +79,7 @@
     <Compile Include="..\SynToolkit\Services\TweakJournal\TweakJournalCapture.cs" Link="Services\TweakJournal\TweakJournalCapture.cs" />
     <Compile Include="..\SynToolkit\Services\TweakJournal\TweakJournalRuntime.cs" Link="Services\TweakJournal\TweakJournalRuntime.cs" />
     <Compile Include="..\SynToolkit\Services\TweakJournal\TweakJournalUndo.cs" Link="Services\TweakJournal\TweakJournalUndo.cs" />
+    <Compile Include="..\SynToolkit\Services\TweakJournal\ServiceState.cs" Link="Services\TweakJournal\ServiceState.cs" />
     <Compile Include="..\SynToolkit\Utils\RegistryHelper.cs" Link="Utils\RegistryHelper.cs" />
   </ItemGroup>
 </Project>

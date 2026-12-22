@@ -10,6 +10,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.UI.Xaml.Controls;
 using SynToolkit.Services.TweakJournal;
+using SynToolkit.Utils;
 
 namespace SynToolkit.ViewModels
 {
@@ -83,10 +84,10 @@ namespace SynToolkit.ViewModels
         }
 
         public Task UndoAsync(TweakHistoryRow row) =>
-            ApplyAsync(row, "TweakHistory_UndoSuccess", store => TweakJournalUndo.Undo(store, row.EntryId));
+            ApplyAsync(row, "TweakHistory_UndoSuccess", store => TweakJournalUndo.Undo(store, row.EntryId, new ServiceRestorer()));
 
         public Task RestoreOriginalAsync(TweakHistoryRow row) =>
-            ApplyAsync(row, "TweakHistory_OriginalSuccess", store => TweakJournalUndo.RestoreOriginal(store, row.TweakKey));
+            ApplyAsync(row, "TweakHistory_OriginalSuccess", store => TweakJournalUndo.RestoreOriginal(store, row.TweakKey, new ServiceRestorer()));
 
         private async Task ApplyAsync(TweakHistoryRow row, string successKey, Action<TweakJournalStore> apply)
         {

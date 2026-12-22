@@ -62,14 +62,18 @@ internal static class TweakJournalUndo
         return changedLater ? TweakUndoStatus.ChangedLater : TweakUndoStatus.Ready;
     }
 
-    public static void Undo(TweakJournalStore store, Guid entryId, Action? restartExplorer = null)
+    public static void Undo(
+        TweakJournalStore store,
+        Guid entryId,
+        IServiceRestorer? services = null,
+        Action? restartExplorer = null)
     {
         ThrowUnlessReady(GetStatus(store, entryId));
 
         JournalEntry entry = store.GetEntries().First(candidate => candidate.Id == entryId);
         TweakJournalRuntime.Run(store, entry.TweakKey, "Undo", () =>
         {
-            Restore(entry.Changes);
+            Restore(entry.Changes, services);
             RestartExplorerIf(entry.RestartedExplorer, restartExplorer);
         }, entryId);
     }
@@ -97,7 +101,11 @@ internal static class TweakJournalUndo
     }
 
     /// <summary>Returns everything the tweak touched to its state before SynToolkit first changed it.</summary>
-    public static void RestoreOriginal(TweakJournalStore store, string tweakKey, Action? restartExplorer = null)
+    public static void RestoreOriginal(
+        TweakJournalStore store,
+        string tweakKey,
+        IServiceRestorer? services = null,
+        Action? restartExplorer = null)
     {
         ThrowUnlessReady(GetOriginalStatus(store, tweakKey));
 
@@ -105,7 +113,7 @@ internal static class TweakJournalUndo
         List<RegistryChange> changes = GetOriginalChanges(store, own);
         TweakJournalRuntime.Run(store, tweakKey, "RestoreOriginal", () =>
         {
-            Restore(changes);
+            Restore(changes, services);
             RestartExplorerIf(own.Any(entry => entry.RestartedExplorer), restartExplorer);
         });
     }
@@ -160,11 +168,17 @@ internal static class TweakJournalUndo
         foreach (RegistryChange change in newestFirst.Reverse().SelectMany(entry => entry.Changes))
         {
             bool isKey = change.KeyCreated || change.KeyDeleted;
-            string target = isKey
-                ? change.KeyPath
-                : TweakJournalStore.BuildOriginalKey(change.KeyPath, change.ValueName);
-            if (!seen.Add(target))
+            if (!seen.Add(isKey ? change.KeyPath : GetTarget(change)))
             {
+                continue;
+            }
+
+            if (change.ServiceName is not null)
+            {
+                originals.Add(
+                    store.TryGetOriginalService(change.ServiceName, out ServiceState? state) && state is not null
+                        ? new RegistryChange { ServiceName = change.ServiceName, ServiceBefore = state }
+                        : change);
                 continue;
             }
 
@@ -179,11 +193,21 @@ internal static class TweakJournalUndo
         return originals;
     }
 
-    private static void Restore(IReadOnlyList<RegistryChange> changes)
+    private static void Restore(IReadOnlyList<RegistryChange> changes, IServiceRestorer? services)
     {
+        List<RegistryChange> serviceChanges = changes.Where(change => change.ServiceName is not null).ToList();
+        if (serviceChanges.Count > 0 && services is null)
+        {
+            throw new InvalidOperationException("Service changes cannot be restored without a service restorer.");
+        }
+
         foreach (RegistryChange change in changes.Reverse())
         {
-            if (change.KeyDeleted)
+            if (change.ServiceName is not null)
+            {
+                services!.RestoreConfiguration(change.ServiceName, change.ServiceBefore!); // Checked above; always recorded together.
+            }
+            else if (change.KeyDeleted)
             {
                 RegistryHelper.CreateKey(change.KeyPath);
             }
@@ -201,20 +225,32 @@ internal static class TweakJournalUndo
                 RegistryHelper.DeleteValue(change.KeyPath, change.ValueName ?? string.Empty);
             }
         }
+
+        // A service cannot start while one it depends on is still disabled, so configure them all first.
+        foreach (RegistryChange change in serviceChanges)
+        {
+            services!.RestoreRunState(change.ServiceName!, change.ServiceBefore!); // Same as above.
+        }
     }
 
     private static bool Overlaps(IReadOnlyList<RegistryChange> changes, IReadOnlyList<RegistryChange> others)
     {
         HashSet<string> values = others
             .Where(IsValue)
-            .Select(other => TweakJournalStore.BuildOriginalKey(other.KeyPath, other.ValueName))
+            .Select(GetTarget)
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
         List<string> deletedKeys = others.Where(other => other.KeyDeleted).Select(other => other.KeyPath).ToList();
 
         return changes.Where(IsValue).Any(change =>
-            values.Contains(TweakJournalStore.BuildOriginalKey(change.KeyPath, change.ValueName))
+            values.Contains(GetTarget(change))
             || deletedKeys.Any(key => (change.KeyPath + "\\").StartsWith(key + "\\", StringComparison.OrdinalIgnoreCase)));
     }
+
+    // A service's startup type lives in its Start value, which some tweaks write directly.
+    private static string GetTarget(RegistryChange change) =>
+        change.ServiceName is null
+            ? TweakJournalStore.BuildOriginalKey(change.KeyPath, change.ValueName)
+            : TweakJournalStore.BuildOriginalKey(@"HKLM\SYSTEM\CurrentControlSet\Services\" + change.ServiceName, "Start");
 
     private static bool IsValue(RegistryChange change) => !change.KeyCreated && !change.KeyDeleted;
 
