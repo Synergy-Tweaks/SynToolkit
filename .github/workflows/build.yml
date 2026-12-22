@@ -12,9 +12,41 @@ on:
         type: boolean
         default: false
 
+permissions:
+  contents: read
+
+# A new push to a pull request replaces the run for the older commit.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up .NET 8
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Validate embedded SOS power plan
+        shell: pwsh
+        run: |
+          $expected = '2FED233F4EC3D09E2D5E48E4AE04707296A29E7F9B93700F613D57D638D510F7'
+          $actual = (Get-FileHash SynToolkit\Assets\PowerPlans\SOS.pow -Algorithm SHA256).Hash
+          if ($actual -ne $expected) { throw "SOS.pow checksum mismatch: $actual" }
+
+      - name: Run non-invasive service tests
+        run: dotnet run --project SynToolkit.SystemInformationTests\SynToolkit.SystemInformationTests.csproj --configuration Release
+
   build:
     runs-on: windows-latest
+    timeout-minutes: 20
     outputs:
       version: ${{ steps.version.outputs.version }}
       installer: ${{ steps.installer.outputs.name }}
@@ -42,18 +74,14 @@ jobs:
       - name: Set up MSBuild
         uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57 # v3
 
+      - name: Cache NuGet packages
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('SynToolkit/SynToolkit.csproj') }}
+
       - name: Restore
-        run: msbuild SynToolkit.sln /t:Restore /p:Platform=x64 /p:RuntimeIdentifier=win-x64
-
-      - name: Validate embedded SOS power plan
-        shell: pwsh
-        run: |
-          $expected = '2FED233F4EC3D09E2D5E48E4AE04707296A29E7F9B93700F613D57D638D510F7'
-          $actual = (Get-FileHash SynToolkit\Assets\PowerPlans\SOS.pow -Algorithm SHA256).Hash
-          if ($actual -ne $expected) { throw "SOS.pow checksum mismatch: $actual" }
-
-      - name: Run non-invasive service tests
-        run: dotnet run --project SynToolkit.SystemInformationTests\SynToolkit.SystemInformationTests.csproj --configuration Release --no-restore
+        run: msbuild SynToolkit\SynToolkit.csproj /t:Restore /p:Platform=x64 /p:RuntimeIdentifier=win-x64
 
       - name: Publish SynToolkit
         run: >
@@ -75,6 +103,18 @@ jobs:
           Get-ChildItem -LiteralPath artifacts\publish -Filter *.pdb -Recurse -File -ErrorAction SilentlyContinue |
             Remove-Item -Force
 
+      - name: Open every page of the app
+        shell: powershell
+        run: tools\smoke-test.ps1 -ExePath artifacts\publish\SynToolkit.exe -LogOutput artifacts\app.log
+
+      - name: Upload app log
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: app-log
+          path: artifacts/app.log
+          if-no-files-found: ignore
+
       - name: Sync installer version
         shell: pwsh
         env:
@@ -87,6 +127,17 @@ jobs:
             throw 'Could not set MyAppVersion in Installer\setup.iss'
           }
           Set-Content -LiteralPath $path -Value $text
+
+      # Maximum compression takes over a minute and only matters for installers people download.
+      - name: Use fast compression for pull requests
+        if: github.event_name == 'pull_request'
+        shell: pwsh
+        run: |
+          $path = 'Installer\setup.iss'
+          $text = Get-Content -Raw -LiteralPath $path
+          $fast = $text.Replace('Compression=lzma2/ultra64', 'Compression=lzma2/fast')
+          if ($fast -eq $text) { throw 'Could not change the compression in Installer\setup.iss' }
+          Set-Content -LiteralPath $path -Value $fast
 
       - name: Compile setup wizard
         uses: robin24/inno-setup-action@0914cc8ec1e0a0028f34230583f0b68fa9dc75cf # v1
@@ -112,7 +163,7 @@ jobs:
           if-no-files-found: error
 
   release:
-    needs: build
+    needs: [test, build]
     if: github.event_name == 'workflow_dispatch' && inputs.publish
     runs-on: ubuntu-latest
     permissions:
