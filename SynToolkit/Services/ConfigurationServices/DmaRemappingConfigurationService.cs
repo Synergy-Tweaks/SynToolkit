@@ -1,5 +1,6 @@
 #nullable enable
 
+using SynToolkit.Services.TweakJournal;
 using SynToolkit.Stores;
 using SynToolkit.Utils;
 using Microsoft.Extensions.DependencyInjection;
@@ -42,6 +43,7 @@ namespace SynToolkit.Services.ConfigurationServices
                     "No device on this computer exposes the DMA-remapping value, so this tweak has nothing to change.");
             }
 
+            TweakChangeScope.MarkUnjournaled("DmaRemappingCompatible of device services");
             foreach (BackupEntry entry in backup)
             {
                 using RegistryKey? key = OpenServicesSubKey(entry.Key, writable: true);
@@ -64,6 +66,7 @@ namespace SynToolkit.Services.ConfigurationServices
             }
             else
             {
+                TweakChangeScope.MarkUnjournaled("DmaRemappingCompatible of device services");
                 foreach (BackupEntry entry in backup)
                 {
                     using RegistryKey? key = OpenServicesSubKey(entry.Key, writable: true);

@@ -11,6 +11,45 @@ namespace SynToolkit.Services.TweakJournal;
 /// </summary>
 internal static class TweakJournalCapture
 {
+    /// <summary>Captures the value and any key that the write is about to create.</summary>
+    public static void CaptureSetValue(string keyPath, string? valueName)
+    {
+        CaptureKeyCreation(keyPath);
+        CaptureValueBeforeWrite(keyPath, valueName);
+    }
+
+    public static void CaptureKeyCreation(string keyPath)
+    {
+        if (!TweakChangeScope.IsActive)
+        {
+            return;
+        }
+
+        try
+        {
+            if (RegistryHelper.KeyExists(keyPath))
+            {
+                return;
+            }
+
+            // Parents first, so undo removes the deepest key first.
+            string[] parts = keyPath.Split('\\');
+            for (int length = 2; length <= parts.Length; length++)
+            {
+                string path = string.Join('\\', parts[..length]);
+                if (!RegistryHelper.KeyExists(path))
+                {
+                    TweakChangeScope.TryRecordKeyCreation(path);
+                }
+            }
+        }
+        catch (Exception exception)
+        {
+            App.logger.Warn(exception, $"[TWEAKJOURNAL] Unable to capture registry key creation: {keyPath}");
+            TweakChangeScope.MarkUnjournaled($"key creation: {keyPath}");
+        }
+    }
+
     public static void CaptureValueBeforeWrite(string keyPath, string? valueName)
     {
         if (!TweakChangeScope.IsActive)
@@ -48,13 +87,29 @@ internal static class TweakJournalCapture
         {
             if (RegistryHelper.KeyExists(keyPath))
             {
-                TweakChangeScope.TryRecordKeyDeletion(keyPath);
+                CaptureTree(keyPath);
             }
         }
         catch (Exception exception)
         {
             App.logger.Warn(exception, $"[TWEAKJOURNAL] Unable to capture registry key deletion: {keyPath}");
             TweakChangeScope.MarkUnjournaled($"key deletion: {keyPath}");
+        }
+    }
+
+    private static void CaptureTree(string keyPath)
+    {
+        TweakChangeScope.TryRecordKeyDeletion(keyPath);
+        RegistryHelper.GetNames(keyPath, out string[] valueNames, out string[] subKeyNames);
+
+        foreach (string valueName in valueNames)
+        {
+            CaptureValueBeforeWrite(keyPath, valueName);
+        }
+
+        foreach (string subKeyName in subKeyNames)
+        {
+            CaptureTree(keyPath + "\\" + subKeyName);
         }
     }
 

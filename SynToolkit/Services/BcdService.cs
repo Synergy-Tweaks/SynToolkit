@@ -1,3 +1,4 @@
+using SynToolkit.Services.TweakJournal;
 using SynToolkit.Services.Bcd;
 using System;
 
@@ -27,6 +28,7 @@ namespace SynToolkit.Services
                 return;
             }
 
+            TweakChangeScope.MarkUnjournaled($"boot configuration: 0x{elementType:X8}");
             _provider.DeleteElement(normalizedObjectId, elementType);
             if (_provider.GetElementValue(normalizedObjectId, elementType) is not null)
             {
@@ -49,6 +51,7 @@ namespace SynToolkit.Services
         {
             string normalizedObjectId = BcdContract.NormalizeObjectIdentifier(objectId);
             EnsureValueKind(elementType, BcdElementValueKind.Boolean);
+            TweakChangeScope.MarkUnjournaled($"boot configuration: 0x{elementType:X8}");
             _provider.SetBooleanElement(normalizedObjectId, elementType, value);
 
             if (_provider.GetElementValue(normalizedObjectId, elementType) is not bool actual
@@ -64,6 +67,7 @@ namespace SynToolkit.Services
         {
             string normalizedObjectId = BcdContract.NormalizeObjectIdentifier(objectId);
             EnsureValueKind(elementType, BcdElementValueKind.Integer);
+            TweakChangeScope.MarkUnjournaled($"boot configuration: 0x{elementType:X8}");
             _provider.SetIntegerElement(normalizedObjectId, elementType, value);
 
             object actual = _provider.GetElementValue(normalizedObjectId, elementType);

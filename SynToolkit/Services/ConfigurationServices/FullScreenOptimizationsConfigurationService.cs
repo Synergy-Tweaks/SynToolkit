@@ -1,5 +1,6 @@
 #nullable enable
 
+using SynToolkit.Services.TweakJournal;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Win32;
 using SynToolkit.Stores;
@@ -382,6 +383,7 @@ namespace SynToolkit.Services.ConfigurationServices
             }
 
             // Delete the value
+            TweakChangeScope.MarkUnjournaled("system environment variable: __COMPAT_LAYER");
             envKey.DeleteValue(CompatLayerValueName, throwOnMissingValue: false);
             App.logger.Info("[FSO] Deleted __COMPAT_LAYER (backed up kind={Kind})", existingKind);
 
@@ -420,6 +422,7 @@ namespace SynToolkit.Services.ConfigurationServices
                     throw new InvalidOperationException("Cannot open Environment registry key for writing.");
                 }
 
+                TweakChangeScope.MarkUnjournaled("system environment variable: __COMPAT_LAYER");
                 envKey.SetValue(CompatLayerValueName, valueObj, kind);
                 App.logger.Info("[FSO] Restored __COMPAT_LAYER from backup (kind={Kind})", kind);
 
