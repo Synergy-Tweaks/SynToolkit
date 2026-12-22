@@ -140,7 +140,7 @@ internal static class Program
         Run("Tweak journal trims only the oldest entries", TweakJournalTests.TrimsOldestEntriesOnly);
         Run("Tweak journal keeps the first original value", TweakJournalTests.FirstOriginalWins);
         Run("Tweak journal stores the first baseline only", TweakJournalTests.BaselineIsSetOnce);
-        Run("Tweak journal separates default and empty value names", TweakJournalTests.DefaultAndEmptyValueNamesAreDistinct);
+        Run("Tweak journal treats default and empty value names alike", TweakJournalTests.DefaultAndEmptyValueNamesAreTheSame);
         Run("Tweak change scope flows through await and Task.Run", TweakJournalTests.ScopeRecordsAcrossAwaitAndTaskRun);
         Run("Tweak change records need an active scope", TweakJournalTests.RecordsWithoutScopeAreIgnored);
         Run("An empty tweak change scope writes nothing", TweakJournalTests.EmptyScopeWritesNothing);
@@ -159,6 +159,17 @@ internal static class Program
         Run("Tweak journal wiring: Unreadable values are noted not guessed", TweakJournalWiringTests.UnreadableValuesAreNotedNotGuessed);
         Run("Tweak journal wiring: Parallel writes are all captured", TweakJournalWiringTests.ParallelWritesAreAllCaptured);
         Run("Tweak journal wiring: Work outliving the scope is ignored", TweakJournalWiringTests.WorkOutlivingTheScopeIsIgnored);
+        Run("Tweak journal undo: Undo restores every kind", TweakJournalUndoTests.UndoRestoresEveryKind);
+        Run("Tweak journal undo: Undo restores missing default value", TweakJournalUndoTests.UndoRestoresMissingDefaultValue);
+        Run("Tweak journal undo: Undo restores deleted tree", TweakJournalUndoTests.UndoRestoresDeletedTree);
+        Run("Tweak journal undo: Undo removes only created keys", TweakJournalUndoTests.UndoRemovesOnlyCreatedKeys);
+        Run("Tweak journal undo: Original survives key deletion", TweakJournalUndoTests.OriginalSurvivesKeyDeletion);
+        Run("Tweak journal undo: Undo is ordered and reversible", TweakJournalUndoTests.UndoIsOrderedAndReversible);
+        Run("Tweak journal undo: Later key deletion blocks undo", TweakJournalUndoTests.LaterKeyDeletionBlocksUndo);
+        Run("Tweak journal undo: Partially journaled tweaks are refused", TweakJournalUndoTests.PartiallyJournaledTweaksAreRefused);
+        Run("Tweak journal undo: External commands are noted", TweakJournalUndoTests.ExternalCommandsAreNoted);
+        Run("Tweak journal undo: Originals shared with another tweak are refused", TweakJournalUndoTests.OriginalsSharedWithAnotherTweakAreRefused);
+        Run("Tweak journal undo: Failed undo can be retried", TweakJournalUndoTests.FailedUndoCanBeRetried);
 
         Console.WriteLine(_failures == 0
             ? "All SynToolkit service tests passed."

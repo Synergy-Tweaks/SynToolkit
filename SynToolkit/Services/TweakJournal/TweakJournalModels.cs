@@ -23,8 +23,13 @@ public sealed class RegistryChange
 
     public RegistryValueSnapshot Before { get; set; } = new();
 
-    /// <summary>The whole key was deleted. Its contents are not captured, so Before is unused.</summary>
+    /// <summary>
+    /// The key itself was deleted. Its values and subkeys are journaled as separate changes; Before is unused.
+    /// </summary>
     public bool KeyDeleted { get; set; }
+
+    /// <summary>The key did not exist and was created by the tweak. Before is unused.</summary>
+    public bool KeyCreated { get; set; }
 }
 
 public sealed class JournalEntry
@@ -41,9 +46,12 @@ public sealed class JournalEntry
 
     public string? FailureMessage { get; set; }
 
+    /// <summary>Set when this entry undid another one.</summary>
+    public Guid? UndoOfId { get; set; }
+
     public List<RegistryChange> Changes { get; set; } = new();
 
-    /// <summary>Changes the tweak made that the journal could not capture and undo cannot restore.</summary>
+    /// <summary>Changes the tweak made that the journal could not capture and therefore blocks undo.</summary>
     public List<string> UnjournaledNotes { get; set; } = new();
 }
 

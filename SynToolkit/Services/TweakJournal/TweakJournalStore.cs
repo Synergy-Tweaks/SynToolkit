@@ -70,7 +70,7 @@ public sealed class TweakJournalStore
 
             foreach (RegistryChange change in entry.Changes)
             {
-                if (change.KeyDeleted)
+                if (change.KeyDeleted || change.KeyCreated)
                 {
                     continue;
                 }
@@ -138,7 +138,8 @@ public sealed class TweakJournalStore
 
     internal static string BuildOriginalKey(string keyPath, string? valueName)
     {
-        return keyPath + "|" + (valueName ?? DefaultValueMarker);
+        // Windows treats a null and an empty name as the same (Default) value.
+        return keyPath + "|" + (string.IsNullOrEmpty(valueName) ? DefaultValueMarker : valueName);
     }
 
     private JournalDocument LoadDocument()

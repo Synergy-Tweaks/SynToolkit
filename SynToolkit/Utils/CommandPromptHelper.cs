@@ -1,5 +1,6 @@
 #nullable enable
 
+using SynToolkit.Services.TweakJournal;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -37,6 +38,7 @@ namespace SynToolkit.Utils
                 detachedStartInfo.ArgumentList.Add("/c");
                 detachedStartInfo.ArgumentList.Add(command);
 
+                TweakChangeScope.MarkUnjournaled($"command: {command}");
                 using Process detachedProcess = Process.Start(detachedStartInfo)
                     ?? throw new InvalidOperationException("Unable to start cmd.exe.");
                 return string.Empty;
@@ -104,6 +106,12 @@ namespace SynToolkit.Utils
             foreach (string argument in arguments)
             {
                 startInfo.ArgumentList.Add(argument);
+            }
+
+            // Stopping a process changes no settings, so restarting Explorer must not block undo.
+            if (!fileName.Equals("taskkill.exe", StringComparison.OrdinalIgnoreCase))
+            {
+                TweakChangeScope.MarkUnjournaled($"command: {fileName} {string.Join(' ', startInfo.ArgumentList)}");
             }
 
             StringBuilder standardOutput = new();

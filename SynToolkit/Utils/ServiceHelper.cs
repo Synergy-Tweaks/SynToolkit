@@ -1,5 +1,6 @@
 #nullable enable
 
+using SynToolkit.Services.TweakJournal;
 using System;
 using System.ComponentModel;
 using System.Runtime.InteropServices;
@@ -80,6 +81,7 @@ namespace SynToolkit.Utils
         /// <param name="startupType">Startup type of the service</param>
         public static void SetStartupType(string serviceName, ServiceStartMode startupType)
         {
+            TweakChangeScope.MarkUnjournaled($"service startup type: {serviceName}");
             IntPtr serviceManager = OpenSCManager(null, null, SC_MANAGER_CONNECT);
             if (serviceManager == IntPtr.Zero)
             {
@@ -132,6 +134,7 @@ namespace SynToolkit.Utils
 
         public static void SetDelayedAutoStart(string serviceName, bool delayed)
         {
+            TweakChangeScope.MarkUnjournaled($"service delayed start: {serviceName}");
             if (!TryGetStartupType(serviceName, out ServiceStartMode startupType)
                 || startupType != ServiceStartMode.Automatic)
             {

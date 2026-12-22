@@ -232,9 +232,9 @@ internal static class TweakJournalWiringTests
 
     private static readonly Dictionary<TweakJournalStore, string> Paths = new();
 
-    private static string PathOf(TweakJournalStore store) => Paths[store];
+    internal static string PathOf(TweakJournalStore store) => Paths[store];
 
-    private static void WithTestKey(Action<TweakJournalStore, string, RegistryKey> assertion)
+    internal static void WithTestKey(Action<TweakJournalStore, string, RegistryKey> assertion)
     {
         string subKey = TestRoot + "\\" + Guid.NewGuid().ToString("N");
         using (RegistryKey? existing = Registry.CurrentUser.OpenSubKey(subKey))
@@ -276,7 +276,7 @@ internal static class TweakJournalWiringTests
         Registry.CurrentUser.DeleteSubKey(TestRoot, throwOnMissingSubKey: false);
     }
 
-    private static void Equal<T>(T expected, T actual, string message)
+    internal static void Equal<T>(T expected, T actual, string message)
     {
         if (!EqualityComparer<T>.Default.Equals(expected, actual))
         {

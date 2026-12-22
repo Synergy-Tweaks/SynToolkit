@@ -202,7 +202,7 @@ internal static class TweakJournalTests
             });
     }
 
-    public static void DefaultAndEmptyValueNamesAreDistinct()
+    public static void DefaultAndEmptyValueNamesAreTheSame()
     {
         WithTemporaryDirectory(
             directory =>
@@ -222,8 +222,8 @@ internal static class TweakJournalTests
 
                 True(store.TryGetOriginal("HKLM\\Test", null, out RegistryValueSnapshot? defaultValue), "(Default) must be found.");
                 True(store.TryGetOriginal("HKLM\\Test", string.Empty, out RegistryValueSnapshot? emptyValue), "The empty name must be found.");
-                Equal(1, (int)defaultValue!.ToRawValue()!, "(Default) must keep its own value.");
-                Equal(2, (int)emptyValue!.ToRawValue()!, "The empty name must keep its own value.");
+                Equal(1, (int)defaultValue!.ToRawValue()!, "The first (Default) value must be kept.");
+                Equal(1, (int)emptyValue!.ToRawValue()!, "Windows treats an empty name as (Default), so it must share the original.");
             });
     }
 

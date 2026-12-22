@@ -21,9 +21,14 @@ internal static class TweakJournalRuntime
         Run(DefaultStore.Value, tweakKey, direction, apply);
     }
 
-    internal static void Run(TweakJournalStore? store, string tweakKey, string direction, Action apply)
+    internal static void Run(
+        TweakJournalStore? store,
+        string tweakKey,
+        string direction,
+        Action apply,
+        Guid? undoOfId = null)
     {
-        TweakChangeScope? scope = TryBeginScope(store, tweakKey, direction);
+        TweakChangeScope? scope = TryBeginScope(store, tweakKey, direction, undoOfId);
         try
         {
             apply();
@@ -53,7 +58,11 @@ internal static class TweakJournalRuntime
         }
     }
 
-    private static TweakChangeScope? TryBeginScope(TweakJournalStore? store, string tweakKey, string direction)
+    private static TweakChangeScope? TryBeginScope(
+        TweakJournalStore? store,
+        string tweakKey,
+        string direction,
+        Guid? undoOfId)
     {
         if (store is null)
         {
@@ -62,7 +71,7 @@ internal static class TweakJournalRuntime
 
         try
         {
-            return TweakChangeScope.BeginScope(store, tweakKey, direction);
+            return TweakChangeScope.BeginScope(store, tweakKey, direction, undoOfId);
         }
         catch (Exception exception)
         {

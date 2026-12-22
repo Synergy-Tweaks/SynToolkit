@@ -1,3 +1,4 @@
+using SynToolkit.Services.TweakJournal;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Win32;
 using SynToolkit.Stores;
@@ -55,6 +56,7 @@ internal class XhciImodConfigurationService : IConfigurationService
     {
         try
         {
+            TweakChangeScope.MarkUnjournaled("XHCI interrupt moderation");
             XhciDeviceHelper.EnableAllImod();
             
             // Save global state (1 = IMOD enabled)
@@ -78,6 +80,7 @@ internal class XhciImodConfigurationService : IConfigurationService
     {
         try
         {
+            TweakChangeScope.MarkUnjournaled("XHCI interrupt moderation");
             XhciDeviceHelper.DisableAllImod();
             
             // Save global state (0 = IMOD disabled)

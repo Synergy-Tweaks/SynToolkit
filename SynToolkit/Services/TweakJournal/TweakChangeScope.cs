@@ -21,6 +21,7 @@ public sealed class TweakChangeScope : IDisposable
     private readonly List<string> _notes;
     private readonly string _tweakKey;
     private readonly string _direction;
+    private readonly Guid? _undoOfId;
     private string? _failureMessage;
     private volatile bool _disposed;
 
@@ -28,7 +29,8 @@ public sealed class TweakChangeScope : IDisposable
         TweakJournalStore store,
         TweakChangeScope? parent,
         string tweakKey,
-        string direction)
+        string direction,
+        Guid? undoOfId)
     {
         _store = parent is null ? store : null;
         _root = parent is null ? this : parent._root;
@@ -37,6 +39,7 @@ public sealed class TweakChangeScope : IDisposable
         _notes = parent is null ? new List<string>() : parent._notes;
         _tweakKey = tweakKey;
         _direction = direction;
+        _undoOfId = undoOfId;
     }
 
     public static bool IsActive => Current is not null;
@@ -44,14 +47,18 @@ public sealed class TweakChangeScope : IDisposable
     // Work that outlives the tweak still sees its ambient scope, but that scope has already been committed.
     private static TweakChangeScope? Current => Ambient.Value is { _root._disposed: false } scope ? scope : null;
 
-    public static TweakChangeScope BeginScope(TweakJournalStore store, string tweakKey, string direction)
+    public static TweakChangeScope BeginScope(
+        TweakJournalStore store,
+        string tweakKey,
+        string direction,
+        Guid? undoOfId = null)
     {
         ArgumentNullException.ThrowIfNull(store);
         ArgumentNullException.ThrowIfNull(tweakKey);
         ArgumentNullException.ThrowIfNull(direction);
 
         TweakChangeScope? parent = Current;
-        TweakChangeScope scope = new(store, parent, tweakKey, direction);
+        TweakChangeScope scope = new(store, parent, tweakKey, direction, undoOfId);
         Ambient.Value = scope;
         return scope;
     }
@@ -76,6 +83,16 @@ public sealed class TweakChangeScope : IDisposable
         {
             KeyPath = keyPath,
             KeyDeleted = true
+        });
+    }
+
+    /// <summary>Records that a key is about to be created. Returns false when no scope is active.</summary>
+    public static bool TryRecordKeyCreation(string keyPath)
+    {
+        return TryAdd(new RegistryChange
+        {
+            KeyPath = keyPath,
+            KeyCreated = true
         });
     }
 
@@ -158,6 +175,7 @@ public sealed class TweakChangeScope : IDisposable
             Direction = _direction,
             Outcome = _failureMessage is null ? TweakOutcome.Completed : TweakOutcome.Failed,
             FailureMessage = _failureMessage,
+            UndoOfId = _undoOfId,
             Changes = changes,
             UnjournaledNotes = notes
         });

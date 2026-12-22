@@ -82,7 +82,7 @@ namespace SynToolkit.Utils
 
         public static void SetValue(string keyPath, string? valueName, object value)
         {
-            TweakJournalCapture.CaptureValueBeforeWrite(keyPath, valueName);
+            TweakJournalCapture.CaptureSetValue(keyPath, valueName);
             using RegistryKey? key = OpenKey(keyPath, true, true);
             if (key is null)
             {
@@ -95,7 +95,7 @@ namespace SynToolkit.Utils
 
         public static void SetValue(string keyPath, string? valueName, object value, RegistryValueKind valueKind)
         {
-            TweakJournalCapture.CaptureValueBeforeWrite(keyPath, valueName);
+            TweakJournalCapture.CaptureSetValue(keyPath, valueName);
             using RegistryKey? key = OpenKey(keyPath, true, true);
             if (key is null)
             {
@@ -191,6 +191,39 @@ namespace SynToolkit.Utils
             key?.DeleteSubKeyTree(targetKeyName, false);
             App.logger.Info($"[REGHELPER] Deleted registry key: {keyPath}");
         }
+
+        public static void CreateKey(string keyPath)
+        {
+            TweakJournalCapture.CaptureKeyCreation(keyPath);
+            using RegistryKey? key = OpenKey(keyPath, true, true);
+            if (key is null)
+            {
+                throw new InvalidOperationException($"Unable to open or create writable registry key: {keyPath}");
+            }
+
+            App.logger.Info($"[REGHELPER] Created registry key: {keyPath}");
+        }
+
+        public static void DeleteKeyIfEmpty(string keyPath)
+        {
+            using (RegistryKey? key = OpenKey(keyPath))
+            {
+                if (key is null || key.ValueCount > 0 || key.SubKeyCount > 0)
+                {
+                    return;
+                }
+            }
+
+            DeleteKey(keyPath);
+        }
+
+        public static void GetNames(string keyPath, out string[] valueNames, out string[] subKeyNames)
+        {
+            using RegistryKey? key = OpenKey(keyPath);
+            valueNames = key?.GetValueNames() ?? [];
+            subKeyNames = key?.GetSubKeyNames() ?? [];
+        }
+
         public static bool KeyExists(string keyPath)
         {
             try
