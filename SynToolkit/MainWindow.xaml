@@ -3,6 +3,7 @@
     x:Class="SynToolkit.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:views="using:SynToolkit.Views"
     xmlns:controls="using:SynToolkit.Controls"
     xmlns:toolkit="using:CommunityToolkit.WinUI.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -50,7 +51,7 @@
                         x:Name="AppTitle"
                         Margin="12,-1,0,0"
                         VerticalAlignment="Center"
-                        Style="{StaticResource CaptionTextBlockStyle}"
+                        Style="{StaticResource AppCaptionTextStyle}"
                         Text="SynToolkit" />
                     <TextBlock
                         x:Name="WinterTitleBadge"
@@ -58,7 +59,7 @@
                         VerticalAlignment="Center"
                         Foreground="#FF9AD8F7"
                         Text="&#x2744;"
-                        ToolTipService.ToolTip="Winter theme"
+                        ToolTipService.ToolTip="Winter theme" views:LocalizedText.ToolTipKey="MainWindowToolTip23D578E676C7"
                         Visibility="Collapsed" />
                     </StackPanel>
             </TitleBar.LeftHeader>
@@ -78,8 +79,16 @@
                 </AutoSuggestBox>
             </TitleBar.Content>
         </TitleBar>
+        <!-- Winter layer spans the pane and the content so the whole shell gets the theme.
+             It is declared before the navigation view so snow falls behind the text. -->
+        <controls:WinterBackdrop
+            x:Name="WinterBackdropLayer"
+            Grid.Column="1"
+            Grid.RowSpan="2"
+            Visibility="Collapsed" />
         <NavigationView
             x:Name="NavigationViewControl"
+            FontFamily="{StaticResource AppFont}"
             Grid.RowSpan="2"
             Grid.Column="1"
             AlwaysShowHeader="True"
@@ -263,7 +272,7 @@
                                 FontSize="11"
                                 FontWeight="SemiBold"
                                 Foreground="White"
-                                Text="NEW" />
+                                Text="NEW" views:LocalizedText.TextKey="MainWindowTextA253FF09C5A8" />
                         </Border>
                         <Border
                             x:Name="InstallerUpdateBadgeBorder"
@@ -304,7 +313,7 @@
                                 FontSize="11"
                                 FontWeight="SemiBold"
                                 Foreground="White"
-                                Text="NEW" />
+                                Text="NEW" views:LocalizedText.TextKey="MainWindowTextA253FF09C5A8" />
                         </Border>
                     </StackPanel>
                 </NavigationViewItem>
@@ -325,7 +334,7 @@
                                 FontSize="11"
                                 FontWeight="SemiBold"
                                 Foreground="White"
-                                Text="NEW" />
+                                Text="NEW" views:LocalizedText.TextKey="MainWindowTextA253FF09C5A8" />
                         </Border>
                     </StackPanel>
                 </NavigationViewItem>
@@ -354,7 +363,7 @@
                                 FontSize="11"
                                 FontWeight="SemiBold"
                                 Foreground="White"
-                                Text="NEW" />
+                                Text="NEW" views:LocalizedText.TextKey="MainWindowTextA253FF09C5A8" />
                         </Border>
                     </Grid>
                 </NavigationViewItem>
@@ -391,7 +400,7 @@
                                 FontSize="11"
                                 FontWeight="SemiBold"
                                 Foreground="White"
-                                Text="NEW" />
+                                Text="NEW" views:LocalizedText.TextKey="MainWindowTextA253FF09C5A8" />
                         </Border>
                         <Border x:Name="TweaksBadgeBorder" Background="{ThemeResource SystemAccentColorLight2}" CornerRadius="10" Padding="6,2" VerticalAlignment="Center">
                             <TextBlock x:Name="TweaksBadge" FontSize="11" Foreground="White" />
@@ -448,7 +457,7 @@
                                 FontSize="11"
                                 FontWeight="SemiBold"
                                 Foreground="White"
-                                Text="NEW" />
+                                Text="NEW" views:LocalizedText.TextKey="MainWindowTextA253FF09C5A8" />
                         </Border>
                         <Border x:Name="AdvancedBadgeBorder" Background="{ThemeResource SystemAccentColorLight2}" CornerRadius="10" Padding="6,2" VerticalAlignment="Center">
                             <TextBlock x:Name="AdvancedBadge" FontSize="11" Foreground="White" />
@@ -488,12 +497,6 @@
                 </NavigationViewItem>
             </NavigationView.FooterMenuItems>
         </NavigationView>
-        <!-- Winter layer spans the pane and the content so the whole shell gets the theme. -->
-        <controls:WinterBackdrop
-            x:Name="WinterBackdropLayer"
-            Grid.Column="1"
-            Grid.RowSpan="2"
-            Visibility="Collapsed" />
         <VisualStateManager.VisualStateGroups>
             <VisualStateGroup x:Name="TitleBarStates">
                 <VisualState x:Name="Default" />

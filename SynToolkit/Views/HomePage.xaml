@@ -171,7 +171,7 @@
                                     Grid.Column="1"
                                     VerticalAlignment="Center"
                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                    Style="{StaticResource CaptionTextBlockStyle}" />
+                                    Style="{StaticResource AppCaptionTextStyle}" />
                             </Grid>
                             <TextBlock
                                 x:Name="ReleaseBody"
@@ -275,7 +275,7 @@
                                     <MenuFlyoutItem
                                         Click="MenuFlyoutItem_Click"
                                         Tag="{Binding Key}"
-                                        Text="Remove" />
+                                        Text="Remove" local:LocalizedText.TextKey="HomePageTextC3812FC4ACB8" />
                                 </MenuFlyout>
                             </control:SettingsCard.ContextFlyout>
                             <ToggleSwitch
@@ -296,7 +296,7 @@
                                     <MenuFlyoutItem
                                         Click="MenuFlyoutItem_Click"
                                         Tag="{Binding Key}"
-                                        Text="Remove" />
+                                        Text="Remove" local:LocalizedText.TextKey="HomePageTextC3812FC4ACB8" />
                                 </MenuFlyout>
                             </control:SettingsCard.ContextFlyout>
                             <ComboBox
@@ -319,7 +319,7 @@
                                     <MenuFlyoutItem
                                         Click="MenuFlyoutItem_Click"
                                         Tag="{Binding Key}"
-                                        Text="Remove" />
+                                        Text="Remove" local:LocalizedText.TextKey="HomePageTextC3812FC4ACB8" />
                                 </MenuFlyout>
                             </control:SettingsCard.ContextFlyout>
                             <Button
@@ -345,7 +345,7 @@
                                     <MenuFlyoutItem
                                         Click="MenuFlyoutItem_Click"
                                         Tag="{Binding Key}"
-                                        Text="Remove" />
+                                        Text="Remove" local:LocalizedText.TextKey="HomePageTextC3812FC4ACB8" />
                                 </MenuFlyout>
                             </control:SettingsCard.ContextFlyout>
                         </control:SettingsCard>

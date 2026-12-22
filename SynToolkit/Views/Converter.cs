@@ -113,7 +113,8 @@ namespace SynToolkit.Views
             if (iconValue.EndsWith(".png", StringComparison.OrdinalIgnoreCase) ||
                 iconValue.StartsWith("ms-appx:", StringComparison.OrdinalIgnoreCase))
             {
-                return new ImageIcon { Source = ImageSourceCache.Get(iconValue) };
+                // A fixed box keeps headers aligned when an image is not square.
+                return new ImageIcon { Source = ImageSourceCache.Get(iconValue), Width = 20, Height = 20 };
             }
 
             // Otherwise, treat it as a FontIcon glyph

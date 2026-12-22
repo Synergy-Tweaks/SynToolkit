@@ -21,11 +21,11 @@
     </Page.Resources>
     <ScrollViewer>
 
-        <StackPanel Margin="55,0,0,0">
+        <StackPanel Margin="36,0,0,0">
             <TextBlock
                 x:Name="TitleTxt"
                 Margin="0,24,36,24"
-                Style="{StaticResource TitleTextBlockStyle}" />
+                Style="{StaticResource PageTitleTextStyle}" />
             <StackPanel x:Name="SettingToggles">
                 <StackPanel x:Name="BehaviorSettings">
                     <TextBlock x:Name="BehaviorHeader" Style="{StaticResource CategoryTitle}" />
@@ -73,7 +73,7 @@
                             x:Name="SteamGridDbApiKeyBox"
                             Width="280"
                             LostFocus="SteamGridDbApiKeyBox_LostFocus"
-                            PlaceholderText="Optional API key" />
+                            PlaceholderText="Optional API key" local:LocalizedText.PlaceholderTextKey="SettingsPagePlaceholderText561CF8E5E5AD" />
                     </controls:SettingsCard>
                     <!--  Language settings  -->
                     <controls:SettingsCard x:Name="LanguageHeader" Style="{StaticResource ConfigurationSettingsCardTemplate}">
@@ -182,7 +182,7 @@
                     <TextBlock x:Name="ExperimentalHeader" Style="{StaticResource CategoryTitle}" />
                     <controls:SettingsExpander
                         x:Name="ExperimentsExpander"
-                        Header="Experiments"
+                        Header="Experiments" local:LocalizedText.HeaderKey="SettingsPageHeader716B52C42E95"
                         Style="{StaticResource ConfigurationSettingsExpanderTemplate}">
                         <controls:SettingsExpander.HeaderIcon>
                             <ImageIcon Source="ms-appx:///assets/Icons/Default.png" />
@@ -244,7 +244,7 @@
                                         Content="SynergyOS GitHub" />
                                     <HyperlinkButton
                                         x:Name="DiscordCommunityLink"
-                                        Content="Discord Community" />
+                                        Content="Discord Community" local:LocalizedText.ContentKey="SettingsPageContentCACDFA100E39" />
                                 </StackPanel>
                             </controls:SettingsCard>
                             <controls:SettingsCard

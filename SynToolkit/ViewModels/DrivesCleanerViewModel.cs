@@ -86,10 +86,12 @@ public partial class DrivesCleanerViewModel : ObservableObject
     public long SafeTotal => Categories.Where(category => category.IsSafe && category.CanSelect).Sum(category => category.Size);
     public long ReviewTotal => Categories.Where(category => !category.IsSafe && category.CanSelect).Sum(category => category.Size);
     public string SelectedTotalText => Format.Bytes(SelectedTotal);
-    public string AppliedSummary => $"{SelectedCount} selected · {SelectedTotalText}";
-    public string ReviewSummary => $"Safe: {Format.Bytes(SafeTotal)} · Plus {Format.Bytes(ReviewTotal)} more to review";
+    public string AppliedSummary => DrivesText.Format("DrivesCleaner_AppliedSummary", "{0} selected · {1}", SelectedCount, SelectedTotalText);
+    public string ReviewSummary => DrivesText.Format("DrivesCleaner_ReviewSummary", "Safe: {0} · Plus {1} more to review", Format.Bytes(SafeTotal), Format.Bytes(ReviewTotal));
     public bool CanClean => SelectedTotal > 0 && !IsCleaning && !IsScanning;
-    public string CleanButtonText => CanClean ? $"Clean up {SelectedTotalText}" : "Pick something";
+    public string CleanButtonText => CanClean
+        ? DrivesText.Format("DrivesCleaner_CleanButton", "Clean up {0}", SelectedTotalText)
+        : DrivesText.Get("DrivesCleaner_PickSomething", "Pick something");
 
     partial void OnSelectedSectionChanged(DrivesCleanerSection value)
     {
@@ -501,7 +503,7 @@ public partial class CleanerCategoryViewModel : ObservableObject
     public List<CleanerItemViewModel> Items { get; } = [];
     public IEnumerable<CleanerItemViewModel> VisibleItems => Items.Take(MaxVisible);
     public bool HasHidden => Items.Count > MaxVisible;
-    public string HiddenText => $"+{Items.Count - MaxVisible} more";
+    public string HiddenText => DrivesText.Format("DrivesCleaner_HiddenMore", "+{0} more", Items.Count - MaxVisible);
 
     public string Title => Model.Title;
     public string Description => Model.Description;
@@ -659,7 +661,7 @@ public sealed class DriveItemViewModel
     public long Free { get; }
     public long Used => Math.Max(0, Total - Free);
     public string Title => $"{Label} ({Root.TrimEnd('\\')})";
-    public string Subtitle => $"{Format.Bytes(Free)} free of {Format.Bytes(Total)}";
+    public string Subtitle => DrivesText.Format("DrivesCleaner_DriveFree", "{0} free of {1}", Format.Bytes(Free), Format.Bytes(Total));
 }
 
 public sealed class SpaceMapRowViewModel

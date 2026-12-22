@@ -57,7 +57,7 @@
         </Style>
     </Page.Resources>
 
-    <Grid Margin="55,0,0,0">
+    <Grid Margin="36,0,0,0">
         <VisualStateManager.VisualStateGroups>
             <VisualStateGroup x:Name="LayoutSizeStates">
                 <VisualState x:Name="WideLayout">
@@ -93,7 +93,7 @@
         <TextBlock
             Grid.Row="0"
             Margin="0,24,36,8"
-            Style="{StaticResource TitleTextBlockStyle}"
+            Style="{StaticResource PageTitleTextStyle}"
             Text="Graphics Processing Unit"
             local:LocalizedText.TextKey="GpuPage_Title" />
         <StackPanel Grid.Row="1" Margin="0,0,36,18">
@@ -124,6 +124,7 @@
             <StackPanel Margin="0,0,36,48">
                 <StackPanel x:Name="VendorLandingPanel" Spacing="4">
                     <controls:SettingsCard
+                        Margin="0,0,0,10"
                         Click="AmdVendorCard_Click"
                         IsClickEnabled="True"
                         Header="AMD"
@@ -147,14 +148,11 @@
                                     Text="Detected"
                                     local:LocalizedText.TextKey="GpuPageTextC1D480853A8A" />
                             </Border>
-                            <FontIcon
-                                FontSize="14"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                Glyph="&#xE76C;" />
                         </StackPanel>
                     </controls:SettingsCard>
 
                     <controls:SettingsCard
+                        Margin="0,0,0,10"
                         Click="NvidiaVendorCard_Click"
                         IsClickEnabled="True"
                         Header="NVIDIA"
@@ -178,10 +176,6 @@
                                     Text="Detected"
                                     local:LocalizedText.TextKey="GpuPageTextC1D480853A8A" />
                             </Border>
-                            <FontIcon
-                                FontSize="14"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                Glyph="&#xE76C;" />
                         </StackPanel>
                     </controls:SettingsCard>
                 </StackPanel>
@@ -231,7 +225,7 @@
                             <Button
                                 x:Name="NvidiaTweaksTabButton"
                                 Click="NvidiaTweaksTab_Click"
-                                Content="NVIDIA Tweaks"
+                                Content="NVIDIA Tweaks" local:LocalizedText.ContentKey="GpuPageContent5A7E014D3C18"
                                 Style="{StaticResource BreadcrumbTabInactive}"
                                 Visibility="Collapsed" />
                         </StackPanel>
@@ -344,10 +338,6 @@
                             <controls:SettingsCard.HeaderIcon>
                                 <ImageIcon Source="ms-appx:///assets/Icons/Amd.png" />
                             </controls:SettingsCard.HeaderIcon>
-                            <FontIcon
-                                FontSize="14"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                Glyph="&#xE76C;" />
                         </controls:SettingsCard>
 
                         <StackPanel x:Name="NvidiaOverviewExtrasPanel" Visibility="Collapsed">
@@ -359,17 +349,13 @@
                                 x:Name="NvidiaTweaksOverviewCard"
                                 Margin="0,0,0,10"
                                 Click="NvidiaTweaksOverviewCard_Click"
-                                Description="Open NVIDIA driver registry tweaks with per-value verification."
-                                Header="NVIDIA Performance Tweaks"
+                                Description="Open NVIDIA driver registry tweaks with per-value verification." local:LocalizedText.DescriptionKey="GpuPageDescription5F5D4FD99796"
+                                Header="NVIDIA Performance Tweaks" local:LocalizedText.HeaderKey="GpuPageHeader721E7D77C5EA"
                                 IsClickEnabled="True"
                                 Style="{StaticResource ConfigurationSettingsCardTemplate}">
                                 <controls:SettingsCard.HeaderIcon>
                                     <ImageIcon Source="ms-appx:///assets/Icons/Nvidia.png" />
                                 </controls:SettingsCard.HeaderIcon>
-                                <FontIcon
-                                    FontSize="14"
-                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                    Glyph="&#xE76C;" />
                             </controls:SettingsCard>
 
                             <controls:SettingsCard
@@ -401,7 +387,7 @@
                                         MaxWidth="360"
                                         DisplayMemberPath="DisplayName"
                                         ItemsSource="{Binding BundledProfiles}"
-                                        PlaceholderText="No bundled profiles found" />
+                                        PlaceholderText="No bundled profiles found" local:LocalizedText.PlaceholderTextKey="GpuPagePlaceholderText782DC94A9D95" />
                                     <Button x:Name="LoadBundledProfileButton" Click="LoadBundledProfileButton_Click" Content="Load" local:LocalizedText.ContentKey="GpuPageContent43A188D59CEC" />
                                 </StackPanel>
                             </controls:SettingsCard>
@@ -677,7 +663,7 @@
                     <StackPanel x:Name="NvidiaTweaksPanel" Visibility="Collapsed" Spacing="10">
                         <TextBlock
                             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                            Text="Apply and verify NVIDIA registry tweaks. Changes are read back after each operation so you can confirm what is set."
+                            Text="Apply and verify NVIDIA registry tweaks. Changes are read back after each operation so you can confirm what is set." local:LocalizedText.TextKey="GpuPageText2A4630F2DC7C"
                             TextWrapping="Wrap" />
                         <InfoBar
                             x:Name="NvidiaTweaksWarningBanner"
@@ -685,7 +671,7 @@
                             IsOpen="False"
                             Severity="Warning"
                             local:LocalizedText.TitleKey="TweaksWarningTitle"
-                            Message="These NVIDIA driver tweaks are optional and may behave differently across systems. Create a System Restore point before changing settings so you can roll back if needed. Some changes require a restart." />
+                            Message="These NVIDIA driver tweaks are optional and may behave differently across systems. Create a System Restore point before changing settings so you can roll back if needed. Some changes require a restart." local:LocalizedText.MessageKey="GpuPageMessage1338A7B2389A" />
                         <Frame x:Name="NvidiaTweaksFrame" />
                     </StackPanel>
                 </StackPanel>

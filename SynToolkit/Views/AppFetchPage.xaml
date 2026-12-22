@@ -25,33 +25,20 @@
         HorizontalScrollMode="Disabled"
         VerticalScrollBarVisibility="Auto">
         <StackPanel
-            Margin="36,28,36,56"
+            Margin="36,24,36,56"
             HorizontalAlignment="Stretch"
             Spacing="24">
 
             <!--  Page heading  -->
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
-                <Image
-                    Width="52"
-                    Height="52"
-                    Margin="0,0,16,0"
-                    Source="ms-appx:///assets/Icons/Installer.png"
-                    Stretch="Uniform" />
-                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
-                    <TextBlock
-                        FontSize="30"
-                        FontWeight="SemiBold"
-                        Text="Installers" local:LocalizedText.TextKey="AppFetchPageText67A0C620AF19" />
-                    <TextBlock
-                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                        Text="Get everyday apps from trusted sources, or search the Microsoft Store catalog." local:LocalizedText.TextKey="AppFetchPageText3026BA63725A"
-                        TextWrapping="Wrap" />
-                </StackPanel>
-            </Grid>
+            <StackPanel Spacing="8">
+                <TextBlock
+                    Style="{StaticResource PageTitleTextStyle}"
+                    Text="Installers" local:LocalizedText.TextKey="AppFetchPageText67A0C620AF19" />
+                <TextBlock
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    Text="Get everyday apps from trusted sources, or search the Microsoft Store catalog." local:LocalizedText.TextKey="AppFetchPageText3026BA63725A"
+                    TextWrapping="Wrap" />
+            </StackPanel>
 
             <InfoBar
                 IsClosable="False"
@@ -89,7 +76,7 @@
                             Click="InstallerViewModeButton_Click"
                             IsChecked="True"
                             Tag="Grid"
-                            ToolTipService.ToolTip="Grid view">
+                            ToolTipService.ToolTip="Grid view" local:LocalizedText.ToolTipKey="AppFetchPageToolTip47DA4E5507B6">
                             <FontIcon FontSize="16" Glyph="&#xECA5;" />
                         </ToggleButton>
                         <ToggleButton
@@ -98,7 +85,7 @@
                             AutomationProperties.Name="List view"
                             Click="InstallerViewModeButton_Click"
                             Tag="List"
-                            ToolTipService.ToolTip="List view">
+                            ToolTipService.ToolTip="List view" local:LocalizedText.ToolTipKey="AppFetchPageToolTip5D8C3E1B635E">
                             <FontIcon FontSize="16" Glyph="&#xE8FD;" />
                         </ToggleButton>
                     </StackPanel>
@@ -120,20 +107,20 @@
                 BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
                 BorderThickness="1"
                 CornerRadius="8">
-                <Grid ColumnSpacing="14">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
+                <!-- Search sits above the filters so neither is clipped in a narrow window. -->
+                <Grid RowSpacing="12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
                     <AutoSuggestBox
-                        MinWidth="280"
                         PlaceholderText="Search apps — try browser, Git, music..." local:LocalizedText.PlaceholderTextKey="AppFetchPagePlaceholderText5141A9F33B95"
                         Text="{Binding CatalogSearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
                         <AutoSuggestBox.QueryIcon>
                             <FontIcon Glyph="&#xE721;" />
                         </AutoSuggestBox.QueryIcon>
                     </AutoSuggestBox>
-                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8">
                         <TextBlock
                             VerticalAlignment="Center"
                             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
@@ -299,7 +286,7 @@
                                             <Button
                                                 Padding="6,4"
                                                 Click="PortableAppLaunch_Click"
-                                                ToolTipService.ToolTip="Launch this app">
+                                                ToolTipService.ToolTip="Launch this app" local:LocalizedText.ToolTipKey="AppFetchPageToolTipB093A3814BC5">
                                                 <StackPanel Orientation="Horizontal" Spacing="5">
                                                     <FontIcon FontSize="12" Glyph="&#xE768;" />
                                                     <TextBlock FontSize="12" Text="Launch" local:LocalizedText.TextKey="PortableApp_Launch" />
@@ -308,7 +295,7 @@
                                             <Button
                                                 Padding="6,4"
                                                 Click="PortableAppOpenFolder_Click"
-                                                ToolTipService.ToolTip="Open the install folder in File Explorer">
+                                                ToolTipService.ToolTip="Open the install folder in File Explorer" local:LocalizedText.ToolTipKey="AppFetchPageToolTip44E80B6D0DDE">
                                                 <StackPanel Orientation="Horizontal" Spacing="5">
                                                     <FontIcon FontSize="12" Glyph="&#xE838;" />
                                                     <TextBlock FontSize="12" Text="Open folder" local:LocalizedText.TextKey="PortableApp_OpenFolder" />
@@ -469,7 +456,7 @@
                                     CornerRadius="6"
                                     PointerEntered="ManualSetupCard_PointerEntered"
                                     PointerExited="ManualSetupCard_PointerExited"
-                                    ToolTipService.ToolTip="Open the official setup page"
+                                    ToolTipService.ToolTip="Open the official setup page" local:LocalizedText.ToolTipKey="AppFetchPageToolTip3637C40DFFA5"
                                     Visibility="{Binding IsManualOnly, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
                                     <Border
                                         Padding="9,6"
@@ -520,7 +507,7 @@
                                             VerticalAlignment="Center"
                                             Content="{Binding QueueSelectionText, Mode=OneWay}"
                                             IsChecked="{Binding IsSelected, Mode=TwoWay}"
-                                            ToolTipService.ToolTip="Add this app to the multi-app queue"
+                                            ToolTipService.ToolTip="Add this app to the multi-app queue" local:LocalizedText.ToolTipKey="AppFetchPageToolTipB9C094A63FBF"
                                             Visibility="{Binding CanSelect, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
                                         <StackPanel Grid.Column="1" HorizontalAlignment="Right" Spacing="6">
                                             <Button
@@ -528,7 +515,7 @@
                                                 Click="InstallerPrimaryAction_Click"
                                                 Content="{Binding PrimaryActionText, Mode=OneWay}"
                                                 Style="{StaticResource AccentButtonStyle}"
-                                                ToolTipService.ToolTip="Install or update this app"
+                                                ToolTipService.ToolTip="Install or update this app" local:LocalizedText.ToolTipKey="AppFetchPageToolTipAC6CA8AA5A41"
                                                 Visibility="{Binding CanSelect, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
                                             <Button
                                                 HorizontalAlignment="Right"
@@ -536,13 +523,13 @@
                                                 Click="InstallerUninstall_Click"
                                                 Content="{Binding UninstallActionText, Mode=OneWay}"
                                                 IsEnabled="{Binding IsUninstallButtonEnabled, Mode=OneWay}"
-                                                ToolTipService.ToolTip="Uninstall this app"
+                                                ToolTipService.ToolTip="Uninstall this app" local:LocalizedText.ToolTipKey="AppFetchPageToolTip456158A9A476"
                                                 Visibility="{Binding CanUninstall, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
                                             <Button
                                                 HorizontalAlignment="Right"
                                                 Click="InstallerShortcut_Click"
                                                 Content="{Binding DesktopShortcutActionText, Mode=OneWay}"
-                                                ToolTipService.ToolTip="Add or remove a desktop shortcut for this portable app"
+                                                ToolTipService.ToolTip="Add or remove a desktop shortcut for this portable app" local:LocalizedText.ToolTipKey="AppFetchPageToolTip34985B68066F"
                                                 Visibility="{Binding CanManageDesktopShortcut, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
                                         </StackPanel>
                                     </Grid>

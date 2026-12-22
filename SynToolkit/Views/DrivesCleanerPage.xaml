@@ -16,7 +16,7 @@
         <local:BoolToVisibilityInverseConverter x:Key="BoolToVisibilityInverseConverter" />
     </Page.Resources>
 
-    <Grid Margin="55,0,24,18" RowSpacing="10">
+    <Grid Margin="36,0,36,18" RowSpacing="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
@@ -26,7 +26,7 @@
         <StackPanel Grid.Row="0" Spacing="6">
             <TextBlock
                 Margin="0,24,0,0"
-                Style="{StaticResource TitleTextBlockStyle}"
+                Style="{StaticResource PageTitleTextStyle}"
                 Text="Drives Cleaner"
                 local:LocalizedText.TextKey="DrivesCleaner_Title" />
             <TextBlock
@@ -43,14 +43,14 @@
                 IsOpen="{Binding HasError, Mode=OneWay}"
                 Message="{Binding ErrorMessage, Mode=OneWay}"
                 Severity="Error"
-                Title="Drives Cleaner" />
+                Title="Drives Cleaner" local:LocalizedText.TitleKey="DrivesCleanerPageTitle3AA56EDB3ECA" />
             <InfoBar
                 Margin="0,0,0,4"
                 IsClosable="True"
                 IsOpen="True"
-                Message="Some Windows cleanup categories require administrator rights."
+                Message="Some Windows cleanup categories require administrator rights." local:LocalizedText.MessageKey="DrivesCleanerPageMessageC7FAC4B65B94"
                 Severity="Warning"
-                Title="Administrator access recommended"
+                Title="Administrator access recommended" local:LocalizedText.TitleKey="DrivesCleanerPageTitleD1D6680C644E"
                 Visibility="{Binding IsElevated, Converter={StaticResource BoolToVisibilityInverseConverter}}" />
             <InfoBar
                 Margin="0,0,0,8"
@@ -58,16 +58,20 @@
                 IsOpen="True"
                 Message="{Binding LastResultText}"
                 Severity="Success"
-                Title="Cleanup complete"
+                Title="Cleanup complete" local:LocalizedText.TitleKey="DrivesCleanerPageTitle2C9987FCB1BE"
                 Visibility="{Binding HasLastResult, Converter={StaticResource BoolToVisibilityConverter}}" />
         </StackPanel>
 
-        <Pivot Grid.Row="2" SelectedIndex="{Binding SelectedSectionIndex, Mode=TwoWay}">
+        <!-- Pivot insets its headers and items by 12, so pull it back to the page edge. -->
+        <Pivot
+            Grid.Row="2"
+            Margin="-12,0,-12,0"
+            SelectedIndex="{Binding SelectedSectionIndex, Mode=TwoWay}">
             <PivotItem>
                 <PivotItem.Header>
                     <StackPanel Orientation="Horizontal" Spacing="6">
                         <FontIcon FontSize="14" Glyph="&#xE74D;" />
-                        <TextBlock Text="Clean up" local:LocalizedText.TextKey="DrivesCleaner_TabCleanup" />
+                        <TextBlock FontSize="16" Text="Clean up" local:LocalizedText.TextKey="DrivesCleaner_TabCleanup" />
                     </StackPanel>
                 </PivotItem.Header>
 
@@ -160,7 +164,7 @@
                                                 <TextBlock FontWeight="SemiBold" Text="{x:Bind Title}" />
                                                 <TextBlock
                                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                                    Style="{StaticResource AppCaptionTextStyle}"
                                                     Text="{x:Bind Description}"
                                                     TextWrapping="WrapWholeWords" />
                                             </StackPanel>
@@ -198,11 +202,11 @@
                                                 Visibility="{x:Bind HasNote, Converter={StaticResource BoolToVisibilityConverter}}" />
 
                                             <Button
-                                                Content="Open Storage settings"
+                                                Content="Open Storage settings" local:LocalizedText.ContentKey="DrivesCleanerPageContent4A4803AC43CB"
                                                 Command="{x:Bind OpenSettingsCommand}"
                                                 Visibility="{x:Bind IsSettings, Converter={StaticResource BoolToVisibilityConverter}}" />
                                             <Button
-                                                Content="Turn off hibernation"
+                                                Content="Turn off hibernation" local:LocalizedText.ContentKey="DrivesCleanerPageContent62E6B70020D5"
                                                 Command="{x:Bind TurnOffHibernationCommand}"
                                                 CommandParameter="{Binding}"
                                                 Visibility="{x:Bind IsHibernation, Converter={StaticResource BoolToVisibilityConverter}}" />
@@ -210,9 +214,9 @@
                                                 Orientation="Horizontal"
                                                 Spacing="8"
                                                 Visibility="{x:Bind IsBlocked, Converter={StaticResource BoolToVisibilityConverter}}">
-                                                <TextBlock VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="This category needs administrator rights." />
+                                                <TextBlock VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="This category needs administrator rights." local:LocalizedText.TextKey="DrivesCleanerPageTextD25B64DAE2E3" />
                                                 <Button
-                                                    Content="Restart as admin"
+                                                    Content="Restart as admin" local:LocalizedText.ContentKey="DrivesCleanerPageContent6F6E12FFD0D7"
                                                     Command="{x:Bind RestartAdminCommand}"
                                                     Visibility="{x:Bind CanRestartAsAdmin, Converter={StaticResource BoolToVisibilityConverter}}" />
                                             </StackPanel>
@@ -248,21 +252,21 @@
                                                                 <TextBlock Text="{x:Bind Name}" TextTrimming="CharacterEllipsis" />
                                                                 <TextBlock
                                                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                                                    Style="{StaticResource AppCaptionTextStyle}"
                                                                     Text="{x:Bind Detail}"
                                                                     TextTrimming="CharacterEllipsis" />
                                                                 <TextBlock
                                                                     Foreground="{ThemeResource TextFillColorTertiaryBrush}"
-                                                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                                                    Style="{StaticResource AppCaptionTextStyle}"
                                                                     Text="{x:Bind PathText}"
                                                                     TextTrimming="CharacterEllipsis" />
                                                             </StackPanel>
                                                             <TextBlock Grid.Column="2" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind SizeText}" />
-                                                            <Button Grid.Column="3" Command="{x:Bind RevealCommand}" Content="Reveal" />
+                                                            <Button Grid.Column="3" Command="{x:Bind RevealCommand}" Content="Reveal" local:LocalizedText.ContentKey="DrivesCleanerPageContent36B830BDB447" />
                                                             <Button
                                                                 Grid.Column="4"
                                                                 Command="{x:Bind UninstallCommand}"
-                                                                Content="Uninstall"
+                                                                Content="Uninstall" local:LocalizedText.ContentKey="DrivesCleanerPageContentFE199528850A"
                                                                 Visibility="{x:Bind IsSteam, Converter={StaticResource BoolToVisibilityConverter}}" />
                                                         </Grid>
                                                     </DataTemplate>
@@ -297,7 +301,7 @@
                                 <TextBlock FontWeight="SemiBold" Text="{Binding AppliedSummary}" />
                                 <TextBlock
                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    Style="{StaticResource AppCaptionTextStyle}"
                                     Text="{Binding ReviewSummary}" />
                             </StackPanel>
                             <Button
@@ -315,10 +319,10 @@
                 <PivotItem.Header>
                     <StackPanel Orientation="Horizontal" Spacing="6">
                         <ToolTipService.ToolTip>
-                            <ToolTip Content="Space map is unavailable while cleaning is running." />
+                            <ToolTip Content="Space map is unavailable while cleaning is running." local:LocalizedText.ContentKey="DrivesCleanerPageContent0DA8430829FA" />
                         </ToolTipService.ToolTip>
                         <FontIcon FontSize="14" Glyph="&#xECA5;" />
-                        <TextBlock Text="Space map" local:LocalizedText.TextKey="DrivesCleaner_TabSpaceMap" />
+                        <TextBlock FontSize="16" Text="Space map" local:LocalizedText.TextKey="DrivesCleaner_TabSpaceMap" />
                     </StackPanel>
                 </PivotItem.Header>
 
@@ -348,13 +352,13 @@
                             <ProgressBar Maximum="100" Value="{Binding SelectedDriveUsedPercent}" />
                             <TextBlock
                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Style="{StaticResource AppCaptionTextStyle}"
                                 Text="{Binding SelectedDriveSummary}" />
                         </StackPanel>
                         <StackPanel Grid.Column="2" VerticalAlignment="Center" Orientation="Horizontal" Spacing="8">
                             <ProgressRing Width="18" Height="18" IsActive="{Binding IsSpaceMapScanning}" Visibility="{Binding IsSpaceMapScanning, Converter={StaticResource BoolToVisibilityConverter}}" />
                             <TextBlock VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{Binding SpaceMapStatus}" />
-                            <Button Command="{Binding ScanSpaceMapCommand}" Content="Scan map" Style="{StaticResource AccentButtonStyle}" />
+                            <Button Command="{Binding ScanSpaceMapCommand}" Content="Scan map" local:LocalizedText.ContentKey="DrivesCleanerPageContentCEC54D2050B3" Style="{StaticResource AccentButtonStyle}" />
                         </StackPanel>
                     </Grid>
 
@@ -371,13 +375,13 @@
                             Padding="8,4"
                             Command="{Binding SpaceMapUpCommand}"
                             IsEnabled="{Binding CanSpaceMapGoUp}"
-                            ToolTipService.ToolTip="Up one folder"
+                            ToolTipService.ToolTip="Up one folder" local:LocalizedText.ToolTipKey="DrivesCleanerPageToolTipEF9A7AE0B5BE"
                             AutomationProperties.Name="Up one folder">
                             <FontIcon FontSize="14" Glyph="&#xE74A;" />
                         </Button>
                         <TextBlock Grid.Column="1" VerticalAlignment="Center" FontWeight="SemiBold" Text="{Binding SpaceMapPath}" TextTrimming="CharacterEllipsis" />
                         <TextBlock Grid.Column="2" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{Binding SpaceMapCurrentSize}" />
-                        <Button Grid.Column="3" Padding="8,4" Command="{Binding RevealSpaceMapCurrentCommand}" Content="Open folder" />
+                        <Button Grid.Column="3" Padding="8,4" Command="{Binding RevealSpaceMapCurrentCommand}" Content="Open folder" local:LocalizedText.ContentKey="DrivesCleanerPageContent6A9084025C4B" />
                     </Grid>
 
                     <Grid Grid.Row="2" ColumnSpacing="12">
@@ -399,12 +403,12 @@
                                     <RowDefinition Height="Auto" />
                                     <RowDefinition Height="*" />
                                 </Grid.RowDefinitions>
-                                <TextBlock Margin="12,0" FontWeight="SemiBold" Text="Folders by size" />
+                                <TextBlock Margin="12,0" FontWeight="SemiBold" Text="Folders by size" local:LocalizedText.TextKey="DrivesCleanerPageTextC2E9F2292D25" />
                                 <TextBlock
                                     Grid.Row="1"
                                     Margin="12,4"
                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                    Text="Pick a drive and press Scan map to see what is using space."
+                                    Text="Pick a drive and press Scan map to see what is using space." local:LocalizedText.TextKey="DrivesCleanerPageText6277DB236A46"
                                     TextWrapping="Wrap"
                                     Visibility="{Binding ShowSpaceMapEmpty, Converter={StaticResource BoolToVisibilityConverter}}" />
                                 <ListView
@@ -437,7 +441,7 @@
                                                     HorizontalAlignment="Right"
                                                     VerticalAlignment="Center"
                                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                                    Style="{StaticResource AppCaptionTextStyle}"
                                                     Text="{x:Bind PercentText}" />
                                                 <FontIcon
                                                     Grid.RowSpan="2"
@@ -467,12 +471,12 @@
                                     <RowDefinition Height="Auto" />
                                     <RowDefinition Height="*" />
                                 </Grid.RowDefinitions>
-                                <TextBlock Margin="12,0" FontWeight="SemiBold" Text="Biggest files" />
+                                <TextBlock Margin="12,0" FontWeight="SemiBold" Text="Biggest files" local:LocalizedText.TextKey="DrivesCleanerPageTextE9588BE499A0" />
                                 <TextBlock
                                     Grid.Row="1"
                                     Margin="12,4"
                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                    Text="Files over 50 MB show up here after a scan."
+                                    Text="Files over 50 MB show up here after a scan." local:LocalizedText.TextKey="DrivesCleanerPageTextDAD07F7BD3EE"
                                     TextWrapping="Wrap"
                                     Visibility="{Binding HasBiggestFiles, Converter={StaticResource BoolToVisibilityInverseConverter}}" />
                                 <ListView Grid.Row="1" ItemsSource="{Binding BiggestFiles}" SelectionMode="None">
@@ -488,7 +492,7 @@
                                                     <TextBlock Text="{x:Bind Name}" TextTrimming="CharacterEllipsis" ToolTipService.ToolTip="{x:Bind Path}" />
                                                     <TextBlock
                                                         Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                        Style="{StaticResource CaptionTextBlockStyle}"
+                                                        Style="{StaticResource AppCaptionTextStyle}"
                                                         Text="{x:Bind Folder}"
                                                         TextTrimming="CharacterEllipsis"
                                                         TextWrapping="NoWrap" />
@@ -501,7 +505,7 @@
                                                     Background="Transparent"
                                                     BorderThickness="0"
                                                     Command="{x:Bind RevealCommand}"
-                                                    ToolTipService.ToolTip="Show in Explorer"
+                                                    ToolTipService.ToolTip="Show in Explorer" local:LocalizedText.ToolTipKey="DrivesCleanerPageToolTip44B3E74A5AFE"
                                                     AutomationProperties.Name="Show in Explorer">
                                                     <FontIcon FontSize="14" Glyph="&#xE838;" />
                                                 </Button>

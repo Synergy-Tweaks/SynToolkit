@@ -152,13 +152,7 @@ namespace SynToolkit.Services
                     return "No release notes available.";
                 }
 
-                string trimmed = Body.Trim();
-                if (trimmed.Length <= 300)
-                {
-                    return trimmed;
-                }
-
-                return trimmed[..297] + "...";
+                return ReleaseNotesText.Summarize(Body, Name);
             }
         }
     }

@@ -86,7 +86,7 @@
         <ScrollViewer
             x:Name="PageScroller"
             Grid.Row="0"
-            Padding="24,12,24,16"
+            Padding="36,24,36,24"
             HorizontalScrollBarVisibility="Disabled"
             HorizontalScrollMode="Disabled"
             VerticalScrollBarVisibility="Auto">
@@ -95,7 +95,7 @@
                 HorizontalAlignment="Stretch"
                 Spacing="12"
                 SizeChanged="OnPageLayoutSizeChanged">
-                <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="Display" />
+                <TextBlock Style="{StaticResource PageTitleTextStyle}" Text="Display" local:LocalizedText.TextKey="DisplayPageText34E108C0896D" />
 
                 <InfoBar
                     IsClosable="True"
@@ -107,11 +107,11 @@
                     <TextBlock
                         FontSize="14"
                         FontWeight="SemiBold"
-                        Text="Rearrange your displays" />
+                        Text="Rearrange your displays" local:LocalizedText.TextKey="DisplayPageText1DBB5C35B58A" />
                     <TextBlock
                         FontSize="12"
                         Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                        Text="Select a display to change its settings" />
+                        Text="Select a display to change its settings" local:LocalizedText.TextKey="DisplayPageText33B2C1141F33" />
                     <Border
                         x:Name="CanvasBorder"
                         Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
@@ -141,28 +141,28 @@
                                     Grid.Column="0"
                                     AutomationProperties.Name="Apply staged arrangement"
                                     Command="{x:Bind ViewModel.ApplyStagedCommand, Mode=OneWay}"
-                                    Content="Apply"
+                                    Content="Apply" local:LocalizedText.ContentKey="DisplayPageContent31E392D1C037"
                                     Style="{StaticResource AccentButtonStyle}"
                                     Visibility="{x:Bind ViewModel.IsStageActionsVisible, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
                                 <Button
                                     Grid.Column="1"
                                     AutomationProperties.Name="Cancel staged arrangement"
                                     Command="{x:Bind ViewModel.DiscardStagedCommand, Mode=OneWay}"
-                                    Content="Cancel"
+                                    Content="Cancel" local:LocalizedText.ContentKey="DisplayPageContent19766ED6CCB2"
                                     Style="{StaticResource DefaultButtonStyle}"
                                     Visibility="{x:Bind ViewModel.IsStageActionsVisible, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
                                 <Button
                                     Grid.Column="3"
                                     AutomationProperties.HelpText="{x:Bind ViewModel.DisabledControlsTip, Mode=OneWay}"
                                     Click="Identify_Click"
-                                    Content="Identify"
+                                    Content="Identify" local:LocalizedText.ContentKey="DisplayPageContent4786CD5110A4"
                                     IsEnabled="{x:Bind ViewModel.AreControlsEnabled, Mode=OneWay}"
                                     Style="{StaticResource DefaultButtonStyle}" />
                                 <Button
                                     Grid.Column="4"
                                     AutomationProperties.HelpText="{x:Bind ViewModel.MakePrimaryDisabledTip, Mode=OneWay}"
                                     Command="{x:Bind ViewModel.MakePrimaryCommand, Mode=OneWay}"
-                                    Content="Make this my main display"
+                                    Content="Make this my main display" local:LocalizedText.ContentKey="DisplayPageContentC5F4716E4098"
                                     IsEnabled="{x:Bind ViewModel.IsMakePrimaryEnabled, Mode=OneWay}"
                                     Style="{StaticResource DefaultButtonStyle}" />
                             </Grid>
@@ -187,11 +187,11 @@
                                 <ColumnDefinition Width="280" />
                             </Grid.ColumnDefinitions>
                             <StackPanel Spacing="2" VerticalAlignment="Center">
-                                <TextBlock FontWeight="SemiBold" Text="Scale" />
+                                <TextBlock FontWeight="SemiBold" Text="Scale" local:LocalizedText.TextKey="DisplayPageTextF102986B39EF" />
                                 <TextBlock
                                     FontSize="12"
                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                    Text="Changes the size of apps, text, and other items."
+                                    Text="Changes the size of apps, text, and other items." local:LocalizedText.TextKey="DisplayPageTextD06EE3E5D079"
                                     TextWrapping="Wrap" />
                                 <TextBlock
                                     FontSize="12"
@@ -219,11 +219,11 @@
                                 <ColumnDefinition Width="280" />
                             </Grid.ColumnDefinitions>
                             <StackPanel Spacing="2" VerticalAlignment="Center">
-                                <TextBlock FontWeight="SemiBold" Text="Display resolution" />
+                                <TextBlock FontWeight="SemiBold" Text="Display resolution" local:LocalizedText.TextKey="DisplayPageText46625AAB4F51" />
                                 <TextBlock
                                     FontSize="12"
                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                    Text="Adjust your resolution."
+                                    Text="Adjust your resolution." local:LocalizedText.TextKey="DisplayPageText558373FB7FC8"
                                     TextWrapping="Wrap" />
                             </StackPanel>
                             <ComboBox
@@ -244,7 +244,7 @@
                                 <ColumnDefinition Width="280" />
                             </Grid.ColumnDefinitions>
                             <StackPanel Spacing="2" VerticalAlignment="Center">
-                                <TextBlock FontWeight="SemiBold" Text="Refresh rate" />
+                                <TextBlock FontWeight="SemiBold" Text="Refresh rate" local:LocalizedText.TextKey="DisplayPageText1C04EBFF4651" />
                             </StackPanel>
                             <ComboBox
                                 Grid.Column="1"
@@ -266,7 +266,7 @@
                             <StackPanel Spacing="2" VerticalAlignment="Center">
                                 <TextBlock
                                     FontWeight="SemiBold"
-                                    Text="Display orientation" />
+                                    Text="Display orientation" local:LocalizedText.TextKey="DisplayPageText21F9759B4C1C" />
                             </StackPanel>
                             <ComboBox
                                 Grid.Column="1"
@@ -311,12 +311,12 @@
                     Visibility="{x:Bind ViewModel.IsEmpty, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
                     <TextBlock
                         Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                        Text="No active displays found." />
+                        Text="No active displays found." local:LocalizedText.TextKey="DisplayPageText5F9BC4CAB8E5" />
                     <Button
                         HorizontalAlignment="Left"
                         AutomationProperties.HelpText="{x:Bind ViewModel.DisabledControlsTip, Mode=OneWay}"
                         Command="{x:Bind ViewModel.LoadCommand, Mode=OneWay}"
-                        Content="Retry"
+                        Content="Retry" local:LocalizedText.ContentKey="DisplayPageContent942087CC2D41"
                         Style="{StaticResource AccentButtonStyle}" />
                 </StackPanel>
             </StackPanel>
@@ -345,13 +345,13 @@
                     Grid.Column="1"
                     AutomationProperties.HelpText="{x:Bind ViewModel.KeepDisabledTip, Mode=OneWay}"
                     Command="{x:Bind ViewModel.KeepCommand, Mode=OneWay}"
-                    Content="Keep"
+                    Content="Keep" local:LocalizedText.ContentKey="DisplayPageContent183F00F483D3"
                     Style="{StaticResource AccentButtonStyle}" />
                 <Button
                     Grid.Column="2"
                     AutomationProperties.HelpText="{x:Bind ViewModel.DisabledControlsTip, Mode=OneWay}"
                     Command="{x:Bind ViewModel.RevertNowCommand, Mode=OneWay}"
-                    Content="Revert"
+                    Content="Revert" local:LocalizedText.ContentKey="DisplayPageContent0026C5053478"
                     Style="{StaticResource DefaultButtonStyle}" />
                 <TextBlock
                     Grid.Column="0"

@@ -16,7 +16,7 @@
         HorizontalScrollBarVisibility="Disabled"
         HorizontalScrollMode="Disabled">
         <StackPanel
-            Margin="36,28,36,56"
+            Margin="36,24,36,56"
             HorizontalAlignment="Stretch"
             Spacing="18">
             <Grid ColumnSpacing="14">
@@ -35,8 +35,7 @@
                     Glyph="&#xE7BA;" />
                 <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3">
                     <TextBlock
-                        FontSize="30"
-                        FontWeight="SemiBold"
+                        Style="{StaticResource PageTitleTextStyle}"
                         Text="Needs attention"
                         local:LocalizedText.TextKey="NeedsAttention" />
                     <TextBlock

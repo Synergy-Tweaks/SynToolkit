@@ -20,7 +20,7 @@
     </Page.Resources>
 
     <ScrollViewer>
-        <StackPanel Margin="55,0,0,48">
+        <StackPanel Margin="36,0,0,48">
             <Grid Margin="0,24,36,8">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
@@ -28,7 +28,7 @@
                 </Grid.ColumnDefinitions>
                 <TextBlock
                     VerticalAlignment="Center"
-                    Style="{StaticResource TitleTextBlockStyle}"
+                    Style="{StaticResource PageTitleTextStyle}"
                     Text="Power Plans" local:LocalizedText.TextKey="PowerPlansPageText2EC4CBA35614" />
                 <StackPanel
                     Grid.Column="1"
@@ -39,7 +39,7 @@
                         x:Name="RestorePreviousButton"
                         Click="RestorePreviousButton_Click"
                         Content="Restore Previous" local:LocalizedText.ContentKey="PowerPlansPageHeader89FC59E6657A"
-                        ToolTipService.ToolTip="Return to the plan that was active before the last SynToolkit import or activation." />
+                        ToolTipService.ToolTip="Return to the plan that was active before the last SynToolkit import or activation." local:LocalizedText.ToolTipKey="PowerPlansPageToolTipBE0CFC363730" />
                     <Button
                         x:Name="RefreshButton"
                         Click="RefreshButton_Click"
@@ -79,6 +79,7 @@
             <controls:SettingsCard
                 Header="Current power plan" local:LocalizedText.HeaderKey="PowerPlansPageHeader9EF26DE51104"
                 Description="The plan Windows is using right now." local:LocalizedText.DescriptionKey="PowerPlansPageDescription320073B0E4BC"
+                HorizontalContentAlignment="Left" ContentAlignment="Vertical"
                 Style="{StaticResource ConfigurationSettingsCardTemplate}">
                 <controls:SettingsCard.HeaderIcon>
                     <ImageIcon Source="ms-appx:///assets/Icons/Energy.png" />
@@ -135,14 +136,14 @@
                             Padding="0"
                             AutomationProperties.Name="Edit plan name and description"
                             Click="RenameCurrentPlanButton_Click"
-                            ToolTipService.ToolTip="Edit plan name and description">
+                            ToolTipService.ToolTip="Edit plan name and description" local:LocalizedText.ToolTipKey="PowerPlansPageToolTip11E0C2C3064F">
                             <FontIcon FontSize="14" Glyph="&#xE70F;" />
                         </Button>
                         <Button
                             x:Name="EditCurrentPlanButton"
-                            Content="Edit settings"
+                            Content="Edit settings" local:LocalizedText.ContentKey="PowerPlansPageContent84E071180AC2"
                             Click="EditCurrentPlanButton_Click"
-                            ToolTipService.ToolTip="Edit the current power plan or save a copy" />
+                            ToolTipService.ToolTip="Edit the current power plan or save a copy" local:LocalizedText.ToolTipKey="PowerPlansPageToolTip0652061A6D30" />
                     </StackPanel>
                     <ProgressRing
                         x:Name="StatusProgressRing"
@@ -192,14 +193,14 @@
 
             <TextBlock Style="{StaticResource CategoryTitle}" Text="Manage plans" local:LocalizedText.TextKey="PowerPlansPageTextC5BE90F1D6A5" />
             <controls:SettingsCard
-                Header="Create a plan"
-                Description="Copy an installed power plan, give it a name, then edit its settings. The new plan becomes active."
+                Header="Create a plan" local:LocalizedText.HeaderKey="PowerPlansPageHeader7F7EAFAE4F98"
+                Description="Copy an installed power plan, give it a name, then edit its settings. The new plan becomes active." local:LocalizedText.DescriptionKey="PowerPlansPageDescription93E65B508B5F"
                 Style="{StaticResource ConfigurationSettingsCardTemplate}">
                 <controls:SettingsCard.HeaderIcon>
                     <FontIcon Glyph="&#xE710;" />
                 </controls:SettingsCard.HeaderIcon>
                 <Button x:Name="CreatePlanButton" Click="CreatePlanButton_Click"
-                        Content="Create plan" />
+                        Content="Create plan" local:LocalizedText.ContentKey="PowerPlansPageContent4E207A48FEF6" />
             </controls:SettingsCard>
             <Border
                 x:Name="BuiltInPlanActiveBorder"
@@ -237,8 +238,8 @@
                             <Button
                                 x:Name="ExploreBuiltInButton"
                                 Click="ExploreBuiltInButton_Click"
-                                Content="Explore settings"
-                                ToolTipService.ToolTip="Inspect SOS.pow without installing it" />
+                                Content="Explore settings" local:LocalizedText.ContentKey="PowerPlansPageContentCCFCF9F89480"
+                                ToolTipService.ToolTip="Inspect SOS.pow without installing it" local:LocalizedText.ToolTipKey="PowerPlansPageToolTip406E746F913C" />
                         </StackPanel>
                     </controls:SettingsCard>
                     <controls:SettingsCard
@@ -293,8 +294,8 @@
                     <Button
                         x:Name="ComparePlansButton"
                         Click="ComparePlansButton_Click"
-                        Content="Compare plans"
-                        ToolTipService.ToolTip="Compare the current Windows power plan with a .pow file" />
+                        Content="Compare plans" local:LocalizedText.ContentKey="PowerPlansPageContent30D9ABFD7C7A"
+                        ToolTipService.ToolTip="Compare the current Windows power plan with a .pow file" local:LocalizedText.ToolTipKey="PowerPlansPageToolTip72B2AD99DE20" />
                     <Button
                         x:Name="RefreshBundledPlansButton"
                         Click="RefreshBundledPlansButton_Click"
@@ -305,7 +306,7 @@
             <AutoSuggestBox
                 x:Name="BundledPlansSearchBox"
                 Margin="0,0,36,16"
-                PlaceholderText="Search power plans"
+                PlaceholderText="Search power plans" local:LocalizedText.PlaceholderTextKey="PowerPlansPagePlaceholderTextC2000DFFD22C"
                 TextChanged="BundledPlansSearchBox_TextChanged">
                 <AutoSuggestBox.QueryIcon>
                     <FontIcon Glyph="&#xE721;" />
@@ -328,7 +329,7 @@
                 Visibility="Collapsed">
                 <TextBlock
                     Foreground="{ThemeResource TextFillColorTertiaryBrush}"
-                    Text="No power plans match your search."
+                    Text="No power plans match your search." local:LocalizedText.TextKey="PowerPlansPageTextBCBD75D47C91"
                     TextWrapping="Wrap" />
             </StackPanel>
 
@@ -359,9 +360,9 @@
                                         Visibility="{x:Bind IsActive, Converter={StaticResource BoolToVisibilityInverseConverter}}" />
                                     <Button
                                         Click="ExploreBundledPlanButton_Click"
-                                        Content="Explore settings"
+                                        Content="Explore settings" local:LocalizedText.ContentKey="PowerPlansPageContentCCFCF9F89480"
                                         Tag="{x:Bind}"
-                                        ToolTipService.ToolTip="Inspect this .pow file without activating it" />
+                                        ToolTipService.ToolTip="Inspect this .pow file without activating it" local:LocalizedText.ToolTipKey="PowerPlansPageToolTip515185FB2C7B" />
                                     <ProgressRing
                                         Width="16"
                                         Height="16"
@@ -378,7 +379,7 @@
                                             FontSize="12"
                                             FontWeight="SemiBold"
                                             Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
-                                            Text="Active" />
+                                            Text="Active" local:LocalizedText.TextKey="PowerPlansPageText92340695899B" />
                                     </Border>
                                 </StackPanel>
                         </controls:SettingsCard>

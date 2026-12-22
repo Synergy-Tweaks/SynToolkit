@@ -20,10 +20,29 @@
                  to a different face mid-sentence. -->
             <FontFamily x:Key="AppFont">ms-appx:///Assets/Fonts/Prompt-Regular.ttf#Prompt</FontFamily>
             <FontFamily x:Key="AppFontSemiBold">ms-appx:///Assets/Fonts/Prompt-SemiBold.ttf#Prompt SemiBold</FontFamily>
-            <FontFamily x:Key="ContentControlThemeFontFamily">{StaticResource AppFont}</FontFamily>
-            <FontFamily x:Key="TextControlThemeFontFamily">{StaticResource AppFont}</FontFamily>
-            
-            
+            <!-- Element text is not parsed as a markup extension, so the path is repeated here.
+                 "{StaticResource AppFont}" was read as a font name and fell back to Segoe UI. -->
+            <FontFamily x:Key="ContentControlThemeFontFamily">ms-appx:///Assets/Fonts/Prompt-Regular.ttf#Prompt</FontFamily>
+            <FontFamily x:Key="TextControlThemeFontFamily">ms-appx:///Assets/Fonts/Prompt-Regular.ttf#Prompt</FontFamily>
+
+            <Style
+                x:Key="PageTitleTextStyle"
+                BasedOn="{StaticResource TitleTextBlockStyle}"
+                TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="{StaticResource AppFontSemiBold}" />
+            </Style>
+            <Style
+                x:Key="AppCaptionTextStyle"
+                BasedOn="{StaticResource CaptionTextBlockStyle}"
+                TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="{StaticResource AppFont}" />
+            </Style>
+            <Style
+                x:Key="AppBodyTextStyle"
+                BasedOn="{StaticResource BodyTextBlockStyle}"
+                TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="{StaticResource AppFont}" />
+            </Style>
 
             <ResourceDictionary.ThemeDictionaries>
                 <ResourceDictionary x:Key="Default">

@@ -77,16 +77,16 @@
                     Spacing="4">
                     <TextBlock
                         x:Name="TitleText"
-                        FontSize="18"
+                        FontSize="16"
                         Foreground="{ThemeResource TextFillColorPrimaryBrush}"
                         MaxLines="1"
-                        Style="{StaticResource BodyTextBlockStyle}"
+                        Style="{StaticResource AppBodyTextStyle}"
                         Text="{x:Bind Title, Mode=OneWay}"
                         TextTrimming="CharacterEllipsis" />
                     <TextBlock
                         Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                         MaxLines="2"
-                        Style="{StaticResource CaptionTextBlockStyle}"
+                        Style="{StaticResource AppCaptionTextStyle}"
                         Text="{x:Bind Description, Mode=OneWay}"
                         TextTrimming="CharacterEllipsis"
                         TextWrapping="Wrap" />

@@ -16,7 +16,7 @@
             <TextBlock x:Name="CurrentConfigSavedMessage" TextWrapping="Wrap" Padding="5"/>
             <TextBox
                 x:Name="ProfileName"
-                PlaceholderText="Name"
+                PlaceholderText="Name" local:LocalizedText.PlaceholderTextKey="NewProfilePagePlaceholderTextDCD1D5223F73"
                 TextChanged="TextBox_TextChanged" />
         </StackPanel>
     </Grid>
