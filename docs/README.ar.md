@@ -92,8 +92,7 @@
 
 نزّل المثبّت من [GitHub Releases](https://github.com/Synergy-Tweaks/SynToolkit/releases/latest).
 
-> [!IMPORTANT]
-> نزّل SynToolkit من هذا المستودع أو من خادم Discord الرسمي فقط. لا نتحمل مسؤولية النسخ المعدّلة أو المعاد تغليفها.
+> **مهم:** نزّل SynToolkit من هذا المستودع أو من خادم Discord الرسمي فقط. لا نتحمل مسؤولية النسخ المعدّلة أو المعاد تغليفها.
 
 ## 💻 المتطلبات
 
@@ -121,8 +120,7 @@
 
 اطرح أسئلتك على Discord، أو أبلغ عن الأخطاء واقترح الميزات في [Issues](https://github.com/Synergy-Tweaks/SynToolkit/issues). يوضح [لوح المشروع](https://github.com/orgs/Synergy-Tweaks/projects) الأعمال الجارية.
 
-> [!TIP]
-> هل تريد المساهمة؟ علّق على المشكلة قبل أن تبدأ لنسندها إليك ونتجنب تكرار العمل.
+> **نصيحة:** هل تريد المساهمة؟ علّق على المشكلة قبل أن تبدأ لنسندها إليك ونتجنب تكرار العمل.
 
 <a href="https://github.com/Synergy-Tweaks/SynToolkit/graphs/contributors"><img src="https://contrib.rocks/image?repo=Synergy-Tweaks/SynToolkit&columns=18" alt="SynToolkit contributors"></a>
 
