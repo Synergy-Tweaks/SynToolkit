@@ -45,6 +45,7 @@ namespace SynToolkit.HostBuilder
                 services.AddTransient<DrivesCleanerViewModel>();
                 services.AddSingleton<DrivesCleanerService>();
                 services.AddTransient<RestorationPanelViewModel>();
+                services.AddTransient<TweakHistoryViewModel>();
                 services.AddTransient<UninstallerPageViewModel>();
             });
 

@@ -16,6 +16,9 @@ internal static class TweakJournalRuntime
         () => TryCreateStore(TweakJournalStore.DefaultJournalPath()),
         LazyThreadSafetyMode.ExecutionAndPublication);
 
+    /// <summary>The user's journal, or null when it cannot be opened.</summary>
+    public static TweakJournalStore? Store => DefaultStore.Value;
+
     public static void Run(string tweakKey, string direction, Action apply)
     {
         Run(DefaultStore.Value, tweakKey, direction, apply);

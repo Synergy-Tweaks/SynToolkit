@@ -23,6 +23,7 @@ public sealed class TweakChangeScope : IDisposable
     private readonly string _direction;
     private readonly Guid? _undoOfId;
     private string? _failureMessage;
+    private volatile bool _restartedExplorer;
     private volatile bool _disposed;
 
     private TweakChangeScope(
@@ -113,6 +114,15 @@ public sealed class TweakChangeScope : IDisposable
         }
     }
 
+    /// <summary>Notes that the tweak restarts Explorer. Does nothing when no scope is active.</summary>
+    public static void MarkExplorerRestart()
+    {
+        if (Current?._root is { } root)
+        {
+            root._restartedExplorer = true;
+        }
+    }
+
     private static bool TryAdd(RegistryChange change)
     {
         TweakChangeScope? scope = Current;
@@ -176,6 +186,7 @@ public sealed class TweakChangeScope : IDisposable
             Outcome = _failureMessage is null ? TweakOutcome.Completed : TweakOutcome.Failed,
             FailureMessage = _failureMessage,
             UndoOfId = _undoOfId,
+            RestartedExplorer = _restartedExplorer,
             Changes = changes,
             UnjournaledNotes = notes
         });

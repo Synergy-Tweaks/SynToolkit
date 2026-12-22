@@ -80,8 +80,10 @@ public sealed partial class ConfigPage : Page
     {
         bool isRestoration = type == ConfigurationType.Troubleshooting;
         RestorationPanel.Visibility = isRestoration ? Visibility.Visible : Visibility.Collapsed;
+        TweakHistoryPanel.Visibility = RestorationPanel.Visibility;
         if (isRestoration)
         {
+            TweakHistoryPanel.Activate();
             RestorationPanel.Activate();
         }
     }

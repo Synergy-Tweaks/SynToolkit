@@ -222,6 +222,36 @@ internal static class TweakJournalUndoTests
         });
     }
 
+    public static void UndoRestartsExplorerOnlyWhenTheTweakDid()
+    {
+        WithTestKey((store, key, raw) =>
+        {
+            int restarts = 0;
+            void Restart()
+            {
+                restarts++;
+                TweakChangeScope.MarkExplorerRestart();
+            }
+
+            Apply(store, "Plain", () => RegistryHelper.SetValue(key, "Plain", 1));
+            TweakJournalUndo.Undo(store, Newest(store), Restart);
+            Equal(0, restarts, "A tweak that left Explorer alone must be undone the same way.");
+
+            Apply(store, "Shell", () =>
+            {
+                RegistryHelper.SetValue(key, "Shell", 1);
+                TweakChangeScope.MarkExplorerRestart();
+            });
+            Guid shell = Newest(store);
+            TweakJournalUndo.Undo(new TweakJournalStore(PathOf(store)), shell, Restart);
+            Equal(1, restarts, "The Explorer restart must be remembered after a reload.");
+
+            Apply(store, "Shell", () => RegistryHelper.SetValue(key, "Shell", 2));
+            TweakJournalUndo.RestoreOriginal(store, "Shell", Restart);
+            Equal(2, restarts, "Restoring the original must restart Explorer too.");
+        });
+    }
+
     private static void Apply(TweakJournalStore store, string tweak, Action apply)
     {
         TweakJournalRuntime.Run(store, tweak, "Enable", apply);

@@ -51,6 +51,9 @@ public sealed class JournalEntry
 
     public List<RegistryChange> Changes { get; set; } = new();
 
+    /// <summary>The tweak restarted Explorer to apply its changes, so undoing it must do the same.</summary>
+    public bool RestartedExplorer { get; set; }
+
     /// <summary>Changes the tweak made that the journal could not capture and therefore blocks undo.</summary>
     public List<string> UnjournaledNotes { get; set; } = new();
 }
