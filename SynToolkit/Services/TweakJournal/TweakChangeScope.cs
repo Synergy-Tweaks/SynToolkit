@@ -7,7 +7,7 @@ using System.Threading;
 namespace SynToolkit.Services.TweakJournal;
 
 /// <summary>
-/// Collects registry values touched by one tweak so T15 can journal them after the fact.
+/// Collects the registry values one tweak is about to change and journals them when the tweak ends.
 /// Ambient per async flow via AsyncLocal; nested scopes share the parent's change list.
 /// </summary>
 public sealed class TweakChangeScope : IDisposable
@@ -18,10 +18,11 @@ public sealed class TweakChangeScope : IDisposable
     private readonly TweakChangeScope? _root;
     private readonly TweakChangeScope? _previous;
     private readonly List<RegistryChange> _changes;
+    private readonly List<string> _notes;
     private readonly string _tweakKey;
     private readonly string _direction;
     private string? _failureMessage;
-    private bool _disposed;
+    private volatile bool _disposed;
 
     private TweakChangeScope(
         TweakJournalStore store,
@@ -33,9 +34,15 @@ public sealed class TweakChangeScope : IDisposable
         _root = parent is null ? this : parent._root;
         _previous = parent;
         _changes = parent is null ? new List<RegistryChange>() : parent._changes;
+        _notes = parent is null ? new List<string>() : parent._notes;
         _tweakKey = tweakKey;
         _direction = direction;
     }
+
+    public static bool IsActive => Current is not null;
+
+    // Work that outlives the tweak still sees its ambient scope, but that scope has already been committed.
+    private static TweakChangeScope? Current => Ambient.Value is { _root._disposed: false } scope ? scope : null;
 
     public static TweakChangeScope BeginScope(TweakJournalStore store, string tweakKey, string direction)
     {
@@ -43,7 +50,7 @@ public sealed class TweakChangeScope : IDisposable
         ArgumentNullException.ThrowIfNull(tweakKey);
         ArgumentNullException.ThrowIfNull(direction);
 
-        TweakChangeScope? parent = Ambient.Value;
+        TweakChangeScope? parent = Current;
         TweakChangeScope scope = new(store, parent, tweakKey, direction);
         Ambient.Value = scope;
         return scope;
@@ -54,7 +61,44 @@ public sealed class TweakChangeScope : IDisposable
     {
         ArgumentNullException.ThrowIfNull(before);
 
-        TweakChangeScope? scope = Ambient.Value;
+        return TryAdd(new RegistryChange
+        {
+            KeyPath = keyPath,
+            ValueName = valueName,
+            Before = before
+        });
+    }
+
+    /// <summary>Records that a whole key is about to be deleted. Returns false when no scope is active.</summary>
+    public static bool TryRecordKeyDeletion(string keyPath)
+    {
+        return TryAdd(new RegistryChange
+        {
+            KeyPath = keyPath,
+            KeyDeleted = true
+        });
+    }
+
+    /// <summary>Notes a change the journal cannot capture. Does nothing when no scope is active.</summary>
+    public static void MarkUnjournaled(string reason)
+    {
+        ArgumentNullException.ThrowIfNull(reason);
+
+        TweakChangeScope? scope = Current;
+        if (scope is null)
+        {
+            return;
+        }
+
+        lock (scope._changes)
+        {
+            scope._notes.Add(reason);
+        }
+    }
+
+    private static bool TryAdd(RegistryChange change)
+    {
+        TweakChangeScope? scope = Current;
         if (scope is null)
         {
             return false;
@@ -63,12 +107,7 @@ public sealed class TweakChangeScope : IDisposable
         // A tweak may touch the registry from parallel work inside one scope, so the shared list is locked.
         lock (scope._changes)
         {
-            scope._changes.Add(new RegistryChange
-            {
-                KeyPath = keyPath,
-                ValueName = valueName,
-                Before = before
-            });
+            scope._changes.Add(change);
         }
 
         return true;
@@ -101,12 +140,14 @@ public sealed class TweakChangeScope : IDisposable
 
         // Child scopes never commit; the root writes the single journal entry.
         List<RegistryChange> changes;
+        List<string> notes;
         lock (_changes)
         {
             changes = new List<RegistryChange>(_changes);
+            notes = new List<string>(_notes);
         }
 
-        if (_store is null || changes.Count == 0)
+        if (_store is null || (changes.Count == 0 && notes.Count == 0))
         {
             return;
         }
@@ -117,7 +158,8 @@ public sealed class TweakChangeScope : IDisposable
             Direction = _direction,
             Outcome = _failureMessage is null ? TweakOutcome.Completed : TweakOutcome.Failed,
             FailureMessage = _failureMessage,
-            Changes = changes
+            Changes = changes,
+            UnjournaledNotes = notes
         });
     }
 }

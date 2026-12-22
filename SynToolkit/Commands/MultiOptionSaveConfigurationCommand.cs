@@ -3,6 +3,7 @@
 using System;
 using System.Threading.Tasks;
 using SynToolkit.Services.ConfigurationServices;
+using SynToolkit.Services.TweakJournal;
 using SynToolkit.Stores;
 using SynToolkit.ViewModels;
 
@@ -48,11 +49,17 @@ namespace SynToolkit.Commands
                         return;
                     }
 
-                    await Task.Run(() => prompting.ApplyRawValue(customValue.Value));
+                    await Task.Run(() => TweakJournalRuntime.Run(
+                        _configurationItemViewModel.Key,
+                        "Custom",
+                        () => prompting.ApplyRawValue(customValue.Value)));
                 }
                 else
                 {
-                    await Task.Run(() => _configurationService.ChangeStatus(currentSetting));
+                    await Task.Run(() => TweakJournalRuntime.Run(
+                        _configurationItemViewModel.Key,
+                        $"Option{currentSetting}",
+                        () => _configurationService.ChangeStatus(currentSetting)));
                 }
 
                 _configurationItemViewModel.ErrorMessage = string.Empty;

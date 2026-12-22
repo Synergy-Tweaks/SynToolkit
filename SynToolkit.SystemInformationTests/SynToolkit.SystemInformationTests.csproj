@@ -75,5 +75,8 @@
     <Compile Include="..\SynToolkit\Services\TweakJournal\TweakJournalModels.cs" Link="Services\TweakJournal\TweakJournalModels.cs" />
     <Compile Include="..\SynToolkit\Services\TweakJournal\TweakJournalStore.cs" Link="Services\TweakJournal\TweakJournalStore.cs" />
     <Compile Include="..\SynToolkit\Services\TweakJournal\TweakChangeScope.cs" Link="Services\TweakJournal\TweakChangeScope.cs" />
+    <Compile Include="..\SynToolkit\Services\TweakJournal\TweakJournalCapture.cs" Link="Services\TweakJournal\TweakJournalCapture.cs" />
+    <Compile Include="..\SynToolkit\Services\TweakJournal\TweakJournalRuntime.cs" Link="Services\TweakJournal\TweakJournalRuntime.cs" />
+    <Compile Include="..\SynToolkit\Utils\RegistryHelper.cs" Link="Utils\RegistryHelper.cs" />
   </ItemGroup>
 </Project>

@@ -2,6 +2,7 @@
 
 using SynToolkit.Models;
 using SynToolkit.Services.ConfigurationServices;
+using SynToolkit.Services.TweakJournal;
 using SynToolkit.Stores;
 using SynToolkit.Utils;
 using SynToolkit.ViewModels;
@@ -41,9 +42,12 @@ namespace SynToolkit.Commands
 
             try
             {
-                await Task.Run(currentSetting
-                    ? _configurationService.Enable
-                    : _configurationService.Disable);
+                await Task.Run(() => TweakJournalRuntime.Run(
+                    _configurationItemViewModel.Key,
+                    currentSetting ? "Enable" : "Disable",
+                    currentSetting
+                        ? _configurationService.Enable
+                        : _configurationService.Disable));
 
                 await _configurationItemViewModel.RefreshCurrentSettingAsync();
             }
