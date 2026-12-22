@@ -222,16 +222,6 @@
                         <ImageIcon Source="ms-appx:///assets/Icons/Home.png" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
-                <NavigationViewItem x:Name="Display" Tag="SynToolkit.Views.DisplayPage">
-                    <NavigationViewItem.Icon>
-                        <ImageIcon Source="ms-appx:///assets/Icons/Display.png" />
-                    </NavigationViewItem.Icon>
-                </NavigationViewItem>
-                <NavigationViewItem x:Name="AudioMixer" Tag="SynToolkit.Views.AudioMixerPage">
-                    <NavigationViewItem.Icon>
-                        <ImageIcon Source="ms-appx:///assets/Icons/Sound.png" />
-                    </NavigationViewItem.Icon>
-                </NavigationViewItem>
                 <NavigationViewItem x:Name="NeedsAttention" Tag="SynToolkit.Views.NeedsAttentionPage">
                     <NavigationViewItem.Icon>
                         <FontIcon Foreground="#FFF4B400" Glyph="&#xE7BA;" />
@@ -255,6 +245,51 @@
                         </Border>
                     </StackPanel>
                 </NavigationViewItem>
+                <NavigationViewItemSeparator />
+                <NavigationViewItemHeader x:Name="DevicesGroupHeader" />
+                <NavigationViewItem x:Name="Display" Tag="SynToolkit.Views.DisplayPage">
+                    <NavigationViewItem.Icon>
+                        <ImageIcon Source="ms-appx:///assets/Icons/Display.png" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem x:Name="AudioMixer" Tag="SynToolkit.Views.AudioMixerPage">
+                    <NavigationViewItem.Icon>
+                        <ImageIcon Source="ms-appx:///assets/Icons/Sound.png" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem x:Name="Gpu" Tag="SynToolkit.Views.GpuPage">
+                    <NavigationViewItem.Icon>
+                        <ImageIcon x:Name="GpuTabIcon" Source="ms-appx:///assets/Icons/Gpu.png" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem x:Name="PowerPlans" Tag="SynToolkit.Views.PowerPlansPage">
+                    <NavigationViewItem.Icon>
+                        <ImageIcon Source="ms-appx:///assets/Icons/Power.png" />
+                    </NavigationViewItem.Icon>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock x:Name="PowerPlansText" VerticalAlignment="Center" />
+                        <Border
+                            x:Name="PowerPlansNewBadgeBorder"
+                            Padding="6,2"
+                            VerticalAlignment="Center"
+                            Background="{ThemeResource SystemAccentColorLight2}"
+                            CornerRadius="10"
+                            Visibility="Collapsed">
+                            <TextBlock
+                                FontSize="11"
+                                FontWeight="SemiBold"
+                                Foreground="White"
+                                Text="NEW" views:LocalizedText.TextKey="MainWindowTextA253FF09C5A8" />
+                        </Border>
+                    </StackPanel>
+                </NavigationViewItem>
+                <NavigationViewItem x:Name="Specs" Tag="SynToolkit.Views.SpecsPage">
+                    <NavigationViewItem.Icon>
+                        <ImageIcon Source="ms-appx:///assets/Icons/Cpu.png" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItemSeparator />
+                <NavigationViewItemHeader x:Name="AppsGroupHeader" />
                 <NavigationViewItem x:Name="Installer" Tag="SynToolkit.Views.AppFetchPage">
                     <NavigationViewItem.Icon>
                         <ImageIcon Source="ms-appx:///assets/Icons/Installer.png" />
@@ -296,26 +331,10 @@
                         <ImageIcon Source="ms-appx:///assets/Icons/Uninstall.png" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
-                <NavigationViewItem x:Name="PowerPlans" Tag="SynToolkit.Views.PowerPlansPage">
+                <NavigationViewItem x:Name="DrivesCleaner" Tag="SynToolkit.Views.DrivesCleanerPage">
                     <NavigationViewItem.Icon>
-                        <ImageIcon Source="ms-appx:///assets/Icons/Power.png" />
+                        <ImageIcon Source="ms-appx:///assets/Icons/DiskCleanup.png" />
                     </NavigationViewItem.Icon>
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                        <TextBlock x:Name="PowerPlansText" VerticalAlignment="Center" />
-                        <Border
-                            x:Name="PowerPlansNewBadgeBorder"
-                            Padding="6,2"
-                            VerticalAlignment="Center"
-                            Background="{ThemeResource SystemAccentColorLight2}"
-                            CornerRadius="10"
-                            Visibility="Collapsed">
-                            <TextBlock
-                                FontSize="11"
-                                FontWeight="SemiBold"
-                                Foreground="White"
-                                Text="NEW" views:LocalizedText.TextKey="MainWindowTextA253FF09C5A8" />
-                        </Border>
-                    </StackPanel>
                 </NavigationViewItem>
                 <NavigationViewItem x:Name="Games" Tag="SynToolkit.Views.GamesPage">
                     <NavigationViewItem.Icon>
@@ -335,6 +354,32 @@
                                 FontWeight="SemiBold"
                                 Foreground="White"
                                 Text="NEW" views:LocalizedText.TextKey="MainWindowTextA253FF09C5A8" />
+                        </Border>
+                    </StackPanel>
+                </NavigationViewItem>
+                <NavigationViewItemSeparator />
+                <NavigationViewItemHeader x:Name="WindowsGroupHeader" />
+                <NavigationViewItem x:Name="Tweaks" Tag="Tweaks">
+                    <NavigationViewItem.Icon>
+                        <ImageIcon Source="ms-appx:///assets/Icons/Tweaks.png" />
+                    </NavigationViewItem.Icon>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock x:Name="TweaksText" VerticalAlignment="Center" />
+                        <Border
+                            x:Name="TweaksNewBadgeBorder"
+                            Padding="6,2"
+                            VerticalAlignment="Center"
+                            Background="{ThemeResource SystemAccentColorLight2}"
+                            CornerRadius="10"
+                            Visibility="Collapsed">
+                            <TextBlock
+                                FontSize="11"
+                                FontWeight="SemiBold"
+                                Foreground="White"
+                                Text="NEW" views:LocalizedText.TextKey="MainWindowTextA253FF09C5A8" />
+                        </Border>
+                        <Border x:Name="TweaksBadgeBorder" Background="{ThemeResource SystemAccentColorLight2}" CornerRadius="10" Padding="6,2" VerticalAlignment="Center">
+                            <TextBlock x:Name="TweaksBadge" FontSize="11" Foreground="White" />
                         </Border>
                     </StackPanel>
                 </NavigationViewItem>
@@ -366,46 +411,6 @@
                                 Text="NEW" views:LocalizedText.TextKey="MainWindowTextA253FF09C5A8" />
                         </Border>
                     </Grid>
-                </NavigationViewItem>
-                <NavigationViewItem x:Name="Gpu" Tag="SynToolkit.Views.GpuPage">
-                    <NavigationViewItem.Icon>
-                        <ImageIcon x:Name="GpuTabIcon" Source="ms-appx:///assets/Icons/Gpu.png" />
-                    </NavigationViewItem.Icon>
-                </NavigationViewItem>
-                <NavigationViewItem x:Name="Specs" Tag="SynToolkit.Views.SpecsPage">
-                    <NavigationViewItem.Icon>
-                        <ImageIcon Source="ms-appx:///assets/Icons/Cpu.png" />
-                    </NavigationViewItem.Icon>
-                </NavigationViewItem>
-                <NavigationViewItem x:Name="DrivesCleaner" Tag="SynToolkit.Views.DrivesCleanerPage">
-                    <NavigationViewItem.Icon>
-                        <ImageIcon Source="ms-appx:///assets/Icons/DiskCleanup.png" />
-                    </NavigationViewItem.Icon>
-                </NavigationViewItem>
-                <NavigationViewItemSeparator />
-                <NavigationViewItem x:Name="Tweaks" Tag="Tweaks">
-                    <NavigationViewItem.Icon>
-                        <ImageIcon Source="ms-appx:///assets/Icons/Tweaks.png" />
-                    </NavigationViewItem.Icon>
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                        <TextBlock x:Name="TweaksText" VerticalAlignment="Center" />
-                        <Border
-                            x:Name="TweaksNewBadgeBorder"
-                            Padding="6,2"
-                            VerticalAlignment="Center"
-                            Background="{ThemeResource SystemAccentColorLight2}"
-                            CornerRadius="10"
-                            Visibility="Collapsed">
-                            <TextBlock
-                                FontSize="11"
-                                FontWeight="SemiBold"
-                                Foreground="White"
-                                Text="NEW" views:LocalizedText.TextKey="MainWindowTextA253FF09C5A8" />
-                        </Border>
-                        <Border x:Name="TweaksBadgeBorder" Background="{ThemeResource SystemAccentColorLight2}" CornerRadius="10" Padding="6,2" VerticalAlignment="Center">
-                            <TextBlock x:Name="TweaksBadge" FontSize="11" Foreground="White" />
-                        </Border>
-                    </StackPanel>
                 </NavigationViewItem>
                 <NavigationViewItem x:Name="GeneralConfig" Tag="General">
                     <NavigationViewItem.Icon>

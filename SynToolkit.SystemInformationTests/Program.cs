@@ -173,6 +173,7 @@ internal static class Program
         Run("Tweak journal undo: Originals shared with another tweak are refused", TweakJournalUndoTests.OriginalsSharedWithAnotherTweakAreRefused);
         Run("Tweak journal undo: Failed undo can be retried", TweakJournalUndoTests.FailedUndoCanBeRetried);
         Run("Tweak journal undo: Undo restarts Explorer only when the tweak did", TweakJournalUndoTests.UndoRestartsExplorerOnlyWhenTheTweakDid);
+        Run("Tweak journal undo: Latest changes skip undone ones", TweakJournalUndoTests.LatestChangesInPlaceSkipUndoneOnes);
 
         Console.WriteLine(_failures == 0
             ? "All SynToolkit service tests passed."

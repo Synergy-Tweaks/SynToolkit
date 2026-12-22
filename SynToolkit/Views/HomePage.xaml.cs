@@ -20,10 +20,10 @@ namespace SynToolkit.Views
 {
     public sealed partial class HomePage : Page
     {
+        private const int MaximumAttentionItems = 3;
+
         private HomePageViewModel _viewModel;
         private List<IConfigurationItem> _configurationItems;
-        private GitHubRelease _latestRelease;
-        private bool _hasCheckedNeedsAttention;
         private bool _hasStartedReleaseNotesLoad;
         private CancellationTokenSource _lifetimeCancellation = new();
 
@@ -37,7 +37,6 @@ namespace SynToolkit.Views
             this.DataContext = _viewModel;
             LoadText();
             LoadFavorites();
-            this.SizeChanged += MainWindow_SizeChanged;
             Loaded += HomePage_Loaded;
             Unloaded += HomePage_Unloaded;
 
@@ -60,103 +59,130 @@ namespace SynToolkit.Views
                 _ = LoadReleaseNotesAsync(_lifetimeCancellation.Token);
             }
 
-            if (_hasCheckedNeedsAttention)
-            {
-                return;
-            }
+            RecentTweaksPanel.Activate();
+            await LoadAttentionAsync(service => service.GetHomeSnapshotAsync(_lifetimeCancellation.Token));
+        }
 
-            _hasCheckedNeedsAttention = true;
+        private static Visibility ShowWhen(int count, bool empty) =>
+            (count == 0) == empty ? Visibility.Visible : Visibility.Collapsed;
+
+        private void HomePage_Unloaded(object sender, RoutedEventArgs e) => _lifetimeCancellation.Cancel();
+
+        private async Task LoadAttentionAsync(Func<NeedsAttentionService, Task<NeedsAttentionSnapshot>> getSnapshot)
+        {
+            AttentionProgress.Visibility = Visibility.Visible;
+            AttentionReadyCard.Visibility = Visibility.Collapsed;
+            StatusText.Text = App.GetValueFromItemList("Home_StatusChecking");
             try
             {
-                NeedsAttentionService service = App._host.Services.GetRequiredService<NeedsAttentionService>();
-                NeedsAttentionSnapshot snapshot = await service.GetStartupSnapshotAsync(_lifetimeCancellation.Token);
-                if (snapshot.Items.Count == 0)
-                {
-                    return;
-                }
-
-                NeedsAttentionSummary.Text = snapshot.Items.Count == 1
-                    ? snapshot.Items[0].Title
-                    : string.Format(
-                        CultureInfo.CurrentCulture,
-                        App.GetValueFromItemList("NeedsAttention_HomeSummaryMany"),
-                        snapshot.Items.Count);
-                NeedsAttentionCallout.Visibility = Visibility.Visible;
+                NeedsAttentionSnapshot snapshot = await getSnapshot(App._host.Services.GetRequiredService<NeedsAttentionService>());
+                ShowAttention(snapshot);
             }
             catch (OperationCanceledException) { /* refresh cancelled when the page closed */ }
             catch (Exception exception)
             {
-                App.logger.Debug(exception, "[NeedsAttention] Home callout could not be refreshed.");
+                App.logger.Warn(exception, "[NeedsAttention] Home could not refresh the attention list.");
+                StatusText.Text = App.GetValueFromItemList("NeedsAttention_RefreshFailed");
+            }
+            finally
+            {
+                AttentionProgress.Visibility = Visibility.Collapsed;
             }
         }
 
-        private void HomePage_Unloaded(object sender, RoutedEventArgs e) => _lifetimeCancellation.Cancel();
+        private void ShowAttention(NeedsAttentionSnapshot snapshot)
+        {
+            int count = snapshot.Items.Count;
+            AttentionItemsControl.ItemsSource = snapshot.Items.Take(MaximumAttentionItems).ToList();
+            StatusText.Text = count == 0
+                ? App.GetValueFromItemList("Home_StatusReady")
+                : string.Format(CultureInfo.CurrentCulture, App.GetValueFromItemList("Home_StatusCount"), count);
+
+            AttentionReadyCard.Visibility = count == 0 ? Visibility.Visible : Visibility.Collapsed;
+            AttentionReadyCard.Header = App.GetValueFromItemList("Home_ReadyTitle");
+            // The quick check skips the clock and app updates, so say so instead of implying a full check.
+            AttentionReadyCard.Description = App.GetValueFromItemList(
+                snapshot.IncludesOnlineChecks ? "Home_ReadyFullDescription" : "Home_ReadyQuickDescription");
+            (App.m_window as MainWindow)?.UpdateNeedsAttentionBadge(count);
+        }
+
+        private async void AttentionActionButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is not Button { Tag: NeedsAttentionItem item } button)
+            {
+                return;
+            }
+
+            button.IsEnabled = false;
+            try
+            {
+                NeedsAttentionActionResult result = await NeedsAttentionActions.RunAsync(item, _lifetimeCancellation.Token);
+                if (result.Message is null)
+                {
+                    return;
+                }
+
+                ActionInfoBar.Message = result.Message;
+                ActionInfoBar.Severity = result.Succeeded ? InfoBarSeverity.Success : InfoBarSeverity.Error;
+                ActionInfoBar.IsOpen = true;
+                if (result.Succeeded)
+                {
+                    await LoadAttentionAsync(service =>
+                        service.GetDashboardSnapshotAsync(forceRefresh: true, _lifetimeCancellation.Token));
+                }
+            }
+            catch (OperationCanceledException) { /* the page closed before the action finished */ }
+            catch (Exception exception)
+            {
+                App.logger.Warn(exception, "[NeedsAttention] Home action {Action} failed.", item.Action);
+                ActionInfoBar.Message = App.GetValueFromItemList("NeedsAttention_ActionFailed");
+                ActionInfoBar.Severity = InfoBarSeverity.Error;
+                ActionInfoBar.IsOpen = true;
+            }
+            finally
+            {
+                button.IsEnabled = true;
+            }
+        }
 
         private void NeedsAttentionButton_Click(object sender, RoutedEventArgs e) =>
             (App.m_window as MainWindow)?.NavigateToPage(
                 typeof(NeedsAttentionPage),
                 "SynToolkit.Views.NeedsAttentionPage");
 
+        private void ViewTweakHistoryButton_Click(object sender, RoutedEventArgs e) =>
+            (App.m_window as MainWindow)?.NavigateToPage(typeof(ConfigPage), "Troubleshooting");
+
         private async Task LoadReleaseNotesAsync(CancellationToken cancellationToken)
         {
             try
             {
-                GitHubReleaseService releaseService = new();
-                _latestRelease = await releaseService.GetLatestReleaseAsync(cancellationToken);
+                GitHubRelease release = await new GitHubReleaseService().GetLatestReleaseAsync(cancellationToken);
                 cancellationToken.ThrowIfCancellationRequested();
 
-                if (_latestRelease is not null)
+                if (release is null)
                 {
-                    ReleaseTitle.Text = _latestRelease.Name;
-                    ReleaseDate.Text = _latestRelease.FormattedDate;
-                    ReleaseBody.Text = _latestRelease.ShortBody;
+                    ReleaseExpander.Description = App.GetValueFromItemList("Home_ReleaseNotesError");
+                    return;
+                }
 
-                    ReleaseNotesLoading.Visibility = Visibility.Collapsed;
-                    ReleaseNotesContent.Visibility = Visibility.Visible;
-                }
-                else
-                {
-                    ReleaseNotesLoading.Visibility = Visibility.Collapsed;
-                    ReleaseNotesError.Visibility = Visibility.Visible;
-                }
+                ReleaseExpander.Header = release.Name;
+                ReleaseExpander.Description = release.FormattedDate;
+                ReleaseBody.Text = release.ShortBody;
+                ReleaseExpander.IsEnabled = true;
             }
             catch (OperationCanceledException) { /* release notes refresh cancelled when the page closed */ }
             catch (Exception ex)
             {
                 App.logger.Warn(ex, "Failed to load release notes on home page.");
-                ReleaseNotesLoading.Visibility = Visibility.Collapsed;
-                ReleaseNotesError.Visibility = Visibility.Visible;
+                ReleaseExpander.Description = App.GetValueFromItemList("Home_ReleaseNotesError");
             }
         }
 
-        private async void ViewAllReleasesButton_Click(object sender, RoutedEventArgs e)
-        {
-            await Windows.System.Launcher.LaunchUriAsync(new Uri(GitHubReleaseService.ReleasesUrl));
-        }
+        // Always open the fixed releases list, never a tag-pinned html_url.
+        private async void ViewAllReleasesButton_Click(object sender, RoutedEventArgs e) =>
+            await CommunityLinks.LaunchUriAsync(GitHubReleaseService.ReleasesUrl);
 
-        private async void ReadMoreButton_Click(object sender, RoutedEventArgs e)
-        {
-            // Always open the fixed releases list — never a tag-pinned html_url.
-            await Windows.System.Launcher.LaunchUriAsync(new Uri(GitHubReleaseService.ReleasesUrl));
-        }
-
-        private void MainWindow_SizeChanged(object sender, SizeChangedEventArgs e)
-        {
-            if (this.ActualWidth <= 640)
-            {
-                Grid.SetRow(ProfilesPanel, 3);
-                Grid.SetColumn(ProfilesPanel, 0);
-                Grid.SetColumnSpan(FavoritesSection, 2);
-                ProfilesPanel.Margin = new Thickness{ Left = 36, Right = 5, Top = 0, Bottom = 0 }; 
-            }
-            if (this.ActualWidth >= 640)
-            {
-                Grid.SetRow(ProfilesPanel, 2);
-                Grid.SetColumn(ProfilesPanel, 1);
-                Grid.SetColumnSpan(FavoritesSection, 1);
-                ProfilesPanel.Margin = new Thickness { Left = 16, Right = 5, Top = 0, Bottom = 0 };
-            }
-        }
         private void LoadFavorites()
         {
             FavoriteIdMigrationRegistry.MigrateFavoritesRegistry();
@@ -193,21 +219,11 @@ namespace SynToolkit.Views
                     App.logger.Warn(@$"Key ""HKLM\SOFTWARE\SynToolkit\Favorites"" was not found");
                 }
             }
-            if (_configurationItems.Count == 0)
-            {
-                NoFavoritesText.Visibility = Visibility.Visible;
-                FavoritesPanel.MinHeight = 300;
-            }
-            else
-            {
-                NoFavoritesText.Visibility = Visibility.Collapsed;
-                FavoritesPanel.MinHeight = 50;
-            }
+            NoFavoritesText.Visibility = _configurationItems.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
             FavoritesControl.ItemsSource = _configurationItems;
         }
         private void LoadText()
         {
-            // Home Header
             HomeHeaderText.Text = App.GetValueFromItemList("Home_HeaderText");
             try
             {
@@ -222,18 +238,6 @@ namespace SynToolkit.Views
                     ? $"Welcome back, {App.DisplayUserName}"
                     : $"Welcome, {App.DisplayUserName}";
             }
-
-            // Release Notes
-            ReleaseNotesHeader.Text = App.GetValueFromItemList("Home_WhatsNew");
-            ViewAllReleasesButton.Content = App.GetValueFromItemList("Home_ViewAllReleases");
-            ReadMoreButton.Content = App.GetValueFromItemList("Home_ReadMore");
-            ReleaseNotesError.Text = App.GetValueFromItemList("Home_ReleaseNotesError");
-
-            // Other
-            ProfilesHeader.Text = App.GetValueFromItemList("Home_ProfilesText");
-            FavoritesHeader.Text = App.GetValueFromItemList("Home_Favorites");
-            NewProfileButton.Content = App.GetValueFromItemList("NewProfilesButton");
-            NoFavoritesText.Text = App.GetValueFromItemList("NoFavorites");
         }
 
         /// <summary>

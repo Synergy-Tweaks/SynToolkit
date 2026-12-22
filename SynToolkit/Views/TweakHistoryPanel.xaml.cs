@@ -21,6 +21,18 @@ namespace SynToolkit.Views
             DataContext = _viewModel;
         }
 
+        /// <summary>Hides the heading and limits the list, for pages that supply their own heading.</summary>
+        public bool IsCompact
+        {
+            get => _viewModel.IsCompact;
+            set
+            {
+                _viewModel.IsCompact = value;
+                TitleText.Visibility = value ? Visibility.Collapsed : Visibility.Visible;
+                DescriptionText.Visibility = TitleText.Visibility;
+            }
+        }
+
         public void Activate()
         {
             _ = RunAsync(_viewModel.LoadAsync);

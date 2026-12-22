@@ -118,6 +118,14 @@ internal static class TweakJournalUndo
         }
     }
 
+    /// <summary>The latest change of each tweak that has not been undone or restored, newest first.</summary>
+    public static IReadOnlyList<JournalEntry> GetLatestChangesInPlace(TweakJournalStore store) =>
+        GetActiveEntries(store.GetEntries(), out _)
+            .Where(entry => entry.UndoOfId is null)
+            .DistinctBy(entry => entry.TweakKey)
+            .Where(entry => entry.Direction != "RestoreOriginal")
+            .ToList();
+
     // An undone entry and the undo that reverted it cancel out. Entries are newest first.
     private static List<JournalEntry> GetActiveEntries(IReadOnlyList<JournalEntry> entries, out HashSet<Guid> undone)
     {

@@ -86,6 +86,15 @@ internal sealed class NeedsAttentionService
     public Task<NeedsAttentionSnapshot> GetStartupSnapshotAsync(CancellationToken cancellationToken = default) =>
         GetSnapshotAsync(includeOnlineChecks: false, includeToolkitUpdate: true, forceRefresh: false, cancellationToken);
 
+    /// <summary>
+    /// Returns the last full check while it is still fresh, so Home and the dashboard agree.
+    /// Otherwise runs only the quick startup checks.
+    /// </summary>
+    public Task<NeedsAttentionSnapshot> GetHomeSnapshotAsync(CancellationToken cancellationToken = default) =>
+        _onlineSnapshot is { } online && DateTimeOffset.UtcNow - online.CheckedAt < OnlineCacheDuration
+            ? GetDashboardSnapshotAsync(forceRefresh: false, cancellationToken)
+            : GetStartupSnapshotAsync(cancellationToken);
+
     public Task<NeedsAttentionSnapshot> GetDashboardSnapshotAsync(
         bool forceRefresh = false,
         CancellationToken cancellationToken = default) =>

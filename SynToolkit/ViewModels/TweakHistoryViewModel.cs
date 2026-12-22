@@ -18,6 +18,7 @@ namespace SynToolkit.ViewModels
     {
         private const int CollapsedCount = 5;
         private const int MaximumCount = 100;
+        private const int CompactCount = 3;
 
         private readonly Dictionary<string, ConfigurationItemViewModel> _toggles;
         private readonly Dictionary<string, MultiOptionConfigurationItemViewModel> _multiOptions;
@@ -54,10 +55,13 @@ namespace SynToolkit.ViewModels
 
         public bool CanInteract => !IsBusy;
 
+        /// <summary>Shows the latest change of each tweak that is still in place, with undo as the single action.</summary>
+        public bool IsCompact { get; set; }
+
         public async Task LoadAsync()
         {
-            int limit = _showAll ? MaximumCount : CollapsedCount;
-            (List<Item> items, int total, bool available) = await Task.Run(() => ReadItems(limit));
+            int limit = IsCompact ? CompactCount : _showAll ? MaximumCount : CollapsedCount;
+            (List<Item> items, int total, bool available) = await Task.Run(() => ReadItems(limit, IsCompact));
 
             Rows.Clear();
             foreach (Item item in items)
@@ -65,7 +69,7 @@ namespace SynToolkit.ViewModels
                 Rows.Add(CreateRow(item));
             }
 
-            HasMore = !_showAll && total > items.Count;
+            HasMore = !IsCompact && !_showAll && total > items.Count;
             EmptyText = !available
                 ? Text("TweakHistory_Unavailable")
                 : total == 0 ? Text("TweakHistory_Empty") : string.Empty;
@@ -119,11 +123,20 @@ namespace SynToolkit.ViewModels
             }
         }
 
-        private static (List<Item> Items, int Total, bool Available) ReadItems(int limit)
+        private static (List<Item> Items, int Total, bool Available) ReadItems(int limit, bool compact)
         {
             if (TweakJournalRuntime.Store is not TweakJournalStore store)
             {
                 return (new List<Item>(), 0, false);
+            }
+
+            if (compact)
+            {
+                List<Item> latest = TweakJournalUndo.GetLatestChangesInPlace(store)
+                    .Take(limit)
+                    .Select(entry => new Item(entry, TweakJournalUndo.GetStatus(store, entry.Id), false))
+                    .ToList();
+                return (latest, latest.Count, true);
             }
 
             IReadOnlyList<JournalEntry> entries = store.GetEntries();

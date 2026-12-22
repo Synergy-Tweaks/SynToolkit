@@ -1248,5 +1248,19 @@
   "DrivesCleaner_CleanButton": "Clean up {0}",
   "DrivesCleaner_PickSomething": "Pick something",
   "DrivesCleaner_HiddenMore": "+{0} more",
-  "DrivesCleaner_DriveFree": "{0} free of {1}"
+  "DrivesCleaner_DriveFree": "{0} free of {1}",
+  "Nav_GroupDevices": "Devices",
+  "Nav_GroupApps": "Apps and storage",
+  "Nav_GroupWindows": "Customize Windows",
+  "Home_StatusChecking": "Checking this PC...",
+  "Home_StatusReady": "This PC is ready to use",
+  "Home_StatusCount": "Items to review: {0}",
+  "Home_ReadyTitle": "No problems found",
+  "Home_ReadyQuickDescription": "This was a quick check. The full check also covers the Windows clock and app updates.",
+  "Home_ReadyFullDescription": "The full check found nothing that needs attention.",
+  "Home_FullCheck": "Run full check",
+  "Home_ViewAll": "View all",
+  "Home_RecentTweaks": "Recently changed tweaks",
+  "Home_NewsTitle": "What's new",
+  "Home_NoProfiles": "You have not saved any profiles yet."
 }

@@ -12,11 +12,13 @@
     </UserControl.Resources>
     <StackPanel Spacing="12">
         <TextBlock
+            x:Name="TitleText"
             FontSize="15"
             FontWeight="SemiBold"
             Text="Tweak history"
             local:LocalizedText.TextKey="TweakHistory_Title" />
         <TextBlock
+            x:Name="DescriptionText"
             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
             Text="Changes made with SynToolkit on this PC. Undo returns a tweak to how it was just before that change."
             TextWrapping="Wrap"
@@ -25,7 +27,8 @@
             IsClosable="True"
             IsOpen="{Binding IsStatusOpen, Mode=TwoWay}"
             Message="{Binding StatusMessage, Mode=OneWay}"
-            Severity="{Binding StatusSeverity, Mode=OneWay}" />
+            Severity="{Binding StatusSeverity, Mode=OneWay}"
+            Visibility="{Binding IsStatusOpen, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
         <TextBlock
             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
             Text="{Binding EmptyText, Mode=OneWay}"
