@@ -29,7 +29,7 @@
 [![License](https://img.shields.io/badge/license-GPL--3.0-A42E2B?logo=gnu&logoColor=white)](../LICENSE)
 [![Discord](https://img.shields.io/discord/1395215998646489211?color=5865F2&logo=discord&logoColor=white&label=Discord)](https://dsc.gg/kwanteks)
 
-[Özellikler](#-özellikler) · [Geri alma](#-geri-alma) · [İndirme](#-indirme) · [Kaynaktan derleme](#-kaynaktan-derleme) · [Topluluk](#-topluluk)
+[Özellikler](#-özellikler) · [Geri alma](#-geri-alma) · [İndirme](#-i̇ndirme) · [Kaynaktan derleme](#-kaynaktan-derleme) · [Topluluk](#-topluluk)
 
 </div>
 
