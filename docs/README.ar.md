@@ -46,7 +46,7 @@
 <table>
 <tr>
 <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/tweaks-ar-dark.webp"><img src="../docs/images/screenshots/tweaks-ar-light.webp" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>اضبط الأداء والشبكة والخصوصية والواجهة. كل خيار يشرح ما يفعله.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/history-ar-dark.webp"><img src="../docs/images/screenshots/history-ar-light.webp" width="100%" alt="SynToolkit: Tweak history"></picture><br><b>Tweak history</b><br>اعرف ما غيّرته ومتى، ثم تراجع عن تغيير واحد أو استعد القيمة الأصلية.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/history-ar-dark.webp"><img src="../docs/images/screenshots/history-ar-light.webp" width="100%" alt="SynToolkit: سجل التعديلات"></picture><br><b>سجل التعديلات</b><br>اعرف ما غيّرته ومتى، ثم تراجع عن تغيير واحد أو استعد القيمة الأصلية.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/installer-ar-dark.webp"><img src="../docs/images/screenshots/installer-ar-light.webp" width="100%" alt="SynToolkit: التثبيت"></picture><br><b>التثبيت</b><br>ثبّت التطبيقات واحداً تلو الآخر أو ضمن قائمة انتظار. تأتي الحزم من كتالوج WinGet.</td>
@@ -54,21 +54,21 @@
 </tr>
 <tr>
 <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/gpu-ar-dark.webp"><img src="../docs/images/screenshots/gpu-ar-light.webp" width="100%" alt="SynToolkit: كرت الشاشة"></picture><br><b>كرت الشاشة</b><br>نزّل برامج تشغيل NVIDIA وAMD، أو قلّص الحزمة قبل التثبيت، أو أزل البقايا.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/display-ar-dark.webp"><img src="../docs/images/screenshots/display-ar-light.webp" width="100%" alt="SynToolkit: Display"></picture><br><b>Display</b><br>رتّب الشاشات واضبط المقياس والدقة ومعدل التحديث والاتجاه وHDR.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/display-ar-dark.webp"><img src="../docs/images/screenshots/display-ar-light.webp" width="100%" alt="SynToolkit: الشاشة"></picture><br><b>الشاشة</b><br>رتّب الشاشات واضبط المقياس والدقة ومعدل التحديث والاتجاه وHDR.</td>
 </tr>
 </table>
 
 <table>
 <tr>
 <td width="50%" valign="top"><b>يتطلب الانتباه</b><br>يفحص برامج التشغيل ومساحة القرص ونقاط الاستعادة وساعة Windows وتحديثات التطبيقات. لكثير من العناصر زر لحل المشكلة.</td>
-<td width="50%" valign="top"><b>Drives Cleaner</b><br>يعثر على الملفات المؤقتة والمخزنة والبقايا، ويوضح ما يشغل المساحة.</td>
+<td width="50%" valign="top"><b>تنظيف محركات الأقراص</b><br>يعثر على الملفات المؤقتة والمخزنة والبقايا، ويوضح ما يشغل المساحة.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><b>Uninstaller</b><br>يزيل عدة تطبيقات سطح مكتب وتطبيقات Store دفعة واحدة.</td>
-<td width="50%" valign="top"><b>Games</b><br>يعرض ألعاب Steam وEpic وGOG، والألعاب التي تضيفها بنفسك.</td>
+<td width="50%" valign="top"><b>إزالة التطبيقات</b><br>يزيل عدة تطبيقات سطح مكتب وتطبيقات Store دفعة واحدة.</td>
+<td width="50%" valign="top"><b>الألعاب</b><br>يعرض ألعاب Steam وEpic وGOG، والألعاب التي تضيفها بنفسك.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><b>Audio Mixer</b><br>يضبط مستوى صوت كل تطبيق ويتذكره، ويبدّل جهاز الإخراج.</td>
+<td width="50%" valign="top"><b>خالط الصوت</b><br>يضبط مستوى صوت كل تطبيق ويتذكره، ويبدّل جهاز الإخراج.</td>
 <td width="50%" valign="top"><b>المواصفات</b><br>يعرض عتاد جهازك وإصدار Windows، مع استخدام المعالج مباشرة.</td>
 </tr>
 <tr>
@@ -83,8 +83,8 @@
 
 قبل أن يغيّر أي تعديل قيمة في السجل أو خدمة من خدمات Windows، يحفظ SynToolkit الحالة الحالية على جهازك. بعدها يمكنك من صفحة **الرئيسية** أو **حل المشاكل**:
 
-- اختيار **Undo** للعودة إلى الحالة التي سبقت التغيير مباشرة.
-- اختيار **Restore original** للعودة إلى الحالة التي سبقت أول تغيير أجراه SynToolkit. وإذا كان SynergyOS قد ضبط قيمة من قبل، فستعود تلك القيمة.
+- اختيار **تراجع** للعودة إلى الحالة التي سبقت التغيير مباشرة.
+- اختيار **استعادة الأصل** للعودة إلى الحالة التي سبقت أول تغيير أجراه SynToolkit. وإذا كان SynergyOS قد ضبط قيمة من قبل، فستعود تلك القيمة.
 
 التعديلات التي تغيّر إعدادات الإقلاع أو تشغّل أوامر خارجية لا يمكن التراجع عنها بهذه الطريقة بعد. أنشئ نقطة استعادة أولاً.
 

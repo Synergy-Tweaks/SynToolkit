@@ -44,7 +44,7 @@ SynToolkit은 [Synergy-Tweaks](https://github.com/Synergy-Tweaks)의 [Kwanteks](
 <table>
 <tr>
 <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/tweaks-ko-dark.webp"><img src="../docs/images/screenshots/tweaks-ko-light.webp" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>성능, 네트워크, 개인 정보, 인터페이스를 조정합니다. 항목마다 설명이 있습니다.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/history-ko-dark.webp"><img src="../docs/images/screenshots/history-ko-light.webp" width="100%" alt="SynToolkit: Tweak history"></picture><br><b>Tweak history</b><br>언제 무엇을 바꿨는지 확인하고, 변경을 하나씩 취소하거나 원래 값으로 복원합니다.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/history-ko-dark.webp"><img src="../docs/images/screenshots/history-ko-light.webp" width="100%" alt="SynToolkit: tweak 기록"></picture><br><b>tweak 기록</b><br>언제 무엇을 바꿨는지 확인하고, 변경을 하나씩 취소하거나 원래 값으로 복원합니다.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/installer-ko-dark.webp"><img src="../docs/images/screenshots/installer-ko-light.webp" width="100%" alt="SynToolkit: 설치 관리자"></picture><br><b>설치 관리자</b><br>앱을 하나씩 또는 대기열로 설치합니다. 패키지는 WinGet 카탈로그에서 가져옵니다.</td>
@@ -52,21 +52,21 @@ SynToolkit은 [Synergy-Tweaks](https://github.com/Synergy-Tweaks)의 [Kwanteks](
 </tr>
 <tr>
 <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/gpu-ko-dark.webp"><img src="../docs/images/screenshots/gpu-ko-light.webp" width="100%" alt="SynToolkit: GPU"></picture><br><b>GPU</b><br>NVIDIA와 AMD 드라이버를 내려받고, 설치 전에 불필요한 부분을 빼거나 남은 파일을 제거합니다.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/display-ko-dark.webp"><img src="../docs/images/screenshots/display-ko-light.webp" width="100%" alt="SynToolkit: Display"></picture><br><b>Display</b><br>모니터를 배치하고 배율, 해상도, 새로 고침 빈도, 방향, HDR을 설정합니다.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/display-ko-dark.webp"><img src="../docs/images/screenshots/display-ko-light.webp" width="100%" alt="SynToolkit: 디스플레이"></picture><br><b>디스플레이</b><br>모니터를 배치하고 배율, 해상도, 새로 고침 빈도, 방향, HDR을 설정합니다.</td>
 </tr>
 </table>
 
 <table>
 <tr>
 <td width="50%" valign="top"><b>확인 필요</b><br>드라이버, 디스크 공간, 복원 지점, Windows 시계, 앱 업데이트를 확인합니다. 많은 항목에 바로 해결하는 버튼이 있습니다.</td>
-<td width="50%" valign="top"><b>Drives Cleaner</b><br>임시 파일, 캐시, 남은 파일을 찾고 무엇이 공간을 차지하는지 보여 줍니다.</td>
+<td width="50%" valign="top"><b>드라이브 정리</b><br>임시 파일, 캐시, 남은 파일을 찾고 무엇이 공간을 차지하는지 보여 줍니다.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><b>Uninstaller</b><br>여러 데스크톱 앱과 Store 앱을 한 번에 제거합니다.</td>
-<td width="50%" valign="top"><b>Games</b><br>Steam, Epic, GOG 게임과 직접 추가한 게임을 보여 줍니다.</td>
+<td width="50%" valign="top"><b>제거 관리자</b><br>여러 데스크톱 앱과 Store 앱을 한 번에 제거합니다.</td>
+<td width="50%" valign="top"><b>게임</b><br>Steam, Epic, GOG 게임과 직접 추가한 게임을 보여 줍니다.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><b>Audio Mixer</b><br>앱별 볼륨을 설정하고 기억하며 출력 장치를 바꿉니다.</td>
+<td width="50%" valign="top"><b>오디오 믹서</b><br>앱별 볼륨을 설정하고 기억하며 출력 장치를 바꿉니다.</td>
 <td width="50%" valign="top"><b>사양</b><br>하드웨어와 Windows 버전, 실시간 CPU 사용률을 보여 줍니다.</td>
 </tr>
 <tr>
@@ -81,8 +81,8 @@ SynToolkit은 [Synergy-Tweaks](https://github.com/Synergy-Tweaks)의 [Kwanteks](
 
 tweak이 레지스트리 값이나 Windows 서비스를 바꾸기 전에 SynToolkit은 현재 상태를 PC에 기록합니다. 그런 다음 **홈** 또는 **복원**에서 다음을 할 수 있습니다.
 
-- **Undo**: 해당 변경 직전 상태로 돌아갑니다.
-- **Restore original**: SynToolkit이 처음 변경하기 전 상태로 돌아갑니다. SynergyOS가 이미 값을 설정했다면 그 값으로 돌아갑니다.
+- **실행 취소**: 해당 변경 직전 상태로 돌아갑니다.
+- **원래대로 복원**: SynToolkit이 처음 변경하기 전 상태로 돌아갑니다. SynergyOS가 이미 값을 설정했다면 그 값으로 돌아갑니다.
 
 부팅 설정을 바꾸거나 외부 명령을 실행하는 tweak은 아직 이 방법으로 되돌릴 수 없습니다. 먼저 복원 지점을 만드세요.
 

@@ -44,7 +44,7 @@ SynToolkit là ứng dụng WinUI 3 của [Kwanteks](https://github.com/kwanteks
 <table>
 <tr>
 <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/tweaks-vi-dark.webp"><img src="../docs/images/screenshots/tweaks-vi-light.webp" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>Điều chỉnh hiệu năng, mạng, quyền riêng tư và giao diện. Mỗi mục đều có giải thích.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/history-vi-dark.webp"><img src="../docs/images/screenshots/history-vi-light.webp" width="100%" alt="SynToolkit: Tweak history"></picture><br><b>Tweak history</b><br>Xem bạn đã đổi gì và khi nào, rồi hoàn tác từng thay đổi hoặc khôi phục giá trị gốc.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/history-vi-dark.webp"><img src="../docs/images/screenshots/history-vi-light.webp" width="100%" alt="SynToolkit: Lịch sử tweak"></picture><br><b>Lịch sử tweak</b><br>Xem bạn đã đổi gì và khi nào, rồi hoàn tác từng thay đổi hoặc khôi phục giá trị gốc.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/installer-vi-dark.webp"><img src="../docs/images/screenshots/installer-vi-light.webp" width="100%" alt="SynToolkit: Trình cài đặt"></picture><br><b>Trình cài đặt</b><br>Cài từng ứng dụng hoặc cài theo hàng đợi. Các gói lấy từ danh mục WinGet.</td>
@@ -52,21 +52,21 @@ SynToolkit là ứng dụng WinUI 3 của [Kwanteks](https://github.com/kwanteks
 </tr>
 <tr>
 <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/gpu-vi-dark.webp"><img src="../docs/images/screenshots/gpu-vi-light.webp" width="100%" alt="SynToolkit: GPU"></picture><br><b>GPU</b><br>Tải trình điều khiển NVIDIA và AMD, lược bớt gói trước khi cài hoặc xóa phần còn sót lại.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/display-vi-dark.webp"><img src="../docs/images/screenshots/display-vi-light.webp" width="100%" alt="SynToolkit: Display"></picture><br><b>Display</b><br>Sắp xếp màn hình và đặt tỷ lệ, độ phân giải, tần số quét, hướng và HDR.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/display-vi-dark.webp"><img src="../docs/images/screenshots/display-vi-light.webp" width="100%" alt="SynToolkit: Màn hình"></picture><br><b>Màn hình</b><br>Sắp xếp màn hình và đặt tỷ lệ, độ phân giải, tần số quét, hướng và HDR.</td>
 </tr>
 </table>
 
 <table>
 <tr>
 <td width="50%" valign="top"><b>Cần chú ý</b><br>Kiểm tra trình điều khiển, dung lượng đĩa, điểm khôi phục, đồng hồ Windows và bản cập nhật ứng dụng. Nhiều mục có nút để xử lý ngay.</td>
-<td width="50%" valign="top"><b>Drives Cleaner</b><br>Tìm tệp tạm, bộ nhớ đệm và phần còn sót lại, đồng thời cho biết thứ gì đang chiếm chỗ.</td>
+<td width="50%" valign="top"><b>Dọn dẹp ổ đĩa</b><br>Tìm tệp tạm, bộ nhớ đệm và phần còn sót lại, đồng thời cho biết thứ gì đang chiếm chỗ.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><b>Uninstaller</b><br>Gỡ nhiều ứng dụng máy tính và ứng dụng Store cùng lúc.</td>
-<td width="50%" valign="top"><b>Games</b><br>Hiển thị trò chơi từ Steam, Epic và GOG, cùng những trò bạn tự thêm.</td>
+<td width="50%" valign="top"><b>Gỡ cài đặt</b><br>Gỡ nhiều ứng dụng máy tính và ứng dụng Store cùng lúc.</td>
+<td width="50%" valign="top"><b>Trò chơi</b><br>Hiển thị trò chơi từ Steam, Epic và GOG, cùng những trò bạn tự thêm.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><b>Audio Mixer</b><br>Đặt và ghi nhớ âm lượng của từng ứng dụng, đồng thời đổi thiết bị đầu ra.</td>
+<td width="50%" valign="top"><b>Bộ trộn âm thanh</b><br>Đặt và ghi nhớ âm lượng của từng ứng dụng, đồng thời đổi thiết bị đầu ra.</td>
 <td width="50%" valign="top"><b>Thông số kỹ thuật</b><br>Hiển thị phần cứng và phiên bản Windows, kèm mức sử dụng CPU theo thời gian thực.</td>
 </tr>
 <tr>
@@ -81,8 +81,8 @@ SynToolkit là ứng dụng WinUI 3 của [Kwanteks](https://github.com/kwanteks
 
 Trước khi một tweak thay đổi giá trị registry hoặc dịch vụ Windows, SynToolkit ghi lại trạng thái hiện tại trên máy của bạn. Sau đó, tại **Trang chủ** hoặc **Khôi phục**, bạn có thể:
 
-- Chọn **Undo** để trở về trạng thái ngay trước thay đổi đó.
-- Chọn **Restore original** để trở về trạng thái trước lần đầu SynToolkit thay đổi. Nếu SynergyOS đã đặt sẵn một giá trị thì giá trị đó sẽ được trả lại.
+- Chọn **Hoàn tác** để trở về trạng thái ngay trước thay đổi đó.
+- Chọn **Khôi phục gốc** để trở về trạng thái trước lần đầu SynToolkit thay đổi. Nếu SynergyOS đã đặt sẵn một giá trị thì giá trị đó sẽ được trả lại.
 
 Những tweak thay đổi thiết lập khởi động hoặc chạy lệnh bên ngoài chưa thể hoàn tác theo cách này. Hãy tạo điểm khôi phục trước.
 

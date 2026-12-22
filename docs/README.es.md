@@ -44,7 +44,7 @@ SynToolkit es una aplicación WinUI 3 de [Kwanteks](https://github.com/kwanteks)
 <table>
 <tr>
 <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/tweaks-es-dark.webp"><img src="../docs/images/screenshots/tweaks-es-light.webp" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>Ajusta el rendimiento, la red, la privacidad y la interfaz. Cada opción explica lo que hace.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/history-es-dark.webp"><img src="../docs/images/screenshots/history-es-light.webp" width="100%" alt="SynToolkit: Tweak history"></picture><br><b>Tweak history</b><br>Consulta qué cambiaste y cuándo, y deshaz un cambio o recupera el valor original.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/history-es-dark.webp"><img src="../docs/images/screenshots/history-es-light.webp" width="100%" alt="SynToolkit: Historial de tweaks"></picture><br><b>Historial de tweaks</b><br>Consulta qué cambiaste y cuándo, y deshaz un cambio o recupera el valor original.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/installer-es-dark.webp"><img src="../docs/images/screenshots/installer-es-light.webp" width="100%" alt="SynToolkit: Instalador"></picture><br><b>Instalador</b><br>Instala aplicaciones una a una o en cola. Los paquetes vienen del catálogo de WinGet.</td>
@@ -52,21 +52,21 @@ SynToolkit es una aplicación WinUI 3 de [Kwanteks](https://github.com/kwanteks)
 </tr>
 <tr>
 <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/gpu-es-dark.webp"><img src="../docs/images/screenshots/gpu-es-light.webp" width="100%" alt="SynToolkit: GPU"></picture><br><b>GPU</b><br>Descarga controladores de NVIDIA y AMD, reduce el paquete antes de instalarlo o elimina restos.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/display-es-dark.webp"><img src="../docs/images/screenshots/display-es-light.webp" width="100%" alt="SynToolkit: Display"></picture><br><b>Display</b><br>Organiza los monitores y ajusta escala, resolución, frecuencia, orientación y HDR.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/display-es-dark.webp"><img src="../docs/images/screenshots/display-es-light.webp" width="100%" alt="SynToolkit: Pantalla"></picture><br><b>Pantalla</b><br>Organiza los monitores y ajusta escala, resolución, frecuencia, orientación y HDR.</td>
 </tr>
 </table>
 
 <table>
 <tr>
 <td width="50%" valign="top"><b>Requiere atención</b><br>Revisa controladores, espacio en disco, puntos de restauración, el reloj de Windows y actualizaciones de aplicaciones. Muchos avisos incluyen un botón para resolverlos.</td>
-<td width="50%" valign="top"><b>Drives Cleaner</b><br>Encuentra archivos temporales, cachés y restos, y muestra qué ocupa espacio.</td>
+<td width="50%" valign="top"><b>Limpieza de unidades</b><br>Encuentra archivos temporales, cachés y restos, y muestra qué ocupa espacio.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><b>Uninstaller</b><br>Elimina varias aplicaciones de escritorio y de la Store a la vez.</td>
-<td width="50%" valign="top"><b>Games</b><br>Muestra juegos de Steam, Epic y GOG, además de los que añadas.</td>
+<td width="50%" valign="top"><b>Desinstalador</b><br>Elimina varias aplicaciones de escritorio y de la Store a la vez.</td>
+<td width="50%" valign="top"><b>Juegos</b><br>Muestra juegos de Steam, Epic y GOG, además de los que añadas.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><b>Audio Mixer</b><br>Ajusta y recuerda el volumen de cada aplicación, y cambia el dispositivo de salida.</td>
+<td width="50%" valign="top"><b>Mezclador de audio</b><br>Ajusta y recuerda el volumen de cada aplicación, y cambia el dispositivo de salida.</td>
 <td width="50%" valign="top"><b>Especificaciones</b><br>Muestra tu hardware y la versión de Windows, con el uso de CPU en vivo.</td>
 </tr>
 <tr>
@@ -81,8 +81,8 @@ SynToolkit es una aplicación WinUI 3 de [Kwanteks](https://github.com/kwanteks)
 
 Antes de que un tweak cambie un valor del registro o un servicio de Windows, SynToolkit guarda el estado actual en tu equipo. Después, desde **Inicio** o **Restauración** puedes:
 
-- Usar **Undo** para volver al estado justo anterior al cambio.
-- Usar **Restore original** para volver al estado previo al primer cambio de SynToolkit. Si SynergyOS ya había fijado un valor, se recupera ese valor.
+- Usar **Deshacer** para volver al estado justo anterior al cambio.
+- Usar **Restaurar original** para volver al estado previo al primer cambio de SynToolkit. Si SynergyOS ya había fijado un valor, se recupera ese valor.
 
 Los tweaks que cambian el arranque o ejecutan comandos externos todavía no se pueden deshacer así. Crea antes un punto de restauración.
 

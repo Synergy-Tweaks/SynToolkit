@@ -44,7 +44,7 @@ SynToolkit, [Synergy-Tweaks](https://github.com/Synergy-Tweaks) çatısı altın
 <table>
 <tr>
 <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/tweaks-tr-dark.webp"><img src="../docs/images/screenshots/tweaks-tr-light.webp" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>Performans, ağ, gizlilik ve arayüz ayarlarını değiştirin. Her seçenek ne yaptığını açıklar.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/history-tr-dark.webp"><img src="../docs/images/screenshots/history-tr-light.webp" width="100%" alt="SynToolkit: Tweak history"></picture><br><b>Tweak history</b><br>Neyi ne zaman değiştirdiğinizi görün, bir değişikliği geri alın veya özgün değeri geri yükleyin.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/history-tr-dark.webp"><img src="../docs/images/screenshots/history-tr-light.webp" width="100%" alt="SynToolkit: Tweak geçmişi"></picture><br><b>Tweak geçmişi</b><br>Neyi ne zaman değiştirdiğinizi görün, bir değişikliği geri alın veya özgün değeri geri yükleyin.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/installer-tr-dark.webp"><img src="../docs/images/screenshots/installer-tr-light.webp" width="100%" alt="SynToolkit: Yükleyici"></picture><br><b>Yükleyici</b><br>Uygulamaları tek tek veya sırayla kurun. Paketler WinGet kataloğundan gelir.</td>
@@ -52,21 +52,21 @@ SynToolkit, [Synergy-Tweaks](https://github.com/Synergy-Tweaks) çatısı altın
 </tr>
 <tr>
 <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/gpu-tr-dark.webp"><img src="../docs/images/screenshots/gpu-tr-light.webp" width="100%" alt="SynToolkit: Ekran Kartı (GPU)"></picture><br><b>Ekran Kartı (GPU)</b><br>NVIDIA ve AMD sürücülerini indirin, kurmadan önce paketi sadeleştirin veya kalıntıları kaldırın.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/display-tr-dark.webp"><img src="../docs/images/screenshots/display-tr-light.webp" width="100%" alt="SynToolkit: Display"></picture><br><b>Display</b><br>Monitörleri yerleştirin; ölçek, çözünürlük, yenileme hızı, yön ve HDR ayarlarını yapın.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/display-tr-dark.webp"><img src="../docs/images/screenshots/display-tr-light.webp" width="100%" alt="SynToolkit: Ekran"></picture><br><b>Ekran</b><br>Monitörleri yerleştirin; ölçek, çözünürlük, yenileme hızı, yön ve HDR ayarlarını yapın.</td>
 </tr>
 </table>
 
 <table>
 <tr>
 <td width="50%" valign="top"><b>Dikkat gerekiyor</b><br>Sürücüleri, disk alanını, geri yükleme noktalarını, Windows saatini ve uygulama güncellemelerini denetler. Birçok öğede sorunu gideren bir düğme bulunur.</td>
-<td width="50%" valign="top"><b>Drives Cleaner</b><br>Geçici dosyaları, önbellekleri ve kalıntıları bulur, alanı neyin kapladığını gösterir.</td>
+<td width="50%" valign="top"><b>Sürücü Temizleyici</b><br>Geçici dosyaları, önbellekleri ve kalıntıları bulur, alanı neyin kapladığını gösterir.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><b>Uninstaller</b><br>Birden çok masaüstü ve Store uygulamasını tek seferde kaldırır.</td>
-<td width="50%" valign="top"><b>Games</b><br>Steam, Epic ve GOG oyunlarını ve sizin eklediklerinizi listeler.</td>
+<td width="50%" valign="top"><b>Kaldırıcı</b><br>Birden çok masaüstü ve Store uygulamasını tek seferde kaldırır.</td>
+<td width="50%" valign="top"><b>Oyunlar</b><br>Steam, Epic ve GOG oyunlarını ve sizin eklediklerinizi listeler.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><b>Audio Mixer</b><br>Her uygulamanın ses düzeyini ayarlar, hatırlar ve çıkış aygıtını değiştirir.</td>
+<td width="50%" valign="top"><b>Ses Karıştırıcısı</b><br>Her uygulamanın ses düzeyini ayarlar, hatırlar ve çıkış aygıtını değiştirir.</td>
 <td width="50%" valign="top"><b>Sistem Özellikleri</b><br>Donanımınızı ve Windows sürümünü anlık CPU kullanımıyla gösterir.</td>
 </tr>
 <tr>
@@ -81,8 +81,8 @@ SynToolkit, [Synergy-Tweaks](https://github.com/Synergy-Tweaks) çatısı altın
 
 Bir tweak kayıt defteri değerini veya Windows hizmetini değiştirmeden önce SynToolkit geçerli durumu bilgisayarınıza kaydeder. Ardından **Ana Sayfa** veya **Sorun Giderme** sayfasında şunları yapabilirsiniz:
 
-- **Undo** ile değişiklikten hemen önceki duruma dönün.
-- **Restore original** ile SynToolkit'in ilk değişikliğinden önceki duruma dönün. SynergyOS önceden bir değer ayarladıysa o değer geri gelir.
+- **Geri al** ile değişiklikten hemen önceki duruma dönün.
+- **Özgünü geri yükle** ile SynToolkit'in ilk değişikliğinden önceki duruma dönün. SynergyOS önceden bir değer ayarladıysa o değer geri gelir.
 
 Önyükleme ayarlarını değiştiren veya harici komut çalıştıran tweak'ler henüz bu şekilde geri alınamaz. Önce bir geri yükleme noktası oluşturun.
 

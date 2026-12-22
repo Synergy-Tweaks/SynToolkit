@@ -44,7 +44,7 @@ SynToolkit — приложение на WinUI 3, которое создаёт 
 <table>
 <tr>
 <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/tweaks-ru-dark.webp"><img src="../docs/images/screenshots/tweaks-ru-light.webp" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>Настраивайте производительность, сеть, конфиденциальность и интерфейс. У каждого пункта есть пояснение.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/history-ru-dark.webp"><img src="../docs/images/screenshots/history-ru-light.webp" width="100%" alt="SynToolkit: Tweak history"></picture><br><b>Tweak history</b><br>Смотрите, что и когда вы изменили, отменяйте отдельные изменения или возвращайте исходное значение.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/history-ru-dark.webp"><img src="../docs/images/screenshots/history-ru-light.webp" width="100%" alt="SynToolkit: История tweaks"></picture><br><b>История tweaks</b><br>Смотрите, что и когда вы изменили, отменяйте отдельные изменения или возвращайте исходное значение.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/installer-ru-dark.webp"><img src="../docs/images/screenshots/installer-ru-light.webp" width="100%" alt="SynToolkit: Установщик"></picture><br><b>Установщик</b><br>Устанавливайте приложения по одному или очередью. Пакеты берутся из каталога WinGet.</td>
@@ -52,21 +52,21 @@ SynToolkit — приложение на WinUI 3, которое создаёт 
 </tr>
 <tr>
 <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/gpu-ru-dark.webp"><img src="../docs/images/screenshots/gpu-ru-light.webp" width="100%" alt="SynToolkit: GPU"></picture><br><b>GPU</b><br>Скачивайте драйверы NVIDIA и AMD, убирайте лишнее из пакета перед установкой или удаляйте остатки.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/display-ru-dark.webp"><img src="../docs/images/screenshots/display-ru-light.webp" width="100%" alt="SynToolkit: Display"></picture><br><b>Display</b><br>Располагайте мониторы и задавайте масштаб, разрешение, частоту обновления, ориентацию и HDR.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/display-ru-dark.webp"><img src="../docs/images/screenshots/display-ru-light.webp" width="100%" alt="SynToolkit: Экран"></picture><br><b>Экран</b><br>Располагайте мониторы и задавайте масштаб, разрешение, частоту обновления, ориентацию и HDR.</td>
 </tr>
 </table>
 
 <table>
 <tr>
 <td width="50%" valign="top"><b>Требует внимания</b><br>Проверяет драйверы, место на диске, точки восстановления, часы Windows и обновления приложений. У многих пунктов есть кнопка для исправления.</td>
-<td width="50%" valign="top"><b>Drives Cleaner</b><br>Находит временные файлы, кэш и остатки и показывает, что занимает место.</td>
+<td width="50%" valign="top"><b>Очистка дисков</b><br>Находит временные файлы, кэш и остатки и показывает, что занимает место.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><b>Uninstaller</b><br>Удаляет сразу несколько классических приложений и приложений из Store.</td>
-<td width="50%" valign="top"><b>Games</b><br>Показывает игры из Steam, Epic и GOG, а также добавленные вами.</td>
+<td width="50%" valign="top"><b>Удаление программ</b><br>Удаляет сразу несколько классических приложений и приложений из Store.</td>
+<td width="50%" valign="top"><b>Игры</b><br>Показывает игры из Steam, Epic и GOG, а также добавленные вами.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><b>Audio Mixer</b><br>Настраивает и запоминает громкость каждого приложения и переключает устройство вывода.</td>
+<td width="50%" valign="top"><b>Микшер громкости</b><br>Настраивает и запоминает громкость каждого приложения и переключает устройство вывода.</td>
 <td width="50%" valign="top"><b>Характеристики</b><br>Показывает оборудование и версию Windows, а также загрузку процессора в реальном времени.</td>
 </tr>
 <tr>
@@ -81,8 +81,8 @@ SynToolkit — приложение на WinUI 3, которое создаёт 
 
 Прежде чем tweak изменит значение реестра или службу Windows, SynToolkit сохраняет текущее состояние на вашем компьютере. Затем на странице **Главная** или **Восстановление** можно:
 
-- Нажать **Undo**, чтобы вернуть состояние непосредственно перед изменением.
-- Нажать **Restore original**, чтобы вернуть состояние до первого изменения через SynToolkit. Если SynergyOS уже задала значение, вернётся именно оно.
+- Нажать **Отменить**, чтобы вернуть состояние непосредственно перед изменением.
+- Нажать **Вернуть исходное**, чтобы вернуть состояние до первого изменения через SynToolkit. Если SynergyOS уже задала значение, вернётся именно оно.
 
 Tweaks, которые меняют параметры загрузки или запускают внешние команды, пока нельзя отменить таким способом. Сначала создайте точку восстановления.
 
