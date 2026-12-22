@@ -62,12 +62,16 @@ internal static class TweakJournalUndo
         return changedLater ? TweakUndoStatus.ChangedLater : TweakUndoStatus.Ready;
     }
 
-    public static void Undo(TweakJournalStore store, Guid entryId)
+    public static void Undo(TweakJournalStore store, Guid entryId, Action? restartExplorer = null)
     {
         ThrowUnlessReady(GetStatus(store, entryId));
 
         JournalEntry entry = store.GetEntries().First(candidate => candidate.Id == entryId);
-        TweakJournalRuntime.Run(store, entry.TweakKey, "Undo", () => Restore(entry.Changes), entryId);
+        TweakJournalRuntime.Run(store, entry.TweakKey, "Undo", () =>
+        {
+            Restore(entry.Changes);
+            RestartExplorerIf(entry.RestartedExplorer, restartExplorer);
+        }, entryId);
     }
 
     public static TweakUndoStatus GetOriginalStatus(TweakJournalStore store, string tweakKey)
@@ -93,14 +97,25 @@ internal static class TweakJournalUndo
     }
 
     /// <summary>Returns everything the tweak touched to its state before SynToolkit first changed it.</summary>
-    public static void RestoreOriginal(TweakJournalStore store, string tweakKey)
+    public static void RestoreOriginal(TweakJournalStore store, string tweakKey, Action? restartExplorer = null)
     {
         ThrowUnlessReady(GetOriginalStatus(store, tweakKey));
 
-        List<RegistryChange> changes = GetOriginalChanges(
-            store,
-            store.GetEntries().Where(entry => entry.TweakKey == tweakKey));
-        TweakJournalRuntime.Run(store, tweakKey, "RestoreOriginal", () => Restore(changes));
+        List<JournalEntry> own = store.GetEntries().Where(entry => entry.TweakKey == tweakKey).ToList();
+        List<RegistryChange> changes = GetOriginalChanges(store, own);
+        TweakJournalRuntime.Run(store, tweakKey, "RestoreOriginal", () =>
+        {
+            Restore(changes);
+            RestartExplorerIf(own.Any(entry => entry.RestartedExplorer), restartExplorer);
+        });
+    }
+
+    private static void RestartExplorerIf(bool needed, Action? restartExplorer)
+    {
+        if (needed)
+        {
+            (restartExplorer ?? CommandPromptHelper.RestartExplorer)();
+        }
     }
 
     // An undone entry and the undo that reverted it cancel out. Entries are newest first.

@@ -151,6 +151,10 @@
         </BreadcrumbBar>
         <ScrollViewer x:Name="ConfigScrollViewer" Grid.Row="1">
             <StackPanel>
+                <local:TweakHistoryPanel
+                    x:Name="TweakHistoryPanel"
+                    Margin="0,0,36,18"
+                    Visibility="Collapsed" />
                 <local:RestorationPanel
                     x:Name="RestorationPanel"
                     Margin="0,0,36,18"

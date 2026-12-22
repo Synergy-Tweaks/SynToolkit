@@ -179,6 +179,7 @@ namespace SynToolkit.Utils
 
         public static void RestartExplorer()
         {
+            TweakChangeScope.MarkExplorerRestart();
             CommandResult stopResult = RunProcessResult(
                 "taskkill.exe",
                 ["/f", "/im", "explorer.exe"],
