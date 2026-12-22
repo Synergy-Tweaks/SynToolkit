@@ -70,6 +70,12 @@ public sealed class TweakJournalStore
 
             foreach (RegistryChange change in entry.Changes)
             {
+                if (change.ServiceName is not null && change.ServiceBefore is not null)
+                {
+                    _document.OriginalServices.TryAdd(change.ServiceName, change.ServiceBefore);
+                    continue;
+                }
+
                 if (change.KeyDeleted || change.KeyCreated)
                 {
                     continue;
@@ -107,6 +113,14 @@ public sealed class TweakJournalStore
         lock (_sync)
         {
             return _document.OriginalValues.TryGetValue(BuildOriginalKey(keyPath, valueName), out snapshot);
+        }
+    }
+
+    public bool TryGetOriginalService(string serviceName, out ServiceState? state)
+    {
+        lock (_sync)
+        {
+            return _document.OriginalServices.TryGetValue(serviceName, out state);
         }
     }
 
@@ -176,6 +190,9 @@ public sealed class TweakJournalStore
         document.Entries ??= new List<JournalEntry>();
         document.OriginalValues = new Dictionary<string, RegistryValueSnapshot>(
             document.OriginalValues ?? new Dictionary<string, RegistryValueSnapshot>(),
+            StringComparer.OrdinalIgnoreCase);
+        document.OriginalServices = new Dictionary<string, ServiceState>(
+            document.OriginalServices ?? new Dictionary<string, ServiceState>(),
             StringComparer.OrdinalIgnoreCase);
         return document;
     }

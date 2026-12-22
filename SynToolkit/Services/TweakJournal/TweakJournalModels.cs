@@ -12,7 +12,7 @@ public enum TweakOutcome
 }
 
 /// <summary>
-/// One registry value captured immediately before it was written.
+/// One registry value, registry key or service captured immediately before it was changed.
 /// </summary>
 public sealed class RegistryChange
 {
@@ -30,6 +30,11 @@ public sealed class RegistryChange
 
     /// <summary>The key did not exist and was created by the tweak. Before is unused.</summary>
     public bool KeyCreated { get; set; }
+
+    /// <summary>Set when this change is to a service. KeyPath and Before are then unused.</summary>
+    public string? ServiceName { get; set; }
+
+    public ServiceState? ServiceBefore { get; set; }
 }
 
 public sealed class JournalEntry
@@ -77,6 +82,9 @@ public sealed class JournalDocument
     public List<JournalEntry> Entries { get; set; } = new();
 
     public Dictionary<string, RegistryValueSnapshot> OriginalValues { get; set; } =
+        new(StringComparer.OrdinalIgnoreCase);
+
+    public Dictionary<string, ServiceState> OriginalServices { get; set; } =
         new(StringComparer.OrdinalIgnoreCase);
 
     public JournalBaseline? Baseline { get; set; }
