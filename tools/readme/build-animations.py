@@ -63,7 +63,7 @@ ICONS = [
 # Thai letters look smaller than Latin ones at the same size.
 TEXT_SCALE = {"th": 1.14}
 # Pillow measures unjoined Arabic letters and full-width kana, both wider than what browsers draw.
-WIDTH_SCALE = {"ar": 0.78, "ja": 0.9}
+WIDTH_SCALE = {"ar": 0.88, "ja": 0.9}
 
 
 @lru_cache(None)
