@@ -545,7 +545,7 @@ internal sealed class NeedsAttentionService
         bool hasGpuPage = kind == DeviceKind.Graphics && chipVendor is "NVIDIA" or "AMD";
         return new NeedsAttentionItem(
             FormatText("Drivers_MissingTitle", kindName),
-            string.Join(" · ", new[] { chipVendor, name, deviceId }.Where(part => !string.IsNullOrWhiteSpace(part)).Distinct()),
+            string.Join(" · ", new[] { chipVendor, device.Name, deviceId }.Where(part => !string.IsNullOrWhiteSpace(part)).Distinct()),
             Text(hasGpuPage ? "NeedsAttention_GetGraphicsDriver" : "Drivers_Find"),
             hasGpuPage ? NeedsAttentionAction.OpenGpuPage : NeedsAttentionAction.FindDriver,
             IgnoreKey: ignoreKey,
