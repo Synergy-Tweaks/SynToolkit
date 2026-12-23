@@ -12,6 +12,7 @@ using System.Net.Sockets;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using SynToolkit.Services.Drivers;
 using SynToolkit.Utils;
 using SynToolkit.ViewModels;
 
@@ -24,6 +25,8 @@ internal enum NeedsAttentionAction
     SyncWindowsClock,
     OpenInstaller,
     OpenGraphicsDriverPage,
+    OpenGpuPage,
+    FindDriver,
     OpenDeviceManager,
     OpenSettings,
 }
@@ -35,17 +38,28 @@ internal sealed record NeedsAttentionItem(
     NeedsAttentionAction Action,
     string? ActionTarget = null,
     string? IgnoreKey = null,
-    string CheckId = "")
+    string CheckId = "",
+    DriverLookup? Driver = null)
 {
     public bool CanIgnore =>
         !string.IsNullOrWhiteSpace(IgnoreKey) || !string.IsNullOrWhiteSpace(CheckId);
 }
 
+/// <summary>What the user needs to find a driver for one device.</summary>
+internal sealed record DriverLookup(string DeviceId, SupportSite? ComputerSupport);
+
 internal sealed record NeedsAttentionSnapshot(
     IReadOnlyList<NeedsAttentionItem> Items,
     DateTimeOffset CheckedAt,
     bool IncludesOnlineChecks,
-    int IgnoredCheckCount = 0);
+    int IgnoredCheckCount = 0)
+{
+    /// <summary>False while the user ignores the driver check.</summary>
+    public bool IncludesDrivers { get; init; }
+
+    /// <summary>Devices examined, or null when Windows did not return the list.</summary>
+    public int? CheckedDeviceCount { get; init; }
+}
 
 internal sealed record NeedsAttentionIgnoreRecord(
     DateTimeOffset IgnoredAtUtc,
@@ -124,7 +138,8 @@ internal sealed class NeedsAttentionService
                 return WithIgnoredCheckCount(cached);
             }
 
-            List<NeedsAttentionItem> items = await Task.Run(CollectLocalItems, cancellationToken);
+            bool includesDrivers = !IsCheckIgnored(NeedsAttentionCheckIds.Drivers);
+            (List<NeedsAttentionItem> items, int? checkedDeviceCount) = await Task.Run(CollectLocalItems, cancellationToken);
 
             if (includeToolkitUpdate && !IsCheckIgnored(NeedsAttentionCheckIds.SynToolkitVersion))
             {
@@ -148,7 +163,11 @@ internal sealed class NeedsAttentionService
                 items,
                 DateTimeOffset.UtcNow,
                 includeOnlineChecks,
-                GetIgnoredCheckCount());
+                GetIgnoredCheckCount())
+            {
+                IncludesDrivers = includesDrivers,
+                CheckedDeviceCount = checkedDeviceCount,
+            };
             if (includeOnlineChecks)
             {
                 _onlineSnapshot = snapshot;
@@ -165,6 +184,38 @@ internal sealed class NeedsAttentionService
         {
             _refreshGate.Release();
         }
+    }
+
+    /// <summary>Checks only the drivers again and keeps the other results of the last check.</summary>
+    public async Task<NeedsAttentionSnapshot> RefreshDriversAsync(CancellationToken cancellationToken = default)
+    {
+        await EnsureIgnoreStateLoadedAsync(cancellationToken);
+        await _refreshGate.WaitAsync(cancellationToken);
+        try
+        {
+            if (_onlineSnapshot is { IncludesDrivers: true } previous)
+            {
+                List<NeedsAttentionItem> driverItems = new();
+                int? deviceCount = await Task.Run(() => AddDriverItems(driverItems), cancellationToken);
+                NeedsAttentionSnapshot snapshot = previous with
+                {
+                    Items = previous.Items
+                        .Where(item => item.CheckId != NeedsAttentionCheckIds.Drivers)
+                        .Concat(driverItems)
+                        .ToList(),
+                    CheckedDeviceCount = deviceCount,
+                };
+                _onlineSnapshot = snapshot;
+                _localSnapshot = snapshot;
+                return WithIgnoredCheckCount(snapshot);
+            }
+        }
+        finally
+        {
+            _refreshGate.Release();
+        }
+
+        return await GetDashboardSnapshotAsync(forceRefresh: true, cancellationToken);
     }
 
     public async Task IgnoreItemAsync(
@@ -288,8 +339,9 @@ internal sealed class NeedsAttentionService
 
     public bool HasIgnoredChecks => GetIgnoredCheckCount() > 0;
 
-    private List<NeedsAttentionItem> CollectLocalItems()
+    private (List<NeedsAttentionItem> Items, int? CheckedDeviceCount) CollectLocalItems()
     {
+        int? checkedDeviceCount = null;
         List<NeedsAttentionItem> items = new();
         if (!IsCheckIgnored(NeedsAttentionCheckIds.LowDisk))
         {
@@ -303,11 +355,17 @@ internal sealed class NeedsAttentionService
 
         if (!IsCheckIgnored(NeedsAttentionCheckIds.Drivers))
         {
-            AddGraphicsDriverItems(items);
-            AddRequiredPlatformDeviceItems(items);
+            checkedDeviceCount = AddDriverItems(items);
         }
 
-        return items;
+        return (items, checkedDeviceCount);
+    }
+
+    private int? AddDriverItems(ICollection<NeedsAttentionItem> items)
+    {
+        HashSet<string> graphicsDevices = new(StringComparer.OrdinalIgnoreCase);
+        AddGraphicsDriverItems(items, graphicsDevices);
+        return AddDeviceDriverItems(items, graphicsDevices);
     }
 
     private static void AddLowDiskSpaceItem(ICollection<NeedsAttentionItem> items)
@@ -368,7 +426,7 @@ internal sealed class NeedsAttentionService
         }
     }
 
-    private static void AddGraphicsDriverItems(ICollection<NeedsAttentionItem> items)
+    private static void AddGraphicsDriverItems(ICollection<NeedsAttentionItem> items, ISet<string> graphicsDevices)
     {
         try
         {
@@ -382,6 +440,7 @@ internal sealed class NeedsAttentionService
                 {
                     string name = controller["Name"] as string ?? Text("NeedsAttention_UnknownGraphicsAdapter");
                     string pnpDeviceId = controller["PNPDeviceID"] as string ?? string.Empty;
+                    graphicsDevices.Add(pnpDeviceId);
                     GpuVendor vendor = GpuDetectionService.GetVendor(name, pnpDeviceId);
                     string driverPage = GetGraphicsDriverUrl(vendor);
                     uint? deviceManagerErrorCode = TryReadUInt32(controller["ConfigManagerErrorCode"]);
@@ -404,7 +463,7 @@ internal sealed class NeedsAttentionService
                                 ? FormatText("NeedsAttention_GraphicsMissingKnownDescription", name, GetGpuVendorName(vendor))
                                 : FormatText("NeedsAttention_GraphicsMissingUnknownDescription", name),
                             vendorIsKnown ? Text("NeedsAttention_GetGraphicsDriver") : Text("NeedsAttention_OpenDeviceManager"),
-                            vendorIsKnown ? NeedsAttentionAction.OpenGraphicsDriverPage : NeedsAttentionAction.OpenDeviceManager,
+                            GetGraphicsDriverAction(vendor),
                             vendorIsKnown ? driverPage : null,
                             CheckId: NeedsAttentionCheckIds.Drivers));
                         continue;
@@ -428,47 +487,112 @@ internal sealed class NeedsAttentionService
         }
     }
 
-    private void AddRequiredPlatformDeviceItems(ICollection<NeedsAttentionItem> items)
+    /// <returns>The number of devices examined, or null when Windows did not return the list.</returns>
+    private int? AddDeviceDriverItems(ICollection<NeedsAttentionItem> items, ISet<string> graphicsDevices)
     {
         try
         {
-            using ManagementObjectSearcher searcher = new(
-                "SELECT Name, PNPDeviceID, ConfigManagerErrorCode FROM Win32_PnPEntity WHERE ConfigManagerErrorCode <> 0");
-            using ManagementObjectCollection devices = searcher.Get();
-            foreach (ManagementObject device in devices.Cast<ManagementObject>())
+            IReadOnlyList<PnpDevice> devices = ReadDevices();
+            var affected = devices
+                .Where(device => !graphicsDevices.Contains(device.InstanceId))
+                .Select(device => (Device: device, State: DeviceDriverStatus.GetState(device.InstanceId, device.ErrorCode)))
+                .Where(entry => entry.State != DeviceDriverState.Ok)
+                .Where(entry => !IsIgnored(GetPlatformIgnoreKey(entry.Device.InstanceId, entry.Device.ErrorCode)))
+                .OrderBy(entry => entry.State)
+                .ToList();
+            if (affected.Count == 0)
             {
-                using (device)
-                {
-                    string name = device["Name"] as string ?? Text("NeedsAttention_UnknownSystemComponent");
-                    string pnpDeviceId = device["PNPDeviceID"] as string ?? string.Empty;
-                    uint? deviceManagerErrorCode = TryReadUInt32(device["ConfigManagerErrorCode"]);
-                    if (!IsRequiredPlatformDevice(name, pnpDeviceId) || deviceManagerErrorCode is not > 0)
-                    {
-                        continue;
-                    }
-
-                    string ignoreKey = GetPlatformIgnoreKey(pnpDeviceId, deviceManagerErrorCode.Value);
-                    if (IsIgnored(ignoreKey))
-                    {
-                        continue;
-                    }
-
-                    string componentType = IsSerialIoDevice(name)
-                        ? Text("NeedsAttention_SerialIoComponent")
-                        : Text("NeedsAttention_ChipsetComponent");
-                    items.Add(new NeedsAttentionItem(
-                        FormatText("NeedsAttention_ComponentErrorTitle", componentType),
-                        FormatText("NeedsAttention_DeviceProblemDescription", name, GetDeviceManagerProblemText(deviceManagerErrorCode.Value)),
-                        Text("NeedsAttention_OpenDeviceManager"),
-                        NeedsAttentionAction.OpenDeviceManager,
-                        IgnoreKey: ignoreKey,
-                        CheckId: NeedsAttentionCheckIds.Drivers));
-                }
+                return devices.Count;
             }
+
+            SupportSite? computerSupport = ReadComputerSupport();
+            foreach ((PnpDevice device, DeviceDriverState state) in affected)
+            {
+                items.Add(CreateDeviceDriverItem(device, state, computerSupport));
+            }
+
+            return devices.Count;
         }
         catch (Exception exception)
         {
-            App.logger.Debug(exception, "[NeedsAttention] Required platform-device status is unavailable.");
+            App.logger.Debug(exception, "[NeedsAttention] Device-driver status is unavailable.");
+            return null;
+        }
+    }
+
+    private static NeedsAttentionItem CreateDeviceDriverItem(
+        PnpDevice device,
+        DeviceDriverState state,
+        SupportSite? computerSupport)
+    {
+        DeviceKind kind = DeviceDriverStatus.GetKind(device);
+        string kindName = Text($"Drivers_Kind_{kind}");
+        string deviceId = DeviceDriverStatus.GetSearchId(device);
+        string name = string.IsNullOrWhiteSpace(device.Name) ? kindName : device.Name;
+        string ignoreKey = GetPlatformIgnoreKey(device.InstanceId, device.ErrorCode);
+        if (state == DeviceDriverState.Problem)
+        {
+            return new NeedsAttentionItem(
+                FormatText("Drivers_ProblemTitle", kindName),
+                FormatText("NeedsAttention_DeviceProblemDescription", name, GetDeviceManagerProblemText(device.ErrorCode)),
+                Text("NeedsAttention_OpenDeviceManager"),
+                NeedsAttentionAction.OpenDeviceManager,
+                IgnoreKey: ignoreKey,
+                CheckId: NeedsAttentionCheckIds.Drivers);
+        }
+
+        string? chipVendor = DeviceDriverStatus.GetChipVendor(device);
+        bool hasGpuPage = kind == DeviceKind.Graphics && chipVendor is "NVIDIA" or "AMD";
+        return new NeedsAttentionItem(
+            FormatText("Drivers_MissingTitle", kindName),
+            string.Join(" · ", new[] { chipVendor, device.Name, deviceId }.Where(part => !string.IsNullOrWhiteSpace(part)).Distinct()),
+            Text(hasGpuPage ? "NeedsAttention_GetGraphicsDriver" : "Drivers_Find"),
+            hasGpuPage ? NeedsAttentionAction.OpenGpuPage : NeedsAttentionAction.FindDriver,
+            IgnoreKey: ignoreKey,
+            CheckId: NeedsAttentionCheckIds.Drivers,
+            Driver: new DriverLookup(deviceId, computerSupport));
+    }
+
+    private static IReadOnlyList<PnpDevice> ReadDevices()
+    {
+        List<PnpDevice> result = new();
+        using ManagementObjectSearcher searcher = new(
+            "SELECT Name, PNPDeviceID, PNPClass, HardwareID, CompatibleID, ConfigManagerErrorCode FROM Win32_PnPEntity");
+        using ManagementObjectCollection devices = searcher.Get();
+        foreach (ManagementObject device in devices.Cast<ManagementObject>())
+        {
+            using (device)
+            {
+                result.Add(new PnpDevice(
+                    device["Name"] as string ?? string.Empty,
+                    device["PNPDeviceID"] as string ?? string.Empty,
+                    device["PNPClass"] as string ?? string.Empty,
+                    device["HardwareID"] as string[] ?? [],
+                    device["CompatibleID"] as string[] ?? [],
+                    TryReadUInt32(device["ConfigManagerErrorCode"]) ?? 0));
+            }
+        }
+
+        return result;
+    }
+
+    private static SupportSite? ReadComputerSupport() =>
+        DeviceDriverStatus.GetComputerSupport(
+            ReadManufacturer("Win32_ComputerSystem"),
+            ReadManufacturer("Win32_BaseBoard"));
+
+    private static string? ReadManufacturer(string wmiClass)
+    {
+        try
+        {
+            using ManagementObjectSearcher searcher = new($"SELECT Manufacturer FROM {wmiClass}");
+            using ManagementObjectCollection results = searcher.Get();
+            return results.Cast<ManagementObject>().Select(item => item["Manufacturer"] as string).FirstOrDefault();
+        }
+        catch (Exception exception)
+        {
+            App.logger.Debug(exception, "[NeedsAttention] {Class} manufacturer is unavailable.", wmiClass);
+            return null;
         }
     }
 
@@ -807,11 +931,7 @@ internal sealed class NeedsAttentionService
             .ToList();
         return remainingItems.Count == snapshot.Items.Count
             ? WithIgnoredCheckCount(snapshot)
-            : new NeedsAttentionSnapshot(
-                remainingItems,
-                snapshot.CheckedAt,
-                snapshot.IncludesOnlineChecks,
-                GetIgnoredCheckCount());
+            : snapshot with { Items = remainingItems, IgnoredCheckCount = GetIgnoredCheckCount() };
     }
 
     private NeedsAttentionSnapshot? RemoveIgnoredCheck(NeedsAttentionSnapshot? snapshot, string checkId)
@@ -824,13 +944,14 @@ internal sealed class NeedsAttentionService
         List<NeedsAttentionItem> remainingItems = snapshot.Items
             .Where(item => !string.Equals(item.CheckId, checkId, StringComparison.Ordinal))
             .ToList();
+        if (checkId == NeedsAttentionCheckIds.Drivers)
+        {
+            snapshot = snapshot with { IncludesDrivers = false };
+        }
+
         return remainingItems.Count == snapshot.Items.Count
             ? WithIgnoredCheckCount(snapshot)
-            : new NeedsAttentionSnapshot(
-                remainingItems,
-                snapshot.CheckedAt,
-                snapshot.IncludesOnlineChecks,
-                GetIgnoredCheckCount());
+            : snapshot with { Items = remainingItems, IgnoredCheckCount = GetIgnoredCheckCount() };
     }
 
     private static string GetInstallerUpdateIgnoreKey(string packageIdentifier, string availableVersion) =>
@@ -838,37 +959,6 @@ internal sealed class NeedsAttentionService
 
     private static string GetPlatformIgnoreKey(string pnpDeviceId, uint errorCode) =>
         $"platform-driver:{pnpDeviceId.ToUpperInvariant()}:{errorCode}";
-
-    private static bool IsRequiredPlatformDevice(string name, string pnpDeviceId)
-    {
-        bool isIntelOrAmdPlatformDevice =
-            pnpDeviceId.Contains("VEN_8086", StringComparison.OrdinalIgnoreCase) ||
-            pnpDeviceId.Contains("VEN_1022", StringComparison.OrdinalIgnoreCase);
-        if (!isIntelOrAmdPlatformDevice)
-        {
-            return false;
-        }
-
-        return string.IsNullOrWhiteSpace(name) ||
-            name.Contains("unknown device", StringComparison.OrdinalIgnoreCase) ||
-            name.Contains("chipset", StringComparison.OrdinalIgnoreCase) ||
-            name.Contains("serial io", StringComparison.OrdinalIgnoreCase) ||
-            name.Contains("GPIO", StringComparison.OrdinalIgnoreCase) ||
-            name.Contains("SMBus", StringComparison.OrdinalIgnoreCase) ||
-            name.Contains("I2C", StringComparison.OrdinalIgnoreCase) ||
-            name.Contains("SPI", StringComparison.OrdinalIgnoreCase) ||
-            name.Contains("UART", StringComparison.OrdinalIgnoreCase) ||
-            name.Contains("LPC", StringComparison.OrdinalIgnoreCase) ||
-            name.Contains("PCI Express Root", StringComparison.OrdinalIgnoreCase) ||
-            name.Contains("Management Engine", StringComparison.OrdinalIgnoreCase);
-    }
-
-    private static bool IsSerialIoDevice(string name) =>
-        name.Contains("serial io", StringComparison.OrdinalIgnoreCase) ||
-        name.Contains("GPIO", StringComparison.OrdinalIgnoreCase) ||
-        name.Contains("I2C", StringComparison.OrdinalIgnoreCase) ||
-        name.Contains("SPI", StringComparison.OrdinalIgnoreCase) ||
-        name.Contains("UART", StringComparison.OrdinalIgnoreCase);
 
     private static uint? TryReadUInt32(object? value)
     {
@@ -979,6 +1069,13 @@ internal sealed class NeedsAttentionService
         GpuVendor.Amd => "AMD",
         GpuVendor.Intel => "Intel",
         _ => "Unknown"
+    };
+
+    private static NeedsAttentionAction GetGraphicsDriverAction(GpuVendor vendor) => vendor switch
+    {
+        GpuVendor.Nvidia or GpuVendor.Amd => NeedsAttentionAction.OpenGpuPage,
+        GpuVendor.Intel => NeedsAttentionAction.OpenGraphicsDriverPage,
+        _ => NeedsAttentionAction.OpenDeviceManager,
     };
 
     private static string GetGraphicsDriverUrl(GpuVendor vendor) => vendor switch

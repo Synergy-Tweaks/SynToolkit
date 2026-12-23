@@ -10,6 +10,9 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using SynToolkit.Services;
+using SynToolkit.Utils;
+using Windows.ApplicationModel.DataTransfer;
+using Windows.System;
 
 namespace SynToolkit.Views;
 
@@ -130,7 +133,13 @@ public sealed partial class NeedsAttentionPage : Page
         }
     }
 
-    private async Task LoadItemsAsync(bool forceRefresh)
+    private async void CheckDriversButton_Click(object sender, RoutedEventArgs e) =>
+        await LoadItemsAsync(() => _needsAttentionService.RefreshDriversAsync(_lifetimeCancellation.Token));
+
+    private Task LoadItemsAsync(bool forceRefresh) =>
+        LoadItemsAsync(() => _needsAttentionService.GetDashboardSnapshotAsync(forceRefresh, _lifetimeCancellation.Token));
+
+    private async Task LoadItemsAsync(Func<Task<NeedsAttentionSnapshot>> getSnapshot)
     {
         SetBusy(true);
         ActionInfoBar.IsOpen = false;
@@ -138,13 +147,15 @@ public sealed partial class NeedsAttentionPage : Page
 
         try
         {
-            NeedsAttentionSnapshot snapshot = await _needsAttentionService.GetDashboardSnapshotAsync(
-                forceRefresh,
-                _lifetimeCancellation.Token);
-            AttentionItemsControl.ItemsSource = snapshot.Items;
+            NeedsAttentionSnapshot snapshot = await getSnapshot();
+            List<NeedsAttentionItem> otherItems = snapshot.Items
+                .Where(item => item.CheckId != NeedsAttentionCheckIds.Drivers)
+                .ToList();
+            AttentionItemsControl.ItemsSource = otherItems;
+            ShowDrivers(snapshot);
             bool hasItems = snapshot.Items.Count > 0;
             AllClearPanel.Visibility = hasItems ? Visibility.Collapsed : Visibility.Visible;
-            AttentionItemsControl.Visibility = hasItems ? Visibility.Visible : Visibility.Collapsed;
+            AttentionItemsControl.Visibility = otherItems.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
             AttentionHeaderIcon.Visibility = hasItems ? Visibility.Visible : Visibility.Collapsed;
             UpdateIgnoredChecksUi(snapshot.IgnoredCheckCount);
             (App.m_window as MainWindow)?.UpdateNeedsAttentionBadge(snapshot.Items.Count);
@@ -168,11 +179,77 @@ public sealed partial class NeedsAttentionPage : Page
         }
     }
 
+    private void ShowDrivers(NeedsAttentionSnapshot snapshot)
+    {
+        List<NeedsAttentionItem> driverItems = snapshot.Items
+            .Where(item => item.CheckId == NeedsAttentionCheckIds.Drivers)
+            .ToList();
+        DriversSection.Visibility = snapshot.IncludesDrivers ? Visibility.Visible : Visibility.Collapsed;
+        DriverItemsControl.ItemsSource = driverItems;
+        DriverItemsControl.Visibility = driverItems.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        DriversSummaryText.Text = snapshot.CheckedDeviceCount is not int deviceCount
+            ? App.GetValueFromItemList("Drivers_Unavailable")
+            : string.Format(
+                CultureInfo.CurrentCulture,
+                App.GetValueFromItemList(driverItems.Count > 0 ? "Drivers_SummaryIssues" : "Drivers_SummaryOk"),
+                deviceCount,
+                driverItems.Count);
+    }
+
+    private void ShowFindDriverMenu(FrameworkElement target, DriverLookup driver)
+    {
+        MenuFlyout menu = new();
+        AddMenuItem(menu, App.GetValueFromItemList("Drivers_OpenWindowsUpdate"), () =>
+            _ = Launcher.LaunchUriAsync(new Uri("ms-settings:windowsupdate-optionalupdates")));
+        if (driver.ComputerSupport is { } support)
+        {
+            string text = string.Format(
+                CultureInfo.CurrentCulture,
+                App.GetValueFromItemList("Drivers_OpenSupport"),
+                support.Name);
+            AddMenuItem(menu, text, () => _ = Launcher.LaunchUriAsync(new Uri(support.Url)));
+        }
+
+        menu.Items.Add(new MenuFlyoutSeparator());
+        AddMenuItem(menu, App.GetValueFromItemList("Drivers_CopyId"), () => CopyDeviceId(driver.DeviceId));
+        AddMenuItem(menu, App.GetValueFromItemList("NeedsAttention_OpenDeviceManager"), () =>
+            ProcessHelper.StartShellExecute("devmgmt.msc"));
+        menu.ShowAt(target);
+    }
+
+    private static void AddMenuItem(MenuFlyout menu, string text, Action action)
+    {
+        MenuFlyoutItem item = new() { Text = text };
+        item.Click += (_, _) => action();
+        menu.Items.Add(item);
+    }
+
+    private void CopyDeviceId(string deviceId)
+    {
+        try
+        {
+            DataPackage package = new();
+            package.SetText(deviceId);
+            Clipboard.SetContent(package);
+            ActionInfoBar.Message = App.GetValueFromItemList("Drivers_IdCopied");
+            ActionInfoBar.Severity = InfoBarSeverity.Success;
+        }
+        catch (Exception exception)
+        {
+            App.logger.Warn(exception, "[NeedsAttention] The device ID could not be copied.");
+            ActionInfoBar.Message = App.GetValueFromItemList("NeedsAttention_ActionFailed");
+            ActionInfoBar.Severity = InfoBarSeverity.Error;
+        }
+
+        ActionInfoBar.IsOpen = true;
+    }
+
     private void SetBusy(bool isBusy)
     {
         LoadingRing.IsActive = isBusy;
         LoadingRing.Visibility = isBusy ? Visibility.Visible : Visibility.Collapsed;
         RefreshButton.IsEnabled = !isBusy;
+        CheckDriversButton.IsEnabled = !isBusy;
         IgnoreOrRestoreButton.IsEnabled = !isBusy;
     }
 
@@ -199,6 +276,12 @@ public sealed partial class NeedsAttentionPage : Page
     {
         if (sender is not Button { Tag: NeedsAttentionItem item })
         {
+            return;
+        }
+
+        if (item is { Action: NeedsAttentionAction.FindDriver, Driver: { } driver })
+        {
+            ShowFindDriverMenu((Button)sender, driver);
             return;
         }
 
