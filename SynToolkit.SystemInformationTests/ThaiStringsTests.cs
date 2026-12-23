@@ -41,7 +41,7 @@ internal static class ThaiStringsTests
                     continue;
                 }
 
-                if (Regex.IsMatch(text, @"(\S.{0,20}?)\1{7,}") && !Regex.IsMatch(source, @"(\S.{0,20}?)\1{7,}"))
+                if (IsRepeated(text) && !IsRepeated(source))
                 {
                     problems.Add($"{fileName} {key}: repeated text");
                 }
@@ -58,6 +58,10 @@ internal static class ThaiStringsTests
             throw new InvalidOperationException(string.Join("; ", problems));
         }
     }
+
+    // One fragment many times over, or a whole word three times in a row.
+    private static bool IsRepeated(string text) =>
+        Regex.IsMatch(text, @"(\S.{0,20}?)\1{7,}") || Regex.IsMatch(text, @"\b(\w{2,})(\s+\1\b){2,}");
 
     private static string Placeholders(string text) =>
         string.Join(',', Regex.Matches(text, @"\{\d+\}").Select(match => match.Value).Distinct().Order());
