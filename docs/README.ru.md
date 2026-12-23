@@ -43,24 +43,24 @@ SynToolkit — приложение на WinUI 3, которое создаёт 
 
 <table>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/tweaks-ru-dark.webp"><img src="../docs/images/screenshots/tweaks-ru-light.webp" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>Настраивайте производительность, сеть, конфиденциальность и интерфейс. У каждого пункта есть пояснение.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/history-ru-dark.webp"><img src="../docs/images/screenshots/history-ru-light.webp" width="100%" alt="SynToolkit: История tweaks"></picture><br><b>История tweaks</b><br>Смотрите, что и когда вы изменили, отменяйте отдельные изменения или возвращайте исходное значение.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/tweaks-ru-dark.svg"><img src="../docs/images/features/tweaks-ru-light.svg" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>Настраивайте производительность, сеть, конфиденциальность и интерфейс. У каждого пункта есть пояснение.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/history-ru-dark.svg"><img src="../docs/images/features/history-ru-light.svg" width="100%" alt="SynToolkit: История tweaks"></picture><br><b>История tweaks</b><br>Смотрите, что и когда вы изменили, отменяйте отдельные изменения или возвращайте исходное значение.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/installer-ru-dark.webp"><img src="../docs/images/screenshots/installer-ru-light.webp" width="100%" alt="SynToolkit: Установщик"></picture><br><b>Установщик</b><br>Устанавливайте приложения по одному или очередью. Пакеты берутся из каталога WinGet.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/power-plans-ru-dark.webp"><img src="../docs/images/screenshots/power-plans-ru-light.webp" width="100%" alt="SynToolkit: Планы электропитания"></picture><br><b>Планы электропитания</b><br>Импортируйте, изменяйте, сравнивайте и включайте планы электропитания Windows. К прежнему плану можно вернуться.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/installer-ru-dark.svg"><img src="../docs/images/features/installer-ru-light.svg" width="100%" alt="SynToolkit: Установщик"></picture><br><b>Установщик</b><br>Устанавливайте приложения по одному или очередью. Пакеты берутся из каталога WinGet.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/power-plans-ru-dark.svg"><img src="../docs/images/features/power-plans-ru-light.svg" width="100%" alt="SynToolkit: Планы электропитания"></picture><br><b>Планы электропитания</b><br>Импортируйте, изменяйте, сравнивайте и включайте планы электропитания Windows. К прежнему плану можно вернуться.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/gpu-ru-dark.webp"><img src="../docs/images/screenshots/gpu-ru-light.webp" width="100%" alt="SynToolkit: GPU"></picture><br><b>GPU</b><br>Скачивайте драйверы NVIDIA и AMD, убирайте лишнее из пакета перед установкой или удаляйте остатки.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/display-ru-dark.webp"><img src="../docs/images/screenshots/display-ru-light.webp" width="100%" alt="SynToolkit: Экран"></picture><br><b>Экран</b><br>Располагайте мониторы и задавайте масштаб, разрешение, частоту обновления, ориентацию и HDR.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/gpu-ru-dark.svg"><img src="../docs/images/features/gpu-ru-light.svg" width="100%" alt="SynToolkit: GPU"></picture><br><b>GPU</b><br>Скачивайте драйверы NVIDIA и AMD, убирайте лишнее из пакета перед установкой или удаляйте остатки.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/display-ru-dark.svg"><img src="../docs/images/features/display-ru-light.svg" width="100%" alt="SynToolkit: Экран"></picture><br><b>Экран</b><br>Располагайте мониторы и задавайте масштаб, разрешение, частоту обновления, ориентацию и HDR.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/attention-ru-dark.svg"><img src="../docs/images/features/attention-ru-light.svg" width="100%" alt="SynToolkit: Требует внимания"></picture><br><b>Требует внимания</b><br>Проверяет драйверы, место на диске, точки восстановления, часы Windows и обновления приложений. У многих пунктов есть кнопка для исправления.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/cleaner-ru-dark.svg"><img src="../docs/images/features/cleaner-ru-light.svg" width="100%" alt="SynToolkit: Очистка дисков"></picture><br><b>Очистка дисков</b><br>Находит временные файлы, кэш и остатки и показывает, что занимает место.</td>
 </tr>
 </table>
 
 <table>
-<tr>
-<td width="50%" valign="top"><b>Требует внимания</b><br>Проверяет драйверы, место на диске, точки восстановления, часы Windows и обновления приложений. У многих пунктов есть кнопка для исправления.</td>
-<td width="50%" valign="top"><b>Очистка дисков</b><br>Находит временные файлы, кэш и остатки и показывает, что занимает место.</td>
-</tr>
 <tr>
 <td width="50%" valign="top"><b>Удаление программ</b><br>Удаляет сразу несколько классических приложений и приложений из Store.</td>
 <td width="50%" valign="top"><b>Игры</b><br>Показывает игры из Steam, Epic и GOG, а также добавленные вами.</td>
@@ -75,7 +75,7 @@ SynToolkit — приложение на WinUI 3, которое создаёт 
 </tr>
 </table>
 
-<sub>На снимках показана текущая ветка <code>main</code>. Непереведённый текст отображается на английском. Некоторых частей, например меню с группами и истории tweaks, ещё нет в версии 1.8.</sub>
+<sub>На снимках показана текущая ветка <code>main</code>. Непереведённый текст отображается на английском. Некоторых частей, например меню с группами и истории tweaks, ещё нет в версии 1.8. В анимациях показаны примерные данные.</sub>
 
 ## ⏪ Отмена изменений
 

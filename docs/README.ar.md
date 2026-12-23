@@ -45,24 +45,24 @@
 
 <table>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/tweaks-ar-dark.webp"><img src="../docs/images/screenshots/tweaks-ar-light.webp" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>اضبط الأداء والشبكة والخصوصية والواجهة. كل خيار يشرح ما يفعله.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/history-ar-dark.webp"><img src="../docs/images/screenshots/history-ar-light.webp" width="100%" alt="SynToolkit: سجل التعديلات"></picture><br><b>سجل التعديلات</b><br>اعرف ما غيّرته ومتى، ثم تراجع عن تغيير واحد أو استعد القيمة الأصلية.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/tweaks-ar-dark.svg"><img src="../docs/images/features/tweaks-ar-light.svg" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>اضبط الأداء والشبكة والخصوصية والواجهة. كل خيار يشرح ما يفعله.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/history-ar-dark.svg"><img src="../docs/images/features/history-ar-light.svg" width="100%" alt="SynToolkit: سجل التعديلات"></picture><br><b>سجل التعديلات</b><br>اعرف ما غيّرته ومتى، ثم تراجع عن تغيير واحد أو استعد القيمة الأصلية.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/installer-ar-dark.webp"><img src="../docs/images/screenshots/installer-ar-light.webp" width="100%" alt="SynToolkit: التثبيت"></picture><br><b>التثبيت</b><br>ثبّت التطبيقات واحداً تلو الآخر أو ضمن قائمة انتظار. تأتي الحزم من كتالوج WinGet.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/power-plans-ar-dark.webp"><img src="../docs/images/screenshots/power-plans-ar-light.webp" width="100%" alt="SynToolkit: خطط الطاقة"></picture><br><b>خطط الطاقة</b><br>استورد خطط طاقة Windows وعدّلها وقارنها وفعّلها، مع إمكانية العودة إلى الخطة السابقة.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/installer-ar-dark.svg"><img src="../docs/images/features/installer-ar-light.svg" width="100%" alt="SynToolkit: التثبيت"></picture><br><b>التثبيت</b><br>ثبّت التطبيقات واحداً تلو الآخر أو ضمن قائمة انتظار. تأتي الحزم من كتالوج WinGet.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/power-plans-ar-dark.svg"><img src="../docs/images/features/power-plans-ar-light.svg" width="100%" alt="SynToolkit: خطط الطاقة"></picture><br><b>خطط الطاقة</b><br>استورد خطط طاقة Windows وعدّلها وقارنها وفعّلها، مع إمكانية العودة إلى الخطة السابقة.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/gpu-ar-dark.webp"><img src="../docs/images/screenshots/gpu-ar-light.webp" width="100%" alt="SynToolkit: كرت الشاشة"></picture><br><b>كرت الشاشة</b><br>نزّل برامج تشغيل NVIDIA وAMD، أو قلّص الحزمة قبل التثبيت، أو أزل البقايا.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/display-ar-dark.webp"><img src="../docs/images/screenshots/display-ar-light.webp" width="100%" alt="SynToolkit: الشاشة"></picture><br><b>الشاشة</b><br>رتّب الشاشات واضبط المقياس والدقة ومعدل التحديث والاتجاه وHDR.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/gpu-ar-dark.svg"><img src="../docs/images/features/gpu-ar-light.svg" width="100%" alt="SynToolkit: كرت الشاشة"></picture><br><b>كرت الشاشة</b><br>نزّل برامج تشغيل NVIDIA وAMD، أو قلّص الحزمة قبل التثبيت، أو أزل البقايا.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/display-ar-dark.svg"><img src="../docs/images/features/display-ar-light.svg" width="100%" alt="SynToolkit: الشاشة"></picture><br><b>الشاشة</b><br>رتّب الشاشات واضبط المقياس والدقة ومعدل التحديث والاتجاه وHDR.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/attention-ar-dark.svg"><img src="../docs/images/features/attention-ar-light.svg" width="100%" alt="SynToolkit: يتطلب الانتباه"></picture><br><b>يتطلب الانتباه</b><br>يفحص برامج التشغيل ومساحة القرص ونقاط الاستعادة وساعة Windows وتحديثات التطبيقات. لكثير من العناصر زر لحل المشكلة.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/cleaner-ar-dark.svg"><img src="../docs/images/features/cleaner-ar-light.svg" width="100%" alt="SynToolkit: تنظيف محركات الأقراص"></picture><br><b>تنظيف محركات الأقراص</b><br>يعثر على الملفات المؤقتة والمخزنة والبقايا، ويوضح ما يشغل المساحة.</td>
 </tr>
 </table>
 
 <table>
-<tr>
-<td width="50%" valign="top"><b>يتطلب الانتباه</b><br>يفحص برامج التشغيل ومساحة القرص ونقاط الاستعادة وساعة Windows وتحديثات التطبيقات. لكثير من العناصر زر لحل المشكلة.</td>
-<td width="50%" valign="top"><b>تنظيف محركات الأقراص</b><br>يعثر على الملفات المؤقتة والمخزنة والبقايا، ويوضح ما يشغل المساحة.</td>
-</tr>
 <tr>
 <td width="50%" valign="top"><b>إزالة التطبيقات</b><br>يزيل عدة تطبيقات سطح مكتب وتطبيقات Store دفعة واحدة.</td>
 <td width="50%" valign="top"><b>الألعاب</b><br>يعرض ألعاب Steam وEpic وGOG، والألعاب التي تضيفها بنفسك.</td>
@@ -77,7 +77,7 @@
 </tr>
 </table>
 
-<sub>اللقطات من فرع <code>main</code> الحالي. تظهر النصوص غير المترجمة بالإنجليزية. بعض الأجزاء، مثل القائمة المجمّعة وسجل التعديلات، غير موجودة في الإصدار 1.8.</sub>
+<sub>اللقطات من فرع <code>main</code> الحالي. تظهر النصوص غير المترجمة بالإنجليزية. بعض الأجزاء، مثل القائمة المجمّعة وسجل التعديلات، غير موجودة في الإصدار 1.8. تستخدم الرسوم المتحركة بيانات نموذجية.</sub>
 
 ## ⏪ التراجع عن التغييرات
 

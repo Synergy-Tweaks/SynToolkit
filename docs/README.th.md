@@ -43,24 +43,24 @@ SynToolkit เป็นแอป WinUI 3 โดย [Kwanteks](https://github.com
 
 <table>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/tweaks-th-dark.webp"><img src="../docs/images/screenshots/tweaks-th-light.webp" width="100%" alt="หน้า tweak ด้านประสิทธิภาพ มีตัวเลือกและสวิตช์"></picture><br><b>Tweaks</b><br>ปรับประสิทธิภาพ เครือข่าย ความเป็นส่วนตัว และส่วนติดต่อ แต่ละรายการมีคำอธิบายว่าทำอะไร</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/history-th-dark.webp"><img src="../docs/images/screenshots/history-th-light.webp" width="100%" alt="หน้าการกู้คืนแสดงรายการที่เปลี่ยนพร้อมปุ่มย้อนกลับ"></picture><br><b>ประวัติการปรับแต่ง</b><br>ดูว่าเปลี่ยนอะไรไปเมื่อไร แล้วย้อนกลับทีละรายการหรือคืนค่าเดิม</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/tweaks-th-dark.svg"><img src="../docs/images/features/tweaks-th-light.svg" width="100%" alt="เปิดและปิด tweak"></picture><br><b>Tweaks</b><br>ปรับประสิทธิภาพ เครือข่าย ความเป็นส่วนตัว และส่วนติดต่อ แต่ละรายการมีคำอธิบายว่าทำอะไร</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/history-th-dark.svg"><img src="../docs/images/features/history-th-light.svg" width="100%" alt="ย้อน tweak จากหน้าประวัติ"></picture><br><b>ประวัติการปรับแต่ง</b><br>ดูว่าเปลี่ยนอะไรไปเมื่อไร แล้วย้อนกลับทีละรายการหรือคืนค่าเดิม</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/installer-th-dark.webp"><img src="../docs/images/screenshots/installer-th-light.webp" width="100%" alt="หน้าตัวติดตั้งมีช่องค้นหา ตัวกรอง และคิวติดตั้ง"></picture><br><b>ตัวติดตั้ง</b><br>ติดตั้งทีละแอปหรือจัดเป็นคิว โดยใช้แพ็กเกจจากแคตตาล็อก WinGet</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/power-plans-th-dark.webp"><img src="../docs/images/screenshots/power-plans-th-light.webp" width="100%" alt="หน้าแผนพลังงานแสดงแผนปัจจุบันและตัวเลือกการกู้คืน"></picture><br><b>แผนพลังงาน</b><br>นำเข้า แก้ไข เปรียบเทียบ และเปิดใช้แผนพลังงานของ Windows พร้อมกลับไปใช้แผนก่อนหน้าได้</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/installer-th-dark.svg"><img src="../docs/images/features/installer-th-light.svg" width="100%" alt="ค้นหาแอปแล้วติดตั้ง"></picture><br><b>ตัวติดตั้ง</b><br>ติดตั้งทีละแอปหรือจัดเป็นคิว โดยใช้แพ็กเกจจากแคตตาล็อก WinGet</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/power-plans-th-dark.svg"><img src="../docs/images/features/power-plans-th-light.svg" width="100%" alt="สลับแผนพลังงานที่ใช้งานอยู่"></picture><br><b>แผนพลังงาน</b><br>นำเข้า แก้ไข เปรียบเทียบ และเปิดใช้แผนพลังงานของ Windows พร้อมกลับไปใช้แผนก่อนหน้าได้</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/gpu-th-dark.webp"><img src="../docs/images/screenshots/gpu-th-light.webp" width="100%" alt="หน้า GPU แสดงการ์ดจอ AMD และ NVIDIA ที่ตรวจพบ"></picture><br><b>ไดรเวอร์การ์ดจอ</b><br>ดาวน์โหลดไดรเวอร์ NVIDIA และ AMD ตัดส่วนเกินก่อนติดตั้ง หรือลบไฟล์ที่ค้างอยู่</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/display-th-dark.webp"><img src="../docs/images/screenshots/display-th-light.webp" width="100%" alt="หน้าจอภาพแสดงการจัดเรียงจอและการตั้งค่า"></picture><br><b>จอภาพ</b><br>จัดเรียงจอ และตั้งมาตราส่วน ความละเอียด อัตรารีเฟรช การวางแนว และ HDR</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/gpu-th-dark.svg"><img src="../docs/images/features/gpu-th-light.svg" width="100%" alt="ดาวน์โหลดไดรเวอร์แล้วเลือกส่วนที่ไม่ต้องการออก"></picture><br><b>ไดรเวอร์การ์ดจอ</b><br>ดาวน์โหลดไดรเวอร์ NVIDIA และ AMD ตัดส่วนเกินก่อนติดตั้ง หรือลบไฟล์ที่ค้างอยู่</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/display-th-dark.svg"><img src="../docs/images/features/display-th-light.svg" width="100%" alt="ลากย้ายจอและเปลี่ยนอัตรารีเฟรช"></picture><br><b>จอภาพ</b><br>จัดเรียงจอ และตั้งมาตราส่วน ความละเอียด อัตรารีเฟรช การวางแนว และ HDR</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/attention-th-dark.svg"><img src="../docs/images/features/attention-th-light.svg" width="100%" alt="ตรวจไดรเวอร์และหาไดรเวอร์ที่ขาด"></picture><br><b>ต้องตรวจสอบ</b><br>ตรวจไดรเวอร์ พื้นที่ดิสก์ จุดคืนค่า เวลาของ Windows และอัปเดตแอป หลายรายการมีปุ่มแก้ให้ทันที</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/cleaner-th-dark.svg"><img src="../docs/images/features/cleaner-th-light.svg" width="100%" alt="สแกนไดรฟ์แล้วล้างไฟล์ที่เลือก"></picture><br><b>ล้างไดรฟ์</b><br>หาไฟล์ชั่วคราว แคช และไฟล์ที่ค้างอยู่ พร้อมแผนที่บอกว่าอะไรใช้พื้นที่</td>
 </tr>
 </table>
 
 <table>
-<tr>
-<td width="50%" valign="top"><b>ต้องตรวจสอบ</b><br>ตรวจไดรเวอร์ พื้นที่ดิสก์ จุดคืนค่า เวลาของ Windows และอัปเดตแอป หลายรายการมีปุ่มแก้ให้ทันที</td>
-<td width="50%" valign="top"><b>ล้างไดรฟ์</b><br>หาไฟล์ชั่วคราว แคช และไฟล์ที่ค้างอยู่ พร้อมแผนที่บอกว่าอะไรใช้พื้นที่</td>
-</tr>
 <tr>
 <td width="50%" valign="top"><b>ตัวถอนการติดตั้ง</b><br>ถอนแอปเดสก์ท็อปและแอป Store หลายตัวในครั้งเดียว</td>
 <td width="50%" valign="top"><b>เกม</b><br>รวมเกมจาก Steam, Epic และ GOG รวมถึงเกมที่เพิ่มเอง</td>
@@ -75,7 +75,7 @@ SynToolkit เป็นแอป WinUI 3 โดย [Kwanteks](https://github.com
 </tr>
 </table>
 
-<sub>ภาพหน้าจอมาจาก branch <code>main</code> ปัจจุบัน บางส่วน เช่น เมนูแบบกลุ่มและประวัติการปรับแต่ง ยังไม่มีในรุ่น 1.8</sub>
+<sub>ภาพหน้าจอมาจาก branch <code>main</code> ปัจจุบัน บางส่วน เช่น เมนูแบบกลุ่มและประวัติการปรับแต่ง ยังไม่มีในรุ่น 1.8 ภาพเคลื่อนไหวใช้ข้อมูลตัวอย่าง</sub>
 
 ## ⏪ การย้อนกลับ
 

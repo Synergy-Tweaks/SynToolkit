@@ -43,24 +43,24 @@ SynToolkit 是 [Kwanteks](https://github.com/kwanteks) 在 [Synergy-Tweaks](http
 
 <table>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/tweaks-zh-CN-dark.webp"><img src="../docs/images/screenshots/tweaks-zh-CN-light.webp" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>调整性能、网络、隐私和界面设置，每一项都有说明。</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/history-zh-CN-dark.webp"><img src="../docs/images/screenshots/history-zh-CN-light.webp" width="100%" alt="SynToolkit: tweak 历史"></picture><br><b>tweak 历史</b><br>查看何时改了什么，可逐条撤销，也可恢复原始值。</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/tweaks-zh-CN-dark.svg"><img src="../docs/images/features/tweaks-zh-CN-light.svg" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>调整性能、网络、隐私和界面设置，每一项都有说明。</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/history-zh-CN-dark.svg"><img src="../docs/images/features/history-zh-CN-light.svg" width="100%" alt="SynToolkit: tweak 历史"></picture><br><b>tweak 历史</b><br>查看何时改了什么，可逐条撤销，也可恢复原始值。</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/installer-zh-CN-dark.webp"><img src="../docs/images/screenshots/installer-zh-CN-light.webp" width="100%" alt="SynToolkit: 安装程序"></picture><br><b>安装程序</b><br>逐个安装应用，或加入队列批量安装。软件包来自 WinGet 目录。</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/power-plans-zh-CN-dark.webp"><img src="../docs/images/screenshots/power-plans-zh-CN-light.webp" width="100%" alt="SynToolkit: 电源计划"></picture><br><b>电源计划</b><br>导入、编辑、比较和启用 Windows 电源计划，并可返回之前的计划。</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/installer-zh-CN-dark.svg"><img src="../docs/images/features/installer-zh-CN-light.svg" width="100%" alt="SynToolkit: 安装程序"></picture><br><b>安装程序</b><br>逐个安装应用，或加入队列批量安装。软件包来自 WinGet 目录。</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/power-plans-zh-CN-dark.svg"><img src="../docs/images/features/power-plans-zh-CN-light.svg" width="100%" alt="SynToolkit: 电源计划"></picture><br><b>电源计划</b><br>导入、编辑、比较和启用 Windows 电源计划，并可返回之前的计划。</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/gpu-zh-CN-dark.webp"><img src="../docs/images/screenshots/gpu-zh-CN-light.webp" width="100%" alt="SynToolkit: GPU"></picture><br><b>GPU</b><br>下载 NVIDIA 和 AMD 驱动，安装前精简安装包，或清除残留。</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/display-zh-CN-dark.webp"><img src="../docs/images/screenshots/display-zh-CN-light.webp" width="100%" alt="SynToolkit: 显示"></picture><br><b>显示</b><br>排列显示器，设置缩放、分辨率、刷新率、方向和 HDR。</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/gpu-zh-CN-dark.svg"><img src="../docs/images/features/gpu-zh-CN-light.svg" width="100%" alt="SynToolkit: GPU"></picture><br><b>GPU</b><br>下载 NVIDIA 和 AMD 驱动，安装前精简安装包，或清除残留。</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/display-zh-CN-dark.svg"><img src="../docs/images/features/display-zh-CN-light.svg" width="100%" alt="SynToolkit: 显示"></picture><br><b>显示</b><br>排列显示器，设置缩放、分辨率、刷新率、方向和 HDR。</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/attention-zh-CN-dark.svg"><img src="../docs/images/features/attention-zh-CN-light.svg" width="100%" alt="SynToolkit: 需要注意"></picture><br><b>需要注意</b><br>检查驱动、磁盘空间、还原点、Windows 时钟和应用更新，许多项目带有一键处理按钮。</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/cleaner-zh-CN-dark.svg"><img src="../docs/images/features/cleaner-zh-CN-light.svg" width="100%" alt="SynToolkit: 磁盘清理"></picture><br><b>磁盘清理</b><br>查找临时文件、缓存和残留，并显示空间占用情况。</td>
 </tr>
 </table>
 
 <table>
-<tr>
-<td width="50%" valign="top"><b>需要注意</b><br>检查驱动、磁盘空间、还原点、Windows 时钟和应用更新，许多项目带有一键处理按钮。</td>
-<td width="50%" valign="top"><b>磁盘清理</b><br>查找临时文件、缓存和残留，并显示空间占用情况。</td>
-</tr>
 <tr>
 <td width="50%" valign="top"><b>卸载程序</b><br>一次卸载多个桌面应用和 Store 应用。</td>
 <td width="50%" valign="top"><b>游戏</b><br>列出 Steam、Epic 和 GOG 游戏，以及你手动添加的游戏。</td>
@@ -75,7 +75,7 @@ SynToolkit 是 [Kwanteks](https://github.com/kwanteks) 在 [Synergy-Tweaks](http
 </tr>
 </table>
 
-<sub>截图来自当前 <code>main</code> 分支，尚未翻译的文字以英文显示。部分内容（如分组菜单和 tweak 历史）尚未包含在 1.8 版本中。</sub>
+<sub>截图来自当前 <code>main</code> 分支，尚未翻译的文字以英文显示。部分内容（如分组菜单和 tweak 历史）尚未包含在 1.8 版本中。 动画使用示例数据。</sub>
 
 ## ⏪ 撤销更改
 

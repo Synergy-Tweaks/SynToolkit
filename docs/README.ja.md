@@ -43,24 +43,24 @@ SynToolkit は [Synergy-Tweaks](https://github.com/Synergy-Tweaks) の [Kwanteks
 
 <table>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/tweaks-ja-dark.webp"><img src="../docs/images/screenshots/tweaks-ja-light.webp" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>パフォーマンス、ネットワーク、プライバシー、インターフェイスを調整できます。各項目に説明があります。</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/history-ja-dark.webp"><img src="../docs/images/screenshots/history-ja-light.webp" width="100%" alt="SynToolkit: tweak の履歴"></picture><br><b>tweak の履歴</b><br>いつ何を変更したかを確認し、変更を 1 件ずつ取り消すか、元の値に戻せます。</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/tweaks-ja-dark.svg"><img src="../docs/images/features/tweaks-ja-light.svg" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>パフォーマンス、ネットワーク、プライバシー、インターフェイスを調整できます。各項目に説明があります。</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/history-ja-dark.svg"><img src="../docs/images/features/history-ja-light.svg" width="100%" alt="SynToolkit: tweak の履歴"></picture><br><b>tweak の履歴</b><br>いつ何を変更したかを確認し、変更を 1 件ずつ取り消すか、元の値に戻せます。</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/installer-ja-dark.webp"><img src="../docs/images/screenshots/installer-ja-light.webp" width="100%" alt="SynToolkit: インストーラー"></picture><br><b>インストーラー</b><br>アプリを 1 つずつ、またはキューにまとめてインストールできます。パッケージは WinGet カタログから取得します。</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/power-plans-ja-dark.webp"><img src="../docs/images/screenshots/power-plans-ja-light.webp" width="100%" alt="SynToolkit: 電源プラン"></picture><br><b>電源プラン</b><br>Windows の電源プランをインポート、編集、比較、有効化できます。以前のプランにも戻せます。</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/installer-ja-dark.svg"><img src="../docs/images/features/installer-ja-light.svg" width="100%" alt="SynToolkit: インストーラー"></picture><br><b>インストーラー</b><br>アプリを 1 つずつ、またはキューにまとめてインストールできます。パッケージは WinGet カタログから取得します。</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/power-plans-ja-dark.svg"><img src="../docs/images/features/power-plans-ja-light.svg" width="100%" alt="SynToolkit: 電源プラン"></picture><br><b>電源プラン</b><br>Windows の電源プランをインポート、編集、比較、有効化できます。以前のプランにも戻せます。</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/gpu-ja-dark.webp"><img src="../docs/images/screenshots/gpu-ja-light.webp" width="100%" alt="SynToolkit: GPU"></picture><br><b>GPU</b><br>NVIDIA と AMD のドライバーをダウンロードし、インストール前に不要な部分を削ったり、残ったファイルを削除したりできます。</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/display-ja-dark.webp"><img src="../docs/images/screenshots/display-ja-light.webp" width="100%" alt="SynToolkit: ディスプレイ"></picture><br><b>ディスプレイ</b><br>モニターの配置、拡大率、解像度、リフレッシュレート、向き、HDR を設定できます。</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/gpu-ja-dark.svg"><img src="../docs/images/features/gpu-ja-light.svg" width="100%" alt="SynToolkit: GPU"></picture><br><b>GPU</b><br>NVIDIA と AMD のドライバーをダウンロードし、インストール前に不要な部分を削ったり、残ったファイルを削除したりできます。</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/display-ja-dark.svg"><img src="../docs/images/features/display-ja-light.svg" width="100%" alt="SynToolkit: ディスプレイ"></picture><br><b>ディスプレイ</b><br>モニターの配置、拡大率、解像度、リフレッシュレート、向き、HDR を設定できます。</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/attention-ja-dark.svg"><img src="../docs/images/features/attention-ja-light.svg" width="100%" alt="SynToolkit: 要確認"></picture><br><b>要確認</b><br>ドライバー、ディスク容量、復元ポイント、Windows の時計、アプリの更新を確認します。多くの項目には解決用のボタンがあります。</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/cleaner-ja-dark.svg"><img src="../docs/images/features/cleaner-ja-light.svg" width="100%" alt="SynToolkit: ドライブのクリーンアップ"></picture><br><b>ドライブのクリーンアップ</b><br>一時ファイル、キャッシュ、残ったファイルを見つけ、容量を使っているものを表示します。</td>
 </tr>
 </table>
 
 <table>
-<tr>
-<td width="50%" valign="top"><b>要確認</b><br>ドライバー、ディスク容量、復元ポイント、Windows の時計、アプリの更新を確認します。多くの項目には解決用のボタンがあります。</td>
-<td width="50%" valign="top"><b>ドライブのクリーンアップ</b><br>一時ファイル、キャッシュ、残ったファイルを見つけ、容量を使っているものを表示します。</td>
-</tr>
 <tr>
 <td width="50%" valign="top"><b>アンインストーラー</b><br>複数のデスクトップアプリと Store アプリをまとめて削除します。</td>
 <td width="50%" valign="top"><b>ゲーム</b><br>Steam、Epic、GOG のゲームと、自分で追加したゲームを一覧表示します。</td>
@@ -75,7 +75,7 @@ SynToolkit は [Synergy-Tweaks](https://github.com/Synergy-Tweaks) の [Kwanteks
 </tr>
 </table>
 
-<sub>スクリーンショットは現在の <code>main</code> ブランチのものです。未翻訳の部分は英語で表示されます。グループ化されたメニューや tweak の履歴など、バージョン 1.8 にはまだ含まれない部分があります。</sub>
+<sub>スクリーンショットは現在の <code>main</code> ブランチのものです。未翻訳の部分は英語で表示されます。グループ化されたメニューや tweak の履歴など、バージョン 1.8 にはまだ含まれない部分があります。 アニメーションにはサンプルデータを使用しています。</sub>
 
 ## ⏪ 変更を元に戻す
 

@@ -43,24 +43,24 @@ SynToolkit is a WinUI 3 app by [Kwanteks](https://github.com/kwanteks) under [Sy
 
 <table>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/screenshots/tweaks-en-dark.webp"><img src="docs/images/screenshots/tweaks-en-light.webp" width="100%" alt="Performance tweaks with option lists and switches"></picture><br><b>Tweaks</b><br>Adjust performance, network, privacy, and interface settings. Each one explains what it does.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/screenshots/history-en-dark.webp"><img src="docs/images/screenshots/history-en-light.webp" width="100%" alt="Restoration page listing tweak changes with undo buttons"></picture><br><b>Tweak history</b><br>See what you changed and when, then undo one change or restore the original value.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/features/tweaks-en-dark.svg"><img src="docs/images/features/tweaks-en-light.svg" width="100%" alt="Turning tweaks on and off"></picture><br><b>Tweaks</b><br>Adjust performance, network, privacy, and interface settings. Each one explains what it does.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/features/history-en-dark.svg"><img src="docs/images/features/history-en-light.svg" width="100%" alt="Undoing a tweak from the history"></picture><br><b>Tweak history</b><br>See what you changed and when, then undo one change or restore the original value.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/screenshots/installer-en-dark.webp"><img src="docs/images/screenshots/installer-en-light.webp" width="100%" alt="Installer page with app search, filters, and the install queue"></picture><br><b>Installer</b><br>Install apps one by one or as a queue. Packages come from the WinGet catalog.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/screenshots/power-plans-en-dark.webp"><img src="docs/images/screenshots/power-plans-en-light.webp" width="100%" alt="Power Plans page showing the active plan and recovery options"></picture><br><b>Power plans</b><br>Import, edit, compare, and activate Windows power plans, with a way back to the previous one.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/features/installer-en-dark.svg"><img src="docs/images/features/installer-en-light.svg" width="100%" alt="Searching for an app and installing it"></picture><br><b>Installer</b><br>Install apps one by one or as a queue. Packages come from the WinGet catalog.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/features/power-plans-en-dark.svg"><img src="docs/images/features/power-plans-en-light.svg" width="100%" alt="Switching the active power plan"></picture><br><b>Power plans</b><br>Import, edit, compare, and activate Windows power plans, with a way back to the previous one.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/screenshots/gpu-en-dark.webp"><img src="docs/images/screenshots/gpu-en-light.webp" width="100%" alt="GPU page listing detected AMD and NVIDIA graphics cards"></picture><br><b>Graphics drivers</b><br>Download NVIDIA and AMD drivers, trim the package before installing, or remove leftovers.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/screenshots/display-en-dark.webp"><img src="docs/images/screenshots/display-en-light.webp" width="100%" alt="Display page with the monitor layout and display settings"></picture><br><b>Display</b><br>Arrange monitors and set scale, resolution, refresh rate, orientation, and HDR.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/features/gpu-en-dark.svg"><img src="docs/images/features/gpu-en-light.svg" width="100%" alt="Downloading a driver and unchecking parts of it"></picture><br><b>Graphics drivers</b><br>Download NVIDIA and AMD drivers, trim the package before installing, or remove leftovers.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/features/display-en-dark.svg"><img src="docs/images/features/display-en-light.svg" width="100%" alt="Dragging a monitor and changing the refresh rate"></picture><br><b>Display</b><br>Arrange monitors and set scale, resolution, refresh rate, orientation, and HDR.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/features/attention-en-dark.svg"><img src="docs/images/features/attention-en-light.svg" width="100%" alt="Checking drivers and finding a missing one"></picture><br><b>Needs attention</b><br>Checks drivers, disk space, restore points, the Windows clock, and app updates. Many items have a button that fixes them.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/features/cleaner-en-dark.svg"><img src="docs/images/features/cleaner-en-light.svg" width="100%" alt="Scanning a drive and cleaning the selected files"></picture><br><b>Drives Cleaner</b><br>Finds temporary files, caches, and leftovers, and maps what is using space.</td>
 </tr>
 </table>
 
 <table>
-<tr>
-<td width="50%" valign="top"><b>Needs attention</b><br>Checks drivers, disk space, restore points, the Windows clock, and app updates. Many items have a button that fixes them.</td>
-<td width="50%" valign="top"><b>Drives Cleaner</b><br>Finds temporary files, caches, and leftovers, and maps what is using space.</td>
-</tr>
 <tr>
 <td width="50%" valign="top"><b>Uninstaller</b><br>Removes several desktop and Store apps in one go.</td>
 <td width="50%" valign="top"><b>Games</b><br>Lists Steam, Epic, and GOG games, plus any you add yourself.</td>
@@ -75,7 +75,7 @@ SynToolkit is a WinUI 3 app by [Kwanteks](https://github.com/kwanteks) under [Sy
 </tr>
 </table>
 
-<sub>Screenshots show the current <code>main</code> branch. Some parts, such as the grouped menu and tweak history, are not in release 1.8.</sub>
+<sub>Screenshots show the current <code>main</code> branch. Some parts, such as the grouped menu and tweak history, are not in release 1.8. The animations use sample data.</sub>
 
 ## ⏪ Undo
 

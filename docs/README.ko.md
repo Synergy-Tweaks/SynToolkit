@@ -43,24 +43,24 @@ SynToolkit은 [Synergy-Tweaks](https://github.com/Synergy-Tweaks)의 [Kwanteks](
 
 <table>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/tweaks-ko-dark.webp"><img src="../docs/images/screenshots/tweaks-ko-light.webp" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>성능, 네트워크, 개인 정보, 인터페이스를 조정합니다. 항목마다 설명이 있습니다.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/history-ko-dark.webp"><img src="../docs/images/screenshots/history-ko-light.webp" width="100%" alt="SynToolkit: tweak 기록"></picture><br><b>tweak 기록</b><br>언제 무엇을 바꿨는지 확인하고, 변경을 하나씩 취소하거나 원래 값으로 복원합니다.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/tweaks-ko-dark.svg"><img src="../docs/images/features/tweaks-ko-light.svg" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>성능, 네트워크, 개인 정보, 인터페이스를 조정합니다. 항목마다 설명이 있습니다.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/history-ko-dark.svg"><img src="../docs/images/features/history-ko-light.svg" width="100%" alt="SynToolkit: tweak 기록"></picture><br><b>tweak 기록</b><br>언제 무엇을 바꿨는지 확인하고, 변경을 하나씩 취소하거나 원래 값으로 복원합니다.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/installer-ko-dark.webp"><img src="../docs/images/screenshots/installer-ko-light.webp" width="100%" alt="SynToolkit: 설치 관리자"></picture><br><b>설치 관리자</b><br>앱을 하나씩 또는 대기열로 설치합니다. 패키지는 WinGet 카탈로그에서 가져옵니다.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/power-plans-ko-dark.webp"><img src="../docs/images/screenshots/power-plans-ko-light.webp" width="100%" alt="SynToolkit: 전원 관리 옵션"></picture><br><b>전원 관리 옵션</b><br>Windows 전원 관리 옵션을 가져오고, 편집하고, 비교하고, 활성화합니다. 이전 옵션으로 돌아갈 수도 있습니다.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/installer-ko-dark.svg"><img src="../docs/images/features/installer-ko-light.svg" width="100%" alt="SynToolkit: 설치 관리자"></picture><br><b>설치 관리자</b><br>앱을 하나씩 또는 대기열로 설치합니다. 패키지는 WinGet 카탈로그에서 가져옵니다.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/power-plans-ko-dark.svg"><img src="../docs/images/features/power-plans-ko-light.svg" width="100%" alt="SynToolkit: 전원 관리 옵션"></picture><br><b>전원 관리 옵션</b><br>Windows 전원 관리 옵션을 가져오고, 편집하고, 비교하고, 활성화합니다. 이전 옵션으로 돌아갈 수도 있습니다.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/gpu-ko-dark.webp"><img src="../docs/images/screenshots/gpu-ko-light.webp" width="100%" alt="SynToolkit: GPU"></picture><br><b>GPU</b><br>NVIDIA와 AMD 드라이버를 내려받고, 설치 전에 불필요한 부분을 빼거나 남은 파일을 제거합니다.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/display-ko-dark.webp"><img src="../docs/images/screenshots/display-ko-light.webp" width="100%" alt="SynToolkit: 디스플레이"></picture><br><b>디스플레이</b><br>모니터를 배치하고 배율, 해상도, 새로 고침 빈도, 방향, HDR을 설정합니다.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/gpu-ko-dark.svg"><img src="../docs/images/features/gpu-ko-light.svg" width="100%" alt="SynToolkit: GPU"></picture><br><b>GPU</b><br>NVIDIA와 AMD 드라이버를 내려받고, 설치 전에 불필요한 부분을 빼거나 남은 파일을 제거합니다.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/display-ko-dark.svg"><img src="../docs/images/features/display-ko-light.svg" width="100%" alt="SynToolkit: 디스플레이"></picture><br><b>디스플레이</b><br>모니터를 배치하고 배율, 해상도, 새로 고침 빈도, 방향, HDR을 설정합니다.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/attention-ko-dark.svg"><img src="../docs/images/features/attention-ko-light.svg" width="100%" alt="SynToolkit: 확인 필요"></picture><br><b>확인 필요</b><br>드라이버, 디스크 공간, 복원 지점, Windows 시계, 앱 업데이트를 확인합니다. 많은 항목에 바로 해결하는 버튼이 있습니다.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/cleaner-ko-dark.svg"><img src="../docs/images/features/cleaner-ko-light.svg" width="100%" alt="SynToolkit: 드라이브 정리"></picture><br><b>드라이브 정리</b><br>임시 파일, 캐시, 남은 파일을 찾고 무엇이 공간을 차지하는지 보여 줍니다.</td>
 </tr>
 </table>
 
 <table>
-<tr>
-<td width="50%" valign="top"><b>확인 필요</b><br>드라이버, 디스크 공간, 복원 지점, Windows 시계, 앱 업데이트를 확인합니다. 많은 항목에 바로 해결하는 버튼이 있습니다.</td>
-<td width="50%" valign="top"><b>드라이브 정리</b><br>임시 파일, 캐시, 남은 파일을 찾고 무엇이 공간을 차지하는지 보여 줍니다.</td>
-</tr>
 <tr>
 <td width="50%" valign="top"><b>제거 관리자</b><br>여러 데스크톱 앱과 Store 앱을 한 번에 제거합니다.</td>
 <td width="50%" valign="top"><b>게임</b><br>Steam, Epic, GOG 게임과 직접 추가한 게임을 보여 줍니다.</td>
@@ -75,7 +75,7 @@ SynToolkit은 [Synergy-Tweaks](https://github.com/Synergy-Tweaks)의 [Kwanteks](
 </tr>
 </table>
 
-<sub>스크린샷은 현재 <code>main</code> 브랜치의 화면입니다. 아직 번역되지 않은 텍스트는 영어로 표시됩니다. 그룹 메뉴와 tweak 기록 등 일부는 1.8 버전에 없습니다.</sub>
+<sub>스크린샷은 현재 <code>main</code> 브랜치의 화면입니다. 아직 번역되지 않은 텍스트는 영어로 표시됩니다. 그룹 메뉴와 tweak 기록 등 일부는 1.8 버전에 없습니다. 애니메이션은 예시 데이터를 사용합니다.</sub>
 
 ## ⏪ 변경 되돌리기
 

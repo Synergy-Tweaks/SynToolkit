@@ -43,24 +43,24 @@ O SynToolkit é uma aplicação WinUI 3 de [Kwanteks](https://github.com/kwantek
 
 <table>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/tweaks-pt-PT-dark.webp"><img src="../docs/images/screenshots/tweaks-pt-PT-light.webp" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>Ajuste o desempenho, a rede, a privacidade e a interface. Cada opção explica o que faz.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/history-pt-PT-dark.webp"><img src="../docs/images/screenshots/history-pt-PT-light.webp" width="100%" alt="SynToolkit: Histórico de tweaks"></picture><br><b>Histórico de tweaks</b><br>Veja o que alterou e quando, e anule uma alteração ou reponha o valor original.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/tweaks-pt-PT-dark.svg"><img src="../docs/images/features/tweaks-pt-PT-light.svg" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>Ajuste o desempenho, a rede, a privacidade e a interface. Cada opção explica o que faz.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/history-pt-PT-dark.svg"><img src="../docs/images/features/history-pt-PT-light.svg" width="100%" alt="SynToolkit: Histórico de tweaks"></picture><br><b>Histórico de tweaks</b><br>Veja o que alterou e quando, e anule uma alteração ou reponha o valor original.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/installer-pt-PT-dark.webp"><img src="../docs/images/screenshots/installer-pt-PT-light.webp" width="100%" alt="SynToolkit: Instalador"></picture><br><b>Instalador</b><br>Instale aplicações uma a uma ou em fila. Os pacotes vêm do catálogo do WinGet.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/power-plans-pt-PT-dark.webp"><img src="../docs/images/screenshots/power-plans-pt-PT-light.webp" width="100%" alt="SynToolkit: Planos de energia"></picture><br><b>Planos de energia</b><br>Importe, edite, compare e ative planos de energia do Windows, com opção de voltar ao anterior.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/installer-pt-PT-dark.svg"><img src="../docs/images/features/installer-pt-PT-light.svg" width="100%" alt="SynToolkit: Instalador"></picture><br><b>Instalador</b><br>Instale aplicações uma a uma ou em fila. Os pacotes vêm do catálogo do WinGet.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/power-plans-pt-PT-dark.svg"><img src="../docs/images/features/power-plans-pt-PT-light.svg" width="100%" alt="SynToolkit: Planos de energia"></picture><br><b>Planos de energia</b><br>Importe, edite, compare e ative planos de energia do Windows, com opção de voltar ao anterior.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/gpu-pt-PT-dark.webp"><img src="../docs/images/screenshots/gpu-pt-PT-light.webp" width="100%" alt="SynToolkit: GPU"></picture><br><b>GPU</b><br>Transfira controladores NVIDIA e AMD, reduza o pacote antes de instalar ou remova restos.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/display-pt-PT-dark.webp"><img src="../docs/images/screenshots/display-pt-PT-light.webp" width="100%" alt="SynToolkit: Ecrã"></picture><br><b>Ecrã</b><br>Organize os monitores e ajuste a escala, a resolução, a taxa de atualização, a orientação e o HDR.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/gpu-pt-PT-dark.svg"><img src="../docs/images/features/gpu-pt-PT-light.svg" width="100%" alt="SynToolkit: GPU"></picture><br><b>GPU</b><br>Transfira controladores NVIDIA e AMD, reduza o pacote antes de instalar ou remova restos.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/display-pt-PT-dark.svg"><img src="../docs/images/features/display-pt-PT-light.svg" width="100%" alt="SynToolkit: Ecrã"></picture><br><b>Ecrã</b><br>Organize os monitores e ajuste a escala, a resolução, a taxa de atualização, a orientação e o HDR.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/attention-pt-PT-dark.svg"><img src="../docs/images/features/attention-pt-PT-light.svg" width="100%" alt="SynToolkit: Requer atenção"></picture><br><b>Requer atenção</b><br>Verifica controladores, espaço em disco, pontos de restauro, o relógio do Windows e atualizações de aplicações. Muitos avisos têm um botão que resolve o problema.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/cleaner-pt-PT-dark.svg"><img src="../docs/images/features/cleaner-pt-PT-light.svg" width="100%" alt="SynToolkit: Limpeza de unidades"></picture><br><b>Limpeza de unidades</b><br>Encontra ficheiros temporários, caches e restos, e mostra o que ocupa espaço.</td>
 </tr>
 </table>
 
 <table>
-<tr>
-<td width="50%" valign="top"><b>Requer atenção</b><br>Verifica controladores, espaço em disco, pontos de restauro, o relógio do Windows e atualizações de aplicações. Muitos avisos têm um botão que resolve o problema.</td>
-<td width="50%" valign="top"><b>Limpeza de unidades</b><br>Encontra ficheiros temporários, caches e restos, e mostra o que ocupa espaço.</td>
-</tr>
 <tr>
 <td width="50%" valign="top"><b>Desinstalador</b><br>Remove várias aplicações de ambiente de trabalho e da Store de uma só vez.</td>
 <td width="50%" valign="top"><b>Jogos</b><br>Mostra jogos da Steam, Epic e GOG, além dos que adicionar.</td>
@@ -75,7 +75,7 @@ O SynToolkit é uma aplicação WinUI 3 de [Kwanteks](https://github.com/kwantek
 </tr>
 </table>
 
-<sub>As capturas mostram o ramo <code>main</code> atual. Os textos por traduzir aparecem em inglês. Algumas partes, como o menu agrupado e o histórico de tweaks, não estão na versão 1.8.</sub>
+<sub>As capturas mostram o ramo <code>main</code> atual. Os textos por traduzir aparecem em inglês. Algumas partes, como o menu agrupado e o histórico de tweaks, não estão na versão 1.8. As animações utilizam dados de exemplo.</sub>
 
 ## ⏪ Anular alterações
 
