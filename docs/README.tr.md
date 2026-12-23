@@ -1,27 +1,8 @@
 <div align="center">
 
-<img src="../SynToolkit/Assets/Logo/SynToolkit-Icon-256.png" width="112" height="112" alt="SynToolkit">
-
-# SynToolkit
+<img src="../docs/images/banner.svg" width="100%" alt="SynToolkit">
 
 **SynergyOS denetim merkezi: tweak'ler, uygulamalar, güç planları ve onarımlar tek yerde**
-
-<a href="../README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/en-inactive-dark.svg"><img src="../docs/images/languages/en-inactive-light.svg" alt="English" height="32"></picture></a>
-<a href="README.th.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/th-inactive-dark.svg"><img src="../docs/images/languages/th-inactive-light.svg" alt="ไทย" height="32"></picture></a>
-<a href="README.ar.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/ar-inactive-dark.svg"><img src="../docs/images/languages/ar-inactive-light.svg" alt="العربية" height="32"></picture></a>
-<a href="README.de.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/de-inactive-dark.svg"><img src="../docs/images/languages/de-inactive-light.svg" alt="Deutsch" height="32"></picture></a>
-<a href="README.es.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/es-inactive-dark.svg"><img src="../docs/images/languages/es-inactive-light.svg" alt="Español" height="32"></picture></a>
-<a href="README.fr.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/fr-inactive-dark.svg"><img src="../docs/images/languages/fr-inactive-light.svg" alt="Français" height="32"></picture></a>
-<a href="README.ja.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/ja-inactive-dark.svg"><img src="../docs/images/languages/ja-inactive-light.svg" alt="日本語" height="32"></picture></a>
-<a href="README.ko.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/ko-inactive-dark.svg"><img src="../docs/images/languages/ko-inactive-light.svg" alt="한국어" height="32"></picture></a>
-<br>
-<a href="README.pt-BR.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/pt-BR-inactive-dark.svg"><img src="../docs/images/languages/pt-BR-inactive-light.svg" alt="Português (Brasil)" height="32"></picture></a>
-<a href="README.pt-PT.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/pt-PT-inactive-dark.svg"><img src="../docs/images/languages/pt-PT-inactive-light.svg" alt="Português (Portugal)" height="32"></picture></a>
-<a href="README.ru.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/ru-inactive-dark.svg"><img src="../docs/images/languages/ru-inactive-light.svg" alt="Русский" height="32"></picture></a>
-<a href="README.sv.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/sv-inactive-dark.svg"><img src="../docs/images/languages/sv-inactive-light.svg" alt="Svenska" height="32"></picture></a>
-<a href="#syntoolkit"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/tr-active-dark.svg"><img src="../docs/images/languages/tr-active-light.svg" alt="Türkçe" height="32"></picture></a>
-<a href="README.vi.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/vi-inactive-dark.svg"><img src="../docs/images/languages/vi-inactive-light.svg" alt="Tiếng Việt" height="32"></picture></a>
-<a href="README.zh-CN.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/zh-CN-inactive-dark.svg"><img src="../docs/images/languages/zh-CN-inactive-light.svg" alt="简体中文" height="32"></picture></a>
 
 [![Latest release](https://img.shields.io/github/v/release/Synergy-Tweaks/SynToolkit?label=release&color=2f80ed)](https://github.com/Synergy-Tweaks/SynToolkit/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Synergy-Tweaks/SynToolkit/total?label=downloads&color=2ea44f)](https://github.com/Synergy-Tweaks/SynToolkit/releases)
@@ -30,6 +11,8 @@
 [![Discord](https://img.shields.io/discord/1395215998646489211?color=5865F2&logo=discord&logoColor=white&label=Discord)](https://dsc.gg/kwanteks)
 
 [Özellikler](#-özellikler) · [Geri alma](#-geri-alma) · [İndirme](#-i̇ndirme) · [Kaynaktan derleme](#-kaynaktan-derleme) · [Topluluk](#-topluluk)
+
+[English](../README.md) · [ไทย](README.th.md) · [العربية](README.ar.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Português (Brasil)](README.pt-BR.md) · [Português (Portugal)](README.pt-PT.md) · [Русский](README.ru.md) · [Svenska](README.sv.md) · **Türkçe** · [Tiếng Việt](README.vi.md) · [简体中文](README.zh-CN.md)
 
 </div>
 
@@ -43,24 +26,24 @@ SynToolkit, [Synergy-Tweaks](https://github.com/Synergy-Tweaks) çatısı altın
 
 <table>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/tweaks-tr-dark.webp"><img src="../docs/images/screenshots/tweaks-tr-light.webp" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>Performans, ağ, gizlilik ve arayüz ayarlarını değiştirin. Her seçenek ne yaptığını açıklar.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/history-tr-dark.webp"><img src="../docs/images/screenshots/history-tr-light.webp" width="100%" alt="SynToolkit: Tweak geçmişi"></picture><br><b>Tweak geçmişi</b><br>Neyi ne zaman değiştirdiğinizi görün, bir değişikliği geri alın veya özgün değeri geri yükleyin.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/tweaks-tr-dark.svg"><img src="../docs/images/features/tweaks-tr-light.svg" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>Performans, ağ, gizlilik ve arayüz ayarlarını değiştirin. Her seçenek ne yaptığını açıklar.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/history-tr-dark.svg"><img src="../docs/images/features/history-tr-light.svg" width="100%" alt="SynToolkit: Tweak geçmişi"></picture><br><b>Tweak geçmişi</b><br>Neyi ne zaman değiştirdiğinizi görün, bir değişikliği geri alın veya özgün değeri geri yükleyin.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/installer-tr-dark.webp"><img src="../docs/images/screenshots/installer-tr-light.webp" width="100%" alt="SynToolkit: Yükleyici"></picture><br><b>Yükleyici</b><br>Uygulamaları tek tek veya sırayla kurun. Paketler WinGet kataloğundan gelir.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/power-plans-tr-dark.webp"><img src="../docs/images/screenshots/power-plans-tr-light.webp" width="100%" alt="SynToolkit: Güç Planları"></picture><br><b>Güç Planları</b><br>Windows güç planlarını içe aktarın, düzenleyin, karşılaştırın ve etkinleştirin; gerekirse öncekine dönün.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/installer-tr-dark.svg"><img src="../docs/images/features/installer-tr-light.svg" width="100%" alt="SynToolkit: Yükleyici"></picture><br><b>Yükleyici</b><br>Uygulamaları tek tek veya sırayla kurun. Paketler WinGet kataloğundan gelir.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/power-plans-tr-dark.svg"><img src="../docs/images/features/power-plans-tr-light.svg" width="100%" alt="SynToolkit: Güç Planları"></picture><br><b>Güç Planları</b><br>Windows güç planlarını içe aktarın, düzenleyin, karşılaştırın ve etkinleştirin; gerekirse öncekine dönün.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/gpu-tr-dark.webp"><img src="../docs/images/screenshots/gpu-tr-light.webp" width="100%" alt="SynToolkit: Ekran Kartı (GPU)"></picture><br><b>Ekran Kartı (GPU)</b><br>NVIDIA ve AMD sürücülerini indirin, kurmadan önce paketi sadeleştirin veya kalıntıları kaldırın.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/display-tr-dark.webp"><img src="../docs/images/screenshots/display-tr-light.webp" width="100%" alt="SynToolkit: Ekran"></picture><br><b>Ekran</b><br>Monitörleri yerleştirin; ölçek, çözünürlük, yenileme hızı, yön ve HDR ayarlarını yapın.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/gpu-tr-dark.svg"><img src="../docs/images/features/gpu-tr-light.svg" width="100%" alt="SynToolkit: Ekran Kartı (GPU)"></picture><br><b>Ekran Kartı (GPU)</b><br>NVIDIA ve AMD sürücülerini indirin, kurmadan önce paketi sadeleştirin veya kalıntıları kaldırın.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/display-tr-dark.svg"><img src="../docs/images/features/display-tr-light.svg" width="100%" alt="SynToolkit: Ekran"></picture><br><b>Ekran</b><br>Monitörleri yerleştirin; ölçek, çözünürlük, yenileme hızı, yön ve HDR ayarlarını yapın.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/attention-tr-dark.svg"><img src="../docs/images/features/attention-tr-light.svg" width="100%" alt="SynToolkit: Dikkat gerekiyor"></picture><br><b>Dikkat gerekiyor</b><br>Sürücüleri, disk alanını, geri yükleme noktalarını, Windows saatini ve uygulama güncellemelerini denetler. Birçok öğede sorunu gideren bir düğme bulunur.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/cleaner-tr-dark.svg"><img src="../docs/images/features/cleaner-tr-light.svg" width="100%" alt="SynToolkit: Sürücü Temizleyici"></picture><br><b>Sürücü Temizleyici</b><br>Geçici dosyaları, önbellekleri ve kalıntıları bulur, alanı neyin kapladığını gösterir.</td>
 </tr>
 </table>
 
 <table>
-<tr>
-<td width="50%" valign="top"><b>Dikkat gerekiyor</b><br>Sürücüleri, disk alanını, geri yükleme noktalarını, Windows saatini ve uygulama güncellemelerini denetler. Birçok öğede sorunu gideren bir düğme bulunur.</td>
-<td width="50%" valign="top"><b>Sürücü Temizleyici</b><br>Geçici dosyaları, önbellekleri ve kalıntıları bulur, alanı neyin kapladığını gösterir.</td>
-</tr>
 <tr>
 <td width="50%" valign="top"><b>Kaldırıcı</b><br>Birden çok masaüstü ve Store uygulamasını tek seferde kaldırır.</td>
 <td width="50%" valign="top"><b>Oyunlar</b><br>Steam, Epic ve GOG oyunlarını ve sizin eklediklerinizi listeler.</td>
@@ -75,7 +58,7 @@ SynToolkit, [Synergy-Tweaks](https://github.com/Synergy-Tweaks) çatısı altın
 </tr>
 </table>
 
-<sub>Ekran görüntüleri güncel <code>main</code> dalını gösterir. Henüz çevrilmemiş metinler İngilizce görünür. Gruplanmış menü ve tweak geçmişi gibi bazı bölümler 1.8 sürümünde yoktur.</sub>
+<sub>Ekran görüntüleri güncel <code>main</code> dalını gösterir. Henüz çevrilmemiş metinler İngilizce görünür. Gruplanmış menü ve tweak geçmişi gibi bazı bölümler 1.8 sürümünde yoktur. Animasyonlarda örnek veriler kullanılır.</sub>
 
 ## ⏪ Geri alma
 
@@ -135,6 +118,7 @@ Sorularınızı Discord'da sorun; hata ve özellik önerilerini [Issues](https:/
 | [Ameliorated App Fetch](https://github.com/Ameliorated-LLC/appfetch) | Yükleyici kataloğu yaklaşımı |
 | [Roomy](https://github.com/krezio/roomy) | Drives Cleaner motoru ve UX temeli (MIT) |
 | [SteamTrayWebHelper](https://github.com/NobbyBollocks/SteamTrayWebHelper) | Steam WebHelper anahtarı (GPL-3.0) |
+| [Argus](https://github.com/Ray-lea/Argus) | README düzeni ve hareketli önizlemeler için ilham kaynağı |
 
 `SynToolkit/Assets` altındaki CrystalDiskMark ve 7-Zip gibi taşınabilir araçlar kendi lisanslarını korur. Bkz. [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md) ve [LICENSE-MIT.md](../LICENSE-MIT.md).
 

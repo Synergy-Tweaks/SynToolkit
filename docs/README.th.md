@@ -1,27 +1,8 @@
 <div align="center">
 
-<img src="../SynToolkit/Assets/Logo/SynToolkit-Icon-256.png" width="112" height="112" alt="โลโก้ SynToolkit">
-
-# SynToolkit
+<img src="../docs/images/banner.svg" width="100%" alt="SynToolkit">
 
 **แผงควบคุมของ SynergyOS รวม tweak แอป แผนพลังงาน และการซ่อมแซมไว้ที่เดียว**
-
-<a href="../README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/en-inactive-dark.svg"><img src="../docs/images/languages/en-inactive-light.svg" alt="English" height="32"></picture></a>
-<a href="#syntoolkit"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/th-active-dark.svg"><img src="../docs/images/languages/th-active-light.svg" alt="ไทย" height="32"></picture></a>
-<a href="README.ar.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/ar-inactive-dark.svg"><img src="../docs/images/languages/ar-inactive-light.svg" alt="العربية" height="32"></picture></a>
-<a href="README.de.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/de-inactive-dark.svg"><img src="../docs/images/languages/de-inactive-light.svg" alt="Deutsch" height="32"></picture></a>
-<a href="README.es.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/es-inactive-dark.svg"><img src="../docs/images/languages/es-inactive-light.svg" alt="Español" height="32"></picture></a>
-<a href="README.fr.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/fr-inactive-dark.svg"><img src="../docs/images/languages/fr-inactive-light.svg" alt="Français" height="32"></picture></a>
-<a href="README.ja.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/ja-inactive-dark.svg"><img src="../docs/images/languages/ja-inactive-light.svg" alt="日本語" height="32"></picture></a>
-<a href="README.ko.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/ko-inactive-dark.svg"><img src="../docs/images/languages/ko-inactive-light.svg" alt="한국어" height="32"></picture></a>
-<br>
-<a href="README.pt-BR.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/pt-BR-inactive-dark.svg"><img src="../docs/images/languages/pt-BR-inactive-light.svg" alt="Português (Brasil)" height="32"></picture></a>
-<a href="README.pt-PT.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/pt-PT-inactive-dark.svg"><img src="../docs/images/languages/pt-PT-inactive-light.svg" alt="Português (Portugal)" height="32"></picture></a>
-<a href="README.ru.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/ru-inactive-dark.svg"><img src="../docs/images/languages/ru-inactive-light.svg" alt="Русский" height="32"></picture></a>
-<a href="README.sv.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/sv-inactive-dark.svg"><img src="../docs/images/languages/sv-inactive-light.svg" alt="Svenska" height="32"></picture></a>
-<a href="README.tr.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/tr-inactive-dark.svg"><img src="../docs/images/languages/tr-inactive-light.svg" alt="Türkçe" height="32"></picture></a>
-<a href="README.vi.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/vi-inactive-dark.svg"><img src="../docs/images/languages/vi-inactive-light.svg" alt="Tiếng Việt" height="32"></picture></a>
-<a href="README.zh-CN.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/zh-CN-inactive-dark.svg"><img src="../docs/images/languages/zh-CN-inactive-light.svg" alt="简体中文" height="32"></picture></a>
 
 [![เวอร์ชันล่าสุด](https://img.shields.io/github/v/release/Synergy-Tweaks/SynToolkit?label=release&color=2f80ed)](https://github.com/Synergy-Tweaks/SynToolkit/releases/latest)
 [![ยอดดาวน์โหลด](https://img.shields.io/github/downloads/Synergy-Tweaks/SynToolkit/total?label=downloads&color=2ea44f)](https://github.com/Synergy-Tweaks/SynToolkit/releases)
@@ -30,6 +11,8 @@
 [![Discord](https://img.shields.io/discord/1395215998646489211?color=5865F2&logo=discord&logoColor=white&label=Discord)](https://dsc.gg/kwanteks)
 
 [ฟีเจอร์](#-ฟีเจอร์) · [การย้อนกลับ](#-การย้อนกลับ) · [ดาวน์โหลด](#-ดาวน์โหลด) · [สร้างจากซอร์สโค้ด](#-สร้างจากซอร์สโค้ด) · [ชุมชน](#-ชุมชน)
+
+[English](../README.md) · **ไทย** · [العربية](README.ar.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Português (Brasil)](README.pt-BR.md) · [Português (Portugal)](README.pt-PT.md) · [Русский](README.ru.md) · [Svenska](README.sv.md) · [Türkçe](README.tr.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh-CN.md)
 
 </div>
 
@@ -43,24 +26,24 @@ SynToolkit เป็นแอป WinUI 3 โดย [Kwanteks](https://github.com
 
 <table>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/tweaks-th-dark.webp"><img src="../docs/images/screenshots/tweaks-th-light.webp" width="100%" alt="หน้า tweak ด้านประสิทธิภาพ มีตัวเลือกและสวิตช์"></picture><br><b>Tweaks</b><br>ปรับประสิทธิภาพ เครือข่าย ความเป็นส่วนตัว และส่วนติดต่อ แต่ละรายการมีคำอธิบายว่าทำอะไร</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/history-th-dark.webp"><img src="../docs/images/screenshots/history-th-light.webp" width="100%" alt="หน้าการกู้คืนแสดงรายการที่เปลี่ยนพร้อมปุ่มย้อนกลับ"></picture><br><b>ประวัติการปรับแต่ง</b><br>ดูว่าเปลี่ยนอะไรไปเมื่อไร แล้วย้อนกลับทีละรายการหรือคืนค่าเดิม</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/tweaks-th-dark.svg"><img src="../docs/images/features/tweaks-th-light.svg" width="100%" alt="เปิดและปิด tweak"></picture><br><b>Tweaks</b><br>ปรับประสิทธิภาพ เครือข่าย ความเป็นส่วนตัว และส่วนติดต่อ แต่ละรายการมีคำอธิบายว่าทำอะไร</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/history-th-dark.svg"><img src="../docs/images/features/history-th-light.svg" width="100%" alt="ย้อน tweak จากหน้าประวัติ"></picture><br><b>ประวัติการปรับแต่ง</b><br>ดูว่าเปลี่ยนอะไรไปเมื่อไร แล้วย้อนกลับทีละรายการหรือคืนค่าเดิม</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/installer-th-dark.webp"><img src="../docs/images/screenshots/installer-th-light.webp" width="100%" alt="หน้าตัวติดตั้งมีช่องค้นหา ตัวกรอง และคิวติดตั้ง"></picture><br><b>ตัวติดตั้ง</b><br>ติดตั้งทีละแอปหรือจัดเป็นคิว โดยใช้แพ็กเกจจากแคตตาล็อก WinGet</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/power-plans-th-dark.webp"><img src="../docs/images/screenshots/power-plans-th-light.webp" width="100%" alt="หน้าแผนพลังงานแสดงแผนปัจจุบันและตัวเลือกการกู้คืน"></picture><br><b>แผนพลังงาน</b><br>นำเข้า แก้ไข เปรียบเทียบ และเปิดใช้แผนพลังงานของ Windows พร้อมกลับไปใช้แผนก่อนหน้าได้</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/installer-th-dark.svg"><img src="../docs/images/features/installer-th-light.svg" width="100%" alt="ค้นหาแอปแล้วติดตั้ง"></picture><br><b>ตัวติดตั้ง</b><br>ติดตั้งทีละแอปหรือจัดเป็นคิว โดยใช้แพ็กเกจจากแคตตาล็อก WinGet</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/power-plans-th-dark.svg"><img src="../docs/images/features/power-plans-th-light.svg" width="100%" alt="สลับแผนพลังงานที่ใช้งานอยู่"></picture><br><b>แผนพลังงาน</b><br>นำเข้า แก้ไข เปรียบเทียบ และเปิดใช้แผนพลังงานของ Windows พร้อมกลับไปใช้แผนก่อนหน้าได้</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/gpu-th-dark.webp"><img src="../docs/images/screenshots/gpu-th-light.webp" width="100%" alt="หน้า GPU แสดงการ์ดจอ AMD และ NVIDIA ที่ตรวจพบ"></picture><br><b>ไดรเวอร์การ์ดจอ</b><br>ดาวน์โหลดไดรเวอร์ NVIDIA และ AMD ตัดส่วนเกินก่อนติดตั้ง หรือลบไฟล์ที่ค้างอยู่</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/display-th-dark.webp"><img src="../docs/images/screenshots/display-th-light.webp" width="100%" alt="หน้าจอภาพแสดงการจัดเรียงจอและการตั้งค่า"></picture><br><b>จอภาพ</b><br>จัดเรียงจอ และตั้งมาตราส่วน ความละเอียด อัตรารีเฟรช การวางแนว และ HDR</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/gpu-th-dark.svg"><img src="../docs/images/features/gpu-th-light.svg" width="100%" alt="ดาวน์โหลดไดรเวอร์แล้วเลือกส่วนที่ไม่ต้องการออก"></picture><br><b>ไดรเวอร์การ์ดจอ</b><br>ดาวน์โหลดไดรเวอร์ NVIDIA และ AMD ตัดส่วนเกินก่อนติดตั้ง หรือลบไฟล์ที่ค้างอยู่</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/display-th-dark.svg"><img src="../docs/images/features/display-th-light.svg" width="100%" alt="ลากย้ายจอและเปลี่ยนอัตรารีเฟรช"></picture><br><b>จอภาพ</b><br>จัดเรียงจอ และตั้งมาตราส่วน ความละเอียด อัตรารีเฟรช การวางแนว และ HDR</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/attention-th-dark.svg"><img src="../docs/images/features/attention-th-light.svg" width="100%" alt="ตรวจไดรเวอร์และหาไดรเวอร์ที่ขาด"></picture><br><b>ต้องตรวจสอบ</b><br>ตรวจไดรเวอร์ พื้นที่ดิสก์ จุดคืนค่า เวลาของ Windows และอัปเดตแอป หลายรายการมีปุ่มแก้ให้ทันที</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/cleaner-th-dark.svg"><img src="../docs/images/features/cleaner-th-light.svg" width="100%" alt="สแกนไดรฟ์แล้วล้างไฟล์ที่เลือก"></picture><br><b>ล้างไดรฟ์</b><br>หาไฟล์ชั่วคราว แคช และไฟล์ที่ค้างอยู่ พร้อมแผนที่บอกว่าอะไรใช้พื้นที่</td>
 </tr>
 </table>
 
 <table>
-<tr>
-<td width="50%" valign="top"><b>ต้องตรวจสอบ</b><br>ตรวจไดรเวอร์ พื้นที่ดิสก์ จุดคืนค่า เวลาของ Windows และอัปเดตแอป หลายรายการมีปุ่มแก้ให้ทันที</td>
-<td width="50%" valign="top"><b>ล้างไดรฟ์</b><br>หาไฟล์ชั่วคราว แคช และไฟล์ที่ค้างอยู่ พร้อมแผนที่บอกว่าอะไรใช้พื้นที่</td>
-</tr>
 <tr>
 <td width="50%" valign="top"><b>ตัวถอนการติดตั้ง</b><br>ถอนแอปเดสก์ท็อปและแอป Store หลายตัวในครั้งเดียว</td>
 <td width="50%" valign="top"><b>เกม</b><br>รวมเกมจาก Steam, Epic และ GOG รวมถึงเกมที่เพิ่มเอง</td>
@@ -75,7 +58,7 @@ SynToolkit เป็นแอป WinUI 3 โดย [Kwanteks](https://github.com
 </tr>
 </table>
 
-<sub>ภาพหน้าจอมาจาก branch <code>main</code> ปัจจุบัน บางส่วน เช่น เมนูแบบกลุ่มและประวัติการปรับแต่ง ยังไม่มีในรุ่น 1.8</sub>
+<sub>ภาพหน้าจอมาจาก branch <code>main</code> ปัจจุบัน บางส่วน เช่น เมนูแบบกลุ่มและประวัติการปรับแต่ง ยังไม่มีในรุ่น 1.8 ภาพเคลื่อนไหวใช้ข้อมูลตัวอย่าง</sub>
 
 ## ⏪ การย้อนกลับ
 
@@ -135,6 +118,7 @@ tweak ที่แก้การตั้งค่าบูตหรือเ�
 | [Ameliorated App Fetch](https://github.com/Ameliorated-LLC/appfetch) | แนวทางแคตตาล็อกตัวติดตั้ง |
 | [Roomy](https://github.com/krezio/roomy) | เอนจินและพื้นฐาน UX ของหน้าล้างไดรฟ์ (MIT) |
 | [SteamTrayWebHelper](https://github.com/NobbyBollocks/SteamTrayWebHelper) | สวิตช์ Steam WebHelper (GPL-3.0) |
+| [Argus](https://github.com/Ray-lea/Argus) | แรงบันดาลใจของรูปแบบ README และภาพตัวอย่างเคลื่อนไหว |
 
 เครื่องมือใน `SynToolkit/Assets` เช่น CrystalDiskMark และ 7-Zip ใช้สัญญาอนุญาตของตัวเอง ดูที่ [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md) และ [LICENSE-MIT.md](../LICENSE-MIT.md)
 

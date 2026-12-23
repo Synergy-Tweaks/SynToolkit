@@ -1,27 +1,8 @@
 <div align="center">
 
-<img src="../SynToolkit/Assets/Logo/SynToolkit-Icon-256.png" width="112" height="112" alt="SynToolkit">
-
-# SynToolkit
+<img src="../docs/images/banner.svg" width="100%" alt="SynToolkit">
 
 **SynergyOS 제어판: tweak, 앱, 전원 관리 옵션, 복구를 한곳에서**
-
-<a href="../README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/en-inactive-dark.svg"><img src="../docs/images/languages/en-inactive-light.svg" alt="English" height="32"></picture></a>
-<a href="README.th.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/th-inactive-dark.svg"><img src="../docs/images/languages/th-inactive-light.svg" alt="ไทย" height="32"></picture></a>
-<a href="README.ar.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/ar-inactive-dark.svg"><img src="../docs/images/languages/ar-inactive-light.svg" alt="العربية" height="32"></picture></a>
-<a href="README.de.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/de-inactive-dark.svg"><img src="../docs/images/languages/de-inactive-light.svg" alt="Deutsch" height="32"></picture></a>
-<a href="README.es.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/es-inactive-dark.svg"><img src="../docs/images/languages/es-inactive-light.svg" alt="Español" height="32"></picture></a>
-<a href="README.fr.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/fr-inactive-dark.svg"><img src="../docs/images/languages/fr-inactive-light.svg" alt="Français" height="32"></picture></a>
-<a href="README.ja.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/ja-inactive-dark.svg"><img src="../docs/images/languages/ja-inactive-light.svg" alt="日本語" height="32"></picture></a>
-<a href="#syntoolkit"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/ko-active-dark.svg"><img src="../docs/images/languages/ko-active-light.svg" alt="한국어" height="32"></picture></a>
-<br>
-<a href="README.pt-BR.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/pt-BR-inactive-dark.svg"><img src="../docs/images/languages/pt-BR-inactive-light.svg" alt="Português (Brasil)" height="32"></picture></a>
-<a href="README.pt-PT.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/pt-PT-inactive-dark.svg"><img src="../docs/images/languages/pt-PT-inactive-light.svg" alt="Português (Portugal)" height="32"></picture></a>
-<a href="README.ru.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/ru-inactive-dark.svg"><img src="../docs/images/languages/ru-inactive-light.svg" alt="Русский" height="32"></picture></a>
-<a href="README.sv.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/sv-inactive-dark.svg"><img src="../docs/images/languages/sv-inactive-light.svg" alt="Svenska" height="32"></picture></a>
-<a href="README.tr.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/tr-inactive-dark.svg"><img src="../docs/images/languages/tr-inactive-light.svg" alt="Türkçe" height="32"></picture></a>
-<a href="README.vi.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/vi-inactive-dark.svg"><img src="../docs/images/languages/vi-inactive-light.svg" alt="Tiếng Việt" height="32"></picture></a>
-<a href="README.zh-CN.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/zh-CN-inactive-dark.svg"><img src="../docs/images/languages/zh-CN-inactive-light.svg" alt="简体中文" height="32"></picture></a>
 
 [![Latest release](https://img.shields.io/github/v/release/Synergy-Tweaks/SynToolkit?label=release&color=2f80ed)](https://github.com/Synergy-Tweaks/SynToolkit/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Synergy-Tweaks/SynToolkit/total?label=downloads&color=2ea44f)](https://github.com/Synergy-Tweaks/SynToolkit/releases)
@@ -30,6 +11,8 @@
 [![Discord](https://img.shields.io/discord/1395215998646489211?color=5865F2&logo=discord&logoColor=white&label=Discord)](https://dsc.gg/kwanteks)
 
 [기능](#-기능) · [변경 되돌리기](#-변경-되돌리기) · [다운로드](#-다운로드) · [소스에서 빌드](#-소스에서-빌드) · [커뮤니티](#-커뮤니티)
+
+[English](../README.md) · [ไทย](README.th.md) · [العربية](README.ar.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [日本語](README.ja.md) · **한국어** · [Português (Brasil)](README.pt-BR.md) · [Português (Portugal)](README.pt-PT.md) · [Русский](README.ru.md) · [Svenska](README.sv.md) · [Türkçe](README.tr.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh-CN.md)
 
 </div>
 
@@ -43,24 +26,24 @@ SynToolkit은 [Synergy-Tweaks](https://github.com/Synergy-Tweaks)의 [Kwanteks](
 
 <table>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/tweaks-ko-dark.webp"><img src="../docs/images/screenshots/tweaks-ko-light.webp" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>성능, 네트워크, 개인 정보, 인터페이스를 조정합니다. 항목마다 설명이 있습니다.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/history-ko-dark.webp"><img src="../docs/images/screenshots/history-ko-light.webp" width="100%" alt="SynToolkit: tweak 기록"></picture><br><b>tweak 기록</b><br>언제 무엇을 바꿨는지 확인하고, 변경을 하나씩 취소하거나 원래 값으로 복원합니다.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/tweaks-ko-dark.svg"><img src="../docs/images/features/tweaks-ko-light.svg" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>성능, 네트워크, 개인 정보, 인터페이스를 조정합니다. 항목마다 설명이 있습니다.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/history-ko-dark.svg"><img src="../docs/images/features/history-ko-light.svg" width="100%" alt="SynToolkit: tweak 기록"></picture><br><b>tweak 기록</b><br>언제 무엇을 바꿨는지 확인하고, 변경을 하나씩 취소하거나 원래 값으로 복원합니다.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/installer-ko-dark.webp"><img src="../docs/images/screenshots/installer-ko-light.webp" width="100%" alt="SynToolkit: 설치 관리자"></picture><br><b>설치 관리자</b><br>앱을 하나씩 또는 대기열로 설치합니다. 패키지는 WinGet 카탈로그에서 가져옵니다.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/power-plans-ko-dark.webp"><img src="../docs/images/screenshots/power-plans-ko-light.webp" width="100%" alt="SynToolkit: 전원 관리 옵션"></picture><br><b>전원 관리 옵션</b><br>Windows 전원 관리 옵션을 가져오고, 편집하고, 비교하고, 활성화합니다. 이전 옵션으로 돌아갈 수도 있습니다.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/installer-ko-dark.svg"><img src="../docs/images/features/installer-ko-light.svg" width="100%" alt="SynToolkit: 설치 관리자"></picture><br><b>설치 관리자</b><br>앱을 하나씩 또는 대기열로 설치합니다. 패키지는 WinGet 카탈로그에서 가져옵니다.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/power-plans-ko-dark.svg"><img src="../docs/images/features/power-plans-ko-light.svg" width="100%" alt="SynToolkit: 전원 관리 옵션"></picture><br><b>전원 관리 옵션</b><br>Windows 전원 관리 옵션을 가져오고, 편집하고, 비교하고, 활성화합니다. 이전 옵션으로 돌아갈 수도 있습니다.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/gpu-ko-dark.webp"><img src="../docs/images/screenshots/gpu-ko-light.webp" width="100%" alt="SynToolkit: GPU"></picture><br><b>GPU</b><br>NVIDIA와 AMD 드라이버를 내려받고, 설치 전에 불필요한 부분을 빼거나 남은 파일을 제거합니다.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/display-ko-dark.webp"><img src="../docs/images/screenshots/display-ko-light.webp" width="100%" alt="SynToolkit: 디스플레이"></picture><br><b>디스플레이</b><br>모니터를 배치하고 배율, 해상도, 새로 고침 빈도, 방향, HDR을 설정합니다.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/gpu-ko-dark.svg"><img src="../docs/images/features/gpu-ko-light.svg" width="100%" alt="SynToolkit: GPU"></picture><br><b>GPU</b><br>NVIDIA와 AMD 드라이버를 내려받고, 설치 전에 불필요한 부분을 빼거나 남은 파일을 제거합니다.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/display-ko-dark.svg"><img src="../docs/images/features/display-ko-light.svg" width="100%" alt="SynToolkit: 디스플레이"></picture><br><b>디스플레이</b><br>모니터를 배치하고 배율, 해상도, 새로 고침 빈도, 방향, HDR을 설정합니다.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/attention-ko-dark.svg"><img src="../docs/images/features/attention-ko-light.svg" width="100%" alt="SynToolkit: 확인 필요"></picture><br><b>확인 필요</b><br>드라이버, 디스크 공간, 복원 지점, Windows 시계, 앱 업데이트를 확인합니다. 많은 항목에 바로 해결하는 버튼이 있습니다.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/cleaner-ko-dark.svg"><img src="../docs/images/features/cleaner-ko-light.svg" width="100%" alt="SynToolkit: 드라이브 정리"></picture><br><b>드라이브 정리</b><br>임시 파일, 캐시, 남은 파일을 찾고 무엇이 공간을 차지하는지 보여 줍니다.</td>
 </tr>
 </table>
 
 <table>
-<tr>
-<td width="50%" valign="top"><b>확인 필요</b><br>드라이버, 디스크 공간, 복원 지점, Windows 시계, 앱 업데이트를 확인합니다. 많은 항목에 바로 해결하는 버튼이 있습니다.</td>
-<td width="50%" valign="top"><b>드라이브 정리</b><br>임시 파일, 캐시, 남은 파일을 찾고 무엇이 공간을 차지하는지 보여 줍니다.</td>
-</tr>
 <tr>
 <td width="50%" valign="top"><b>제거 관리자</b><br>여러 데스크톱 앱과 Store 앱을 한 번에 제거합니다.</td>
 <td width="50%" valign="top"><b>게임</b><br>Steam, Epic, GOG 게임과 직접 추가한 게임을 보여 줍니다.</td>
@@ -75,7 +58,7 @@ SynToolkit은 [Synergy-Tweaks](https://github.com/Synergy-Tweaks)의 [Kwanteks](
 </tr>
 </table>
 
-<sub>스크린샷은 현재 <code>main</code> 브랜치의 화면입니다. 아직 번역되지 않은 텍스트는 영어로 표시됩니다. 그룹 메뉴와 tweak 기록 등 일부는 1.8 버전에 없습니다.</sub>
+<sub>스크린샷은 현재 <code>main</code> 브랜치의 화면입니다. 아직 번역되지 않은 텍스트는 영어로 표시됩니다. 그룹 메뉴와 tweak 기록 등 일부는 1.8 버전에 없습니다. 애니메이션은 예시 데이터를 사용합니다.</sub>
 
 ## ⏪ 변경 되돌리기
 
@@ -135,6 +118,7 @@ tweak이 레지스트리 값이나 Windows 서비스를 바꾸기 전에 SynTool
 | [Ameliorated App Fetch](https://github.com/Ameliorated-LLC/appfetch) | 설치 카탈로그 방식 |
 | [Roomy](https://github.com/krezio/roomy) | Drives Cleaner 엔진과 UX 기반(MIT) |
 | [SteamTrayWebHelper](https://github.com/NobbyBollocks/SteamTrayWebHelper) | Steam WebHelper 전환(GPL-3.0) |
+| [Argus](https://github.com/Ray-lea/Argus) | README 구성과 애니메이션 미리 보기의 참고 프로젝트 |
 
 `SynToolkit/Assets`의 CrystalDiskMark, 7-Zip 같은 휴대용 도구에는 각자의 라이선스가 적용됩니다. [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md) 및 [LICENSE-MIT.md](../LICENSE-MIT.md)를 참고하세요.
 

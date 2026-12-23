@@ -643,7 +643,7 @@
   "GpuPageTextA3F97E271E13": "正在提取安装程序文件...",
   "GpuPageContent3DA50DE7BEEE": "套餐",
   "GpuPageContentE63A0405DE67": "计划任务",
-  "GpuPageContentDFB2D4C80949": "显示驱动器组件",
+  "GpuPageContentDFB2D4C80949": "显示驱动程序组件",
   "GpuPageContent021013D0F6AD": "优化驱动程序",
   "GpuPageTextA9EEE4193E26": "应用建议的配置：禁用所有计划任务，仅保留显示驱动程序和 AMD 设置包，并仅保留核心显示组件。如果您导入的软件包与 AMD 的标准布局不同，则只会调整匹配的项目。",
   "GpuPageTextE34E1FDCD339": "对于要删除的包，取消选中“保留”。",

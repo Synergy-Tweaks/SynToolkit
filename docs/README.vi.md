@@ -1,27 +1,8 @@
 <div align="center">
 
-<img src="../SynToolkit/Assets/Logo/SynToolkit-Icon-256.png" width="112" height="112" alt="SynToolkit">
-
-# SynToolkit
+<img src="../docs/images/banner.svg" width="100%" alt="SynToolkit">
 
 **Bảng điều khiển của SynergyOS: tweak, ứng dụng, chế độ nguồn điện và sửa lỗi ở cùng một nơi**
-
-<a href="../README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/en-inactive-dark.svg"><img src="../docs/images/languages/en-inactive-light.svg" alt="English" height="32"></picture></a>
-<a href="README.th.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/th-inactive-dark.svg"><img src="../docs/images/languages/th-inactive-light.svg" alt="ไทย" height="32"></picture></a>
-<a href="README.ar.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/ar-inactive-dark.svg"><img src="../docs/images/languages/ar-inactive-light.svg" alt="العربية" height="32"></picture></a>
-<a href="README.de.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/de-inactive-dark.svg"><img src="../docs/images/languages/de-inactive-light.svg" alt="Deutsch" height="32"></picture></a>
-<a href="README.es.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/es-inactive-dark.svg"><img src="../docs/images/languages/es-inactive-light.svg" alt="Español" height="32"></picture></a>
-<a href="README.fr.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/fr-inactive-dark.svg"><img src="../docs/images/languages/fr-inactive-light.svg" alt="Français" height="32"></picture></a>
-<a href="README.ja.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/ja-inactive-dark.svg"><img src="../docs/images/languages/ja-inactive-light.svg" alt="日本語" height="32"></picture></a>
-<a href="README.ko.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/ko-inactive-dark.svg"><img src="../docs/images/languages/ko-inactive-light.svg" alt="한국어" height="32"></picture></a>
-<br>
-<a href="README.pt-BR.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/pt-BR-inactive-dark.svg"><img src="../docs/images/languages/pt-BR-inactive-light.svg" alt="Português (Brasil)" height="32"></picture></a>
-<a href="README.pt-PT.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/pt-PT-inactive-dark.svg"><img src="../docs/images/languages/pt-PT-inactive-light.svg" alt="Português (Portugal)" height="32"></picture></a>
-<a href="README.ru.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/ru-inactive-dark.svg"><img src="../docs/images/languages/ru-inactive-light.svg" alt="Русский" height="32"></picture></a>
-<a href="README.sv.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/sv-inactive-dark.svg"><img src="../docs/images/languages/sv-inactive-light.svg" alt="Svenska" height="32"></picture></a>
-<a href="README.tr.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/tr-inactive-dark.svg"><img src="../docs/images/languages/tr-inactive-light.svg" alt="Türkçe" height="32"></picture></a>
-<a href="#syntoolkit"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/vi-active-dark.svg"><img src="../docs/images/languages/vi-active-light.svg" alt="Tiếng Việt" height="32"></picture></a>
-<a href="README.zh-CN.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/zh-CN-inactive-dark.svg"><img src="../docs/images/languages/zh-CN-inactive-light.svg" alt="简体中文" height="32"></picture></a>
 
 [![Latest release](https://img.shields.io/github/v/release/Synergy-Tweaks/SynToolkit?label=release&color=2f80ed)](https://github.com/Synergy-Tweaks/SynToolkit/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Synergy-Tweaks/SynToolkit/total?label=downloads&color=2ea44f)](https://github.com/Synergy-Tweaks/SynToolkit/releases)
@@ -30,6 +11,8 @@
 [![Discord](https://img.shields.io/discord/1395215998646489211?color=5865F2&logo=discord&logoColor=white&label=Discord)](https://dsc.gg/kwanteks)
 
 [Tính năng](#-tính-năng) · [Hoàn tác thay đổi](#-hoàn-tác-thay-đổi) · [Tải xuống](#-tải-xuống) · [Biên dịch từ mã nguồn](#-biên-dịch-từ-mã-nguồn) · [Cộng đồng](#-cộng-đồng)
+
+[English](../README.md) · [ไทย](README.th.md) · [العربية](README.ar.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Português (Brasil)](README.pt-BR.md) · [Português (Portugal)](README.pt-PT.md) · [Русский](README.ru.md) · [Svenska](README.sv.md) · [Türkçe](README.tr.md) · **Tiếng Việt** · [简体中文](README.zh-CN.md)
 
 </div>
 
@@ -43,24 +26,24 @@ SynToolkit là ứng dụng WinUI 3 của [Kwanteks](https://github.com/kwanteks
 
 <table>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/tweaks-vi-dark.webp"><img src="../docs/images/screenshots/tweaks-vi-light.webp" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>Điều chỉnh hiệu năng, mạng, quyền riêng tư và giao diện. Mỗi mục đều có giải thích.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/history-vi-dark.webp"><img src="../docs/images/screenshots/history-vi-light.webp" width="100%" alt="SynToolkit: Lịch sử tweak"></picture><br><b>Lịch sử tweak</b><br>Xem bạn đã đổi gì và khi nào, rồi hoàn tác từng thay đổi hoặc khôi phục giá trị gốc.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/tweaks-vi-dark.svg"><img src="../docs/images/features/tweaks-vi-light.svg" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>Điều chỉnh hiệu năng, mạng, quyền riêng tư và giao diện. Mỗi mục đều có giải thích.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/history-vi-dark.svg"><img src="../docs/images/features/history-vi-light.svg" width="100%" alt="SynToolkit: Lịch sử tweak"></picture><br><b>Lịch sử tweak</b><br>Xem bạn đã đổi gì và khi nào, rồi hoàn tác từng thay đổi hoặc khôi phục giá trị gốc.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/installer-vi-dark.webp"><img src="../docs/images/screenshots/installer-vi-light.webp" width="100%" alt="SynToolkit: Trình cài đặt"></picture><br><b>Trình cài đặt</b><br>Cài từng ứng dụng hoặc cài theo hàng đợi. Các gói lấy từ danh mục WinGet.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/power-plans-vi-dark.webp"><img src="../docs/images/screenshots/power-plans-vi-light.webp" width="100%" alt="SynToolkit: Chế độ nguồn điện"></picture><br><b>Chế độ nguồn điện</b><br>Nhập, chỉnh sửa, so sánh và kích hoạt chế độ nguồn điện của Windows, có thể quay lại chế độ trước đó.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/installer-vi-dark.svg"><img src="../docs/images/features/installer-vi-light.svg" width="100%" alt="SynToolkit: Trình cài đặt"></picture><br><b>Trình cài đặt</b><br>Cài từng ứng dụng hoặc cài theo hàng đợi. Các gói lấy từ danh mục WinGet.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/power-plans-vi-dark.svg"><img src="../docs/images/features/power-plans-vi-light.svg" width="100%" alt="SynToolkit: Chế độ nguồn điện"></picture><br><b>Chế độ nguồn điện</b><br>Nhập, chỉnh sửa, so sánh và kích hoạt chế độ nguồn điện của Windows, có thể quay lại chế độ trước đó.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/gpu-vi-dark.webp"><img src="../docs/images/screenshots/gpu-vi-light.webp" width="100%" alt="SynToolkit: GPU"></picture><br><b>GPU</b><br>Tải trình điều khiển NVIDIA và AMD, lược bớt gói trước khi cài hoặc xóa phần còn sót lại.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/display-vi-dark.webp"><img src="../docs/images/screenshots/display-vi-light.webp" width="100%" alt="SynToolkit: Màn hình"></picture><br><b>Màn hình</b><br>Sắp xếp màn hình và đặt tỷ lệ, độ phân giải, tần số quét, hướng và HDR.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/gpu-vi-dark.svg"><img src="../docs/images/features/gpu-vi-light.svg" width="100%" alt="SynToolkit: GPU"></picture><br><b>GPU</b><br>Tải trình điều khiển NVIDIA và AMD, lược bớt gói trước khi cài hoặc xóa phần còn sót lại.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/display-vi-dark.svg"><img src="../docs/images/features/display-vi-light.svg" width="100%" alt="SynToolkit: Màn hình"></picture><br><b>Màn hình</b><br>Sắp xếp màn hình và đặt tỷ lệ, độ phân giải, tần số quét, hướng và HDR.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/attention-vi-dark.svg"><img src="../docs/images/features/attention-vi-light.svg" width="100%" alt="SynToolkit: Cần chú ý"></picture><br><b>Cần chú ý</b><br>Kiểm tra trình điều khiển, dung lượng đĩa, điểm khôi phục, đồng hồ Windows và bản cập nhật ứng dụng. Nhiều mục có nút để xử lý ngay.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/cleaner-vi-dark.svg"><img src="../docs/images/features/cleaner-vi-light.svg" width="100%" alt="SynToolkit: Dọn dẹp ổ đĩa"></picture><br><b>Dọn dẹp ổ đĩa</b><br>Tìm tệp tạm, bộ nhớ đệm và phần còn sót lại, đồng thời cho biết thứ gì đang chiếm chỗ.</td>
 </tr>
 </table>
 
 <table>
-<tr>
-<td width="50%" valign="top"><b>Cần chú ý</b><br>Kiểm tra trình điều khiển, dung lượng đĩa, điểm khôi phục, đồng hồ Windows và bản cập nhật ứng dụng. Nhiều mục có nút để xử lý ngay.</td>
-<td width="50%" valign="top"><b>Dọn dẹp ổ đĩa</b><br>Tìm tệp tạm, bộ nhớ đệm và phần còn sót lại, đồng thời cho biết thứ gì đang chiếm chỗ.</td>
-</tr>
 <tr>
 <td width="50%" valign="top"><b>Gỡ cài đặt</b><br>Gỡ nhiều ứng dụng máy tính và ứng dụng Store cùng lúc.</td>
 <td width="50%" valign="top"><b>Trò chơi</b><br>Hiển thị trò chơi từ Steam, Epic và GOG, cùng những trò bạn tự thêm.</td>
@@ -75,7 +58,7 @@ SynToolkit là ứng dụng WinUI 3 của [Kwanteks](https://github.com/kwanteks
 </tr>
 </table>
 
-<sub>Ảnh chụp màn hình là nhánh <code>main</code> hiện tại. Phần chưa dịch hiển thị bằng tiếng Anh. Một số phần, như menu theo nhóm và lịch sử tweak, chưa có trong bản 1.8.</sub>
+<sub>Ảnh chụp màn hình là nhánh <code>main</code> hiện tại. Phần chưa dịch hiển thị bằng tiếng Anh. Một số phần, như menu theo nhóm và lịch sử tweak, chưa có trong bản 1.8. Ảnh động sử dụng dữ liệu mẫu.</sub>
 
 ## ⏪ Hoàn tác thay đổi
 
@@ -135,6 +118,7 @@ Thêm `-SkipInstaller` để chỉ xuất bản, hoặc `-SkipBuild` để dùng
 | [Ameliorated App Fetch](https://github.com/Ameliorated-LLC/appfetch) | Cách xây dựng danh mục trình cài đặt |
 | [Roomy](https://github.com/krezio/roomy) | Bộ máy và nền tảng UX của Drives Cleaner (MIT) |
 | [SteamTrayWebHelper](https://github.com/NobbyBollocks/SteamTrayWebHelper) | Công tắc Steam WebHelper (GPL-3.0) |
+| [Argus](https://github.com/Ray-lea/Argus) | Nguồn cảm hứng cho bố cục README và các bản xem trước động |
 
 Các công cụ di động trong `SynToolkit/Assets`, như CrystalDiskMark và 7-Zip, giữ giấy phép riêng. Xem [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md) và [LICENSE-MIT.md](../LICENSE-MIT.md).
 

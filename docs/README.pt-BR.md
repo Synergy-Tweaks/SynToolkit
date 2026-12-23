@@ -1,27 +1,8 @@
 <div align="center">
 
-<img src="../SynToolkit/Assets/Logo/SynToolkit-Icon-256.png" width="112" height="112" alt="SynToolkit">
-
-# SynToolkit
+<img src="../docs/images/banner.svg" width="100%" alt="SynToolkit">
 
 **O painel de controle do SynergyOS: tweaks, aplicativos, planos de energia e reparos em um só lugar**
-
-<a href="../README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/en-inactive-dark.svg"><img src="../docs/images/languages/en-inactive-light.svg" alt="English" height="32"></picture></a>
-<a href="README.th.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/th-inactive-dark.svg"><img src="../docs/images/languages/th-inactive-light.svg" alt="ไทย" height="32"></picture></a>
-<a href="README.ar.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/ar-inactive-dark.svg"><img src="../docs/images/languages/ar-inactive-light.svg" alt="العربية" height="32"></picture></a>
-<a href="README.de.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/de-inactive-dark.svg"><img src="../docs/images/languages/de-inactive-light.svg" alt="Deutsch" height="32"></picture></a>
-<a href="README.es.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/es-inactive-dark.svg"><img src="../docs/images/languages/es-inactive-light.svg" alt="Español" height="32"></picture></a>
-<a href="README.fr.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/fr-inactive-dark.svg"><img src="../docs/images/languages/fr-inactive-light.svg" alt="Français" height="32"></picture></a>
-<a href="README.ja.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/ja-inactive-dark.svg"><img src="../docs/images/languages/ja-inactive-light.svg" alt="日本語" height="32"></picture></a>
-<a href="README.ko.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/ko-inactive-dark.svg"><img src="../docs/images/languages/ko-inactive-light.svg" alt="한국어" height="32"></picture></a>
-<br>
-<a href="#syntoolkit"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/pt-BR-active-dark.svg"><img src="../docs/images/languages/pt-BR-active-light.svg" alt="Português (Brasil)" height="32"></picture></a>
-<a href="README.pt-PT.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/pt-PT-inactive-dark.svg"><img src="../docs/images/languages/pt-PT-inactive-light.svg" alt="Português (Portugal)" height="32"></picture></a>
-<a href="README.ru.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/ru-inactive-dark.svg"><img src="../docs/images/languages/ru-inactive-light.svg" alt="Русский" height="32"></picture></a>
-<a href="README.sv.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/sv-inactive-dark.svg"><img src="../docs/images/languages/sv-inactive-light.svg" alt="Svenska" height="32"></picture></a>
-<a href="README.tr.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/tr-inactive-dark.svg"><img src="../docs/images/languages/tr-inactive-light.svg" alt="Türkçe" height="32"></picture></a>
-<a href="README.vi.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/vi-inactive-dark.svg"><img src="../docs/images/languages/vi-inactive-light.svg" alt="Tiếng Việt" height="32"></picture></a>
-<a href="README.zh-CN.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/zh-CN-inactive-dark.svg"><img src="../docs/images/languages/zh-CN-inactive-light.svg" alt="简体中文" height="32"></picture></a>
 
 [![Latest release](https://img.shields.io/github/v/release/Synergy-Tweaks/SynToolkit?label=release&color=2f80ed)](https://github.com/Synergy-Tweaks/SynToolkit/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Synergy-Tweaks/SynToolkit/total?label=downloads&color=2ea44f)](https://github.com/Synergy-Tweaks/SynToolkit/releases)
@@ -30,6 +11,8 @@
 [![Discord](https://img.shields.io/discord/1395215998646489211?color=5865F2&logo=discord&logoColor=white&label=Discord)](https://dsc.gg/kwanteks)
 
 [Recursos](#-recursos) · [Desfazer alterações](#-desfazer-alterações) · [Download](#-download) · [Compilar a partir do código](#-compilar-a-partir-do-código) · [Comunidade](#-comunidade)
+
+[English](../README.md) · [ไทย](README.th.md) · [العربية](README.ar.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **Português (Brasil)** · [Português (Portugal)](README.pt-PT.md) · [Русский](README.ru.md) · [Svenska](README.sv.md) · [Türkçe](README.tr.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh-CN.md)
 
 </div>
 
@@ -43,24 +26,24 @@ O SynToolkit é um aplicativo WinUI 3 de [Kwanteks](https://github.com/kwanteks)
 
 <table>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/tweaks-pt-BR-dark.webp"><img src="../docs/images/screenshots/tweaks-pt-BR-light.webp" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>Ajuste desempenho, rede, privacidade e interface. Cada opção explica o que faz.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/history-pt-BR-dark.webp"><img src="../docs/images/screenshots/history-pt-BR-light.webp" width="100%" alt="SynToolkit: Histórico de tweaks"></picture><br><b>Histórico de tweaks</b><br>Veja o que você mudou e quando, e desfaça uma alteração ou restaure o valor original.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/tweaks-pt-BR-dark.svg"><img src="../docs/images/features/tweaks-pt-BR-light.svg" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>Ajuste desempenho, rede, privacidade e interface. Cada opção explica o que faz.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/history-pt-BR-dark.svg"><img src="../docs/images/features/history-pt-BR-light.svg" width="100%" alt="SynToolkit: Histórico de tweaks"></picture><br><b>Histórico de tweaks</b><br>Veja o que você mudou e quando, e desfaça uma alteração ou restaure o valor original.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/installer-pt-BR-dark.webp"><img src="../docs/images/screenshots/installer-pt-BR-light.webp" width="100%" alt="SynToolkit: Instalador"></picture><br><b>Instalador</b><br>Instale aplicativos um a um ou em fila. Os pacotes vêm do catálogo do WinGet.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/power-plans-pt-BR-dark.webp"><img src="../docs/images/screenshots/power-plans-pt-BR-light.webp" width="100%" alt="SynToolkit: Planos de energia"></picture><br><b>Planos de energia</b><br>Importe, edite, compare e ative planos de energia do Windows, com opção de voltar ao anterior.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/installer-pt-BR-dark.svg"><img src="../docs/images/features/installer-pt-BR-light.svg" width="100%" alt="SynToolkit: Instalador"></picture><br><b>Instalador</b><br>Instale aplicativos um a um ou em fila. Os pacotes vêm do catálogo do WinGet.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/power-plans-pt-BR-dark.svg"><img src="../docs/images/features/power-plans-pt-BR-light.svg" width="100%" alt="SynToolkit: Planos de energia"></picture><br><b>Planos de energia</b><br>Importe, edite, compare e ative planos de energia do Windows, com opção de voltar ao anterior.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/gpu-pt-BR-dark.webp"><img src="../docs/images/screenshots/gpu-pt-BR-light.webp" width="100%" alt="SynToolkit: GPU"></picture><br><b>GPU</b><br>Baixe drivers NVIDIA e AMD, reduza o pacote antes de instalar ou remova restos.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/display-pt-BR-dark.webp"><img src="../docs/images/screenshots/display-pt-BR-light.webp" width="100%" alt="SynToolkit: Tela"></picture><br><b>Tela</b><br>Organize os monitores e ajuste escala, resolução, taxa de atualização, orientação e HDR.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/gpu-pt-BR-dark.svg"><img src="../docs/images/features/gpu-pt-BR-light.svg" width="100%" alt="SynToolkit: GPU"></picture><br><b>GPU</b><br>Baixe drivers NVIDIA e AMD, reduza o pacote antes de instalar ou remova restos.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/display-pt-BR-dark.svg"><img src="../docs/images/features/display-pt-BR-light.svg" width="100%" alt="SynToolkit: Tela"></picture><br><b>Tela</b><br>Organize os monitores e ajuste escala, resolução, taxa de atualização, orientação e HDR.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/attention-pt-BR-dark.svg"><img src="../docs/images/features/attention-pt-BR-light.svg" width="100%" alt="SynToolkit: Requer atenção"></picture><br><b>Requer atenção</b><br>Verifica drivers, espaço em disco, pontos de restauração, o relógio do Windows e atualizações de aplicativos. Muitos avisos têm um botão que resolve o problema.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/cleaner-pt-BR-dark.svg"><img src="../docs/images/features/cleaner-pt-BR-light.svg" width="100%" alt="SynToolkit: Limpeza de unidades"></picture><br><b>Limpeza de unidades</b><br>Encontra arquivos temporários, caches e restos, e mostra o que ocupa espaço.</td>
 </tr>
 </table>
 
 <table>
-<tr>
-<td width="50%" valign="top"><b>Requer atenção</b><br>Verifica drivers, espaço em disco, pontos de restauração, o relógio do Windows e atualizações de aplicativos. Muitos avisos têm um botão que resolve o problema.</td>
-<td width="50%" valign="top"><b>Limpeza de unidades</b><br>Encontra arquivos temporários, caches e restos, e mostra o que ocupa espaço.</td>
-</tr>
 <tr>
 <td width="50%" valign="top"><b>Desinstalador</b><br>Remove vários aplicativos de desktop e da Store de uma vez.</td>
 <td width="50%" valign="top"><b>Jogos</b><br>Mostra jogos da Steam, Epic e GOG, além dos que você adicionar.</td>
@@ -75,7 +58,7 @@ O SynToolkit é um aplicativo WinUI 3 de [Kwanteks](https://github.com/kwanteks)
 </tr>
 </table>
 
-<sub>As capturas mostram o branch <code>main</code> atual. Textos ainda não traduzidos aparecem em inglês. Algumas partes, como o menu agrupado e o histórico de tweaks, não estão na versão 1.8.</sub>
+<sub>As capturas mostram o branch <code>main</code> atual. Textos ainda não traduzidos aparecem em inglês. Algumas partes, como o menu agrupado e o histórico de tweaks, não estão na versão 1.8. As animações usam dados de exemplo.</sub>
 
 ## ⏪ Desfazer alterações
 
@@ -135,6 +118,7 @@ Tire dúvidas no Discord, ou relate bugs e sugira recursos em [Issues](https://g
 | [Ameliorated App Fetch](https://github.com/Ameliorated-LLC/appfetch) | Abordagem do catálogo de instalação |
 | [Roomy](https://github.com/krezio/roomy) | Motor e base de UX do Drives Cleaner (MIT) |
 | [SteamTrayWebHelper](https://github.com/NobbyBollocks/SteamTrayWebHelper) | Chave do Steam WebHelper (GPL-3.0) |
+| [Argus](https://github.com/Ray-lea/Argus) | Inspiração para o layout do README e as prévias animadas |
 
 As ferramentas portáteis em `SynToolkit/Assets`, como CrystalDiskMark e 7-Zip, mantêm suas próprias licenças. Veja [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md) e [LICENSE-MIT.md](../LICENSE-MIT.md).
 

@@ -1,27 +1,8 @@
 <div align="center">
 
-<img src="../SynToolkit/Assets/Logo/SynToolkit-Icon-256.png" width="112" height="112" alt="SynToolkit">
-
-# SynToolkit
+<img src="../docs/images/banner.svg" width="100%" alt="SynToolkit">
 
 **SynergyOS のコントロールパネル。tweak、アプリ、電源プラン、修復をひとつに**
-
-<a href="../README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/en-inactive-dark.svg"><img src="../docs/images/languages/en-inactive-light.svg" alt="English" height="32"></picture></a>
-<a href="README.th.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/th-inactive-dark.svg"><img src="../docs/images/languages/th-inactive-light.svg" alt="ไทย" height="32"></picture></a>
-<a href="README.ar.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/ar-inactive-dark.svg"><img src="../docs/images/languages/ar-inactive-light.svg" alt="العربية" height="32"></picture></a>
-<a href="README.de.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/de-inactive-dark.svg"><img src="../docs/images/languages/de-inactive-light.svg" alt="Deutsch" height="32"></picture></a>
-<a href="README.es.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/es-inactive-dark.svg"><img src="../docs/images/languages/es-inactive-light.svg" alt="Español" height="32"></picture></a>
-<a href="README.fr.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/fr-inactive-dark.svg"><img src="../docs/images/languages/fr-inactive-light.svg" alt="Français" height="32"></picture></a>
-<a href="#syntoolkit"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/ja-active-dark.svg"><img src="../docs/images/languages/ja-active-light.svg" alt="日本語" height="32"></picture></a>
-<a href="README.ko.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/ko-inactive-dark.svg"><img src="../docs/images/languages/ko-inactive-light.svg" alt="한국어" height="32"></picture></a>
-<br>
-<a href="README.pt-BR.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/pt-BR-inactive-dark.svg"><img src="../docs/images/languages/pt-BR-inactive-light.svg" alt="Português (Brasil)" height="32"></picture></a>
-<a href="README.pt-PT.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/pt-PT-inactive-dark.svg"><img src="../docs/images/languages/pt-PT-inactive-light.svg" alt="Português (Portugal)" height="32"></picture></a>
-<a href="README.ru.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/ru-inactive-dark.svg"><img src="../docs/images/languages/ru-inactive-light.svg" alt="Русский" height="32"></picture></a>
-<a href="README.sv.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/sv-inactive-dark.svg"><img src="../docs/images/languages/sv-inactive-light.svg" alt="Svenska" height="32"></picture></a>
-<a href="README.tr.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/tr-inactive-dark.svg"><img src="../docs/images/languages/tr-inactive-light.svg" alt="Türkçe" height="32"></picture></a>
-<a href="README.vi.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/vi-inactive-dark.svg"><img src="../docs/images/languages/vi-inactive-light.svg" alt="Tiếng Việt" height="32"></picture></a>
-<a href="README.zh-CN.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/languages/zh-CN-inactive-dark.svg"><img src="../docs/images/languages/zh-CN-inactive-light.svg" alt="简体中文" height="32"></picture></a>
 
 [![Latest release](https://img.shields.io/github/v/release/Synergy-Tweaks/SynToolkit?label=release&color=2f80ed)](https://github.com/Synergy-Tweaks/SynToolkit/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Synergy-Tweaks/SynToolkit/total?label=downloads&color=2ea44f)](https://github.com/Synergy-Tweaks/SynToolkit/releases)
@@ -30,6 +11,8 @@
 [![Discord](https://img.shields.io/discord/1395215998646489211?color=5865F2&logo=discord&logoColor=white&label=Discord)](https://dsc.gg/kwanteks)
 
 [機能](#-機能) · [変更を元に戻す](#-変更を元に戻す) · [ダウンロード](#-ダウンロード) · [ソースからビルド](#-ソースからビルド) · [コミュニティ](#-コミュニティ)
+
+[English](../README.md) · [ไทย](README.th.md) · [العربية](README.ar.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · **日本語** · [한국어](README.ko.md) · [Português (Brasil)](README.pt-BR.md) · [Português (Portugal)](README.pt-PT.md) · [Русский](README.ru.md) · [Svenska](README.sv.md) · [Türkçe](README.tr.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh-CN.md)
 
 </div>
 
@@ -43,24 +26,24 @@ SynToolkit は [Synergy-Tweaks](https://github.com/Synergy-Tweaks) の [Kwanteks
 
 <table>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/tweaks-ja-dark.webp"><img src="../docs/images/screenshots/tweaks-ja-light.webp" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>パフォーマンス、ネットワーク、プライバシー、インターフェイスを調整できます。各項目に説明があります。</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/history-ja-dark.webp"><img src="../docs/images/screenshots/history-ja-light.webp" width="100%" alt="SynToolkit: tweak の履歴"></picture><br><b>tweak の履歴</b><br>いつ何を変更したかを確認し、変更を 1 件ずつ取り消すか、元の値に戻せます。</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/tweaks-ja-dark.svg"><img src="../docs/images/features/tweaks-ja-light.svg" width="100%" alt="SynToolkit: Tweaks"></picture><br><b>Tweaks</b><br>パフォーマンス、ネットワーク、プライバシー、インターフェイスを調整できます。各項目に説明があります。</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/history-ja-dark.svg"><img src="../docs/images/features/history-ja-light.svg" width="100%" alt="SynToolkit: tweak の履歴"></picture><br><b>tweak の履歴</b><br>いつ何を変更したかを確認し、変更を 1 件ずつ取り消すか、元の値に戻せます。</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/installer-ja-dark.webp"><img src="../docs/images/screenshots/installer-ja-light.webp" width="100%" alt="SynToolkit: インストーラー"></picture><br><b>インストーラー</b><br>アプリを 1 つずつ、またはキューにまとめてインストールできます。パッケージは WinGet カタログから取得します。</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/power-plans-ja-dark.webp"><img src="../docs/images/screenshots/power-plans-ja-light.webp" width="100%" alt="SynToolkit: 電源プラン"></picture><br><b>電源プラン</b><br>Windows の電源プランをインポート、編集、比較、有効化できます。以前のプランにも戻せます。</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/installer-ja-dark.svg"><img src="../docs/images/features/installer-ja-light.svg" width="100%" alt="SynToolkit: インストーラー"></picture><br><b>インストーラー</b><br>アプリを 1 つずつ、またはキューにまとめてインストールできます。パッケージは WinGet カタログから取得します。</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/power-plans-ja-dark.svg"><img src="../docs/images/features/power-plans-ja-light.svg" width="100%" alt="SynToolkit: 電源プラン"></picture><br><b>電源プラン</b><br>Windows の電源プランをインポート、編集、比較、有効化できます。以前のプランにも戻せます。</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/gpu-ja-dark.webp"><img src="../docs/images/screenshots/gpu-ja-light.webp" width="100%" alt="SynToolkit: GPU"></picture><br><b>GPU</b><br>NVIDIA と AMD のドライバーをダウンロードし、インストール前に不要な部分を削ったり、残ったファイルを削除したりできます。</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/screenshots/display-ja-dark.webp"><img src="../docs/images/screenshots/display-ja-light.webp" width="100%" alt="SynToolkit: ディスプレイ"></picture><br><b>ディスプレイ</b><br>モニターの配置、拡大率、解像度、リフレッシュレート、向き、HDR を設定できます。</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/gpu-ja-dark.svg"><img src="../docs/images/features/gpu-ja-light.svg" width="100%" alt="SynToolkit: GPU"></picture><br><b>GPU</b><br>NVIDIA と AMD のドライバーをダウンロードし、インストール前に不要な部分を削ったり、残ったファイルを削除したりできます。</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/display-ja-dark.svg"><img src="../docs/images/features/display-ja-light.svg" width="100%" alt="SynToolkit: ディスプレイ"></picture><br><b>ディスプレイ</b><br>モニターの配置、拡大率、解像度、リフレッシュレート、向き、HDR を設定できます。</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/attention-ja-dark.svg"><img src="../docs/images/features/attention-ja-light.svg" width="100%" alt="SynToolkit: 要確認"></picture><br><b>要確認</b><br>ドライバー、ディスク容量、復元ポイント、Windows の時計、アプリの更新を確認します。多くの項目には解決用のボタンがあります。</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/cleaner-ja-dark.svg"><img src="../docs/images/features/cleaner-ja-light.svg" width="100%" alt="SynToolkit: ドライブのクリーンアップ"></picture><br><b>ドライブのクリーンアップ</b><br>一時ファイル、キャッシュ、残ったファイルを見つけ、容量を使っているものを表示します。</td>
 </tr>
 </table>
 
 <table>
-<tr>
-<td width="50%" valign="top"><b>要確認</b><br>ドライバー、ディスク容量、復元ポイント、Windows の時計、アプリの更新を確認します。多くの項目には解決用のボタンがあります。</td>
-<td width="50%" valign="top"><b>ドライブのクリーンアップ</b><br>一時ファイル、キャッシュ、残ったファイルを見つけ、容量を使っているものを表示します。</td>
-</tr>
 <tr>
 <td width="50%" valign="top"><b>アンインストーラー</b><br>複数のデスクトップアプリと Store アプリをまとめて削除します。</td>
 <td width="50%" valign="top"><b>ゲーム</b><br>Steam、Epic、GOG のゲームと、自分で追加したゲームを一覧表示します。</td>
@@ -75,7 +58,7 @@ SynToolkit は [Synergy-Tweaks](https://github.com/Synergy-Tweaks) の [Kwanteks
 </tr>
 </table>
 
-<sub>スクリーンショットは現在の <code>main</code> ブランチのものです。未翻訳の部分は英語で表示されます。グループ化されたメニューや tweak の履歴など、バージョン 1.8 にはまだ含まれない部分があります。</sub>
+<sub>スクリーンショットは現在の <code>main</code> ブランチのものです。未翻訳の部分は英語で表示されます。グループ化されたメニューや tweak の履歴など、バージョン 1.8 にはまだ含まれない部分があります。 アニメーションにはサンプルデータを使用しています。</sub>
 
 ## ⏪ 変更を元に戻す
 
@@ -135,6 +118,7 @@ tweak がレジストリ値や Windows サービスを変更する前に、SynTo
 | [Ameliorated App Fetch](https://github.com/Ameliorated-LLC/appfetch) | インストーラーカタログの方式 |
 | [Roomy](https://github.com/krezio/roomy) | Drives Cleaner のエンジンと UX の基盤 (MIT) |
 | [SteamTrayWebHelper](https://github.com/NobbyBollocks/SteamTrayWebHelper) | Steam WebHelper の切り替え (GPL-3.0) |
+| [Argus](https://github.com/Ray-lea/Argus) | README の構成とアニメーションプレビューの参考 |
 
 `SynToolkit/Assets` にある CrystalDiskMark や 7-Zip などのポータブルツールには、それぞれのライセンスが適用されます。[THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md) と [LICENSE-MIT.md](../LICENSE-MIT.md) をご覧ください。
 
