@@ -593,7 +593,7 @@
   "PowerPlansPageTextA41C747FB104": "Importe e gerencie planos de energia do Windows diretamente a partir do SynToolkit. Nada é alterado durante a configuração.",
   "PowerPlansPageMessage159CDB6E910C": "As alterações no plano de energia estão desativadas nesta sessão. Reinicie o SynToolkit como administrador para importar, ativar, restaurar ou remover planos.",
   "PowerPlansPageTitle34B02AE972E2": "Acesso de administrador necessário",
-  "PowerPlansPageMessage43FB7E05A3A7": "As definições SOS. pow fornecidas são preservadas exatamente. O SynToolkit importa e ativa apenas quando escolhe Ativar e regista o seu plano de recuperação atual.",
+  "PowerPlansPageMessage43FB7E05A3A7": "As definições SOS.pow fornecidas são preservadas exatamente. O SynToolkit só as importa e ativa quando escolhe Ativar, e regista o seu plano atual para o poder repor.",
   "PowerPlansPageTitleBC4F98976E4B": "Importação segura e explícita",
   "PowerPlansPageText586894BC9EF1": "Estado",
   "PowerPlansPageText24F29FA5EA9E": "A ler as definições de energia do Windows...",
