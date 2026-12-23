@@ -9,6 +9,29 @@
 
     <Page.Resources>
         <local:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+        <DataTemplate x:Key="AttentionItemTemplate">
+            <controls:SettingsCard
+                Margin="0,0,0,10"
+                Description="{Binding Description}"
+                Header="{Binding Title}"
+                Style="{StaticResource ConfigurationSettingsCardTemplate}">
+                <controls:SettingsCard.HeaderIcon>
+                    <FontIcon Foreground="#FFF4B400" Glyph="&#xE7BA;" />
+                </controls:SettingsCard.HeaderIcon>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button
+                        Click="AttentionActionButton_Click"
+                        Content="{Binding ActionText}"
+                        Tag="{Binding}" />
+                    <Button
+                        Click="IgnoreAttentionItemButton_Click"
+                        Content="Ignore"
+                        Tag="{Binding}"
+                        Visibility="{Binding CanIgnore, Converter={StaticResource BoolToVisibilityConverter}}"
+                        local:LocalizedText.ContentKey="NeedsAttention_Ignore" />
+                </StackPanel>
+            </controls:SettingsCard>
+        </DataTemplate>
     </Page.Resources>
 
     <ScrollViewer
@@ -112,33 +135,44 @@
                     local:LocalizedText.TextKey="NeedsAttention_AllClearDescription" />
             </StackPanel>
 
-            <ItemsControl x:Name="AttentionItemsControl">
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <controls:SettingsCard
-                            Margin="0,0,0,10"
-                            Description="{Binding Description}"
-                            Header="{Binding Title}"
-                            Style="{StaticResource ConfigurationSettingsCardTemplate}">
-                            <controls:SettingsCard.HeaderIcon>
-                                <FontIcon Foreground="#FFF4B400" Glyph="&#xE7BA;" />
-                            </controls:SettingsCard.HeaderIcon>
-                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                <Button
-                                    Click="AttentionActionButton_Click"
-                                    Content="{Binding ActionText}"
-                                    Tag="{Binding}" />
-                                <Button
-                                    Click="IgnoreAttentionItemButton_Click"
-                                    Content="Ignore"
-                                    Tag="{Binding}"
-                                    Visibility="{Binding CanIgnore, Converter={StaticResource BoolToVisibilityConverter}}"
-                                    local:LocalizedText.ContentKey="NeedsAttention_Ignore" />
-                            </StackPanel>
-                        </controls:SettingsCard>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
+            <ItemsControl
+                x:Name="AttentionItemsControl"
+                ItemTemplate="{StaticResource AttentionItemTemplate}" />
+
+            <StackPanel
+                x:Name="DriversSection"
+                Spacing="10"
+                Visibility="Collapsed">
+                <Grid ColumnSpacing="14">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center" Spacing="2">
+                        <TextBlock
+                            AutomationProperties.HeadingLevel="Level2"
+                            FontSize="16"
+                            FontWeight="SemiBold"
+                            Text="Drivers"
+                            local:LocalizedText.TextKey="Drivers_Title" />
+                        <TextBlock
+                            x:Name="DriversSummaryText"
+                            FontSize="12"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                    <Button
+                        x:Name="CheckDriversButton"
+                        Grid.Column="1"
+                        VerticalAlignment="Center"
+                        Click="CheckDriversButton_Click"
+                        Content="Check again"
+                        local:LocalizedText.ContentKey="Drivers_CheckAgain" />
+                </Grid>
+                <ItemsControl
+                    x:Name="DriverItemsControl"
+                    ItemTemplate="{StaticResource AttentionItemTemplate}" />
+            </StackPanel>
         </StackPanel>
     </ScrollViewer>
 </Page>

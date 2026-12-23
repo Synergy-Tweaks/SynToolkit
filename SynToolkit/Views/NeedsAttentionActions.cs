@@ -46,6 +46,13 @@ internal static class NeedsAttentionActions
                     await Launcher.LaunchUriAsync(driverUri);
                 }
                 break;
+            case NeedsAttentionAction.OpenGpuPage:
+                window?.NavigateToPage(typeof(GpuPage), "SynToolkit.Views.GpuPage");
+                break;
+            case NeedsAttentionAction.FindDriver:
+                // The choices are on the attention page, which handles this action itself.
+                window?.NavigateToPage(typeof(NeedsAttentionPage), "SynToolkit.Views.NeedsAttentionPage");
+                break;
             case NeedsAttentionAction.OpenDeviceManager:
                 ProcessHelper.StartShellExecute("devmgmt.msc");
                 break;
