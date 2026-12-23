@@ -1139,7 +1139,7 @@
   "PowerPlansPageText92340695899B": "사용 중",
   "Nav_GroupDevices": "장치",
   "Nav_GroupApps": "앱 및 저장소",
-  "Nav_GroupWindows": "Windows 사용자 지정",
+  "Nav_GroupWindows": "SynergyOS 사용자 지정",
   "Home_StatusChecking": "이 PC를 확인하는 중...",
   "Home_StatusReady": "이 PC를 사용할 준비가 되었습니다",
   "Home_StatusCount": "확인할 항목: {0}",

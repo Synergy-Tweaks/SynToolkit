@@ -98,7 +98,7 @@
             IsSettingsVisible="False"
             IsTabStop="False"
             IsTitleBarAutoPaddingEnabled="False"
-            OpenPaneLength="260"
+            OpenPaneLength="292"
             SelectionChanged="NavigationViewControl_SelectionChanged">
             <!--Main Content-->
             <NavigationView.Content>
@@ -226,10 +226,18 @@
                     <NavigationViewItem.Icon>
                         <FontIcon Foreground="#FFF4B400" Glyph="&#xE7BA;" />
                     </NavigationViewItem.Icon>
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                        <TextBlock x:Name="NeedsAttentionText" VerticalAlignment="Center" />
+                    <Grid ColumnSpacing="8" HorizontalAlignment="Stretch">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock
+                            x:Name="NeedsAttentionText"
+                            VerticalAlignment="Center"
+                            TextTrimming="CharacterEllipsis" />
                         <Border
                             x:Name="NeedsAttentionBadgeBorder"
+                            Grid.Column="1"
                             MinWidth="20"
                             Padding="6,2"
                             VerticalAlignment="Center"
@@ -243,7 +251,7 @@
                                 FontWeight="SemiBold"
                                 Foreground="White" />
                         </Border>
-                    </StackPanel>
+                    </Grid>
                 </NavigationViewItem>
                 <NavigationViewItemSeparator />
                 <NavigationViewItemHeader x:Name="DevicesGroupHeader" />
@@ -266,10 +274,18 @@
                     <NavigationViewItem.Icon>
                         <ImageIcon Source="ms-appx:///assets/Icons/Power.png" />
                     </NavigationViewItem.Icon>
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                        <TextBlock x:Name="PowerPlansText" VerticalAlignment="Center" />
+                    <Grid ColumnSpacing="8" HorizontalAlignment="Stretch">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock
+                            x:Name="PowerPlansText"
+                            VerticalAlignment="Center"
+                            TextTrimming="CharacterEllipsis" />
                         <Border
                             x:Name="PowerPlansNewBadgeBorder"
+                            Grid.Column="1"
                             Padding="6,2"
                             VerticalAlignment="Center"
                             Background="{ThemeResource SystemAccentColorLight2}"
@@ -281,7 +297,7 @@
                                 Foreground="White"
                                 Text="NEW" views:LocalizedText.TextKey="MainWindowTextA253FF09C5A8" />
                         </Border>
-                    </StackPanel>
+                    </Grid>
                 </NavigationViewItem>
                 <NavigationViewItem x:Name="Specs" Tag="SynToolkit.Views.SpecsPage">
                     <NavigationViewItem.Icon>
@@ -294,10 +310,19 @@
                     <NavigationViewItem.Icon>
                         <ImageIcon Source="ms-appx:///assets/Icons/Installer.png" />
                     </NavigationViewItem.Icon>
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                        <TextBlock x:Name="InstallerText" VerticalAlignment="Center" />
+                    <Grid ColumnSpacing="8" HorizontalAlignment="Stretch">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock
+                            x:Name="InstallerText"
+                            VerticalAlignment="Center"
+                            TextTrimming="CharacterEllipsis" />
                         <Border
                             x:Name="InstallerNewBadgeBorder"
+                            Grid.Column="1"
                             Padding="6,2"
                             VerticalAlignment="Center"
                             Background="{ThemeResource SystemAccentColorLight2}"
@@ -311,6 +336,7 @@
                         </Border>
                         <Border
                             x:Name="InstallerUpdateBadgeBorder"
+                            Grid.Column="2"
                             MinWidth="20"
                             Padding="6,2"
                             VerticalAlignment="Center"
@@ -324,7 +350,7 @@
                                 FontWeight="SemiBold"
                                 Foreground="White" />
                         </Border>
-                    </StackPanel>
+                    </Grid>
                 </NavigationViewItem>
                 <NavigationViewItem x:Name="Uninstaller" Tag="SynToolkit.Views.UninstallerPage">
                     <NavigationViewItem.Icon>
@@ -340,10 +366,18 @@
                     <NavigationViewItem.Icon>
                         <ImageIcon Source="ms-appx:///assets/Icons/Games.png" />
                     </NavigationViewItem.Icon>
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                        <TextBlock x:Name="GamesText" VerticalAlignment="Center" />
+                    <Grid ColumnSpacing="8" HorizontalAlignment="Stretch">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock
+                            x:Name="GamesText"
+                            VerticalAlignment="Center"
+                            TextTrimming="CharacterEllipsis" />
                         <Border
                             x:Name="GamesNewBadgeBorder"
+                            Grid.Column="1"
                             Padding="6,2"
                             VerticalAlignment="Center"
                             Background="{ThemeResource SystemAccentColorLight2}"
@@ -355,7 +389,7 @@
                                 Foreground="White"
                                 Text="NEW" views:LocalizedText.TextKey="MainWindowTextA253FF09C5A8" />
                         </Border>
-                    </StackPanel>
+                    </Grid>
                 </NavigationViewItem>
                 <NavigationViewItemSeparator />
                 <NavigationViewItemHeader x:Name="WindowsGroupHeader" />
@@ -363,10 +397,19 @@
                     <NavigationViewItem.Icon>
                         <ImageIcon Source="ms-appx:///assets/Icons/Tweaks.png" />
                     </NavigationViewItem.Icon>
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                        <TextBlock x:Name="TweaksText" VerticalAlignment="Center" />
+                    <Grid ColumnSpacing="8" HorizontalAlignment="Stretch">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock
+                            x:Name="TweaksText"
+                            VerticalAlignment="Center"
+                            TextTrimming="CharacterEllipsis" />
                         <Border
                             x:Name="TweaksNewBadgeBorder"
+                            Grid.Column="1"
                             Padding="6,2"
                             VerticalAlignment="Center"
                             Background="{ThemeResource SystemAccentColorLight2}"
@@ -378,16 +421,22 @@
                                 Foreground="White"
                                 Text="NEW" views:LocalizedText.TextKey="MainWindowTextA253FF09C5A8" />
                         </Border>
-                        <Border x:Name="TweaksBadgeBorder" Background="{ThemeResource SystemAccentColorLight2}" CornerRadius="10" Padding="6,2" VerticalAlignment="Center">
+                        <Border
+                            x:Name="TweaksBadgeBorder"
+                            Grid.Column="2"
+                            Background="{ThemeResource SystemAccentColorLight2}"
+                            CornerRadius="10"
+                            Padding="6,2"
+                            VerticalAlignment="Center">
                             <TextBlock x:Name="TweaksBadge" FontSize="11" Foreground="White" />
                         </Border>
-                    </StackPanel>
+                    </Grid>
                 </NavigationViewItem>
                 <NavigationViewItem x:Name="Adjustments" Tag="SynToolkit.Views.AdjustmentsPage">
                     <NavigationViewItem.Icon>
                         <ImageIcon Source="ms-appx:///assets/Icons/UserAccountAdjustment.png" />
                     </NavigationViewItem.Icon>
-                    <Grid ColumnSpacing="8">
+                    <Grid ColumnSpacing="8" HorizontalAlignment="Stretch">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
@@ -416,43 +465,91 @@
                     <NavigationViewItem.Icon>
                         <ImageIcon Source="ms-appx:///assets/Icons/Info.png" />
                     </NavigationViewItem.Icon>
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                        <TextBlock x:Name="GeneralConfigText" VerticalAlignment="Center" />
-                        <Border x:Name="GeneralBadgeBorder" Background="{ThemeResource SystemAccentColorLight2}" CornerRadius="10" Padding="6,2" VerticalAlignment="Center">
+                    <Grid ColumnSpacing="8" HorizontalAlignment="Stretch">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock
+                            x:Name="GeneralConfigText"
+                            VerticalAlignment="Center"
+                            TextTrimming="CharacterEllipsis" />
+                        <Border
+                            x:Name="GeneralBadgeBorder"
+                            Grid.Column="1"
+                            Background="{ThemeResource SystemAccentColorLight2}"
+                            CornerRadius="10"
+                            Padding="6,2"
+                            VerticalAlignment="Center">
                             <TextBlock x:Name="GeneralBadge" FontSize="11" Foreground="White" />
                         </Border>
-                    </StackPanel>
+                    </Grid>
                 </NavigationViewItem>
                 <NavigationViewItem x:Name="Interface" Tag="Interface">
                     <NavigationViewItem.Icon>
                         <ImageIcon Source="ms-appx:///assets/Icons/Theme.png" />
                     </NavigationViewItem.Icon>
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                        <TextBlock x:Name="InterfaceText" VerticalAlignment="Center" />
-                        <Border x:Name="InterfaceBadgeBorder" Background="{ThemeResource SystemAccentColorLight2}" CornerRadius="10" Padding="6,2" VerticalAlignment="Center">
+                    <Grid ColumnSpacing="8" HorizontalAlignment="Stretch">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock
+                            x:Name="InterfaceText"
+                            VerticalAlignment="Center"
+                            TextTrimming="CharacterEllipsis" />
+                        <Border
+                            x:Name="InterfaceBadgeBorder"
+                            Grid.Column="1"
+                            Background="{ThemeResource SystemAccentColorLight2}"
+                            CornerRadius="10"
+                            Padding="6,2"
+                            VerticalAlignment="Center">
                             <TextBlock x:Name="InterfaceBadge" FontSize="11" Foreground="White" />
                         </Border>
-                    </StackPanel>
+                    </Grid>
                 </NavigationViewItem>
                 <NavigationViewItem x:Name="Windows" Tag="Windows">
                     <NavigationViewItem.Icon>
                         <ImageIcon Source="ms-appx:///assets/Icons/Windows.png" />
                     </NavigationViewItem.Icon>
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                        <TextBlock x:Name="WindowsText" VerticalAlignment="Center" />
-                        <Border x:Name="WindowsBadgeBorder" Background="{ThemeResource SystemAccentColorLight2}" CornerRadius="10" Padding="6,2" VerticalAlignment="Center">
+                    <Grid ColumnSpacing="8" HorizontalAlignment="Stretch">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock
+                            x:Name="WindowsText"
+                            VerticalAlignment="Center"
+                            TextTrimming="CharacterEllipsis" />
+                        <Border
+                            x:Name="WindowsBadgeBorder"
+                            Grid.Column="1"
+                            Background="{ThemeResource SystemAccentColorLight2}"
+                            CornerRadius="10"
+                            Padding="6,2"
+                            VerticalAlignment="Center">
                             <TextBlock x:Name="WindowsBadge" FontSize="11" Foreground="White" />
                         </Border>
-                    </StackPanel>
+                    </Grid>
                 </NavigationViewItem>
                 <NavigationViewItem x:Name="Advanced" Tag="Advanced">
                     <NavigationViewItem.Icon>
                         <ImageIcon Source="ms-appx:///assets/Icons/Bios.png" />
                     </NavigationViewItem.Icon>
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                        <TextBlock x:Name="AdvancedText" VerticalAlignment="Center" />
+                    <Grid ColumnSpacing="8" HorizontalAlignment="Stretch">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock
+                            x:Name="AdvancedText"
+                            VerticalAlignment="Center"
+                            TextTrimming="CharacterEllipsis" />
                         <Border
                             x:Name="AdvancedNewBadgeBorder"
+                            Grid.Column="1"
                             Padding="6,2"
                             VerticalAlignment="Center"
                             Background="{ThemeResource SystemAccentColorLight2}"
@@ -464,32 +561,64 @@
                                 Foreground="White"
                                 Text="NEW" views:LocalizedText.TextKey="MainWindowTextA253FF09C5A8" />
                         </Border>
-                        <Border x:Name="AdvancedBadgeBorder" Background="{ThemeResource SystemAccentColorLight2}" CornerRadius="10" Padding="6,2" VerticalAlignment="Center">
+                        <Border
+                            x:Name="AdvancedBadgeBorder"
+                            Grid.Column="2"
+                            Background="{ThemeResource SystemAccentColorLight2}"
+                            CornerRadius="10"
+                            Padding="6,2"
+                            VerticalAlignment="Center">
                             <TextBlock x:Name="AdvancedBadge" FontSize="11" Foreground="White" />
                         </Border>
-                    </StackPanel>
+                    </Grid>
                 </NavigationViewItem>
                 <NavigationViewItem x:Name="Security" Tag="Security">
                     <NavigationViewItem.Icon>
                         <ImageIcon Source="ms-appx:///assets/Icons/Security.png" />
                     </NavigationViewItem.Icon>
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                        <TextBlock x:Name="SecurityText" VerticalAlignment="Center" />
-                        <Border x:Name="SecurityBadgeBorder" Background="{ThemeResource SystemAccentColorLight2}" CornerRadius="10" Padding="6,2" VerticalAlignment="Center">
+                    <Grid ColumnSpacing="8" HorizontalAlignment="Stretch">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock
+                            x:Name="SecurityText"
+                            VerticalAlignment="Center"
+                            TextTrimming="CharacterEllipsis" />
+                        <Border
+                            x:Name="SecurityBadgeBorder"
+                            Grid.Column="1"
+                            Background="{ThemeResource SystemAccentColorLight2}"
+                            CornerRadius="10"
+                            Padding="6,2"
+                            VerticalAlignment="Center">
                             <TextBlock x:Name="SecurityBadge" FontSize="11" Foreground="White" />
                         </Border>
-                    </StackPanel>
+                    </Grid>
                 </NavigationViewItem>
                 <NavigationViewItem x:Name="Troubleshooting" Tag="Troubleshooting">
                     <NavigationViewItem.Icon>
                         <ImageIcon Source="ms-appx:///assets/Icons/Restoration.png" />
                     </NavigationViewItem.Icon>
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                        <TextBlock x:Name="TroubleshootingText" VerticalAlignment="Center" />
-                        <Border x:Name="TroubleshootingBadgeBorder" Background="{ThemeResource SystemAccentColorLight2}" CornerRadius="10" Padding="6,2" VerticalAlignment="Center">
+                    <Grid ColumnSpacing="8" HorizontalAlignment="Stretch">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock
+                            x:Name="TroubleshootingText"
+                            VerticalAlignment="Center"
+                            TextTrimming="CharacterEllipsis" />
+                        <Border
+                            x:Name="TroubleshootingBadgeBorder"
+                            Grid.Column="1"
+                            Background="{ThemeResource SystemAccentColorLight2}"
+                            CornerRadius="10"
+                            Padding="6,2"
+                            VerticalAlignment="Center">
                             <TextBlock x:Name="TroubleshootingBadge" FontSize="11" Foreground="White" />
                         </Border>
-                    </StackPanel>
+                    </Grid>
                 </NavigationViewItem>
             </NavigationView.MenuItems>
             <NavigationView.FooterMenuItems>

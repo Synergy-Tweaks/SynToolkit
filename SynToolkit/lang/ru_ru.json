@@ -1139,7 +1139,7 @@
   "PowerPlansPageText92340695899B": "Активен",
   "Nav_GroupDevices": "Устройства",
   "Nav_GroupApps": "Приложения и хранилище",
-  "Nav_GroupWindows": "Настройка Windows",
+  "Nav_GroupWindows": "Настройка SynergyOS",
   "Home_StatusChecking": "Проверка компьютера...",
   "Home_StatusReady": "Компьютер готов к работе",
   "Home_StatusCount": "Требуют внимания: {0}",
