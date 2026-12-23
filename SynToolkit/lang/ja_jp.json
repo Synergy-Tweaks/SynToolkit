@@ -917,7 +917,7 @@
   "GpuPage_ExportedNewFormat": "「{0}」を {1} にエクスポートしました。",
   "GpuPage_AppliedProfilesFormat": "{1} 個のプロファイルに {0} 個の設定を適用しました (新規作成 {2} 個)。",
   "GpuPage_AppliedProfilesSkippedFormat": "{1} 個のプロファイルに {0} 個の設定を適用しました (新規作成 {2} 個)。{3} 個はスキップしました。詳細はログをご覧ください。",
-  "AudioMixerPage_Title": "オーディオ ミキサー",
+  "AudioMixerPage_Title": "オーディオミキサー",
   "AudioMixerPage_Description": "出力の全体音量を調整し、新しいオーディオ アプリの既定の音量を選び、実行中のアプリごとの音量を微調整します。",
   "AudioMixerPage_QuickTip": "ヒント",
   "AudioMixerPage_TipMessage": "ここでアプリごとのリアルタイム音量を管理できます。どこからでも {0} を押すと、このミキサーに直接移動します。",

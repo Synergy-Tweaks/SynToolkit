@@ -917,7 +917,7 @@
   "GpuPage_ExportedNewFormat": "« {0} » exporté vers {1}.",
   "GpuPage_AppliedProfilesFormat": "{0} paramètres appliqués dans {1} profils ({2} créés).",
   "GpuPage_AppliedProfilesSkippedFormat": "{0} paramètres appliqués dans {1} profils ({2} créés). {3} ignorés, voir le journal.",
-  "AudioMixerPage_Title": "Mélangeur audio",
+  "AudioMixerPage_Title": "Mixeur audio",
   "AudioMixerPage_Description": "Réglez le volume de sortie principal, choisissez un niveau par défaut pour les nouvelles applications audio et ajustez le volume de chaque application pendant leur exécution.",
   "AudioMixerPage_QuickTip": "Astuce rapide",
   "AudioMixerPage_TipMessage": "Gérez ici les niveaux audio par application en direct. Appuyez sur {0} n'importe où pour accéder directement à ce mélangeur.",

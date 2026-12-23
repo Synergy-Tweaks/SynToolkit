@@ -917,7 +917,7 @@
   "GpuPage_ExportedNewFormat": "Đã xuất '{0}' sang {1}.",
   "GpuPage_AppliedProfilesFormat": "Đã áp dụng {0} thiết lập trên {1} hồ sơ (tạo mới {2}).",
   "GpuPage_AppliedProfilesSkippedFormat": "Đã áp dụng {0} thiết lập trên {1} hồ sơ (tạo mới {2}). Bỏ qua {3} thiết lập, xem chi tiết trong nhật ký.",
-  "AudioMixerPage_Title": "Trình trộn âm thanh",
+  "AudioMixerPage_Title": "Bộ trộn âm thanh",
   "AudioMixerPage_Description": "Điều chỉnh âm lượng đầu ra tổng, chọn mức mặc định cho các ứng dụng âm thanh mới và tinh chỉnh âm lượng từng ứng dụng khi chúng đang chạy.",
   "AudioMixerPage_QuickTip": "Mẹo nhanh",
   "AudioMixerPage_TipMessage": "Quản lý mức âm thanh theo từng ứng dụng theo thời gian thực tại đây. Nhấn {0} ở bất kỳ đâu để chuyển thẳng đến trình trộn này.",

@@ -475,7 +475,7 @@
   "GamesPage_CoverArtNotice": "Vissa omslag kan saknas eller visas fel. Det gäller bara bilderna, dina spel startar och fungerar som vanligt.",
   "Settings_SteamGridDb": "API-nyckel för SteamGridDB",
   "Settings_SteamGridDbDesc": "Valfritt. Hämtar omslag för Epic, GOG, Xbox och manuellt tillagda spel. Lämna tomt för att hoppa över.",
-  "Settings_SteamGridDbPlaceholder": "Klistra in API-nyckeln från steamgriddb.com",
+  "Settings_SteamGridDbPlaceholder": "Nyckel från steamgriddb.com",
   "Settings_DefaultGitHubRepo": "Standard-GitHub-arkiv",
   "Settings_DefaultGitHubRepoDesc": "Välj vilket arkiv åtgärderna för att klona och rapportera fel i Inställningar öppnar. Startsidesrutorna öppnar alltid sitt eget arkiv.",
   "Settings_DefaultGitHubRepo_SynToolkit": "SynToolkit",

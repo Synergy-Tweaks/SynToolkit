@@ -917,7 +917,7 @@
   "GpuPage_ExportedNewFormat": "已将“{0}”导出到 {1}。",
   "GpuPage_AppliedProfilesFormat": "已在 {1} 个配置文件中应用 {0} 项设置（新建 {2} 个）。",
   "GpuPage_AppliedProfilesSkippedFormat": "已在 {1} 个配置文件中应用 {0} 项设置（新建 {2} 个）。跳过了 {3} 项设置 — 详情请查看日志。",
-  "AudioMixerPage_Title": "音频混音器",
+  "AudioMixerPage_Title": "音量合成器",
   "AudioMixerPage_Description": "调整主输出音量，为新音频应用选择默认音量，并在应用运行时微调各应用的音量。",
   "AudioMixerPage_QuickTip": "提示",
   "AudioMixerPage_TipMessage": "在此管理每个应用的实时音频音量。在任意位置按 {0} 可直接跳转到此混音器。",

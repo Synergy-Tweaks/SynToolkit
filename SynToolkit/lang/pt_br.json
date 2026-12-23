@@ -475,7 +475,7 @@
   "GamesPage_CoverArtNotice": "Algumas capas podem faltar ou aparecer com defeito. Isso afeta só as imagens; seus jogos iniciam e funcionam normalmente.",
   "Settings_SteamGridDb": "Chave de API do SteamGridDB",
   "Settings_SteamGridDbDesc": "Opcional. Usada para buscar capas de jogos da Epic, GOG, Xbox e adicionados manualmente. Deixe em branco para pular.",
-  "Settings_SteamGridDbPlaceholder": "Cole a chave de API do steamgriddb.com",
+  "Settings_SteamGridDbPlaceholder": "Chave de steamgriddb.com",
   "Settings_DefaultGitHubRepo": "Repositório GitHub padrão",
   "Settings_DefaultGitHubRepoDesc": "Escolha qual repositório as ações de clonar e relatar bugs nas Configurações abrem. Os cartões da Página inicial sempre abrem o próprio repositório.",
   "Settings_DefaultGitHubRepo_SynToolkit": "SynToolkit",

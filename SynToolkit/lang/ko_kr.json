@@ -475,7 +475,7 @@
   "GamesPage_CoverArtNotice": "일부 표지가 깨지거나 표시되지 않을 수 있습니다. 이미지에만 해당하며 게임은 정상적으로 실행됩니다.",
   "Settings_SteamGridDb": "SteamGridDB API 키",
   "Settings_SteamGridDbDesc": "선택 사항입니다. Epic, GOG, Xbox 및 직접 추가한 게임의 표지를 가져올 때 사용합니다. 건너뛰려면 비워 두세요.",
-  "Settings_SteamGridDbPlaceholder": "steamgriddb.com의 API 키를 붙여넣으세요",
+  "Settings_SteamGridDbPlaceholder": "steamgriddb.com API 키",
   "Settings_DefaultGitHubRepo": "기본 GitHub 저장소",
   "Settings_DefaultGitHubRepoDesc": "설정의 클론 및 버그 신고 작업이 여는 저장소를 선택하세요. 홈의 저장소 타일은 항상 각자의 저장소를 엽니다.",
   "Settings_DefaultGitHubRepo_SynToolkit": "SynToolkit",
