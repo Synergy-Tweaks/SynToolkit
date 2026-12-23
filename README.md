@@ -1,27 +1,8 @@
 <div align="center">
 
-<img src="SynToolkit/Assets/Logo/SynToolkit-Icon-256.png" width="112" height="112" alt="SynToolkit logo">
-
-# SynToolkit
+<img src="docs/images/banner.svg" width="100%" alt="SynToolkit">
 
 **The control panel for SynergyOS: tweaks, apps, power plans, and repairs in one place**
-
-<a href="#syntoolkit"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/en-active-dark.svg"><img src="docs/images/languages/en-active-light.svg" alt="English" height="32"></picture></a>
-<a href="docs/README.th.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/th-inactive-dark.svg"><img src="docs/images/languages/th-inactive-light.svg" alt="ไทย" height="32"></picture></a>
-<a href="docs/README.ar.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/ar-inactive-dark.svg"><img src="docs/images/languages/ar-inactive-light.svg" alt="العربية" height="32"></picture></a>
-<a href="docs/README.de.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/de-inactive-dark.svg"><img src="docs/images/languages/de-inactive-light.svg" alt="Deutsch" height="32"></picture></a>
-<a href="docs/README.es.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/es-inactive-dark.svg"><img src="docs/images/languages/es-inactive-light.svg" alt="Español" height="32"></picture></a>
-<a href="docs/README.fr.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/fr-inactive-dark.svg"><img src="docs/images/languages/fr-inactive-light.svg" alt="Français" height="32"></picture></a>
-<a href="docs/README.ja.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/ja-inactive-dark.svg"><img src="docs/images/languages/ja-inactive-light.svg" alt="日本語" height="32"></picture></a>
-<a href="docs/README.ko.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/ko-inactive-dark.svg"><img src="docs/images/languages/ko-inactive-light.svg" alt="한국어" height="32"></picture></a>
-<br>
-<a href="docs/README.pt-BR.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/pt-BR-inactive-dark.svg"><img src="docs/images/languages/pt-BR-inactive-light.svg" alt="Português (Brasil)" height="32"></picture></a>
-<a href="docs/README.pt-PT.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/pt-PT-inactive-dark.svg"><img src="docs/images/languages/pt-PT-inactive-light.svg" alt="Português (Portugal)" height="32"></picture></a>
-<a href="docs/README.ru.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/ru-inactive-dark.svg"><img src="docs/images/languages/ru-inactive-light.svg" alt="Русский" height="32"></picture></a>
-<a href="docs/README.sv.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/sv-inactive-dark.svg"><img src="docs/images/languages/sv-inactive-light.svg" alt="Svenska" height="32"></picture></a>
-<a href="docs/README.tr.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/tr-inactive-dark.svg"><img src="docs/images/languages/tr-inactive-light.svg" alt="Türkçe" height="32"></picture></a>
-<a href="docs/README.vi.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/vi-inactive-dark.svg"><img src="docs/images/languages/vi-inactive-light.svg" alt="Tiếng Việt" height="32"></picture></a>
-<a href="docs/README.zh-CN.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/zh-CN-inactive-dark.svg"><img src="docs/images/languages/zh-CN-inactive-light.svg" alt="简体中文" height="32"></picture></a>
 
 [![Latest release](https://img.shields.io/github/v/release/Synergy-Tweaks/SynToolkit?label=release&color=2f80ed)](https://github.com/Synergy-Tweaks/SynToolkit/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Synergy-Tweaks/SynToolkit/total?label=downloads&color=2ea44f)](https://github.com/Synergy-Tweaks/SynToolkit/releases)
@@ -30,6 +11,8 @@
 [![Discord](https://img.shields.io/discord/1395215998646489211?color=5865F2&logo=discord&logoColor=white&label=Discord)](https://dsc.gg/kwanteks)
 
 [Features](#-features) · [Undo](#-undo) · [Download](#-download) · [Build from source](#-build-from-source) · [Community](#-community)
+
+**English** · [ไทย](docs/README.th.md) · [العربية](docs/README.ar.md) · [Deutsch](docs/README.de.md) · [Español](docs/README.es.md) · [Français](docs/README.fr.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md) · [Português (Brasil)](docs/README.pt-BR.md) · [Português (Portugal)](docs/README.pt-PT.md) · [Русский](docs/README.ru.md) · [Svenska](docs/README.sv.md) · [Türkçe](docs/README.tr.md) · [Tiếng Việt](docs/README.vi.md) · [简体中文](docs/README.zh-CN.md)
 
 </div>
 
@@ -135,6 +118,7 @@ Ask questions on Discord, or report bugs and suggest features in [Issues](https:
 | [Ameliorated App Fetch](https://github.com/Ameliorated-LLC/appfetch) | Installer catalog approach |
 | [Roomy](https://github.com/krezio/roomy) | Drives Cleaner engine and cleanup UX foundation (MIT) |
 | [SteamTrayWebHelper](https://github.com/NobbyBollocks/SteamTrayWebHelper) | Steam WebHelper toggle (GPL-3.0) |
+| [Argus](https://github.com/Ray-lea/Argus) | Inspiration for the README layout and animated previews |
 
 Portable tools under `SynToolkit/Assets`, such as CrystalDiskMark and 7-Zip, keep their own licenses. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) and [LICENSE-MIT.md](LICENSE-MIT.md).
 

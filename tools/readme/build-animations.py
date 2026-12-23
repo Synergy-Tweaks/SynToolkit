@@ -1,4 +1,4 @@
-"""Builds the animated feature previews used by README.md and docs/README.*.md.
+"""Builds the animated banner and feature previews used by README.md and docs/README.*.md.
 
 Every scene is a small SVG that acts out one feature with sample data. Its labels come from
 SynToolkit/lang, so run this again after changing those texts:
@@ -6,9 +6,11 @@ SynToolkit/lang, so run this again after changing those texts:
     pip install pillow
     python tools/readme/build-animations.py
 
-Pillow only measures text, using the fonts that ship with Windows.
+Pillow crops the banner and measures text, using the fonts that ship with Windows.
 """
 
+import base64
+import io
 import json
 import re
 import sys
@@ -16,7 +18,7 @@ from functools import lru_cache
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-from PIL import ImageFont
+from PIL import Image, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
 LANG_DIR = ROOT / "SynToolkit" / "lang"
@@ -442,10 +444,44 @@ SCENES = {
 }
 
 
+# Curves that follow the metal ribbons in SynToolkit-Home-Banner.png, with the glint's start and width.
+GLINTS = [
+    ("M0 62C180 190 420 292 800 338C980 340 1150 300 1528 128", 0, 5),
+    ("M0 214C260 320 560 425 950 462C1130 462 1260 440 1390 402", 2.6, 3),
+    ("M560 905C760 760 930 660 1130 572C1290 500 1400 420 1528 336", 1.4, 3),
+    ("M0 598C220 650 480 662 800 622", 4.4, 4),
+]
+
+
+def banner():
+    """The app's Home artwork with light running along the ribbons."""
+    top, width, height, seconds = 267, 1528, 500, 8
+    image = Image.open(ROOT / "SynToolkit" / "Assets" / "SynToolkit-Home-Banner.png").convert("RGB")
+    image = image.resize((width, round(image.height * width / image.width))).crop((0, top, width, top + height))
+    data = io.BytesIO()
+    image.save(data, "WEBP", quality=86, method=6)
+    # Each glint is several strokes, from a wide faint glow to a thin bright core.
+    glints = "".join(
+        f'<path d="{path}" pathLength="100" stroke-width="{size * scale:g}" opacity="{opacity}" stroke-dasharray="{length} 300" '
+        f'style="--a:{length}px;--b:{-100 - (26 - length) / 2:g}px;animation-delay:{delay - seconds:g}s"/>'
+        for path, delay, size in GLINTS
+        for scale, opacity, length in ((4.4, 0.05, 20), (3.7, 0.06, 21), (3, 0.08, 22), (2.3, 0.11, 23), (1.6, 0.16, 24), (1, 0.4, 25), (0.6, 0.9, 26)))
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 {top} {width} {height}" '
+        'role="img" aria-label="SynToolkit"><title>SynToolkit</title><style>'
+        f'path{{fill:none;stroke:#d9efff;stroke-linecap:round;animation:run {seconds}s linear infinite}}'
+        '@keyframes run{0%{stroke-dashoffset:calc(var(--a) + 2px)}55%,100%{stroke-dashoffset:var(--b)}}'
+        '@media (prefers-reduced-motion:reduce){path{display:none}}</style>'
+        f'<defs><clipPath id="c"><rect y="{top}" width="{width}" height="{height}" rx="26"/></clipPath></defs>'
+        f'<g clip-path="url(#c)"><image y="{top}" width="{width}" height="{height}" href="data:image/webp;base64,{base64.b64encode(data.getvalue()).decode()}"/>'
+        f'{glints}</g></svg>\n')
+
+
 def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     english = json.loads((LANG_DIR / "en_us.json").read_text("utf-8-sig"))
     total = 0
+    (OUT_DIR.parent / "banner.svg").write_text(banner(), "utf-8", newline="\n")
     for lang, name in LANGUAGES.items():
         texts = {**english, **json.loads((LANG_DIR / f"{name}.json").read_text("utf-8-sig"))}
         for scene, (build, seconds, poster) in SCENES.items():
