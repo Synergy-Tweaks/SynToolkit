@@ -19,6 +19,8 @@ namespace SynToolkit.Controls
     /// </summary>
     public sealed partial class UpdateOfferCard : UserControl
     {
+        private const double MinimumNotesHeight = 60;
+
         public UpdateOfferCard()
         {
             InitializeComponent();
@@ -33,7 +35,7 @@ namespace SynToolkit.Controls
         public event EventHandler? LaterRequested;
         public event EventHandler? SkipRequested;
 
-        public void Show(UpdateOffer offer, double notesMaxHeight)
+        public void Show(UpdateOffer offer)
         {
             TitleText.Text = offer.Title;
             BodyText.Text = offer.Body;
@@ -41,9 +43,17 @@ namespace SynToolkit.Controls
             DetailsText.Visibility = string.IsNullOrWhiteSpace(offer.Details) ? Visibility.Collapsed : Visibility.Visible;
             NotesText.Text = offer.Notes ?? string.Empty;
             NotesPanel.Visibility = string.IsNullOrWhiteSpace(offer.Notes) ? Visibility.Collapsed : Visibility.Visible;
-            NotesScroller.MaxHeight = notesMaxHeight;
             PrimaryButton.Content = offer.PrimaryLabel;
             Visibility = Visibility.Visible;
+        }
+
+        /// <summary>Limits the notes box; too little room leaves only the link to the full notes.</summary>
+        public void SetNotesHeight(double height)
+        {
+            Visibility box = height < MinimumNotesHeight ? Visibility.Collapsed : Visibility.Visible;
+            NotesHeader.Visibility = box;
+            NotesBox.Visibility = box;
+            NotesScroller.MaxHeight = Math.Max(height, MinimumNotesHeight);
         }
 
         public void FocusPrimary() => PrimaryButton.Focus(FocusState.Programmatic);

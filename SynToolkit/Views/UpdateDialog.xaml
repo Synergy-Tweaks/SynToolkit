@@ -5,6 +5,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:controls="using:SynToolkit.Controls"
     xmlns:toolkit="using:CommunityToolkit.WinUI.Controls"
+    Closed="Dialog_Closed"
     Closing="Dialog_Closing"
     Opened="Dialog_Opened">
 

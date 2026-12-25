@@ -36,13 +36,13 @@
         <StackPanel x:Name="NotesPanel" Spacing="6">
             <TextBlock x:Name="NotesHeader" FontWeight="SemiBold" />
             <Border
+                x:Name="NotesBox"
                 Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                 BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
                 BorderThickness="1"
                 CornerRadius="6">
                 <ScrollViewer
                     x:Name="NotesScroller"
-                    MaxHeight="190"
                     Padding="12,10"
                     IsTabStop="True"
                     VerticalScrollBarVisibility="Auto">

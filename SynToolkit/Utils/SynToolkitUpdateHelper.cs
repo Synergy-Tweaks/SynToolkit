@@ -137,8 +137,13 @@ namespace SynToolkit.Utils
 
             try
             {
-                // A failed check is cached for a while, so always ask again here.
-                SynToolkitUpdateStatus status = await CheckUpdatesAsync(forceRefresh: true, cancellationToken);
+                SynToolkitUpdateStatus status = await CheckUpdatesAsync(cancellationToken: cancellationToken);
+                if (!status.IsUpdateAvailable)
+                {
+                    // A failed check is cached for a while, so ask again before giving up.
+                    status = await CheckUpdatesAsync(forceRefresh: true, cancellationToken);
+                }
+
                 if (!status.IsUpdateAvailable || string.IsNullOrWhiteSpace(status.DownloadUrl))
                 {
                     App.logger.Warn("[Update] No installable SynToolkit release was found.");

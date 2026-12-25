@@ -19,8 +19,11 @@ namespace SynToolkit.Views
     /// </summary>
     public sealed partial class UpdateDialog : ContentDialog
     {
-        private const double SingleNotesHeight = 190;
-        private const double SharedNotesHeight = 90;
+        private const double MaximumNotesHeight = 190;
+
+        // Height the dialog needs besides the notes, so the buttons stay visible without scrolling.
+        private const double SingleOfferHeight = 370;
+        private const double BothOffersHeight = 540;
 
         private readonly SynToolkitCachedRelease? _toolkitRelease;
         private readonly SynergyOsCachedRelease? _synergyOsRelease;
@@ -49,15 +52,14 @@ namespace SynToolkit.Views
             FailedLaterButton.Content = Text("SynToolkitUpdate_RemindLater");
 
             bool both = toolkitOffer is not null && synergyOsOffer is not null;
-            double notesHeight = both ? SharedNotesHeight : SingleNotesHeight;
             if (toolkitOffer is not null)
             {
-                ToolkitCard.Show(toolkitOffer, notesHeight);
+                ToolkitCard.Show(toolkitOffer);
             }
 
             if (synergyOsOffer is not null)
             {
-                SynergyOsCard.Show(synergyOsOffer, notesHeight);
+                SynergyOsCard.Show(synergyOsOffer);
             }
 
             OffersDivider.Visibility = both ? Visibility.Visible : Visibility.Collapsed;
@@ -80,7 +82,25 @@ namespace SynToolkit.Views
                 SynergyOsUpdateChecker.Default.MarkNotifiedThisSession();
             }
 
+            XamlRoot.Changed += XamlRoot_Changed;
+            FitNotes();
             (ToolkitCard.Visibility == Visibility.Visible ? ToolkitCard : SynergyOsCard).FocusPrimary();
+        }
+
+        private void Dialog_Closed(ContentDialog sender, ContentDialogClosedEventArgs args) =>
+            XamlRoot.Changed -= XamlRoot_Changed;
+
+        private void XamlRoot_Changed(XamlRoot sender, XamlRootChangedEventArgs args) => FitNotes();
+
+        private void FitNotes()
+        {
+            bool both = OffersDivider.Visibility == Visibility.Visible;
+            double height = XamlRoot.Size.Height;
+            double notesHeight = Math.Min(
+                MaximumNotesHeight,
+                both ? (height - BothOffersHeight) / 2 : height - SingleOfferHeight);
+            ToolkitCard.SetNotesHeight(notesHeight);
+            SynergyOsCard.SetNotesHeight(notesHeight);
         }
 
         // Esc must not hide a running download; Cancel is the way out.
@@ -204,6 +224,7 @@ namespace SynToolkit.Views
                 return;
             }
 
+            FitNotes();
             ShowPanel(OffersPanel);
             other.FocusPrimary();
         }
