@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="SynToolkit.Controls.UpdateOfferCard"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:toolkit="using:CommunityToolkit.WinUI.Controls">
+
+    <StackPanel Spacing="16">
+        <Grid ColumnSpacing="14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Image
+                Width="36"
+                Height="36"
+                VerticalAlignment="Top"
+                AutomationProperties.AccessibilityView="Raw"
+                Source="ms-appx:///assets/Icons/Update.png" />
+            <StackPanel Grid.Column="1" Spacing="2">
+                <TextBlock
+                    x:Name="TitleText"
+                    AutomationProperties.HeadingLevel="Level1"
+                    FontSize="18"
+                    FontWeight="SemiBold"
+                    TextWrapping="Wrap" />
+                <TextBlock x:Name="BodyText" TextWrapping="Wrap" />
+                <TextBlock
+                    x:Name="DetailsText"
+                    FontSize="12"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    TextWrapping="Wrap" />
+            </StackPanel>
+        </Grid>
+
+        <StackPanel x:Name="NotesPanel" Spacing="6">
+            <TextBlock x:Name="NotesHeader" FontWeight="SemiBold" />
+            <Border
+                x:Name="NotesBox"
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="6">
+                <ScrollViewer
+                    x:Name="NotesScroller"
+                    Padding="12,10"
+                    IsTabStop="True"
+                    VerticalScrollBarVisibility="Auto">
+                    <TextBlock x:Name="NotesText" FontSize="13" TextWrapping="Wrap" />
+                </ScrollViewer>
+            </Border>
+            <HyperlinkButton x:Name="NotesLink" Padding="0,4" Click="NotesLink_Click" />
+        </StackPanel>
+
+        <toolkit:WrapPanel HorizontalSpacing="8" VerticalSpacing="8">
+            <Button x:Name="PrimaryButton" Click="PrimaryButton_Click" Style="{StaticResource AccentButtonStyle}" />
+            <Button x:Name="LaterButton" Click="LaterButton_Click" />
+            <Button x:Name="SkipButton" Click="SkipButton_Click" />
+        </toolkit:WrapPanel>
+    </StackPanel>
+</UserControl>
