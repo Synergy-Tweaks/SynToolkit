@@ -11,6 +11,10 @@ on:
         description: Build and publish a GitHub Release
         type: boolean
         default: false
+      skip_smoke:
+        description: Skip the UI smoke test and only build the installer
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -104,6 +108,7 @@ jobs:
             Remove-Item -Force
 
       - name: Open every page of the app
+        if: github.event_name != 'workflow_dispatch' || inputs.skip_smoke != true
         shell: powershell
         run: tools\smoke-test.ps1 -ExePath artifacts\publish\SynToolkit.exe -LogOutput artifacts\app.log
 
