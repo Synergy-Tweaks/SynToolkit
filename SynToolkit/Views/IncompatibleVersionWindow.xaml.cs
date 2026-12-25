@@ -23,6 +23,7 @@ namespace SynToolkit
             CenterWindowOnScreen();
             ExtendsContentIntoTitleBar = true;
             InitializeComponent();
+            ThemeHelper.ApplyToWindow(this);
             LoadText(reason);
             if (reason == IncompatibleVersionReason.Windows)
             {

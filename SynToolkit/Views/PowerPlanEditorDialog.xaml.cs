@@ -5,6 +5,7 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Dispatching;
 using SynToolkit.Services;
+using SynToolkit.Utils;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -84,16 +85,21 @@ namespace SynToolkit.Views
             _schemeName = plan.Name;
             _autoSave = autoSave;
 
-            bool lightTheme = Application.Current.RequestedTheme == ApplicationTheme.Light;
+            bool lightTheme = ThemeHelper.IsLight;
+            bool oledTheme = ThemeHelper.IsOled;
             Resources["ContentDialogSmokeFill"] = new AcrylicBrush
             {
                 TintColor = lightTheme
                     ? Microsoft.UI.ColorHelper.FromArgb(255, 246, 246, 246)
-                    : Microsoft.UI.ColorHelper.FromArgb(255, 32, 35, 43),
+                    : oledTheme
+                        ? Microsoft.UI.ColorHelper.FromArgb(255, 0, 0, 0)
+                        : Microsoft.UI.ColorHelper.FromArgb(255, 32, 35, 43),
                 TintOpacity = lightTheme ? 0.50 : 0.66,
                 FallbackColor = lightTheme
                     ? Microsoft.UI.ColorHelper.FromArgb(184, 246, 246, 246)
-                    : Microsoft.UI.ColorHelper.FromArgb(217, 32, 35, 43)
+                    : oledTheme
+                        ? Microsoft.UI.ColorHelper.FromArgb(255, 0, 0, 0)
+                        : Microsoft.UI.ColorHelper.FromArgb(217, 32, 35, 43)
             };
             UpdateHeader();
         }

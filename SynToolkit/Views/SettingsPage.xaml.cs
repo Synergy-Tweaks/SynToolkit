@@ -71,6 +71,8 @@ namespace SynToolkit.Views
             BackgroundToggle.IsOn = KeepBackground_State;
             BackgroundToggle.Toggled += KeepBackground_Toggled;
 
+            LoadAppThemeSelection();
+
             WinterThemeToggle.IsOn = WinterThemeHelper.IsEnabled;
             WinterThemeToggle.Toggled += WinterThemeToggle_Toggled;
 
@@ -148,6 +150,12 @@ namespace SynToolkit.Views
                 TitleTxt.Text = App.GetValueFromItemList("Settings");
                 BehaviorHeader.Text = App.GetValueFromItemList("Behavior");
                 BackgroundDescription.Header = App.GetValueFromItemList("Settings_BackgroundDesc");
+                AppThemeCard.Header = App.GetValueFromItemList("Settings_AppTheme");
+                AppThemeCard.Description = App.GetValueFromItemList("Settings_AppThemeDesc");
+                AppThemeSystemItem.Content = App.GetValueFromItemList("Settings_AppTheme_System");
+                AppThemeLightItem.Content = App.GetValueFromItemList("Settings_AppTheme_Light");
+                AppThemeDarkItem.Content = App.GetValueFromItemList("Settings_AppTheme_Dark");
+                AppThemeOledItem.Content = App.GetValueFromItemList("Settings_AppTheme_Oled");
                 WinterThemeCard.Header = App.GetValueFromItemList("Settings_WinterTheme");
                 WinterThemeCard.Description = App.GetValueFromItemList("Settings_WinterThemeDesc");
                 DiscordRpcCard.Header = App.GetValueFromItemList("Settings_DiscordRpc");
@@ -240,6 +248,51 @@ namespace SynToolkit.Views
         private void KeepBackground_Toggled(object sender, RoutedEventArgs e)
         {
             SettingsBehaviorHelper.KeepBackground_Toggled(sender, e);
+        }
+
+        private bool _appThemeReady;
+
+        private void LoadAppThemeSelection()
+        {
+            _appThemeReady = false;
+            string current = ThemeHelper.Current.ToString();
+            foreach (object item in AppThemeCombo.Items)
+            {
+                if (item is ComboBoxItem comboItem &&
+                    string.Equals(comboItem.Tag as string, current, StringComparison.OrdinalIgnoreCase))
+                {
+                    AppThemeCombo.SelectedItem = comboItem;
+                    break;
+                }
+            }
+
+            if (AppThemeCombo.SelectedItem is null)
+            {
+                AppThemeCombo.SelectedItem = AppThemeSystemItem;
+            }
+
+            _appThemeReady = true;
+        }
+
+        private void AppThemeCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (!_appThemeReady || AppThemeCombo.SelectedItem is not ComboBoxItem selected)
+            {
+                return;
+            }
+
+            try
+            {
+                AppThemeMode selectedMode = ThemeHelper.Parse(selected.Tag as string);
+                if (selectedMode != ThemeHelper.Current)
+                {
+                    ThemeHelper.SetMode(selectedMode);
+                }
+            }
+            catch (Exception ex)
+            {
+                App.logger.Error($"Failed to save app theme: {ex.Message}");
+            }
         }
 
         private void WinterThemeToggle_Toggled(object sender, RoutedEventArgs e)

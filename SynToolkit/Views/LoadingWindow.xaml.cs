@@ -21,7 +21,7 @@ namespace SynToolkit
         public LoadingWindow()
         {
             this.InitializeComponent();
-            BackdropHelper.ApplySafeMicaFallback(this, RootGrid);
+            ThemeHelper.ApplyToWindow(this);
             LoadText();
             ApplyWindowIcon();
 
@@ -35,6 +35,7 @@ namespace SynToolkit
             manager.IsTitleBarVisible = false;
 
             ExtendsContentIntoTitleBar = true;
+            ThemeHelper.ApplyToWindow(this);
             // Place it after activation: WinUIEx applies its DIP size during
             // activation, so centring before that used the wrong size and left the
             // splash half off-screen with the ring/text out of the visible area.

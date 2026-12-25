@@ -11,7 +11,7 @@
         <MicaBackdrop Kind="Base" />
     </Window.SystemBackdrop>
 
-    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12">
+    <StackPanel x:Name="RootPanel" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12">
         <TextBlock
             x:Name="IncompatibleVer"
             MaxWidth="920"

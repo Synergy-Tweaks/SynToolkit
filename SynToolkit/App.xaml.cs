@@ -105,8 +105,16 @@ namespace SynToolkit
             _host = CreateHostBuilder().Build();
             logger.Info("[HOST]: Building host");
             this.InitializeComponent();
-            logger.Info("[HOST]: Finished initializing components (+{0} ms)", StartupClock.ElapsedMilliseconds);
             this.UnhandledException += OnAppUnhandledException;
+            try
+            {
+                ThemeHelper.InitializeApplicationTheme();
+            }
+            catch (Exception exception)
+            {
+                logger.Warn(exception, "Unable to initialize the app theme.");
+            }
+            logger.Info("[HOST]: Finished initializing components (+{0} ms)", StartupClock.ElapsedMilliseconds);
             AppDomain.CurrentDomain.ProcessExit += OnProcessExit;
         }
 
@@ -303,14 +311,14 @@ namespace SynToolkit
                 return;
             }
 
-            if (!CompatibilityHelper.IsSynergyOsCompatible())
-            {
-               logger.Warn("Blocked startup on unsupported installation: SynergyOS OEM markers not found.");
-               m_window = new IncompatibleVersionWindow(IncompatibleVersionReason.SynergyOs);
-               m_window.Closed += (_, _) => ShutdownApplication();
-               m_window.Activate();
-               return;
-            }
+            // if (!CompatibilityHelper.IsSynergyOsCompatible())
+            // {
+            //    logger.Warn("Blocked startup on unsupported installation: SynergyOS OEM markers not found.");
+            //    m_window = new IncompatibleVersionWindow(IncompatibleVersionReason.SynergyOs);
+            //    m_window.Closed += (_, _) => ShutdownApplication();
+            //    m_window.Activate();
+            //    return;
+            // }
 
             StartHost();
             SynergyOsUpdateChecker.InstalledVersionProvider =

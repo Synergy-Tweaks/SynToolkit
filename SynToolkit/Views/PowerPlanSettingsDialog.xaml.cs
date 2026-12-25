@@ -72,16 +72,21 @@ namespace SynToolkit.Views
             _searchTimer.Interval = TimeSpan.FromMilliseconds(150);
             _searchTimer.IsRepeating = false;
             _searchTimer.Tick += SearchTimer_Tick;
-            bool lightTheme = Application.Current.RequestedTheme == ApplicationTheme.Light;
+            bool lightTheme = ThemeHelper.IsLight;
+            bool oledTheme = ThemeHelper.IsOled;
             Resources["ContentDialogSmokeFill"] = new AcrylicBrush
             {
                 TintColor = lightTheme
                     ? Microsoft.UI.ColorHelper.FromArgb(255, 246, 246, 246)
-                    : Microsoft.UI.ColorHelper.FromArgb(255, 32, 35, 43),
+                    : oledTheme
+                        ? Microsoft.UI.ColorHelper.FromArgb(255, 0, 0, 0)
+                        : Microsoft.UI.ColorHelper.FromArgb(255, 32, 35, 43),
                 TintOpacity = lightTheme ? 0.50 : 0.66,
                 FallbackColor = lightTheme
                     ? Microsoft.UI.ColorHelper.FromArgb(184, 246, 246, 246)
-                    : Microsoft.UI.ColorHelper.FromArgb(217, 32, 35, 43)
+                    : oledTheme
+                        ? Microsoft.UI.ColorHelper.FromArgb(255, 0, 0, 0)
+                        : Microsoft.UI.ColorHelper.FromArgb(217, 32, 35, 43)
             };
             _currentSchemeId = currentSchemeId;
             _currentSchemeName = string.IsNullOrWhiteSpace(currentSchemeName)

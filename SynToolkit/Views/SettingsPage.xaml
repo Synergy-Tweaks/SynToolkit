@@ -36,6 +36,21 @@
                         </controls:SettingsCard.HeaderIcon>
                         <ToggleSwitch x:Name="BackgroundToggle" />
                     </controls:SettingsCard>
+                    <!--  App theme  -->
+                    <controls:SettingsCard x:Name="AppThemeCard" Style="{StaticResource ConfigurationSettingsCardTemplate}">
+                        <controls:SettingsCard.HeaderIcon>
+                            <FontIcon Glyph="&#xE771;" />
+                        </controls:SettingsCard.HeaderIcon>
+                        <ComboBox
+                            x:Name="AppThemeCombo"
+                            Width="200"
+                            SelectionChanged="AppThemeCombo_SelectionChanged">
+                            <ComboBoxItem x:Name="AppThemeSystemItem" Tag="System" />
+                            <ComboBoxItem x:Name="AppThemeLightItem" Tag="Light" />
+                            <ComboBoxItem x:Name="AppThemeDarkItem" Tag="Dark" />
+                            <ComboBoxItem x:Name="AppThemeOledItem" Tag="Oled" />
+                        </ComboBox>
+                    </controls:SettingsCard>
                     <!--  Winter theme toggle  -->
                     <controls:SettingsCard x:Name="WinterThemeCard" Style="{StaticResource ConfigurationSettingsCardTemplate}">
                         <controls:SettingsCard.HeaderIcon>

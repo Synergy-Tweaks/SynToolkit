@@ -11,7 +11,7 @@
     <Window.SystemBackdrop>
         <MicaBackdrop Kind="Base" />
     </Window.SystemBackdrop>
-    <Grid>
+    <Grid x:Name="RootGrid">
         <Image
             HorizontalAlignment="Center"
             VerticalAlignment="Center"

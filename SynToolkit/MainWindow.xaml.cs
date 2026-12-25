@@ -56,7 +56,6 @@ namespace SynToolkit
         {
             this.InitializeComponent();
             App.LogStartupMark("MainWindow InitializeComponent");
-            BackdropHelper.ApplySafeMicaFallback(this, RootGrid);
 
             // Configure the existing presenter. Replacing it with OverlappedPresenter.Create()
             // resets the window to a compact default and is a common WinUI 3 size-loss bug,
@@ -68,9 +67,9 @@ namespace SynToolkit
                 presenter.IsMaximizable = true;
             }
 
-            AppWindow.TitleBar.PreferredTheme = TitleBarTheme.UseDefaultAppMode;
             ExtendsContentIntoTitleBar = true;
             ApplyWindowIcon();
+            ThemeHelper.ApplyToWindow(this);
             ApplyWinterTheme(WinterThemeHelper.IsEnabled);
 
             LoadText();
@@ -995,6 +994,8 @@ namespace SynToolkit
 
         private void ContentFrame_Navigated(object sender, NavigationEventArgs e)
         {
+            ThemeHelper.ApplyToPage(e.Content as Page);
+
             if (e.Parameter is string category && !string.IsNullOrWhiteSpace(category))
             {
                 App.CurrentCategory = category;

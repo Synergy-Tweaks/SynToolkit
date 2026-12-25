@@ -11,6 +11,7 @@ using Microsoft.UI.Xaml.Data;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
+using SynToolkit.Utils;
 using WinUIEx;
 
 // To learn more about WinUI, the WinUI project structure,
@@ -32,6 +33,7 @@ namespace SynToolkit
             WindowManager.Get(this).Height = 850;
             WindowManager.Get(this).MinHeight = 850;
             ExtendsContentIntoTitleBar = true;
+            ThemeHelper.ApplyToWindow(this);
         }
     }
 }
