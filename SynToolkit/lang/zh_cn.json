@@ -405,7 +405,7 @@
   "UpdateDialog_DownloadProgress": "{0} / {1} MB",
   "UpdateDialog_Verifying": "正在检查已下载的文件",
   "UpdateDialog_Starting": "正在启动安装程序",
-  "UpdateDialog_CloseNote": "安装程序启动后，SynToolkit 会关闭。安装完成后请重新打开。",
+  "UpdateDialog_CloseNote": "更新期间 SynToolkit 会关闭，完成后会自动重新打开。",
   "UpdateDialog_FailedTitle": "更新未完成",
   "UpdateDialog_FailedBody": "SynToolkit 无法下载或启动更新。请重试，或从 GitHub 下载。",
   "UpdateDialog_TryAgain": "重试",

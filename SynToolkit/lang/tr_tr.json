@@ -405,7 +405,7 @@
   "UpdateDialog_DownloadProgress": "{0} / {1} MB",
   "UpdateDialog_Verifying": "İndirilen dosya denetleniyor",
   "UpdateDialog_Starting": "Yükleyici başlatılıyor",
-  "UpdateDialog_CloseNote": "Yükleyici başladığında SynToolkit kapanır. Kurulum bitince yeniden açın.",
+  "UpdateDialog_CloseNote": "SynToolkit güncelleme sırasında kapanır, ardından kendiliğinden yeniden açılır.",
   "UpdateDialog_FailedTitle": "Güncelleme tamamlanmadı",
   "UpdateDialog_FailedBody": "SynToolkit güncellemeyi indiremedi veya başlatamadı. Yeniden deneyin ya da GitHub'dan indirin.",
   "UpdateDialog_TryAgain": "Yeniden dene",

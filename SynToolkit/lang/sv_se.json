@@ -405,7 +405,7 @@
   "UpdateDialog_DownloadProgress": "{0} av {1} MB",
   "UpdateDialog_Verifying": "Kontrollerar den nedladdade filen",
   "UpdateDialog_Starting": "Startar installationsprogrammet",
-  "UpdateDialog_CloseNote": "SynToolkit stängs när installationsprogrammet startar. Öppna det igen när installationen är klar.",
+  "UpdateDialog_CloseNote": "SynToolkit stängs under uppdateringen och öppnas sedan igen automatiskt.",
   "UpdateDialog_FailedTitle": "Uppdateringen slutfördes inte",
   "UpdateDialog_FailedBody": "SynToolkit kunde inte ladda ner eller starta uppdateringen. Försök igen eller ladda ner den från GitHub.",
   "UpdateDialog_TryAgain": "Försök igen",

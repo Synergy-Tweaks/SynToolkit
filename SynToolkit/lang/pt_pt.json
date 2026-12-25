@@ -405,7 +405,7 @@
   "UpdateDialog_DownloadProgress": "{0} de {1} MB",
   "UpdateDialog_Verifying": "A verificar o ficheiro transferido",
   "UpdateDialog_Starting": "A iniciar o instalador",
-  "UpdateDialog_CloseNote": "O SynToolkit fecha quando o instalador arranca. Abra-o novamente quando a instalação terminar.",
+  "UpdateDialog_CloseNote": "O SynToolkit fecha durante a atualização e depois volta a abrir automaticamente.",
   "UpdateDialog_FailedTitle": "A atualização não foi concluída",
   "UpdateDialog_FailedBody": "O SynToolkit não conseguiu transferir ou iniciar a atualização. Tente novamente ou transfira-a do GitHub.",
   "UpdateDialog_TryAgain": "Tentar novamente",
