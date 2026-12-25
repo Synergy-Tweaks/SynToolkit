@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img">
+  <title>ZenTimings</title>
+  <rect width="24" height="24" rx="5" fill="#ED1C24"/>
+  <rect x="5" y="6.2" width="14" height="11.6" rx="1.4" fill="#fff"/>
+  <rect x="6.6" y="8" width="2" height="8" rx="0.4" fill="#ED1C24"/>
+  <rect x="9.4" y="10.2" width="2" height="5.8" rx="0.4" fill="#ED1C24"/>
+  <rect x="12.2" y="7.4" width="2" height="8.6" rx="0.4" fill="#ED1C24"/>
+  <rect x="15" y="9.2" width="2" height="6.8" rx="0.4" fill="#ED1C24"/>
+</svg>

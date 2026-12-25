@@ -227,7 +227,7 @@
             CloseButtonText="Close"
             DefaultButton="Close"
             Title="SynToolkit 1.9.0 Update Notes">
-            <ScrollViewer MaxHeight="420" VerticalScrollBarVisibility="Auto">
+            <ScrollViewer MaxHeight="460" VerticalScrollBarVisibility="Auto">
                 <StackPanel MaxWidth="500" Spacing="18">
                     <StackPanel Spacing="4">
                         <TextBlock
@@ -236,7 +236,7 @@
                             Text="SynToolkit 1.9.0" />
                         <TextBlock
                             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                            Text="This release focuses on cleanup and maintenance tools: a rebuilt Uninstaller, a stronger Drives Cleaner, updated power plans, clearer NVIDIA tweak status, and a round of stability fixes across the app."
+                            Text="This release adds tweak undo and history, an opt-in winter theme, missing-driver detection, new installer tools, a grouped menu, and a round of layout, language, and stability fixes."
                             TextWrapping="Wrap" />
                     </StackPanel>
 
@@ -256,12 +256,12 @@
                             VerticalAlignment="Top"
                             FontSize="16"
                             Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                            Glyph="&#xE894;" />
+                            Glyph="&#xE7A7;" />
                         <StackPanel Grid.Column="1" Spacing="2">
-                            <TextBlock FontWeight="SemiBold" Text="Uninstaller Queue" />
+                            <TextBlock FontWeight="SemiBold" Text="Tweak Undo and History" />
                             <TextBlock
                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                Text="Multi-select Win32 and Store apps, confirm risky removals, then uninstall them one by one with live progress, cancel-after-current, and a summary of what succeeded or failed."
+                                Text="Undo tweak changes, including tweaks that change Windows services, and review what was applied in tweak history."
                                 TextWrapping="Wrap" />
                         </StackPanel>
                     </Grid>
@@ -275,12 +275,12 @@
                             VerticalAlignment="Top"
                             FontSize="16"
                             Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                            Glyph="&#xEDA2;" />
+                            Glyph="&#xE8FD;" />
                         <StackPanel Grid.Column="1" Spacing="2">
-                            <TextBlock FontWeight="SemiBold" Text="Drives Cleaner" views:LocalizedText.TextKey="TileGalleryText3AA56EDB3ECA" />
+                            <TextBlock FontWeight="SemiBold" Text="Start Menu All Apps List" />
                             <TextBlock
                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                Text="A rebuilt cleaner finds leftover folders and browser caches more carefully, skips recent or tiny folders, and leaves .NET single-file unpack folders alone."
+                                Text="A new tweak for the Start menu All apps list."
                                 TextWrapping="Wrap" />
                         </StackPanel>
                     </Grid>
@@ -294,12 +294,88 @@
                             VerticalAlignment="Top"
                             FontSize="16"
                             Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                            Glyph="&#xE945;" />
+                            Glyph="&#xE9CA;" />
                         <StackPanel Grid.Column="1" Spacing="2">
-                            <TextBlock FontWeight="SemiBold" Text="Kwanteks Power Plans" />
+                            <TextBlock FontWeight="SemiBold" Text="Winter Theme" />
                             <TextBlock
                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                Text="The single Kwanteks plan is replaced by Desktop, Desktop OLED, Laptop, and Laptop OLED variants, with matching names and active-plan detection."
+                                Text="An opt-in winter theme."
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="28" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <FontIcon
+                            VerticalAlignment="Top"
+                            FontSize="16"
+                            Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                            Glyph="&#xE772;" />
+                        <StackPanel Grid.Column="1" Spacing="2">
+                            <TextBlock FontWeight="SemiBold" Text="Missing Drivers" />
+                            <TextBlock
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Text="A view of devices with missing drivers."
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="28" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <FontIcon
+                            VerticalAlignment="Top"
+                            FontSize="16"
+                            Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                            Glyph="&#xE896;" />
+                        <StackPanel Grid.Column="1" Spacing="2">
+                            <TextBlock FontWeight="SemiBold" Text="Installer Catalog" />
+                            <TextBlock
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Text="mVolt+, MSI Afterburner, ZenTimings, and TestMem5 are now in the installer catalog."
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="28" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <FontIcon
+                            VerticalAlignment="Top"
+                            FontSize="16"
+                            Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                            Glyph="&#xE80F;" />
+                        <StackPanel Grid.Column="1" Spacing="2">
+                            <TextBlock FontWeight="SemiBold" Text="Home and Menu" />
+                            <TextBlock
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Text="The sidebar is grouped, and Home now shows PC status at a glance."
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="28" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <FontIcon
+                            VerticalAlignment="Top"
+                            FontSize="16"
+                            Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                            Glyph="&#xE8A5;" />
+                        <StackPanel Grid.Column="1" Spacing="2">
+                            <TextBlock FontWeight="SemiBold" Text="Classic Context Menu" />
+                            <TextBlock
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Text="The classic context menu tweak also supports the second classic context menu CLSID."
                                 TextWrapping="Wrap" />
                         </StackPanel>
                     </Grid>
@@ -322,10 +398,10 @@
                             Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
                             Glyph="&#xE8F1;" />
                         <StackPanel Grid.Column="1" Spacing="2">
-                            <TextBlock FontWeight="SemiBold" Text="Uninstaller Layout and Icons" />
+                            <TextBlock FontWeight="SemiBold" Text="Page Layout and Font" />
                             <TextBlock
                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                Text="Cards use a consistent two-to-four column layout with vertical scrolling, single-line names with tooltips, clearer source badges, and crisp app icons with a clean fallback glyph."
+                                Text="Page layouts are unified, and all UI text now uses Prompt."
                                 TextWrapping="Wrap" />
                         </StackPanel>
                     </Grid>
@@ -339,12 +415,12 @@
                             VerticalAlignment="Top"
                             FontSize="16"
                             Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                            Glyph="&#xE7F4;" />
+                            Glyph="&#xE775;" />
                         <StackPanel Grid.Column="1" Spacing="2">
-                            <TextBlock FontWeight="SemiBold" Text="NVIDIA Tweak Status" />
+                            <TextBlock FontWeight="SemiBold" Text="Languages" />
                             <TextBlock
                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                Text="Applied NVIDIA performance tweaks now show an Active status so you can see what is already in place."
+                                Text="App pages are translated into 13 languages, and the Thai interface is complete."
                                 TextWrapping="Wrap" />
                         </StackPanel>
                     </Grid>
@@ -358,12 +434,12 @@
                             VerticalAlignment="Top"
                             FontSize="16"
                             Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                            Glyph="&#xE70F;" />
+                            Glyph="&#xE945;" />
                         <StackPanel Grid.Column="1" Spacing="2">
-                            <TextBlock FontWeight="SemiBold" Text="Power Plan Editing" />
+                            <TextBlock FontWeight="SemiBold" Text="Power Plans and Restore Points" />
                             <TextBlock
                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                Text="Rename plans and edit descriptions more reliably, and the settings dialog grows when the window is maximized."
+                                Text="Power Plans load faster, and restore points are verified after they are created."
                                 TextWrapping="Wrap" />
                         </StackPanel>
                     </Grid>
@@ -377,12 +453,12 @@
                             VerticalAlignment="Top"
                             FontSize="16"
                             Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                            Glyph="&#xE77B;" />
+                            Glyph="&#xE72E;" />
                         <StackPanel Grid.Column="1" Spacing="2">
-                            <TextBlock FontWeight="SemiBold" Text="Account Label" />
+                            <TextBlock FontWeight="SemiBold" Text="Security Update" />
                             <TextBlock
                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                Text="Local accounts now show as SynergyOS User under your name in the navigation pane."
+                                Text="YamlDotNet was updated to 18.1.2 for a security fix."
                                 TextWrapping="Wrap" />
                         </StackPanel>
                     </Grid>
@@ -403,12 +479,12 @@
                             VerticalAlignment="Top"
                             FontSize="16"
                             Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                            Glyph="&#xE73E;" />
+                            Glyph="&#xE7F4;" />
                         <StackPanel Grid.Column="1" Spacing="2">
-                            <TextBlock FontWeight="SemiBold" Text="Detection and Registry Edge Cases" />
+                            <TextBlock FontWeight="SemiBold" Text="NVIDIA Tweaks Card" />
                             <TextBlock
                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                Text="DMA remapping, NTFS optimization, dark titlebars, restore-point type, settings context menu wiring, and non-ASCII interactive-user installs all behave more correctly."
+                                Text="The NVIDIA Tweaks info card layout in windowed mode is corrected."
                                 TextWrapping="Wrap" />
                         </StackPanel>
                     </Grid>
@@ -422,12 +498,57 @@
                             VerticalAlignment="Top"
                             FontSize="16"
                             Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                            Glyph="&#xE8FD;" />
+                            Glyph="&#xE749;" />
                         <StackPanel Grid.Column="1" Spacing="2">
-                            <TextBlock FontWeight="SemiBold" Text="Installer Package Safety" />
+                            <TextBlock FontWeight="SemiBold" Text="Printing Toggle" />
                             <TextBlock
                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                Text="Store package names are validated and checksums are required before install continues."
+                                Text="The printing toggle for per-user printing services."
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="28" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <FontIcon
+                            VerticalAlignment="Top"
+                            FontSize="16"
+                            Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                            Glyph="&#xE73E;" />
+                        <StackPanel Grid.Column="1" Spacing="2">
+                            <TextBlock FontWeight="SemiBold" Text="Language Loading" />
+                            <TextBlock
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Text="Language load order and broken translations are corrected."
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock
+                        Margin="0,8,0,-10"
+                        FontSize="15"
+                        FontWeight="SemiBold"
+                        Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                        Text="Removed" />
+
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="28" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <FontIcon
+                            VerticalAlignment="Top"
+                            FontSize="16"
+                            Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                            Glyph="&#xE74D;" />
+                        <StackPanel Grid.Column="1" Spacing="2">
+                            <TextBlock FontWeight="SemiBold" Text="Game Launchers" />
+                            <TextBlock
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Text="Game launchers were removed from the installer catalog."
                                 TextWrapping="Wrap" />
                         </StackPanel>
                     </Grid>

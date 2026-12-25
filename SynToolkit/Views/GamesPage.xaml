@@ -163,20 +163,6 @@
                 TextWrapping="Wrap"
                 local:LocalizedText.TextKey="GamesPage_Description" />
 
-            <Border
-                Margin="0,0,36,18"
-                Padding="12,10"
-                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
-                BorderThickness="1"
-                CornerRadius="6">
-                <TextBlock TextWrapping="Wrap">
-                    <Run Text="Powered by " local:LocalizedText.TextKey="GamesPageTextC9F53FCAAEF5" />
-                    <Hyperlink NavigateUri="https://github.com/JosefNemec/Playnite">Playnite</Hyperlink>
-                    <Run Text=" — detection logic ported from Playnite's MIT-licensed library plugins." local:LocalizedText.TextKey="GamesPageTextAAB5F2C1EC1D" />
-                </TextBlock>
-            </Border>
-
             <InfoBar
                 Margin="0,0,36,18"
                 AutomationProperties.Name="Cover art notice"

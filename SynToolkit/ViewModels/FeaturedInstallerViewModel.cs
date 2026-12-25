@@ -76,7 +76,8 @@ namespace SynToolkit.ViewModels
             bool requiresElevation = false,
             string? expectedSha256 = null,
             string? warningMessage = null,
-            bool createDesktopShortcut = true)
+            bool createDesktopShortcut = true,
+            string? assetNamePattern = null)
         {
             PortableAppDefinition definition = new(
                 name,
@@ -86,7 +87,8 @@ namespace SynToolkit.ViewModels
                 executableName,
                 expectedSha256,
                 requiresElevation,
-                createDesktopShortcut);
+                createDesktopShortcut,
+                assetNamePattern);
 
             return new FeaturedInstallerViewModel(
                 name,

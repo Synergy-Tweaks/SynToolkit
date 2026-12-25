@@ -850,7 +850,7 @@ namespace SynToolkit
         /// Uses the language picked in settings when that file exists, otherwise the
         /// machine's own language, otherwise English.
         /// </summary>
-        private static string ResolveLanguage(string langDir, string? requested)
+        private static string ResolveLanguage(string langDir, string requested)
         {
             if (TryLanguageFile(langDir, requested, out string requestedKey))
             {
@@ -866,7 +866,7 @@ namespace SynToolkit
             // Not every region has its own file (pt-BR, en-GB, ...), so settle for
             // any file for the same language before giving up on English.
             string language = machineCulture.Split('-')[0].ToLowerInvariant();
-            string? fallback = Directory
+            string fallback = Directory
                 .EnumerateFiles(langDir, $"{language}_*.json")
                 .Select(Path.GetFileNameWithoutExtension)
                 .OrderBy(name => name, StringComparer.Ordinal)
@@ -875,7 +875,7 @@ namespace SynToolkit
             return fallback ?? DefaultLanguageKey;
         }
 
-        private static bool TryLanguageFile(string langDir, string? requested, out string langKey)
+        private static bool TryLanguageFile(string langDir, string requested, out string langKey)
         {
             langKey = DefaultLanguageKey;
 

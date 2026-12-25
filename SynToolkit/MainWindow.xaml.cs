@@ -584,6 +584,7 @@ namespace SynToolkit
 
             // Navigation Items
             Home.Content = App.GetValueFromItemList("Home");
+            GeneralGroupHeader.Content = App.GetValueFromItemList("Nav_GroupGeneral");
             DevicesGroupHeader.Content = App.GetValueFromItemList("Nav_GroupDevices");
             AppsGroupHeader.Content = App.GetValueFromItemList("Nav_GroupApps");
             WindowsGroupHeader.Content = App.GetValueFromItemList("Nav_GroupWindows");

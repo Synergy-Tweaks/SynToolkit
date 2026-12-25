@@ -217,6 +217,7 @@
             </NavigationView.PaneHeader>
 
             <NavigationView.MenuItems>
+                <NavigationViewItemHeader x:Name="GeneralGroupHeader" />
                 <NavigationViewItem x:Name="Home" Tag="SynToolkit.Views.HomePage">
                     <NavigationViewItem.Icon>
                         <ImageIcon Source="ms-appx:///assets/Icons/Home.png" />

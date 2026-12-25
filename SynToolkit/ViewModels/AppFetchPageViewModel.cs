@@ -209,6 +209,7 @@ namespace SynToolkit.ViewModels
                 new("NVIDIA Control Panel", "System", App.GetValueFromItemList("Installer_NvidiaControlPanelDescription"), "ms-appx:///assets/Icons/Nvidia.png", "https://apps.microsoft.com/detail/9NF8H0H7WMLT", "9NF8H0H7WMLT", ["NVIDIA Control Panel"], packageSource: "msstore"),
                 new("AMD Software: Adrenalin Edition", "System", App.GetValueFromItemList("Installer_AmdAdrenalinDescription"), "ms-appx:///assets/Icons/Amd.png", "https://www.amd.com/en/products/software/adrenalin.html", "Manual.AmdAdrenalin", ["AMD Software", "AMD Adrenalin Edition"], isManualOnly: true),
                 new("mVolt+", "System", "NVIDIA GPU tuning for voltage, clocks, power, and fan curves.", "ms-appx:///assets/Icons/Nvidia.png", "https://github.com/b00nz/mVolt/releases/latest", "b00nz.mVolt", ["mVolt"]),
+                new("MSI Afterburner", "System", "GPU overclocking, monitoring, and fan control.", "ms-appx:///assets/Icons/Installers/msi-afterburner.svg", "https://us.msi.com/Landing/afterburner", "Guru3D.Afterburner", ["MSI Afterburner"]),
 
                 // Community modifications require their official, visible setup flow.
                 new("SpotX", "Community", "Community Spotify customization and patching tool.", "ms-appx:///assets/Icons/Installers/spotx.svg", "https://github.com/SpotX-Official/SpotX", "Community.SpotX", [], isManualOnly: true),
@@ -228,6 +229,28 @@ namespace SynToolkit.ViewModels
                     requiresElevation: true,
                     expectedSha256: null,
                     warningMessage: "ProcessX is not digitally signed. Windows SmartScreen may show a warning when you first run it."),
+                FeaturedInstallerViewModel.CreatePortableApp(
+                    "TestMem5",
+                    "System",
+                    "PC RAM stress test for checking memory stability.",
+                    "ms-appx:///assets/Icons/Installers/testmem5.svg",
+                    "CoolCmd",
+                    "TestMem5",
+                    "TestMem5.7z",
+                    "TM5.exe",
+                    requiresElevation: true,
+                    warningMessage: "Some antivirus tools flag TestMem5 because it is written in assembly. The official release is not malware."),
+                FeaturedInstallerViewModel.CreatePortableApp(
+                    "ZenTimings",
+                    "System",
+                    "Memory timings, voltages, and Infinity Fabric clocks for AMD Ryzen.",
+                    "ms-appx:///assets/Icons/Installers/zentimings.svg",
+                    "irusanov",
+                    "ZenTimings",
+                    "ZenTimings.zip",
+                    "ZenTimings.exe",
+                    requiresElevation: true,
+                    assetNamePattern: @"^ZenTimings_v.+\.zip$"),
 
                 // Rust-made alternatives (GitHub setup installers)
                 FeaturedInstallerViewModel.CreateGitHubSetupApp(

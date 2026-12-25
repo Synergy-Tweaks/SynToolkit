@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
 using System.Net.Http;
 using System.Net.Http.Json;
@@ -54,15 +55,17 @@ namespace SynToolkit.Services
                     definition.GitHubRepo,
                     cancellationToken);
 
-                // Find the matching asset
-                GitHubAsset? asset = release.Assets?.FirstOrDefault(a =>
-                    a.Name?.Equals(definition.AssetName, StringComparison.OrdinalIgnoreCase) == true);
+                // Find the matching asset (exact name, or a versioned filename pattern).
+                GitHubAsset? asset = FindReleaseAsset(release, definition);
 
-                if (asset == null || string.IsNullOrWhiteSpace(asset.BrowserDownloadUrl))
+                if (asset == null || string.IsNullOrWhiteSpace(asset.BrowserDownloadUrl) || string.IsNullOrWhiteSpace(asset.Name))
                 {
+                    string expectedAsset = string.IsNullOrWhiteSpace(definition.AssetNamePattern)
+                        ? definition.AssetName
+                        : definition.AssetNamePattern;
                     return new PortableAppInstallResult(
                         false,
-                        $"Release asset '{definition.AssetName}' not found in the latest release.");
+                        $"Release asset '{expectedAsset}' not found in the latest release.");
                 }
 
                 // Prepare install directory
@@ -70,7 +73,7 @@ namespace SynToolkit.Services
                 Directory.CreateDirectory(appDirectory);
 
                 string targetPath = Path.Combine(appDirectory, definition.ExecutableName);
-                string tempPath = targetPath + ".download";
+                string tempPath = Path.Combine(appDirectory, asset.Name + ".download");
 
                 try
                 {
@@ -108,12 +111,28 @@ namespace SynToolkit.Services
 
                     progress?.Report(0.9);
 
-                    // Move to final location (overwrite if exists)
-                    if (File.Exists(targetPath))
+                    if (IsArchiveAsset(asset.Name))
                     {
-                        File.Delete(targetPath);
+                        PortableAppInstallResult? extractResult = await ExtractArchiveToAppDirectoryAsync(
+                            tempPath,
+                            asset.Name,
+                            appDirectory,
+                            definition.ExecutableName,
+                            cancellationToken);
+                        if (extractResult != null)
+                        {
+                            return extractResult;
+                        }
                     }
-                    File.Move(tempPath, targetPath);
+                    else
+                    {
+                        // Move to final location (overwrite if exists)
+                        if (File.Exists(targetPath))
+                        {
+                            File.Delete(targetPath);
+                        }
+                        File.Move(tempPath, targetPath);
+                    }
 
                     // Read existing metadata to check if user deleted shortcuts
                     PortableAppMetadata? existingMetadata = await ReadInstallMetadataAsync(definition.AppName, cancellationToken);
@@ -424,7 +443,7 @@ namespace SynToolkit.Services
             ArgumentNullException.ThrowIfNull(definition);
 
             string appDirectory = GetAppDirectory(definition.AppName);
-            string executablePath = Path.Combine(appDirectory, definition.ExecutableName);
+            string executablePath = GetExecutablePath(definition);
 
             if (!File.Exists(executablePath))
             {
@@ -665,7 +684,7 @@ namespace SynToolkit.Services
             ArgumentNullException.ThrowIfNull(definition);
 
             string appDirectory = GetAppDirectory(definition.AppName);
-            string executablePath = Path.Combine(appDirectory, definition.ExecutableName);
+            string executablePath = GetExecutablePath(definition);
 
             if (!File.Exists(executablePath))
             {
@@ -702,6 +721,186 @@ namespace SynToolkit.Services
         {
             ArgumentNullException.ThrowIfNull(definition);
             return Path.Combine(GetAppDirectory(definition.AppName), definition.ExecutableName);
+        }
+
+        private static GitHubAsset? FindReleaseAsset(GitHubRelease release, PortableAppDefinition definition)
+        {
+            if (release.Assets is null)
+            {
+                return null;
+            }
+
+            if (!string.IsNullOrWhiteSpace(definition.AssetNamePattern))
+            {
+                return release.Assets.FirstOrDefault(asset =>
+                    !string.IsNullOrWhiteSpace(asset.Name) &&
+                    Regex.IsMatch(asset.Name, definition.AssetNamePattern, RegexOptions.IgnoreCase | RegexOptions.CultureInvariant));
+            }
+
+            return release.Assets.FirstOrDefault(asset =>
+                asset.Name?.Equals(definition.AssetName, StringComparison.OrdinalIgnoreCase) == true);
+        }
+
+        private static bool IsArchiveAsset(string assetName)
+        {
+            string extension = Path.GetExtension(assetName);
+            return extension.Equals(".zip", StringComparison.OrdinalIgnoreCase) ||
+                   extension.Equals(".7z", StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static async Task<PortableAppInstallResult?> ExtractArchiveToAppDirectoryAsync(
+            string archivePath,
+            string assetName,
+            string appDirectory,
+            string executableName,
+            CancellationToken cancellationToken)
+        {
+            string extractDirectory = Path.Combine(Path.GetTempPath(), "SynToolkit", "PortableExtract", Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(extractDirectory);
+
+            try
+            {
+                string extension = Path.GetExtension(assetName);
+                if (extension.Equals(".zip", StringComparison.OrdinalIgnoreCase))
+                {
+                    ZipFile.ExtractToDirectory(archivePath, extractDirectory, overwriteFiles: true);
+                }
+                else
+                {
+                    string? sevenZipPath = FindSevenZipExecutable();
+                    if (sevenZipPath is null)
+                    {
+                        return new PortableAppInstallResult(
+                            false,
+                            "7-Zip is required to extract this download. Install 7-Zip from the catalog and try again.");
+                    }
+
+                    int exitCode = await RunProcessAsync(
+                        sevenZipPath,
+                        $"x -y -o\"{extractDirectory}\" \"{archivePath}\"",
+                        cancellationToken);
+                    if (exitCode != 0)
+                    {
+                        return new PortableAppInstallResult(false, $"7-Zip extraction failed with exit code {exitCode}.");
+                    }
+                }
+
+                string? extractedExecutable = FindExtractedExecutable(extractDirectory, executableName);
+                if (extractedExecutable is null)
+                {
+                    return new PortableAppInstallResult(
+                        false,
+                        $"The archive did not contain {executableName}.");
+                }
+
+                // Keep configs and companion files next to the executable.
+                string sourceRoot = Path.GetDirectoryName(extractedExecutable) == extractDirectory
+                    ? extractDirectory
+                    : FindArchiveContentRoot(extractDirectory, extractedExecutable);
+
+                CopyDirectory(sourceRoot, appDirectory);
+                return null;
+            }
+            finally
+            {
+                TryDeleteDirectory(extractDirectory);
+            }
+        }
+
+        private static string FindArchiveContentRoot(string extractDirectory, string executablePath)
+        {
+            string? current = Path.GetDirectoryName(executablePath);
+            while (!string.IsNullOrWhiteSpace(current) &&
+                   !current.Equals(extractDirectory, StringComparison.OrdinalIgnoreCase))
+            {
+                string? parent = Path.GetDirectoryName(current);
+                if (parent is null || parent.Equals(extractDirectory, StringComparison.OrdinalIgnoreCase))
+                {
+                    return current;
+                }
+
+                current = parent;
+            }
+
+            return extractDirectory;
+        }
+
+        private static string? FindExtractedExecutable(string extractDirectory, string executableName)
+        {
+            string directPath = Path.Combine(extractDirectory, executableName);
+            if (File.Exists(directPath))
+            {
+                return directPath;
+            }
+
+            return Directory.EnumerateFiles(extractDirectory, executableName, SearchOption.AllDirectories)
+                .FirstOrDefault();
+        }
+
+        private static string? FindSevenZipExecutable()
+        {
+            string[] candidates =
+            [
+                Path.Combine(AppContext.BaseDirectory, "assets", "7-Zip", "7z.exe"),
+                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "7-Zip", "7z.exe"),
+                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86), "7-Zip", "7z.exe")
+            ];
+
+            return candidates.FirstOrDefault(File.Exists);
+        }
+
+        private static async Task<int> RunProcessAsync(
+            string fileName,
+            string arguments,
+            CancellationToken cancellationToken)
+        {
+            ProcessStartInfo startInfo = new()
+            {
+                FileName = fileName,
+                Arguments = arguments,
+                UseShellExecute = false,
+                CreateNoWindow = true,
+                RedirectStandardOutput = true,
+                RedirectStandardError = true
+            };
+
+            using Process process = Process.Start(startInfo)
+                ?? throw new InvalidOperationException($"{Path.GetFileName(fileName)} could not be started.");
+            await process.WaitForExitAsync(cancellationToken);
+            return process.ExitCode;
+        }
+
+        private static void CopyDirectory(string sourceDirectory, string destinationDirectory)
+        {
+            Directory.CreateDirectory(destinationDirectory);
+            foreach (string directory in Directory.EnumerateDirectories(sourceDirectory, "*", SearchOption.AllDirectories))
+            {
+                string relative = Path.GetRelativePath(sourceDirectory, directory);
+                Directory.CreateDirectory(Path.Combine(destinationDirectory, relative));
+            }
+
+            foreach (string file in Directory.EnumerateFiles(sourceDirectory, "*", SearchOption.AllDirectories))
+            {
+                string relative = Path.GetRelativePath(sourceDirectory, file);
+                string destination = Path.Combine(destinationDirectory, relative);
+                Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
+                File.Copy(file, destination, overwrite: true);
+            }
+        }
+
+        private static void TryDeleteDirectory(string path)
+        {
+            try
+            {
+                if (Directory.Exists(path))
+                {
+                    Directory.Delete(path, recursive: true);
+                }
+            }
+            catch
+            {
+                // Best-effort cleanup of the extraction scratch folder.
+            }
         }
 
         private static string GetAppDirectory(string appName) =>
@@ -1117,7 +1316,8 @@ namespace SynToolkit.Services
         string ExecutableName,
         string? ExpectedSha256 = null,
         bool RequiresElevation = false,
-        bool CreateDesktopShortcut = true);
+        bool CreateDesktopShortcut = true,
+        string? AssetNamePattern = null);
 
     /// <summary>
     /// Definition for a machine-wide setup downloaded from GitHub releases.

@@ -7,37 +7,50 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Grid Padding="12,16,12,12">
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="Auto" />
-            <ColumnDefinition Width="*" />
-        </Grid.ColumnDefinitions>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid Padding="12,16,12,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Border
+                Width="40"
+                Height="40"
+                Background="{ThemeResource ControlFillColorDefaultBrush}"
+                CornerRadius="20">
+                <Image
+                    x:Name="AvatarImage"
+                    Stretch="UniformToFill" />
+            </Border>
+
+            <StackPanel
+                Grid.Column="1"
+                Margin="12,0,0,0"
+                VerticalAlignment="Center"
+                Spacing="2">
+                <TextBlock
+                    x:Name="DisplayNameText"
+                    FontSize="14"
+                    FontWeight="SemiBold"
+                    TextTrimming="CharacterEllipsis" />
+                <TextBlock
+                    x:Name="AccountTypeText"
+                    FontSize="12"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    TextTrimming="CharacterEllipsis" />
+            </StackPanel>
+        </Grid>
 
         <Border
-            Width="40"
-            Height="40"
-            Background="{ThemeResource ControlFillColorDefaultBrush}"
-            CornerRadius="20">
-            <Image
-                x:Name="AvatarImage"
-                Stretch="UniformToFill" />
-        </Border>
-
-        <StackPanel
-            Grid.Column="1"
-            Margin="12,0,0,0"
-            VerticalAlignment="Center"
-            Spacing="2">
-            <TextBlock
-                x:Name="DisplayNameText"
-                FontSize="14"
-                FontWeight="SemiBold"
-                TextTrimming="CharacterEllipsis" />
-            <TextBlock
-                x:Name="AccountTypeText"
-                FontSize="12"
-                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                TextTrimming="CharacterEllipsis" />
-        </StackPanel>
+            Grid.Row="1"
+            Height="1"
+            Margin="16,0,16,8"
+            Background="{ThemeResource DividerStrokeColorDefaultBrush}" />
     </Grid>
 </UserControl>
