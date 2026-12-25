@@ -2,7 +2,6 @@
 
 using DiscordRPC;
 using NLog;
-using SynToolkit.Utils;
 using System;
 
 namespace SynToolkit.Services
@@ -55,7 +54,7 @@ namespace SynToolkit.Services
 
                 _presence = new RichPresence
                 {
-                    Details = "Using the best Toolkit",
+                    Details = "Using The Best Toolkit",
                     State = "Configuring Windows",
                     Timestamps = Timestamps.Now,
                     Assets = assets,
@@ -64,7 +63,7 @@ namespace SynToolkit.Services
                         new Button
                         {
                             Label = "SynToolkit",
-                            Url = CommunityLinks.SynergyOsRepoUrl
+                            Url = "https://github.com/synergy-tweaks/syntoolkit"
                         }
                     }
                 };
@@ -91,7 +90,7 @@ namespace SynToolkit.Services
             {
                 if (!_isPlayingGame)
                 {
-                    _presence.Details = "Using the best Toolkit";
+                    _presence.Details = "Using The Best Toolkit";
                     _presence.State = state;
                     _client.SetPresence(_presence);
                 }
@@ -145,7 +144,7 @@ namespace SynToolkit.Services
             try
             {
                 _isPlayingGame = false;
-                _presence.Details = "Using the best Toolkit";
+                _presence.Details = "Using the best toolkit";
                 _presence.State = string.IsNullOrWhiteSpace(_lastNavigationState)
                     ? "Configuring Windows"
                     : _lastNavigationState;
