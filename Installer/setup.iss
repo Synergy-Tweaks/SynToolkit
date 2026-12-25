@@ -564,10 +564,28 @@ begin
   Log('Installed Synergy support payload validation completed without executing tweak scripts.');
 end;
 
+// The [Run] entry is skipped in silent mode, so other silent installs never open the
+// app. An update started from inside SynToolkit passes /RELAUNCH=1 to get it back.
+procedure RelaunchAfterAppUpdate();
+var
+  ResultCode: Integer;
+begin
+  if (not WizardSilent) or (ExpandConstant('{param:RELAUNCH|0}') <> '1') then
+    exit;
+
+  if Exec(ExpandConstant('{app}\{#MyAppExeName}'), '', ExpandConstant('{app}'),
+      SW_SHOWNORMAL, ewNoWait, ResultCode) then
+    Log('Reopened {#MyAppName} after the update.')
+  else
+    Log('Could not reopen {#MyAppName}: ' + SysErrorMessage(ResultCode));
+end;
+
 procedure CurStepChanged(CurStep: TSetupStep);
 begin
   if CurStep = ssPostInstall then
-    RunPostInstallPreparation();
+    RunPostInstallPreparation()
+  else if CurStep = ssDone then
+    RelaunchAfterAppUpdate();
 end;
 
 procedure CurPageChanged(CurPageID: Integer);
