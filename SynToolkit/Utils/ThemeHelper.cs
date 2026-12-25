@@ -23,6 +23,7 @@ namespace SynToolkit.Utils
     /// <summary>
     /// Persists and applies the app appearance: follow Windows, light, dark,
     /// or a true-black OLED dark theme with Mica turned off.
+    /// Fresh installs default to Black OLED.
     /// </summary>
     public static class ThemeHelper
     {
@@ -39,7 +40,7 @@ namespace SynToolkit.Utils
                 {
                     if (!RegistryHelper.TryReadValue(SettingsKey, ValueName, out object? value) || value is null)
                     {
-                        return AppThemeMode.System;
+                        return AppThemeMode.Oled;
                     }
 
                     return Parse(value.ToString());
@@ -47,7 +48,7 @@ namespace SynToolkit.Utils
                 catch (Exception exception)
                 {
                     App.logger?.Warn(exception, "Unable to read the app theme preference.");
-                    return AppThemeMode.System;
+                    return AppThemeMode.Oled;
                 }
             }
         }
@@ -160,7 +161,7 @@ namespace SynToolkit.Utils
                 return mode;
             }
 
-            return AppThemeMode.System;
+            return AppThemeMode.Oled;
         }
 
         private static ElementTheme ResolveElementTheme(AppThemeMode mode) =>

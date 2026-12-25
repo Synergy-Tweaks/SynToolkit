@@ -72,6 +72,7 @@ Source: "Synergy\*"; DestDir: "{commonappdata}\Synergy"; Flags: ignoreversion re
 Root: HKLM; Subkey: "Software\SynToolkit"; ValueType: string; ValueName: "Channel"; ValueData: "{#AppChannel}"; Flags: uninsdeletevalue
 Root: HKLM; Subkey: "Software\SynToolkit"; ValueType: string; ValueName: "Version"; ValueData: "{#MyAppVersion}"; Flags: uninsdeletevalue
 Root: HKLM; Subkey: "Software\SynToolkit"; ValueType: string; ValueName: "lang"; ValueData: "en_us"; Flags: createvalueifdoesntexist
+Root: HKLM; Subkey: "Software\SynToolkit"; ValueType: string; ValueName: "AppTheme"; ValueData: "Oled"; Flags: createvalueifdoesntexist
 
 [Icons]
 Name: "{autoprograms}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; WorkingDir: "{app}"; IconFilename: "{app}\{#MyAppExeName}"

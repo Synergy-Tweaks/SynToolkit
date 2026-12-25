@@ -210,7 +210,7 @@ namespace SynToolkit.Views
                 SystemInformationSnapshot snapshot = detector.Detect();
 
                 WindowsIdentityText.Text = WindowsVersionService.FormatDetected(WindowsVersionService.Current)
-                    + $" â€¢ {snapshot.Architecture}";
+                    + $" \u2022 {snapshot.Architecture}";
 
                 if (snapshot.CustomWindowsBuild is not null)
                 {
@@ -268,7 +268,7 @@ namespace SynToolkit.Views
 
             if (AppThemeCombo.SelectedItem is null)
             {
-                AppThemeCombo.SelectedItem = AppThemeSystemItem;
+                AppThemeCombo.SelectedItem = AppThemeOledItem;
             }
 
             _appThemeReady = true;
