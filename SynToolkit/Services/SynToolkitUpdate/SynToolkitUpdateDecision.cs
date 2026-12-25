@@ -44,7 +44,7 @@ namespace SynToolkit.Services.SynToolkitUpdate
                 return SynToolkitUpdateAvailability.Unknown;
             }
 
-            return SynergyOsSemVer.IsNewer(latestRelease.Version, installedVersion)
+            return SynToolkitVersionSync.IsUpdateAvailable(latestRelease.Version, installedVersion)
                 ? SynToolkitUpdateAvailability.UpdateAvailable
                 : SynToolkitUpdateAvailability.UpToDate;
         }

@@ -223,6 +223,19 @@ begin
   end;
 end;
 
+function IsVersionSyncDowngrade(): Boolean;
+begin
+  // Pre-reset builds used 1.1 through 1.9. The synced series restarts at 1.0,
+  // so Setup must be allowed to install 1.0 over those versions, including
+  // silent in-app updates.
+  Result :=
+    (ParseVersionPart(InstalledVersion, 0) = 1) and
+    (ParseVersionPart(InstalledVersion, 1) >= 1) and
+    (ParseVersionPart(InstalledVersion, 1) <= 9) and
+    (ParseVersionPart(InstallerVersion, 0) = 1) and
+    (ParseVersionPart(InstallerVersion, 1) = 0);
+end;
+
 function DetermineUpgradeMode(): Integer;
 var
   Comparison: Integer;
@@ -286,13 +299,25 @@ begin
 
     MODE_DOWNGRADE:
       begin
-        Response := MsgBox(
-          'A newer version is already installed!' + #13#10 + #13#10 +
-          'Installed version: ' + InstalledVersion + #13#10 +
-          'This installer version: ' + InstallerVersion + #13#10 + #13#10 +
-          'Downgrading is not recommended and may cause issues.' + #13#10 +
-          'Are you sure you want to continue?',
-          mbError, MB_YESNO);
+        if IsVersionSyncDowngrade() then
+        begin
+          Response := SuppressibleMsgBox(
+            'Setup will install {#MyAppName} ' + InstallerVersion + ' over ' + InstalledVersion + '.' + #13#10 + #13#10 +
+            'This moves the app onto the synced 1.0 version series.' + #13#10 +
+            'Your settings and profiles will be preserved.' + #13#10 + #13#10 +
+            'Continue?',
+            mbConfirmation, MB_YESNO, IDYES);
+        end
+        else
+        begin
+          Response := SuppressibleMsgBox(
+            'A newer version is already installed!' + #13#10 + #13#10 +
+            'Installed version: ' + InstalledVersion + #13#10 +
+            'This installer version: ' + InstallerVersion + #13#10 + #13#10 +
+            'Downgrading is not recommended and may cause issues.' + #13#10 +
+            'Are you sure you want to continue?',
+            mbError, MB_YESNO, IDNO);
+        end;
         if Response <> IDYES then
         begin
           Result := False;
@@ -564,8 +589,16 @@ begin
         end;
       MODE_DOWNGRADE:
         begin
-          PageTitle := 'Downgrade {#MyAppName}';
-          PageDescription := 'Setup will downgrade {#MyAppName} from ' + InstalledVersion + ' to ' + InstallerVersion + '.';
+          if IsVersionSyncDowngrade() then
+          begin
+            PageTitle := 'Update {#MyAppName}';
+            PageDescription := 'Setup will install {#MyAppName} ' + InstallerVersion + ' over ' + InstalledVersion + ' to sync version numbering.';
+          end
+          else
+          begin
+            PageTitle := 'Downgrade {#MyAppName}';
+            PageDescription := 'Setup will downgrade {#MyAppName} from ' + InstalledVersion + ' to ' + InstallerVersion + '.';
+          end;
         end;
     else
       begin
@@ -590,9 +623,14 @@ begin
           '{#MyAppName} ' + InstallerVersion + ' has been successfully repaired.' + #13#10 + #13#10 +
           'Your settings and profiles have been preserved.';
       MODE_DOWNGRADE:
-        WizardForm.FinishedLabel.Caption :=
-          '{#MyAppName} has been downgraded to version ' + InstallerVersion + '.' + #13#10 + #13#10 +
-          'Your settings and profiles have been preserved.';
+        if IsVersionSyncDowngrade() then
+          WizardForm.FinishedLabel.Caption :=
+            '{#MyAppName} has been updated to version ' + InstallerVersion + '.' + #13#10 + #13#10 +
+            'Your settings and profiles have been preserved.'
+        else
+          WizardForm.FinishedLabel.Caption :=
+            '{#MyAppName} has been downgraded to version ' + InstallerVersion + '.' + #13#10 + #13#10 +
+            'Your settings and profiles have been preserved.';
     else
       WizardForm.FinishedLabel.Caption :=
         '{#MyAppName} ' + InstallerVersion + ' has been successfully installed.' + #13#10 + #13#10 +

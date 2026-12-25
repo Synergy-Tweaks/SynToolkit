@@ -17,6 +17,7 @@ internal static class SynToolkitUpdateTests
         RunStep(nameof(TestLegacyCachedTagUrlMigrated), TestLegacyCachedTagUrlMigrated);
         RunStep(nameof(TestParsePrefersAssetVersionAndIgnoresHtmlUrl), TestParsePrefersAssetVersionAndIgnoresHtmlUrl);
         RunStep(nameof(TestHelperAndCheckerAgreeOnNewer), TestHelperAndCheckerAgreeOnNewer);
+        RunStep(nameof(TestVersionSyncAllowsOnePointZeroReset), TestVersionSyncAllowsOnePointZeroReset);
         RunStep(nameof(TestManualCheckNeverReopensNotice), TestManualCheckNeverReopensNotice);
         Console.WriteLine("SynToolkitUpdateTests: all passed.");
     }
@@ -202,6 +203,27 @@ internal static class SynToolkitUpdateTests
         AssertEqual(
             SynToolkitUpdateAvailability.UpToDate,
             SynToolkitUpdateDecision.GetUpdateStatus("1.7.0.0", Release("1.7.0")));
+    }
+
+    private static void TestVersionSyncAllowsOnePointZeroReset()
+    {
+        AssertTrue(SynToolkitVersionSync.IsUpdateAvailable("1.0.0", "1.9.0.0"));
+        AssertTrue(SynToolkitVersionSync.IsUpdateAvailable("1.0", "1.8.0"));
+        AssertTrue(SynToolkitVersionSync.IsResetDowngrade("1.0.1", "1.9.0"));
+        AssertFalse(SynToolkitVersionSync.IsUpdateAvailable("1.0.0", "1.0.0"));
+        AssertFalse(SynToolkitVersionSync.IsUpdateAvailable("1.8.0", "1.9.0"));
+        AssertFalse(SynToolkitVersionSync.IsUpdateAvailable("1.1.0", "1.9.0"));
+        AssertTrue(SynToolkitVersionSync.IsUpdateAvailable("1.10.0", "1.9.0"));
+
+        SynToolkitUpdateStatus status = new(new Version(1, 9, 0, 0), new Version(1, 0, 0), "https://example.com/setup.exe");
+        AssertTrue(status.IsUpdateAvailable);
+
+        AssertEqual(
+            SynToolkitUpdateAvailability.UpdateAvailable,
+            SynToolkitUpdateDecision.GetUpdateStatus("1.9.0.0", Release("1.0.0")));
+        AssertEqual(
+            SynToolkitUpdateAvailability.UpToDate,
+            SynToolkitUpdateDecision.GetUpdateStatus("1.0.0", Release("1.0.0")));
     }
 
     private static void TestManualCheckNeverReopensNotice()

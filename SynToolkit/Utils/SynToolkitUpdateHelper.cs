@@ -29,7 +29,9 @@ namespace SynToolkit.Utils
         public bool IsUpdateAvailable =>
             AvailableVersion is not null &&
             !string.IsNullOrWhiteSpace(DownloadUrl) &&
-            SynergyOsSemVer.IsNewer(AvailableVersion.ToString(), CurrentVersion.ToString());
+            SynToolkit.Services.SynToolkitUpdate.SynToolkitVersionSync.IsUpdateAvailable(
+                AvailableVersion.ToString(),
+                CurrentVersion.ToString());
     }
 
     public static class SynToolkitUpdateHelper
