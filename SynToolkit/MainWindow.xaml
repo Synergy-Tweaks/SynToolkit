@@ -102,98 +102,10 @@
             SelectionChanged="NavigationViewControl_SelectionChanged">
             <!--Main Content-->
             <NavigationView.Content>
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="*" />
-                    </Grid.RowDefinitions>
-                    <!-- In-flow update banners: stacked so both can show without overlap. -->
-                    <StackPanel Grid.Row="0" Spacing="0">
-                        <InfoBar
-                            x:Name="SynergyOsUpdateInfoBar"
-                            Margin="0,8,12,4"
-                            HorizontalAlignment="Stretch"
-                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                            BorderThickness="1"
-                            IsClosable="True"
-                            IsOpen="False"
-                            Severity="Informational">
-                            <StackPanel Spacing="12">
-                                <TextBlock
-                                    x:Name="SynergyOsUpdatePublished"
-                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                    TextWrapping="WrapWholeWords"
-                                    Visibility="Collapsed" />
-                                <toolkit:WrapPanel
-                                    HorizontalSpacing="8"
-                                    Orientation="Horizontal"
-                                    VerticalSpacing="8">
-                                    <Button
-                                        x:Name="SynergyOsViewReleaseButton"
-                                        Click="SynergyOsViewReleaseButton_Click"
-                                        Style="{StaticResource AccentButtonStyle}" />
-                                    <Button
-                                        x:Name="SynergyOsRemindLaterButton"
-                                        Click="SynergyOsRemindLaterButton_Click" />
-                                    <Button
-                                        x:Name="SynergyOsSkipVersionButton"
-                                        Click="SynergyOsSkipVersionButton_Click" />
-                                </toolkit:WrapPanel>
-                            </StackPanel>
-                        </InfoBar>
-                        <InfoBar
-                            x:Name="SynToolkitUpdateInfoBar"
-                            Margin="0,0,12,4"
-                            HorizontalAlignment="Stretch"
-                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                            BorderThickness="1"
-                            IsClosable="True"
-                            IsOpen="False"
-                            Severity="Informational">
-                            <StackPanel Spacing="12">
-                                <TextBlock
-                                    x:Name="SynToolkitUpdatePublished"
-                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                    TextWrapping="WrapWholeWords"
-                                    Visibility="Collapsed" />
-                                <toolkit:WrapPanel
-                                    HorizontalSpacing="8"
-                                    Orientation="Horizontal"
-                                    VerticalSpacing="8">
-                                    <Button
-                                        x:Name="SynToolkitViewReleaseButton"
-                                        Click="SynToolkitViewReleaseButton_Click"
-                                        Style="{StaticResource AccentButtonStyle}" />
-                                    <Button
-                                        x:Name="SynToolkitRemindLaterButton"
-                                        Click="SynToolkitRemindLaterButton_Click" />
-                                    <Button
-                                        x:Name="SynToolkitSkipVersionButton"
-                                        Click="SynToolkitSkipVersionButton_Click" />
-                                </toolkit:WrapPanel>
-                            </StackPanel>
-                        </InfoBar>
-                    </StackPanel>
-                    <Grid Grid.Row="1">
-                        <Frame
-                            x:Name="ContentFrame"
-                            Navigated="ContentFrame_Navigated"
-                            NavigationFailed="ContentFrame_NavigationFailed" />
-                        <InfoBar
-                            x:Name="UpdateTitleBar"
-                            Margin="0,26,36,0"
-                            HorizontalAlignment="Right"
-                            VerticalAlignment="Top"
-                            Background="#30313E"
-                            IsOpen="False">
-                            <InfoBar.ActionButton>
-                                <HyperlinkButton x:Name="LearnMoreBtn" NavigateUri="https://github.com/synergy-tweaks/synergyos/releases" />
-                            </InfoBar.ActionButton>
-                        </InfoBar>
-                    </Grid>
-                </Grid>
+                <Frame
+                    x:Name="ContentFrame"
+                    Navigated="ContentFrame_Navigated"
+                    NavigationFailed="ContentFrame_NavigationFailed" />
             </NavigationView.Content>
             <NavigationView.Resources>
                 <Thickness x:Key="NavigationViewContentMargin">0,48,0,0</Thickness>

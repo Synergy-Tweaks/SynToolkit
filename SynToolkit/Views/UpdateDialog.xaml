@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentDialog
+    x:Class="SynToolkit.Views.UpdateDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:SynToolkit.Controls"
+    xmlns:toolkit="using:CommunityToolkit.WinUI.Controls"
+    Closing="Dialog_Closing"
+    Opened="Dialog_Opened">
+
+    <Grid MaxWidth="480">
+        <StackPanel x:Name="OffersPanel" Spacing="20">
+            <controls:UpdateOfferCard
+                x:Name="ToolkitCard"
+                LaterRequested="ToolkitCard_LaterRequested"
+                NotesRequested="ToolkitCard_NotesRequested"
+                PrimaryRequested="ToolkitCard_PrimaryRequested"
+                SkipRequested="ToolkitCard_SkipRequested"
+                Visibility="Collapsed" />
+            <Border
+                x:Name="OffersDivider"
+                Height="1"
+                Background="{ThemeResource DividerStrokeColorDefaultBrush}"
+                Visibility="Collapsed" />
+            <controls:UpdateOfferCard
+                x:Name="SynergyOsCard"
+                LaterRequested="SynergyOsCard_LaterRequested"
+                NotesRequested="SynergyOsCard_NotesRequested"
+                PrimaryRequested="SynergyOsCard_PrimaryRequested"
+                SkipRequested="SynergyOsCard_SkipRequested"
+                Visibility="Collapsed" />
+        </StackPanel>
+
+        <StackPanel x:Name="ProgressPanel" Spacing="12" Visibility="Collapsed">
+            <TextBlock
+                x:Name="ProgressTitle"
+                AutomationProperties.LiveSetting="Polite"
+                FontSize="18"
+                FontWeight="SemiBold"
+                TextWrapping="Wrap" />
+            <ProgressBar x:Name="DownloadBar" Maximum="1" />
+            <TextBlock
+                x:Name="ProgressText"
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                TextWrapping="Wrap" />
+            <TextBlock x:Name="CloseNoteText" TextWrapping="Wrap" />
+            <Button x:Name="CancelButton" Margin="0,4,0,0" Click="CancelButton_Click" />
+        </StackPanel>
+
+        <StackPanel x:Name="FailedPanel" Spacing="12" Visibility="Collapsed">
+            <TextBlock
+                x:Name="FailedTitle"
+                AutomationProperties.LiveSetting="Assertive"
+                FontSize="18"
+                FontWeight="SemiBold"
+                TextWrapping="Wrap" />
+            <TextBlock x:Name="FailedBody" TextWrapping="Wrap" />
+            <toolkit:WrapPanel
+                Margin="0,4,0,0"
+                HorizontalSpacing="8"
+                VerticalSpacing="8">
+                <Button x:Name="TryAgainButton" Click="ToolkitCard_PrimaryRequested" Style="{StaticResource AccentButtonStyle}" />
+                <Button x:Name="FailedReleaseButton" Click="ToolkitCard_NotesRequested" />
+                <Button x:Name="FailedLaterButton" Click="ToolkitCard_LaterRequested" />
+            </toolkit:WrapPanel>
+        </StackPanel>
+    </Grid>
+</ContentDialog>

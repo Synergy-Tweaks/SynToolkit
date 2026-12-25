@@ -747,8 +747,7 @@ namespace SynToolkit
                     mainWindow.DispatcherQueue.TryEnqueue(() =>
                     {
                         mainWindow.ApplyWindowPlacement();
-                        mainWindow.StartSynergyOsUpdateChecks();
-                        mainWindow.StartSynToolkitUpdateChecks();
+                        mainWindow.StartUpdateChecks();
                     });
                 }
             }

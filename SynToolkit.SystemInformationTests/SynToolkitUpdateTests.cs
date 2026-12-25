@@ -19,6 +19,7 @@ internal static class SynToolkitUpdateTests
         RunStep(nameof(TestHelperAndCheckerAgreeOnNewer), TestHelperAndCheckerAgreeOnNewer);
         RunStep(nameof(TestVersionSyncAllowsOnePointZeroReset), TestVersionSyncAllowsOnePointZeroReset);
         RunStep(nameof(TestManualCheckNeverReopensNotice), TestManualCheckNeverReopensNotice);
+        RunStep(nameof(TestDownload), () => TestDownload().GetAwaiter().GetResult());
         Console.WriteLine("SynToolkitUpdateTests: all passed.");
     }
 
@@ -107,6 +108,90 @@ internal static class SynToolkitUpdateTests
             now,
             updatesEnabled: true,
             notifiedThisSession: false));
+    }
+
+    private static async Task TestDownload()
+    {
+        const string url = "https://github.com/Synergy-Tweaks/SynToolkit/releases/download/1/SynToolkit-Setup-1.0.0.exe";
+        byte[] payload = new byte[3 * 1024 * 1024];
+        new Random(1).NextBytes(payload);
+        string digest = "sha256:" + Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(payload));
+        string path = Path.Combine(Path.GetTempPath(), "SynToolkit-tests", Guid.NewGuid().ToString("N") + ".bin");
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        try
+        {
+            ProgressLog log = new();
+            using HttpClient client = new(new PayloadHandler(payload));
+            await UpdatePackageDownloader.DownloadAsync(client, url, payload.Length, digest, path, log);
+            AssertTrue(File.ReadAllBytes(path).AsSpan().SequenceEqual(payload));
+            AssertEqual(0L, log.Items[0].BytesReceived);
+            AssertTrue(log.Items.Count(item => item.Stage == UpdateInstallStage.Downloading) >= 5);
+            AssertEqual(UpdateInstallStage.Verifying, log.Items[^1].Stage);
+
+            await AssertFails<InvalidOperationException>(() =>
+                UpdatePackageDownloader.DownloadAsync(client, url, payload.Length + 1, digest, path));
+            await AssertFails<InvalidOperationException>(() =>
+                UpdatePackageDownloader.DownloadAsync(client, url, payload.Length, "sha256:00", path));
+
+            using HttpClient redirected = new(new PayloadHandler(payload, "https://example.com/setup.exe"));
+            await AssertFails<InvalidOperationException>(() =>
+                UpdatePackageDownloader.DownloadAsync(redirected, url, payload.Length, digest, path));
+
+            using CancellationTokenSource cancellation = new();
+            await AssertFails<OperationCanceledException>(() => UpdatePackageDownloader.DownloadAsync(
+                client,
+                url,
+                payload.Length,
+                digest,
+                path,
+                new ProgressLog { OnReport = item => { if (item.BytesReceived > 0) { cancellation.Cancel(); } } },
+                cancellation.Token));
+            AssertTrue(new FileInfo(path).Length < payload.Length);
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
+
+    private static async Task AssertFails<TException>(Func<Task> action)
+        where TException : Exception
+    {
+        try
+        {
+            await action();
+        }
+        catch (TException)
+        {
+            return;
+        }
+
+        throw new InvalidOperationException($"Expected {typeof(TException).Name}.");
+    }
+
+    private sealed class ProgressLog : IProgress<UpdateInstallProgress>
+    {
+        public List<UpdateInstallProgress> Items { get; } = new();
+
+        public Action<UpdateInstallProgress>? OnReport { get; init; }
+
+        public void Report(UpdateInstallProgress value)
+        {
+            Items.Add(value);
+            OnReport?.Invoke(value);
+        }
+    }
+
+    private sealed class PayloadHandler(byte[] payload, string? finalUrl = null) : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(
+            HttpRequestMessage request,
+            CancellationToken cancellationToken) =>
+            Task.FromResult(new HttpResponseMessage(System.Net.HttpStatusCode.OK)
+            {
+                Content = new ByteArrayContent(payload),
+                RequestMessage = finalUrl is null ? request : new HttpRequestMessage(HttpMethod.Get, finalUrl)
+            });
     }
 
     private static void TestNoticeContent()

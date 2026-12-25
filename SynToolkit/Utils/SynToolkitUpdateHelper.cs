@@ -6,12 +6,12 @@ using System.IO;
 using System.Linq;
 using System.Net.Http;
 using System.Reflection;
-using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using SynToolkit.Services.SynergyOsUpdate;
+using SynToolkit.Services.SynToolkitUpdate;
 
 namespace SynToolkit.Utils
 {
@@ -20,7 +20,8 @@ namespace SynToolkit.Utils
         Version? AvailableVersion,
         string? DownloadUrl,
         long? ExpectedSize = null,
-        string? ExpectedDigest = null)
+        string? ExpectedDigest = null,
+        string? ReleaseNotes = null)
     {
         /// <summary>
         /// Uses the same SemVer comparison as the SynToolkit update notice
@@ -84,7 +85,7 @@ namespace SynToolkit.Utils
                             : null;
                         return (name, url, length, assetDigest);
                     })
-                    .Where(asset => IsSetupExecutable(asset.name) && IsTrustedDownloadUrl(asset.url))
+                    .Where(asset => IsSetupExecutable(asset.name) && UpdatePackageDownloader.IsTrustedDownloadUrl(asset.url))
                     .FirstOrDefault();
 
                 // Take the version from the same asset that will be executed, so
@@ -95,7 +96,12 @@ namespace SynToolkit.Utils
                         ? resolved
                         : null;
 
-                _cachedStatus = new SynToolkitUpdateStatus(currentVersion, version, downloadUrl, size, digest);
+                string? notes = release.RootElement.TryGetProperty("body", out JsonElement body) &&
+                    body.ValueKind == JsonValueKind.String
+                        ? body.GetString()
+                        : null;
+
+                _cachedStatus = new SynToolkitUpdateStatus(currentVersion, version, downloadUrl, size, digest, notes);
                 _cacheExpiresUtc = DateTimeOffset.UtcNow.Add(CacheDuration);
                 return _cachedStatus;
             }
@@ -117,69 +123,40 @@ namespace SynToolkit.Utils
             }
         }
 
-        public static async Task<bool> InstallUpdateAsync(CancellationToken cancellationToken = default)
+        /// <summary>
+        /// Downloads and verifies the latest installer, starts it and closes the app.
+        /// Canceling has no effect once the installer has started.
+        /// </summary>
+        public static async Task<UpdateInstallOutcome> InstallUpdateAsync(
+            IProgress<UpdateInstallProgress>? progress = null,
+            CancellationToken cancellationToken = default)
         {
-            SynToolkitUpdateStatus status = await CheckUpdatesAsync(cancellationToken: cancellationToken);
-            if (!status.IsUpdateAvailable || string.IsNullOrWhiteSpace(status.DownloadUrl))
-            {
-                return false;
-            }
-
             string tempDirectory = Path.Combine(Path.GetTempPath(), "SynToolkit", Guid.NewGuid().ToString("N"));
             string installerPath = Path.Combine(tempDirectory, "SynToolkit-Setup.exe");
             bool installerStarted = false;
 
             try
             {
+                // A failed check is cached for a while, so always ask again here.
+                SynToolkitUpdateStatus status = await CheckUpdatesAsync(forceRefresh: true, cancellationToken);
+                if (!status.IsUpdateAvailable || string.IsNullOrWhiteSpace(status.DownloadUrl))
+                {
+                    App.logger.Warn("[Update] No installable SynToolkit release was found.");
+                    return UpdateInstallOutcome.Failed;
+                }
+
                 Directory.CreateDirectory(tempDirectory);
-
-                using (HttpResponseMessage response = await Client.GetAsync(
+                await UpdatePackageDownloader.DownloadAsync(
+                    Client,
                     status.DownloadUrl,
-                    HttpCompletionOption.ResponseHeadersRead,
-                    cancellationToken))
-                {
-                    response.EnsureSuccessStatusCode();
+                    status.ExpectedSize,
+                    status.ExpectedDigest,
+                    installerPath,
+                    progress,
+                    cancellationToken);
 
-                    // Redirects are followed automatically, so check where the bytes
-                    // actually came from before writing them to disk.
-                    if (!IsTrustedDownloadUrl(response.RequestMessage?.RequestUri?.AbsoluteUri))
-                    {
-                        throw new InvalidOperationException("The update download came from an untrusted host.");
-                    }
-
-                    await using Stream source = await response.Content.ReadAsStreamAsync(cancellationToken);
-                    await using FileStream destination = new(
-                        installerPath,
-                        FileMode.Create,
-                        FileAccess.Write,
-                        FileShare.None,
-                        bufferSize: 81920,
-                        FileOptions.Asynchronous | FileOptions.SequentialScan);
-                    await source.CopyToAsync(destination, cancellationToken);
-                    await destination.FlushAsync(cancellationToken);
-                }
-
-                long downloadedSize = new FileInfo(installerPath).Length;
-                if (downloadedSize == 0 ||
-                    (status.ExpectedSize is long expectedSize && downloadedSize != expectedSize))
-                {
-                    throw new InvalidOperationException(
-                        $"The update download is incomplete ({downloadedSize} of {status.ExpectedSize?.ToString() ?? "unknown"} bytes).");
-                }
-
-                if (!string.IsNullOrWhiteSpace(status.ExpectedDigest))
-                {
-                    string actualDigest = await ComputeSha256Async(installerPath, cancellationToken);
-                    if (!DigestMatches(status.ExpectedDigest, actualDigest))
-                    {
-                        throw new InvalidOperationException("The update download failed its SHA-256 integrity check.");
-                    }
-                }
-                else
-                {
-                    // Older releases publish no digest; only the size above was checked.
-                    App.logger.Warn("[Update] The release publishes no SHA-256 digest; only the download size was verified.");
-                }
+                cancellationToken.ThrowIfCancellationRequested();
+                progress?.Report(new UpdateInstallProgress(UpdateInstallStage.Starting));
 
                 using Process? installerProcess = Process.Start(new ProcessStartInfo
                 {
@@ -198,14 +175,13 @@ namespace SynToolkit.Utils
 
                 // Give the installer a moment to fail fast (blocked, bad args), but
                 // don't hold the app open while it replaces our files.
-                using (CancellationTokenSource settleGate = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken))
+                using (CancellationTokenSource settleGate = new(TimeSpan.FromSeconds(10)))
                 {
-                    settleGate.CancelAfter(TimeSpan.FromSeconds(10));
                     try
                     {
                         await installerProcess.WaitForExitAsync(settleGate.Token);
                     }
-                    catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
+                    catch (OperationCanceledException)
                     {
                         // Still installing; hand over to it.
                     }
@@ -218,16 +194,16 @@ namespace SynToolkit.Utils
                 }
 
                 App.ShutdownApplication();
-                return true;
+                return UpdateInstallOutcome.Started;
             }
-            catch (OperationCanceledException)
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
             {
-                return false;
+                return UpdateInstallOutcome.Canceled;
             }
             catch (Exception exception)
             {
                 App.logger.Error(exception, "Failed to install the SynToolkit update.");
-                return false;
+                return UpdateInstallOutcome.Failed;
             }
             finally
             {
@@ -236,30 +212,6 @@ namespace SynToolkit.Utils
                     TryDeleteDirectory(tempDirectory);
                 }
             }
-        }
-
-        private static async Task<string> ComputeSha256Async(string path, CancellationToken cancellationToken)
-        {
-            await using FileStream stream = File.OpenRead(path);
-            byte[] hash = await SHA256.HashDataAsync(stream, cancellationToken);
-            return Convert.ToHexString(hash);
-        }
-
-        private static bool DigestMatches(string expectedDigest, string actualHexDigest)
-        {
-            const string sha256Prefix = "sha256:";
-            string expected = expectedDigest.Trim();
-            if (!expected.StartsWith(sha256Prefix, StringComparison.OrdinalIgnoreCase))
-            {
-                // GitHub only publishes sha256 digests today; anything else can't be checked.
-                App.logger.Warn($"[Update] Ignoring unsupported digest algorithm: {expectedDigest}");
-                return true;
-            }
-
-            return string.Equals(
-                expected[sha256Prefix.Length..].Trim(),
-                actualHexDigest,
-                StringComparison.OrdinalIgnoreCase);
         }
 
         private static void TryDeleteDirectory(string path)
@@ -322,12 +274,6 @@ namespace SynToolkit.Utils
             !string.IsNullOrWhiteSpace(assetName) &&
             assetName.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) &&
             assetName.StartsWith("SynToolkit-Setup", StringComparison.OrdinalIgnoreCase);
-
-        private static bool IsTrustedDownloadUrl(string? url) =>
-            Uri.TryCreate(url, UriKind.Absolute, out Uri? uri) &&
-            uri.Scheme == Uri.UriSchemeHttps &&
-            (uri.Host.Equals("github.com", StringComparison.OrdinalIgnoreCase) ||
-             uri.Host.EndsWith(".githubusercontent.com", StringComparison.OrdinalIgnoreCase));
 
         private static bool TryGetSetupVersion(string? assetName, out Version? version)
         {

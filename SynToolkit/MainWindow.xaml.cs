@@ -39,6 +39,7 @@ namespace SynToolkit
         private bool _isNavigating;
         private const int MaximumMainFrameHistoryEntries = 16;
 
+        private const int UpdateNotesMaxLength = 4000;
         private const int DefaultWindowWidth = 1250;
         private const int DefaultWindowHeight = 850;
         private const int MinimumWindowWidth = 516;
@@ -46,10 +47,7 @@ namespace SynToolkit
         private const int PersistableMinimumWidth = 800;
         private const int PersistableMinimumHeight = 600;
 
-        private SynergyOsCachedRelease _pendingSynergyOsRelease;
-        private int _synergyOsUpdateCheckRunning;
-        private SynToolkitCachedRelease _pendingSynToolkitRelease;
-        private int _synToolkitUpdateCheckRunning;
+        private bool _isCheckingForUpdates;
         private int _badgeUpdatePending;
 
         public MainWindow()
@@ -118,8 +116,7 @@ namespace SynToolkit
             InitializeGpuTabIcon();
             _ = RefreshNeedsAttentionBadgeAsync();
             Activated += OnMainWindowActivated;
-            Activated += OnMainWindowActivatedForSynergyOsUpdate;
-            Activated += OnMainWindowActivatedForSynToolkitUpdate;
+            Activated += OnMainWindowActivatedForUpdates;
             this.Closed += AppBehaviorHelper.HandleMainWindowClosed;
 
             SubscribeToConfigurationChanges();
@@ -141,24 +138,12 @@ namespace SynToolkit
             ApplyWindowPlacement();
         }
 
-        private void OnMainWindowActivatedForSynergyOsUpdate(object sender, WindowActivatedEventArgs e)
+        private void OnMainWindowActivatedForUpdates(object sender, WindowActivatedEventArgs e)
         {
-            if (e.WindowActivationState == WindowActivationState.Deactivated)
+            if (e.WindowActivationState != WindowActivationState.Deactivated)
             {
-                return;
+                StartUpdateChecks();
             }
-
-            _ = RunSynergyOsUpdateCheckAsync(forceRefresh: false, ignoreSessionGate: false);
-        }
-
-        private void OnMainWindowActivatedForSynToolkitUpdate(object sender, WindowActivatedEventArgs e)
-        {
-            if (e.WindowActivationState == WindowActivationState.Deactivated)
-            {
-                return;
-            }
-
-            _ = RunSynToolkitUpdateCheckAsync(forceRefresh: false, ignoreSessionGate: false);
         }
 
         internal void ApplyWindowPlacement()
@@ -166,14 +151,9 @@ namespace SynToolkit
             SetWindowPosSize();
         }
 
-        internal void StartSynergyOsUpdateChecks()
+        internal void StartUpdateChecks()
         {
-            _ = RunSynergyOsUpdateCheckAsync(forceRefresh: false, ignoreSessionGate: false);
-        }
-
-        internal void StartSynToolkitUpdateChecks()
-        {
-            _ = RunSynToolkitUpdateCheckAsync(forceRefresh: false, ignoreSessionGate: false);
+            _ = CheckForUpdatesAsync();
         }
 
         /// <summary>
@@ -196,72 +176,123 @@ namespace SynToolkit
                 ignoreSessionGate: true,
                 cancellationToken);
 
-        private async Task<SynergyOsUpdateCheckResult> RunSynergyOsUpdateCheckAsync(
-            bool forceRefresh,
-            bool ignoreSessionGate,
-            CancellationToken cancellationToken = default)
+        /// <summary>
+        /// Checks both products and announces everything new in one dialog. Must run on the UI thread.
+        /// </summary>
+        private async Task CheckForUpdatesAsync()
         {
-            if (Interlocked.CompareExchange(ref _synergyOsUpdateCheckRunning, 1, 0) != 0)
-            {
-                return new SynergyOsUpdateCheckResult(
-                    SynergyOsUpdateCheckOutcome.SkippedThrottled,
-                    null,
-                    null,
-                    SynergyOsUpdateNotifyReason.NotNewer,
-                    ShouldNotify: false,
-                    null);
-            }
-
-            try
-            {
-                SynergyOsUpdateCheckResult result = await SynergyOsUpdateChecker.Default
-                    .CheckAsync(forceRefresh, ignoreSessionGate, cancellationToken)
-                    .ConfigureAwait(false);
-
-                bool showBanner = result.Latest is not null &&
-                    (result.ShouldNotify ||
-                     (ignoreSessionGate && result.Outcome == SynergyOsUpdateCheckOutcome.UpdateAvailable));
-
-                if (showBanner)
-                {
-                    DispatcherQueue.TryEnqueue(() =>
-                    {
-                        ShowSynergyOsUpdateInfoBar(result);
-                        SynergyOsUpdateChecker.Default.MarkNotifiedThisSession();
-                    });
-                }
-
-                return result;
-            }
-            catch (OperationCanceledException)
-            {
-                throw;
-            }
-            catch (Exception exception)
-            {
-                App.logger.Debug(exception, "SynergyOS update UI check failed.");
-                return new SynergyOsUpdateCheckResult(
-                    SynergyOsUpdateCheckOutcome.Failed,
-                    null,
-                    null,
-                    SynergyOsUpdateNotifyReason.LatestUnknown,
-                    ShouldNotify: false,
-                    "SynergyOsUpdate_CouldNotCheck");
-            }
-            finally
-            {
-                Interlocked.Exchange(ref _synergyOsUpdateCheckRunning, 0);
-            }
-        }
-
-        private void ShowSynergyOsUpdateInfoBar(SynergyOsUpdateCheckResult result)
-        {
-            if (result.Latest is null || result.InstalledVersion is null)
+            // Activation events repeat, also while the dialog is open.
+            if (_isCheckingForUpdates)
             {
                 return;
             }
 
-            _pendingSynergyOsRelease = result.Latest;
+            _isCheckingForUpdates = true;
+            try
+            {
+                Task<SynToolkitUpdateCheckResult> toolkitCheck = SynToolkitUpdateChecker.Default.CheckAsync();
+                Task<SynergyOsUpdateCheckResult> synergyOsCheck = SynergyOsUpdateChecker.Default.CheckAsync();
+                await Task.WhenAll(toolkitCheck, synergyOsCheck);
+                SynToolkitUpdateCheckResult toolkit = await toolkitCheck;
+                SynergyOsUpdateCheckResult synergyOs = await synergyOsCheck;
+
+                bool notifyToolkit = toolkit.ShouldNotify && toolkit.Latest is not null;
+                bool notifySynergyOs = synergyOs.ShouldNotify && synergyOs.Latest is not null;
+
+                // When another dialog is open, the next activation tries again.
+                if ((!notifyToolkit && !notifySynergyOs) || !CanShowUpdateDialog())
+                {
+                    return;
+                }
+
+                SynToolkitCachedRelease toolkitRelease = notifyToolkit ? toolkit.Latest : null;
+                Controls.UpdateOffer toolkitOffer = null;
+                bool canInstall = false;
+                if (notifyToolkit)
+                {
+                    (toolkitRelease, toolkitOffer, canInstall) = await CreateToolkitOfferAsync(toolkit);
+                }
+
+                Controls.UpdateOffer synergyOsOffer = notifySynergyOs
+                    ? await CreateSynergyOsOfferAsync(synergyOs)
+                    : null;
+
+                if (!CanShowUpdateDialog())
+                {
+                    return;
+                }
+
+                Views.UpdateDialog dialog = new(
+                    toolkitRelease,
+                    toolkitOffer,
+                    canInstall,
+                    notifySynergyOs ? synergyOs.Latest : null,
+                    synergyOsOffer)
+                {
+                    XamlRoot = RootGrid.XamlRoot,
+                    Style = Application.Current.Resources["DefaultContentDialogStyle"] as Style,
+                    // Popups follow Windows, not the theme picked in the app.
+                    RequestedTheme = RootGrid.ActualTheme
+                };
+                await dialog.ShowAsync();
+            }
+            catch (Exception exception)
+            {
+                App.logger.Warn(exception, "[Update] The update dialog could not be shown.");
+            }
+            finally
+            {
+                _isCheckingForUpdates = false;
+            }
+        }
+
+        private bool CanShowUpdateDialog() =>
+            AppWindow.IsVisible &&
+            RootGrid.XamlRoot is not null &&
+            !VisualTreeHelper.GetOpenPopupsForXamlRoot(RootGrid.XamlRoot).Any(popup => popup.Child is ContentDialog);
+
+        private static async Task<(SynToolkitCachedRelease Release, Controls.UpdateOffer Offer, bool CanInstall)>
+            CreateToolkitOfferAsync(SynToolkitUpdateCheckResult result)
+        {
+            SynToolkitCachedRelease release = result.Latest;
+            SynToolkitUpdateStatus status = await SynToolkitUpdateHelper.CheckUpdatesAsync();
+            if (status.IsUpdateAvailable)
+            {
+                string installable = SynergyOsSemVer.NormalizeDisplay(status.AvailableVersion.ToString());
+                if (SynergyOsSemVer.CompareVersions(installable, release.Version) != 0)
+                {
+                    // The cached check can be a day old; describe what will really be installed.
+                    release = new SynToolkitCachedRelease { Version = installable, HtmlUrl = release.HtmlUrl };
+                }
+            }
+
+            SynToolkitUpdateNoticeModel notice = SynToolkitUpdateNotice.Create(
+                release.Version,
+                ShortVersion(result.InstalledVersion),
+                release.PublishedAtUtc,
+                key => App.GetValueFromItemList(key),
+                CultureInfo.CurrentCulture);
+            string size = status.IsUpdateAvailable && status.ExpectedSize is long bytes
+                ? string.Format(
+                    CultureInfo.CurrentCulture,
+                    App.GetValueFromItemList("UpdateDialog_Size"),
+                    Views.UpdateDialog.Megabytes(bytes))
+                : null;
+
+            Controls.UpdateOffer offer = new(
+                notice.Title,
+                notice.BodyLine,
+                string.Join(" \u00b7 ", new[] { notice.PublishedLine, size }.Where(part => !string.IsNullOrWhiteSpace(part))),
+                status.IsUpdateAvailable ? ReleaseNotesText.Summarize(status.ReleaseNotes, maxLength: UpdateNotesMaxLength) : null,
+                status.IsUpdateAvailable ? App.GetValueFromItemList("UpdateDialog_UpdateNow") : notice.ViewReleaseLabel);
+            return (release, offer, status.IsUpdateAvailable);
+        }
+
+        private static async Task<Controls.UpdateOffer> CreateSynergyOsOfferAsync(SynergyOsUpdateCheckResult result)
+        {
+            GitHubRelease details = await new GitHubReleaseService().GetLatestReleaseAsync();
+            bool sameRelease = details is not null &&
+                SynergyOsSemVer.CompareVersions(details.TagName, result.Latest.Version) == 0;
 
             SynergyOsUpdateNoticeModel notice = SynergyOsUpdateNotice.Create(
                 result.Latest.Version,
@@ -269,172 +300,17 @@ namespace SynToolkit
                 result.Latest.PublishedAtUtc,
                 key => App.GetValueFromItemList(key),
                 CultureInfo.CurrentCulture);
-
-            SynergyOsUpdateInfoBar.Title = notice.Title;
-            SynergyOsUpdateInfoBar.Message = notice.BodyLine;
-            if (notice.HasPublishedLine)
-            {
-                SynergyOsUpdatePublished.Text = notice.PublishedLine;
-                SynergyOsUpdatePublished.Visibility = Visibility.Visible;
-            }
-            else
-            {
-                SynergyOsUpdatePublished.Text = string.Empty;
-                SynergyOsUpdatePublished.Visibility = Visibility.Collapsed;
-            }
-
-            SynergyOsViewReleaseButton.Content = notice.ViewReleaseLabel;
-            SynergyOsRemindLaterButton.Content = notice.RemindLaterLabel;
-            SynergyOsSkipVersionButton.Content = notice.SkipVersionLabel;
-            SynergyOsUpdateInfoBar.IsOpen = true;
+            return new Controls.UpdateOffer(
+                notice.Title,
+                notice.BodyLine,
+                notice.PublishedLine ?? string.Empty,
+                sameRelease ? ReleaseNotesText.Summarize(details.Body, details.Name, UpdateNotesMaxLength) : null,
+                notice.ViewReleaseLabel);
         }
 
-        private async void SynergyOsViewReleaseButton_Click(object sender, RoutedEventArgs e)
-        {
-            await CommunityLinks.LaunchUriAsync(SynergyOsReleaseUrl.ResolveSafeOpenUrl());
-        }
-
-        private void SynergyOsRemindLaterButton_Click(object sender, RoutedEventArgs e)
-        {
-            if (_pendingSynergyOsRelease is not null)
-            {
-                SynergyOsUpdateChecker.Default.RemindLater(_pendingSynergyOsRelease);
-            }
-
-            SynergyOsUpdateInfoBar.IsOpen = false;
-            _pendingSynergyOsRelease = null;
-        }
-
-        private void SynergyOsSkipVersionButton_Click(object sender, RoutedEventArgs e)
-        {
-            if (_pendingSynergyOsRelease is not null)
-            {
-                SynergyOsUpdateChecker.Default.SkipVersion(_pendingSynergyOsRelease);
-            }
-
-            SynergyOsUpdateInfoBar.IsOpen = false;
-            _pendingSynergyOsRelease = null;
-        }
-
-        private async Task<SynToolkitUpdateCheckResult> RunSynToolkitUpdateCheckAsync(
-            bool forceRefresh,
-            bool ignoreSessionGate,
-            CancellationToken cancellationToken = default)
-        {
-            if (Interlocked.CompareExchange(ref _synToolkitUpdateCheckRunning, 1, 0) != 0)
-            {
-                return new SynToolkitUpdateCheckResult(
-                    SynToolkitUpdateCheckOutcome.SkippedThrottled,
-                    null,
-                    null,
-                    SynToolkitUpdateNotifyReason.NotNewer,
-                    ShouldNotify: false,
-                    null);
-            }
-
-            try
-            {
-                SynToolkitUpdateCheckResult result = await SynToolkitUpdateChecker.Default
-                    .CheckAsync(forceRefresh, ignoreSessionGate, cancellationToken)
-                    .ConfigureAwait(false);
-
-                bool showBanner = result.Latest is not null &&
-                    (result.ShouldNotify ||
-                     (ignoreSessionGate && result.Outcome == SynToolkitUpdateCheckOutcome.UpdateAvailable));
-
-                if (showBanner)
-                {
-                    DispatcherQueue.TryEnqueue(() =>
-                    {
-                        ShowSynToolkitUpdateInfoBar(result);
-                        SynToolkitUpdateChecker.Default.MarkNotifiedThisSession();
-                    });
-                }
-
-                return result;
-            }
-            catch (OperationCanceledException)
-            {
-                throw;
-            }
-            catch (Exception exception)
-            {
-                App.logger.Debug(exception, "SynToolkit update UI check failed.");
-                return new SynToolkitUpdateCheckResult(
-                    SynToolkitUpdateCheckOutcome.Failed,
-                    null,
-                    null,
-                    SynToolkitUpdateNotifyReason.LatestUnknown,
-                    ShouldNotify: false,
-                    "SynToolkitUpdate_CouldNotCheck");
-            }
-            finally
-            {
-                Interlocked.Exchange(ref _synToolkitUpdateCheckRunning, 0);
-            }
-        }
-
-        private void ShowSynToolkitUpdateInfoBar(SynToolkitUpdateCheckResult result)
-        {
-            if (result.Latest is null || result.InstalledVersion is null)
-            {
-                return;
-            }
-
-            _pendingSynToolkitRelease = result.Latest;
-
-            SynToolkitUpdateNoticeModel notice = SynToolkitUpdateNotice.Create(
-                result.Latest.Version,
-                result.InstalledVersion,
-                result.Latest.PublishedAtUtc,
-                key => App.GetValueFromItemList(key),
-                CultureInfo.CurrentCulture);
-
-            SynToolkitUpdateInfoBar.Title = notice.Title;
-            SynToolkitUpdateInfoBar.Message = notice.BodyLine;
-            if (notice.HasPublishedLine)
-            {
-                SynToolkitUpdatePublished.Text = notice.PublishedLine;
-                SynToolkitUpdatePublished.Visibility = Visibility.Visible;
-            }
-            else
-            {
-                SynToolkitUpdatePublished.Text = string.Empty;
-                SynToolkitUpdatePublished.Visibility = Visibility.Collapsed;
-            }
-
-            SynToolkitViewReleaseButton.Content = notice.ViewReleaseLabel;
-            SynToolkitRemindLaterButton.Content = notice.RemindLaterLabel;
-            SynToolkitSkipVersionButton.Content = notice.SkipVersionLabel;
-            SynToolkitUpdateInfoBar.IsOpen = true;
-        }
-
-        private async void SynToolkitViewReleaseButton_Click(object sender, RoutedEventArgs e)
-        {
-            await CommunityLinks.LaunchUriAsync(SynToolkitReleaseUrl.ResolveSafeOpenUrl());
-        }
-
-        private void SynToolkitRemindLaterButton_Click(object sender, RoutedEventArgs e)
-        {
-            if (_pendingSynToolkitRelease is not null)
-            {
-                SynToolkitUpdateChecker.Default.RemindLater(_pendingSynToolkitRelease);
-            }
-
-            SynToolkitUpdateInfoBar.IsOpen = false;
-            _pendingSynToolkitRelease = null;
-        }
-
-        private void SynToolkitSkipVersionButton_Click(object sender, RoutedEventArgs e)
-        {
-            if (_pendingSynToolkitRelease is not null)
-            {
-                SynToolkitUpdateChecker.Default.SkipVersion(_pendingSynToolkitRelease);
-            }
-
-            SynToolkitUpdateInfoBar.IsOpen = false;
-            _pendingSynToolkitRelease = null;
-        }
+        /// <summary>Drops the empty fourth part of an assembly version: 1.9.0.0 becomes 1.9.0.</summary>
+        private static string ShortVersion(string version) =>
+            Version.TryParse(version, out Version parsed) && parsed.Revision == 0 ? parsed.ToString(3) : version;
 
         private void InitializeAccountHeader()
         {
@@ -577,9 +453,6 @@ namespace SynToolkit
 
         public void LoadText()
         {
-            // Updates
-            UpdateTitleBar.Title = App.GetValueFromItemList("NewUpdateDesc");
-            LearnMoreBtn.Content = App.GetValueFromItemList("LearnMore");
 
             // Navigation Items
             Home.Content = App.GetValueFromItemList("Home");
@@ -1126,12 +999,6 @@ namespace SynToolkit
 
             switch (type)
             {
-                case "newUpdate":
-                    title = App.GetValueFromItemList("NewUpdate");
-                    desc = App.GetValueFromItemList("NewUpdateDesc");
-                    primBtnTxt = App.GetValueFromItemList("Yes");
-                    command = new AsyncRelayCommand(SynToolkitUpdateHelper.InstallUpdateAsync);
-                    break;
                 case "restartApp":
                     title = App.GetValueFromItemList("RestartApp");
                     desc = App.GetValueFromItemList("RestartAppDesc");
