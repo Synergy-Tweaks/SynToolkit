@@ -57,16 +57,9 @@ namespace SynToolkit.Controls
                 typeof(HeaderTile),
                 new PropertyMetadata(null, OnLinkChanged));
 
-        private static readonly string[] OledResourceKeys =
-        [
-            "AcrylicBackgroundFillColorDefaultBrush",
-            "ButtonBackground",
-            "ButtonBackgroundPointerOver",
-            "ButtonBackgroundPressed",
-            "ControlFillColorDefaultBrush",
-            "ControlFillColorSecondaryBrush",
-            "ControlFillColorTertiaryBrush"
-        ];
+        private Style? _defaultButtonStyle;
+        private Brush? _defaultRootBackground;
+        private Brush? _defaultRootBorderBrush;
 
         public HeaderTile()
         {
@@ -74,6 +67,7 @@ namespace SynToolkit.Controls
             Loaded += HeaderTile_Loaded;
             Unloaded += HeaderTile_Unloaded;
             UpdateActionSemantics();
+            ApplyOledAppearance();
         }
 
         private void HeaderTile_Loaded(object sender, RoutedEventArgs e)
@@ -95,40 +89,29 @@ namespace SynToolkit.Controls
                 return;
             }
 
+            _defaultButtonStyle ??= TileButton.Style;
+            _defaultRootBackground ??= TileRoot.Background;
+            _defaultRootBorderBrush ??= TileRoot.BorderBrush;
+
             if (!ThemeHelper.IsOled)
             {
-                foreach (string key in OledResourceKeys)
-                {
-                    if (Resources.ContainsKey(key))
-                    {
-                        Resources.Remove(key);
-                    }
-                }
-
+                TileButton.Style = _defaultButtonStyle;
+                TileButton.ClearValue(Control.BackgroundProperty);
+                TileRoot.Background = _defaultRootBackground;
+                TileRoot.BorderBrush = _defaultRootBorderBrush;
                 TileRoot.BorderThickness = new Thickness(0);
-                RefreshThemeResources();
                 return;
             }
 
             SolidColorBrush black = new(Colors.Black);
-            SolidColorBrush hover = new(Color.FromArgb(255, 20, 20, 20));
-            SolidColorBrush pressed = new(Color.FromArgb(255, 28, 28, 28));
-            Resources["AcrylicBackgroundFillColorDefaultBrush"] = black;
-            Resources["ButtonBackground"] = black;
-            Resources["ButtonBackgroundPointerOver"] = hover;
-            Resources["ButtonBackgroundPressed"] = pressed;
-            Resources["ControlFillColorDefaultBrush"] = black;
-            Resources["ControlFillColorSecondaryBrush"] = hover;
-            Resources["ControlFillColorTertiaryBrush"] = pressed;
+            TileRoot.Background = black;
+            TileRoot.BorderBrush = new SolidColorBrush(Color.FromArgb(255, 42, 42, 42));
             TileRoot.BorderThickness = new Thickness(1);
-            RefreshThemeResources();
-        }
-
-        private void RefreshThemeResources()
-        {
-            ElementTheme current = RequestedTheme;
-            RequestedTheme = ElementTheme.Default;
-            RequestedTheme = current;
+            TileButton.Background = black;
+            if (Resources.TryGetValue("OledTileButtonStyle", out object? style) && style is Style oledStyle)
+            {
+                TileButton.Style = oledStyle;
+            }
         }
 
         private async void TileButton_Click(object sender, RoutedEventArgs e)
