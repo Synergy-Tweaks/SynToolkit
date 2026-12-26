@@ -405,7 +405,7 @@
   "UpdateDialog_DownloadProgress": "{0} / {1} MB",
   "UpdateDialog_Verifying": "Đang kiểm tra tệp đã tải",
   "UpdateDialog_Starting": "Đang mở trình cài đặt",
-  "UpdateDialog_CloseNote": "SynToolkit sẽ đóng khi trình cài đặt bắt đầu. Hãy mở lại sau khi cài đặt xong.",
+  "UpdateDialog_CloseNote": "SynToolkit sẽ đóng trong khi cập nhật, sau đó tự mở lại.",
   "UpdateDialog_FailedTitle": "Cập nhật chưa hoàn tất",
   "UpdateDialog_FailedBody": "SynToolkit không thể tải hoặc mở bản cập nhật. Hãy thử lại hoặc tải từ GitHub.",
   "UpdateDialog_TryAgain": "Thử lại",

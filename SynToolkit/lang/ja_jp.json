@@ -405,7 +405,7 @@
   "UpdateDialog_DownloadProgress": "{0} / {1} MB",
   "UpdateDialog_Verifying": "ダウンロードしたファイルを確認しています",
   "UpdateDialog_Starting": "インストーラーを起動しています",
-  "UpdateDialog_CloseNote": "インストーラーが起動すると SynToolkit は終了します。インストールが完了したら、もう一度開いてください。",
+  "UpdateDialog_CloseNote": "更新中は SynToolkit が終了し、完了すると自動的に再び開きます。",
   "UpdateDialog_FailedTitle": "更新を完了できませんでした",
   "UpdateDialog_FailedBody": "SynToolkit は更新をダウンロードまたは起動できませんでした。もう一度試すか、GitHub からダウンロードしてください。",
   "UpdateDialog_TryAgain": "もう一度試す",

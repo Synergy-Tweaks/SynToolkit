@@ -166,7 +166,8 @@ namespace SynToolkit.Utils
                 using Process? installerProcess = Process.Start(new ProcessStartInfo
                 {
                     FileName = installerPath,
-                    Arguments = "/SILENT /NORESTART",
+                    // RELAUNCH is read by Installer/setup.iss; older installers ignore it.
+                    Arguments = "/SILENT /NORESTART /RELAUNCH=1",
                     WorkingDirectory = tempDirectory,
                     UseShellExecute = true
                 });

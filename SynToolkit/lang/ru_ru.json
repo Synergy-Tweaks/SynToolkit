@@ -405,7 +405,7 @@
   "UpdateDialog_DownloadProgress": "{0} из {1} МБ",
   "UpdateDialog_Verifying": "Проверка скачанного файла",
   "UpdateDialog_Starting": "Запуск установщика",
-  "UpdateDialog_CloseNote": "SynToolkit закроется, когда запустится установщик. Откройте его снова после завершения установки.",
+  "UpdateDialog_CloseNote": "SynToolkit закроется на время обновления, а затем откроется снова автоматически.",
   "UpdateDialog_FailedTitle": "Обновление не завершено",
   "UpdateDialog_FailedBody": "SynToolkit не удалось скачать или запустить обновление. Повторите попытку или скачайте его с GitHub.",
   "UpdateDialog_TryAgain": "Повторить",

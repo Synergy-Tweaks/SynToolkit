@@ -405,7 +405,7 @@
   "UpdateDialog_DownloadProgress": "{0} von {1} MB",
   "UpdateDialog_Verifying": "Heruntergeladene Datei wird geprüft",
   "UpdateDialog_Starting": "Installationsprogramm wird gestartet",
-  "UpdateDialog_CloseNote": "SynToolkit wird geschlossen, sobald das Installationsprogramm startet. Öffnen Sie es nach der Installation wieder.",
+  "UpdateDialog_CloseNote": "SynToolkit wird während des Updates geschlossen und danach automatisch wieder geöffnet.",
   "UpdateDialog_FailedTitle": "Das Update wurde nicht abgeschlossen",
   "UpdateDialog_FailedBody": "SynToolkit konnte das Update nicht herunterladen oder starten. Versuchen Sie es erneut oder laden Sie es von GitHub herunter.",
   "UpdateDialog_TryAgain": "Erneut versuchen",
