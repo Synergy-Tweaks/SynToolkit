@@ -266,31 +266,34 @@ begin
   Result := True;
   if not IsWin64 then
   begin
-    MsgBox('{#MyAppName} requires a 64-bit version of Windows.', mbError, MB_OK);
+    SuppressibleMsgBox('{#MyAppName} requires a 64-bit version of Windows.', mbError, MB_OK, IDOK);
     Result := False;
     exit;
   end;
 
   UpgradeMode := DetermineUpgradeMode();
 
+  // The SynergyOS playbook runs Setup with /VERYSILENT /SUPPRESSMSGBOXES. A plain
+  // MsgBox ignores those switches and leaves the playbook waiting behind its window,
+  // so every message here must be a SuppressibleMsgBox.
   case UpgradeMode of
     MODE_UPGRADE:
       begin
-        MsgBox(
+        SuppressibleMsgBox(
           'Updating {#MyAppName}' + #13#10 + #13#10 +
           'Installed version: ' + InstalledVersion + #13#10 +
           'New version: ' + InstallerVersion + #13#10 + #13#10 +
           'Your settings and profiles will be preserved.',
-          mbInformation, MB_OK);
+          mbInformation, MB_OK, IDOK);
       end;
 
     MODE_REPAIR:
       begin
-        Response := MsgBox(
+        Response := SuppressibleMsgBox(
           '{#MyAppName} ' + InstallerVersion + ' is already installed.' + #13#10 + #13#10 +
           'Would you like to repair the installation?' + #13#10 +
           '(This will reinstall application files without removing your settings or profiles.)',
-          mbConfirmation, MB_YESNO);
+          mbConfirmation, MB_YESNO, IDYES);
         if Response <> IDYES then
         begin
           Result := False;
@@ -329,12 +332,13 @@ begin
 
   if LegacySynToolkitInstalled() then
   begin
-    MsgBox(
+    SuppressibleMsgBox(
       'An older Kwanteks Syntoolkit 1.5.0 registration was found.' + #13#10 + #13#10 +
       'This Setup will install SynToolkit side by side in its isolated Synergy folder. It will not delete, overwrite, or run the older product or its support files.' + #13#10 + #13#10 +
       'Original legacy profiles remain untouched. On first launch, SynToolkit will copy valid profile JSON into its isolated Synergy profile folder without applying it. Review the older product separately before uninstalling it, especially on a customized Windows or Playbook installation.',
       mbInformation,
-      MB_OK);
+      MB_OK,
+      IDOK);
   end;
 end;
 
