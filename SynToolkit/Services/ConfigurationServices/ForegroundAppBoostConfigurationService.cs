@@ -11,6 +11,7 @@ using Microsoft.UI.Xaml.Media;
 using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace SynToolkit.Services.ConfigurationServices
@@ -26,7 +27,6 @@ namespace SynToolkit.Services.ConfigurationServices
         private const string ValueName = "Win32PrioritySeparation";
 
         private readonly MultiOptionConfigurationStore _store;
-        private readonly List<string> _options;
 
         public ForegroundAppBoostConfigurationService(
             [FromKeyedServices("ProgramPriority")] MultiOptionConfigurationStore store)
@@ -34,15 +34,13 @@ namespace SynToolkit.Services.ConfigurationServices
             Win32PrioritySeparationValues.EnsurePresetValuesUnique();
 
             _store = store;
-            _options = new List<string>(Win32PrioritySeparationValues.DropdownLabels);
-            _store.Options = _options;
+            _store.Options = new List<string>(Win32PrioritySeparationValues.DropdownLabels);
         }
 
         public bool IsCustomPromptOption(int statusIndex) =>
-            statusIndex == Win32PrioritySeparationValues.CustomOptionIndex
-            || (statusIndex >= 0
-                && statusIndex < _options.Count
-                && Win32PrioritySeparationValues.IsCustomLabel(_options[statusIndex]));
+            statusIndex == Win32PrioritySeparationValues.CustomOptionIndex;
+
+        public int? ResolveValue(string option) => Win32PrioritySeparationValues.TryResolveLabel(option);
 
         public void ChangeStatus(int status)
         {
@@ -64,8 +62,7 @@ namespace SynToolkit.Services.ConfigurationServices
         public string Status()
         {
             Win32PrioritySeparationValues.DetectionResult detection = DetectFromRegistry();
-            SyncCustomOptionLabel(detection);
-            _store.CurrentSetting = detection.PresetLabel;
+            SyncStore(detection);
             return detection.PresetLabel;
         }
 
@@ -93,8 +90,7 @@ namespace SynToolkit.Services.ConfigurationServices
                 && before.Kind is not Win32PrioritySeparationValues.DetectionKind.Unsupported)
             {
                 // Already matches; still sync UI labels.
-                SyncCustomOptionLabel(before);
-                _store.CurrentSetting = before.PresetLabel;
+                SyncStore(before);
                 return;
             }
 
@@ -110,8 +106,7 @@ namespace SynToolkit.Services.ConfigurationServices
                     "Win32PrioritySeparation write could not be verified. The registry value did not match what was written.");
             }
 
-            SyncCustomOptionLabel(after);
-            _store.CurrentSetting = after.PresetLabel;
+            SyncStore(after);
             App.ReportConfigurationActionSuccess(
                 "Foreground App Boost updated. New processes pick this up immediately; a sign-out can help stubborn apps.");
         }
@@ -146,27 +141,17 @@ namespace SynToolkit.Services.ConfigurationServices
             return await completion.Task;
         }
 
-        private void SyncCustomOptionLabel(Win32PrioritySeparationValues.DetectionResult detection)
+        private void SyncStore(Win32PrioritySeparationValues.DetectionResult detection)
         {
-            for (int i = 0; i < Win32PrioritySeparationValues.DropdownLabels.Count; i++)
+            // A new list instead of an edit: this can run off the UI thread while the dropdown reads it.
+            // An unchanged list is kept, because replacing it resets the dropdown.
+            List<string> options = Win32PrioritySeparationValues.BuildOptions(detection);
+            if (!options.SequenceEqual(_store.Options))
             {
-                if (i >= _options.Count)
-                {
-                    _options.Add(Win32PrioritySeparationValues.DropdownLabels[i]);
-                }
-                else
-                {
-                    _options[i] = Win32PrioritySeparationValues.DropdownLabels[i];
-                }
+                _store.Options = options;
             }
 
-            if ((detection.Kind is Win32PrioritySeparationValues.DetectionKind.Custom
-                    or Win32PrioritySeparationValues.DetectionKind.Unsupported)
-                && detection.RawValue is int raw)
-            {
-                _options[Win32PrioritySeparationValues.CustomOptionIndex] =
-                    Win32PrioritySeparationValues.FormatCustomLabel(raw);
-            }
+            _store.CurrentSetting = detection.PresetLabel;
         }
 
         private static async Task<int?> ShowCustomValueDialogAsync(int prefill)
@@ -201,6 +186,13 @@ namespace SynToolkit.Services.ConfigurationServices
                 Margin = new Thickness(0, 0, 0, 12),
             };
 
+            TextBlock hexHint = new()
+            {
+                TextWrapping = TextWrapping.Wrap,
+                Opacity = 0.8,
+                Margin = new Thickness(0, 8, 0, 0),
+            };
+
             void RefreshValidation()
             {
                 bool valid = Win32PrioritySeparationValues.TryValidateCustomInput(
@@ -209,6 +201,8 @@ namespace SynToolkit.Services.ConfigurationServices
                     out string? error);
                 validation.Text = error ?? string.Empty;
                 validation.Visibility = valid ? Visibility.Collapsed : Visibility.Visible;
+                hexHint.Text = Win32PrioritySeparationValues.BuildHexHint(input.Text);
+                hexHint.Visibility = valid ? Visibility.Visible : Visibility.Collapsed;
             }
 
             input.TextChanged += (_, _) => RefreshValidation();
@@ -219,6 +213,7 @@ namespace SynToolkit.Services.ConfigurationServices
             panel.Children.Add(context);
             panel.Children.Add(input);
             panel.Children.Add(validation);
+            panel.Children.Add(hexHint);
 
             ContentDialog dialog = new()
             {

@@ -800,7 +800,15 @@ namespace SynToolkit
                 return;
             }
 
-            ConfigurationActionSucceeded?.Invoke(message);
+            // Tweaks run off the UI thread, and the subscribers update controls.
+            Microsoft.UI.Dispatching.DispatcherQueue dispatcher = m_window?.DispatcherQueue;
+            if (dispatcher is null || dispatcher.HasThreadAccess)
+            {
+                ConfigurationActionSucceeded?.Invoke(message);
+                return;
+            }
+
+            dispatcher.TryEnqueue(() => ConfigurationActionSucceeded?.Invoke(message));
         }
 
         public static void LoadLangString()

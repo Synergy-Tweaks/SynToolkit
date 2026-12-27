@@ -27,13 +27,13 @@ internal static class Win32PrioritySeparationTests
     {
         string[] expected =
         {
-            "Default",
-            "No Boost",
-            "Double Boost",
-            "Triple Boost",
-            "Long Quantum",
-            "Short Quantum",
-            "Variable Quantum",
+            "Default (2)",
+            "No Boost (0)",
+            "Double Boost (21)",
+            "Triple Boost (22)",
+            "Long Quantum (24)",
+            "Short Quantum (40)",
+            "Variable Quantum (36)",
             "Custom Value",
         };
         Equal(expected.Length, Win32PrioritySeparationValues.DropdownLabels.Count, "Dropdown length mismatch.");
@@ -45,18 +45,18 @@ internal static class Win32PrioritySeparationTests
 
     public static void DetectionRules()
     {
-        AssertDetection(null, "Default", Win32PrioritySeparationValues.DetectionKind.Default, expectWarning: false);
-        AssertDetection(2, "Default", Win32PrioritySeparationValues.DetectionKind.Default, expectWarning: false);
-        AssertDetection(0, "No Boost", Win32PrioritySeparationValues.DetectionKind.Preset, expectWarning: false);
-        AssertDetection(21, "Double Boost", Win32PrioritySeparationValues.DetectionKind.Preset, expectWarning: false);
-        AssertDetection(22, "Triple Boost", Win32PrioritySeparationValues.DetectionKind.Preset, expectWarning: false);
-        AssertDetection(24, "Long Quantum", Win32PrioritySeparationValues.DetectionKind.Preset, expectWarning: false);
-        AssertDetection(40, "Short Quantum", Win32PrioritySeparationValues.DetectionKind.Preset, expectWarning: false);
-        AssertDetection(36, "Variable Quantum", Win32PrioritySeparationValues.DetectionKind.Preset, expectWarning: false);
+        AssertDetection(null, "Default (2)", Win32PrioritySeparationValues.DetectionKind.Default, expectWarning: false);
+        AssertDetection(2, "Default (2)", Win32PrioritySeparationValues.DetectionKind.Default, expectWarning: false);
+        AssertDetection(0, "No Boost (0)", Win32PrioritySeparationValues.DetectionKind.Preset, expectWarning: false);
+        AssertDetection(21, "Double Boost (21)", Win32PrioritySeparationValues.DetectionKind.Preset, expectWarning: false);
+        AssertDetection(22, "Triple Boost (22)", Win32PrioritySeparationValues.DetectionKind.Preset, expectWarning: false);
+        AssertDetection(24, "Long Quantum (24)", Win32PrioritySeparationValues.DetectionKind.Preset, expectWarning: false);
+        AssertDetection(40, "Short Quantum (40)", Win32PrioritySeparationValues.DetectionKind.Preset, expectWarning: false);
+        AssertDetection(36, "Variable Quantum (36)", Win32PrioritySeparationValues.DetectionKind.Preset, expectWarning: false);
 
         // Preset beats custom for overlapping allowed values.
-        AssertDetection(36, "Variable Quantum", Win32PrioritySeparationValues.DetectionKind.Preset, expectWarning: false);
-        AssertDetection(40, "Short Quantum", Win32PrioritySeparationValues.DetectionKind.Preset, expectWarning: false);
+        AssertDetection(36, "Variable Quantum (36)", Win32PrioritySeparationValues.DetectionKind.Preset, expectWarning: false);
+        AssertDetection(40, "Short Quantum (40)", Win32PrioritySeparationValues.DetectionKind.Preset, expectWarning: false);
 
         foreach (int custom in new[] { 20, 25, 26, 37, 38, 41, 42 })
         {
@@ -107,7 +107,42 @@ internal static class Win32PrioritySeparationTests
         {
             True(text.Contains(value.ToString(), StringComparison.Ordinal), $"Helper text must include {value}.");
         }
-        True(text.StartsWith("Type a whole number for Win32PrioritySeparation.", StringComparison.Ordinal), "Helper text prefix.");
+        True(text.StartsWith("Type a decimal number for Win32PrioritySeparation.", StringComparison.Ordinal), "Helper text prefix.");
+    }
+
+    public static void ActiveCustomValueKeepsTheDialogEntry()
+    {
+        List<string> preset = Win32PrioritySeparationValues.BuildOptions(
+            Win32PrioritySeparationValues.DetectCurrentState(36));
+        Equal(Win32PrioritySeparationValues.DropdownLabels.Count, preset.Count, "A preset adds no entry.");
+
+        List<string> custom = Win32PrioritySeparationValues.BuildOptions(
+            Win32PrioritySeparationValues.DetectCurrentState(38));
+        Equal(Win32PrioritySeparationValues.DropdownLabels.Count + 1, custom.Count, "A custom value adds one entry.");
+        Equal("Custom Value", custom[Win32PrioritySeparationValues.CustomOptionIndex], "The dialog entry stays in place.");
+        Equal("Custom: 38 (hex 26)", custom[^1], "The active custom value is shown in both forms.");
+    }
+
+    public static void SavedNamesResolveToValues()
+    {
+        Equal(36, Win32PrioritySeparationValues.TryResolveLabel("Variable Quantum"), "Old preset name.");
+        Equal(36, Win32PrioritySeparationValues.TryResolveLabel("Variable Quantum (36)"), "New preset name.");
+        Equal(26, Win32PrioritySeparationValues.TryResolveLabel("Custom Value (26)"), "Old custom name.");
+        Equal(38, Win32PrioritySeparationValues.TryResolveLabel("Custom: 38 (hex 26)"), "New custom name.");
+        foreach (string? name in new[] { null, "", "Custom Value", "Custom: 99 (hex 63)", "Custom Value (-1)", "State unavailable" })
+        {
+            True(Win32PrioritySeparationValues.TryResolveLabel(name) is null, $"'{name}' has no usable value.");
+        }
+    }
+
+    public static void HexHintExplainsAmbiguousInput()
+    {
+        Equal(
+            "26 is hex 1A. If 26 came from a .reg file or a hex guide, type 38 instead.",
+            Win32PrioritySeparationValues.BuildHexHint("26"),
+            "26 may be hex.");
+        Equal("38 is hex 26.", Win32PrioritySeparationValues.BuildHexHint("38"), "38 is not ambiguous.");
+        Equal(string.Empty, Win32PrioritySeparationValues.BuildHexHint("99"), "Rejected input has no hint.");
     }
 
     public static void PrefillUsesAllowedRawOrFallsBackTo36()

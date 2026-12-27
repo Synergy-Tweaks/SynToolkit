@@ -25,12 +25,33 @@ namespace SynToolkit.Commands
             _configurationService = configurationService;
         }
 
+        /// <summary>History label: the preset that has this value, or a custom value.</summary>
+        private string DescribeValue(IPromptingMultiOptionConfigurationService service, int value)
+        {
+            // The presets come before the entry that opens the dialog.
+            for (int index = 0; index < _configurationItemViewModel.Options.Count; index++)
+            {
+                if (service.IsCustomPromptOption(index))
+                {
+                    break;
+                }
+
+                if (service.ResolveValue(_configurationItemViewModel.Options[index]) == value)
+                {
+                    return $"Option{index}";
+                }
+            }
+
+            return "Custom";
+        }
+
         /// <summary>
         /// Saves the state of a MultiOptionConfigurationService
         /// </summary>
         protected override async Task ExecuteAsync(object? parameter)
         {
-            int currentSetting = _configurationItemViewModel.Options.IndexOf(_configurationStore.CurrentSetting);
+            string selected = _configurationStore.CurrentSetting;
+            int currentSetting = _configurationItemViewModel.Options.IndexOf(selected);
 
             App.logger.Info($"Changed {_configurationItemViewModel.Key} to option index {currentSetting}");
             _configurationItemViewModel.IsBusy = true;
@@ -53,6 +74,15 @@ namespace SynToolkit.Commands
                         _configurationItemViewModel.Key,
                         "Custom",
                         () => prompting.ApplyRawValue(customValue.Value)));
+                }
+                else if (_configurationService is IPromptingMultiOptionConfigurationService valued
+                    && valued.ResolveValue(selected) is int value)
+                {
+                    // Profiles select by name, and a saved custom value is not always in the list.
+                    await Task.Run(() => TweakJournalRuntime.Run(
+                        _configurationItemViewModel.Key,
+                        DescribeValue(valued, value),
+                        () => valued.ApplyRawValue(value)));
                 }
                 else
                 {
