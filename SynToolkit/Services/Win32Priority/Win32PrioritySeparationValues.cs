@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Text.RegularExpressions;
 
 namespace SynToolkit.Services.Win32Priority
 {
@@ -35,6 +36,7 @@ namespace SynToolkit.Services.Win32Priority
         public const string LabelShortQuantum = "Short Quantum";
         public const string LabelVariableQuantum = "Variable Quantum";
         public const string LabelCustomValue = "Custom Value";
+        public const string LabelUnknownValue = "Unknown value";
 
         public enum DetectionKind
         {
@@ -44,7 +46,11 @@ namespace SynToolkit.Services.Win32Priority
             Unsupported,
         }
 
-        public sealed record PresetDefinition(string Label, int Value);
+        public sealed record PresetDefinition(string Label, int Value)
+        {
+            /// <summary>Dropdown text, for example "Variable Quantum (36)".</summary>
+            public string DisplayLabel => $"{Label} ({Value.ToString(CultureInfo.InvariantCulture)})";
+        }
 
         public sealed record DetectionResult(
             int? RawValue,
@@ -66,34 +72,85 @@ namespace SynToolkit.Services.Win32Priority
             new PresetDefinition(LabelVariableQuantum, 36),
         };
 
-        public static readonly IReadOnlyList<string> DropdownLabels = new[]
-        {
-            LabelDefault,
-            LabelNoBoost,
-            LabelDoubleBoost,
-            LabelTripleBoost,
-            LabelLongQuantum,
-            LabelShortQuantum,
-            LabelVariableQuantum,
-            LabelCustomValue,
-        };
+        /// <summary>The presets, then the entry that opens the custom-value dialog.</summary>
+        public static readonly IReadOnlyList<string> DropdownLabels =
+            Presets.Select(preset => preset.DisplayLabel).Append(LabelCustomValue).ToArray();
 
         public static int CustomOptionIndex => DropdownLabels.Count - 1;
 
         public static string BuildCustomAllowedValuesHelperText()
         {
             string list = string.Join(", ", CustomAllowedValues);
-            return "Type a whole number for Win32PrioritySeparation. SynToolkit accepts only "
+            return "Type a decimal number for Win32PrioritySeparation. SynToolkit accepts only "
                 + list
                 + ".";
         }
 
-        public static string FormatCustomLabel(int rawValue) =>
-            $"{LabelCustomValue} ({rawValue.ToString(CultureInfo.InvariantCulture)})";
+        /// <summary>
+        /// Shows the hex form of a valid input. Guides and .reg files write this value in hex,
+        /// so it also points out when the typed digits may have been meant that way.
+        /// </summary>
+        public static string BuildHexHint(string? input)
+        {
+            if (!TryValidateCustomInput(input, out int value, out _))
+            {
+                return string.Empty;
+            }
 
-        public static bool IsCustomLabel(string? label) =>
-            !string.IsNullOrWhiteSpace(label)
-            && label.StartsWith(LabelCustomValue, StringComparison.Ordinal);
+            string digits = value.ToString(CultureInfo.InvariantCulture);
+            string hint = $"{digits} is hex {FormatHex(value)}.";
+            return int.TryParse(digits, NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out int fromHex)
+                && CustomAllowedValues.Contains(fromHex)
+                    ? $"{hint} If {digits} came from a .reg file or a hex guide, type {fromHex.ToString(CultureInfo.InvariantCulture)} instead."
+                    : hint;
+        }
+
+        private static string FormatHex(int value) => value.ToString("X", CultureInfo.InvariantCulture);
+
+        /// <summary>
+        /// Dropdown entries for a detected state. An active custom value gets its own entry, so
+        /// "Custom Value" stays selectable and can open the dialog again.
+        /// </summary>
+        public static List<string> BuildOptions(DetectionResult detection)
+        {
+            List<string> options = new(DropdownLabels);
+            if (!options.Contains(detection.PresetLabel))
+            {
+                options.Add(detection.PresetLabel);
+            }
+
+            return options;
+        }
+
+        /// <summary>
+        /// Value behind a dropdown entry or a name saved in a profile. Profiles saved by older
+        /// versions contain "Variable Quantum" or "Custom Value (26)". Null when it has no usable value.
+        /// </summary>
+        public static int? TryResolveLabel(string? label)
+        {
+            if (string.IsNullOrWhiteSpace(label))
+            {
+                return null;
+            }
+
+            PresetDefinition? preset = Presets.FirstOrDefault(item =>
+                string.Equals(item.Label, label, StringComparison.Ordinal)
+                || string.Equals(item.DisplayLabel, label, StringComparison.Ordinal));
+            if (preset is not null)
+            {
+                return preset.Value;
+            }
+
+            Match custom = Regex.Match(label, @"^Custom(?: Value \(|: )(\d+)", RegexOptions.CultureInvariant);
+            return custom.Success
+                && int.TryParse(custom.Groups[1].Value, NumberStyles.None, CultureInfo.InvariantCulture, out int value)
+                && CustomAllowedValues.Contains(value)
+                    ? value
+                    : null;
+        }
+
+        public static string FormatCustomLabel(int rawValue) =>
+            $"Custom: {rawValue.ToString(CultureInfo.InvariantCulture)} (hex {FormatHex(rawValue)})";
 
         public static int? TryGetPresetValue(string label)
         {
@@ -118,7 +175,7 @@ namespace SynToolkit.Services.Win32Priority
             {
                 return new DetectionResult(
                     null,
-                    LabelDefault,
+                    Presets[0].DisplayLabel,
                     DetectionKind.Default,
                     Warning: null);
             }
@@ -127,7 +184,7 @@ namespace SynToolkit.Services.Win32Priority
             {
                 return new DetectionResult(
                     null,
-                    LabelCustomValue,
+                    LabelUnknownValue,
                     DetectionKind.Unsupported,
                     "Current value is not a REG_DWORD this tweak understands. Pick a preset or Default to replace it.");
             }
@@ -139,7 +196,7 @@ namespace SynToolkit.Services.Win32Priority
                     DetectionKind kind = preset.Value == DefaultWin32PrioritySeparation
                         ? DetectionKind.Default
                         : DetectionKind.Preset;
-                    return new DetectionResult(rawValue, preset.Label, kind, Warning: null);
+                    return new DetectionResult(rawValue, preset.DisplayLabel, kind, Warning: null);
                 }
             }
 

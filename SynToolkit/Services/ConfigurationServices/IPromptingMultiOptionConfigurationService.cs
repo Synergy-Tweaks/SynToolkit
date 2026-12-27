@@ -16,6 +16,9 @@ namespace SynToolkit.Services.ConfigurationServices
         Task<int?> PromptCustomValueAsync();
 
         void ApplyRawValue(int value);
+
+        /// <summary>Value behind an option name, including names saved in older profiles.</summary>
+        int? ResolveValue(string option);
     }
 }
 

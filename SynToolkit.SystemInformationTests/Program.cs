@@ -114,6 +114,9 @@ internal static class Program
         Run("Win32PrioritySeparation detection rules", Win32PrioritySeparationTests.DetectionRules);
         Run("Win32PrioritySeparation custom validation", Win32PrioritySeparationTests.CustomValidation);
         Run("Win32PrioritySeparation helper text uses allowed values", Win32PrioritySeparationTests.HelperTextUsesAllowedValues);
+        Run("Foreground App Boost: active custom value keeps the dialog entry", Win32PrioritySeparationTests.ActiveCustomValueKeepsTheDialogEntry);
+        Run("Foreground App Boost: saved names resolve to values", Win32PrioritySeparationTests.SavedNamesResolveToValues);
+        Run("Foreground App Boost: hex hint", Win32PrioritySeparationTests.HexHintExplainsAmbiguousInput);
         Run("SynergyOS update checks", SynergyOsUpdateTests.RunAll);
         Run("SynToolkit update checks", SynToolkitUpdateTests.RunAll);
         Run("Win32PrioritySeparation custom dialog prefill", Win32PrioritySeparationTests.PrefillUsesAllowedRawOrFallsBackTo36);

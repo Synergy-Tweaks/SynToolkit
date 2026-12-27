@@ -56,7 +56,8 @@ namespace SynToolkit.ViewModels
             get => _currentSetting;
             set
             {
-                if (!SetProperty(ref _currentSetting, value))
+                // The dropdown clears its selection while its list is replaced; that is not a choice.
+                if (value is null || !SetProperty(ref _currentSetting, value))
                 {
                     return;
                 }
@@ -98,6 +99,7 @@ namespace SynToolkit.ViewModels
         private bool _isStateAvailable = true;
         private bool _isStateKnown;
         private int _stateVersion;
+        private List<string> _shownOptions;
 
         /// <summary>Bumped whenever the displayed state changes, so a stale probe result can be dropped.</summary>
         public int StateVersion => _stateVersion;
@@ -142,6 +144,7 @@ namespace SynToolkit.ViewModels
 
             _configurationStore = configurationStore;
             _configurationService = configurationService;
+            _shownOptions = configurationStore.Options;
 
             // Probing is deferred; see ConfigurationItemViewModel.
             MultiOptionSaveConfigurationCommand = new MultiOptionSaveConfigurationCommand(this, configurationStore, configurationService);
@@ -178,7 +181,15 @@ namespace SynToolkit.ViewModels
         {
             IsStateAvailable = true;
             IsStateKnown = true;
-            SetProperty(ref _currentSetting, detectedSetting, nameof(CurrentSetting));
+            _currentSetting = detectedSetting;
+            if (!ReferenceEquals(_shownOptions, Options))
+            {
+                _shownOptions = Options;
+                OnPropertyChanged(nameof(Options));
+            }
+
+            // Always raised: a replaced list has lost its selection even when the setting is the same.
+            OnPropertyChanged(nameof(CurrentSetting));
             _configurationStore.CurrentSetting = detectedSetting;
             if (_configurationService is IWarnedMultiOptionConfigurationService warned)
             {
