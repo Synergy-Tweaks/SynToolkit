@@ -72,7 +72,7 @@
                     </controls:SettingsCard.ContextFlyout>
                     <ComboBox
                         x:Name="ConfigSwitch"
-                        Width="200"
+                        Width="230"
                         IsEnabled="{Binding CanInteract}"
                         ItemsSource="{Binding Options}"
                         SelectedItem="{Binding CurrentSetting, Mode=TwoWay}" />

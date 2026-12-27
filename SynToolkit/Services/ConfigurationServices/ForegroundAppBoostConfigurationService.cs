@@ -11,6 +11,7 @@ using Microsoft.UI.Xaml.Media;
 using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace SynToolkit.Services.ConfigurationServices
@@ -143,7 +144,13 @@ namespace SynToolkit.Services.ConfigurationServices
         private void SyncStore(Win32PrioritySeparationValues.DetectionResult detection)
         {
             // A new list instead of an edit: this can run off the UI thread while the dropdown reads it.
-            _store.Options = Win32PrioritySeparationValues.BuildOptions(detection);
+            // An unchanged list is kept, because replacing it resets the dropdown.
+            List<string> options = Win32PrioritySeparationValues.BuildOptions(detection);
+            if (!options.SequenceEqual(_store.Options))
+            {
+                _store.Options = options;
+            }
+
             _store.CurrentSetting = detection.PresetLabel;
         }
 
