@@ -159,6 +159,7 @@ namespace SynToolkit.Services.ConfigurationServices
         public void Disable()
         {
             AmdGpuRegistryHelper.EnsureAmdGpuPresent();
+            List<string> failed = new();
             foreach (string name in ServiceNames)
             {
                 try
@@ -172,8 +173,14 @@ namespace SynToolkit.Services.ConfigurationServices
                 }
                 catch (Exception exception)
                 {
-                    App.logger.Debug(exception, "[AMD] Could not restore service {0}.", name);
+                    failed.Add(name);
+                    App.logger.Warn(exception, "[AMD] Could not restore service {0}.", name);
                 }
+            }
+
+            if (failed.Count > 0)
+            {
+                throw new InvalidOperationException($"Could not restore AMD services: {string.Join(", ", failed)}.");
             }
 
             App.ContentDialogCaller("restart");
@@ -183,6 +190,7 @@ namespace SynToolkit.Services.ConfigurationServices
         public void Enable()
         {
             AmdGpuRegistryHelper.EnsureAmdGpuPresent();
+            List<string> failed = new();
             foreach (string name in ServiceNames)
             {
                 try
@@ -197,8 +205,14 @@ namespace SynToolkit.Services.ConfigurationServices
                 }
                 catch (Exception exception)
                 {
-                    App.logger.Debug(exception, "[AMD] Could not disable service {0}.", name);
+                    failed.Add(name);
+                    App.logger.Warn(exception, "[AMD] Could not disable service {0}.", name);
                 }
+            }
+
+            if (failed.Count > 0)
+            {
+                throw new InvalidOperationException($"Could not disable AMD services: {string.Join(", ", failed)}.");
             }
 
             App.ContentDialogCaller("restart");
@@ -212,16 +226,20 @@ namespace SynToolkit.Services.ConfigurationServices
                 return false;
             }
 
+            bool foundAny = false;
             foreach (string name in ServiceNames)
             {
-                if (ServiceHelper.TryGetStartupType(name, out ServiceStartMode startupType)
-                    && startupType == ServiceStartMode.Disabled)
+                if (ServiceHelper.TryGetStartupType(name, out ServiceStartMode startupType))
                 {
-                    return true;
+                    foundAny = true;
+                    if (startupType != ServiceStartMode.Disabled)
+                    {
+                        return false;
+                    }
                 }
             }
 
-            return false;
+            return foundAny;
         }
     }
 }

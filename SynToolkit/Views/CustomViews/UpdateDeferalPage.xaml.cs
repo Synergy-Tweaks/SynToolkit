@@ -81,9 +81,8 @@ namespace SynToolkit.Views
 
         private int FormatDoubleInt(double value)
         {
-            string valueString = value.ToString();
-            string[] valueArr = valueString.Split('.');
-            return int.Parse(valueArr[0]);
+            // Round numerically; parsing the culture-formatted string breaks on comma-decimal locales.
+            return (int)Math.Round(value, MidpointRounding.AwayFromZero);
         }
     }
 }

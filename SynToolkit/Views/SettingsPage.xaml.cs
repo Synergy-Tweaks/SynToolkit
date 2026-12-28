@@ -486,7 +486,15 @@ namespace SynToolkit.Views
         {
             DataPackage package = new DataPackage();
             package.SetText(gitCloneTextBlock.Text);
-            Clipboard.SetContent(package);
+            try
+            {
+                Clipboard.SetContent(package);
+            }
+            catch (Exception ex)
+            {
+                // Another process may hold the clipboard.
+                App.logger.Warn($"Could not copy the git clone command to the clipboard: {ex.Message}");
+            }
         }
 
         private async void bugRequestCard_Click(object sender, RoutedEventArgs e)

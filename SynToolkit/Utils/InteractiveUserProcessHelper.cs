@@ -103,6 +103,12 @@ namespace SynToolkit.Utils
                     uint waitResult = WaitForSingleObject(processInformation.hProcess, (uint)timeoutMilliseconds);
                     if (waitResult != 0)
                     {
+                        if (waitResult == 0x102) // WAIT_TIMEOUT
+                        {
+                            // Stop the helper so it releases the batch/output files before they are cleaned up.
+                            TerminateProcess(processInformation.hProcess, 1);
+                            WaitForSingleObject(processInformation.hProcess, 5000);
+                        }
                         throw new TimeoutException("The process did not finish in the console user's session within the allotted time.");
                     }
 
@@ -282,6 +288,9 @@ namespace SynToolkit.Utils
 
         [DllImport("kernel32.dll", SetLastError = true)]
         private static extern uint WaitForSingleObject(IntPtr handle, uint milliseconds);
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        private static extern bool TerminateProcess(IntPtr processHandle, uint exitCode);
 
         [DllImport("kernel32.dll", SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]

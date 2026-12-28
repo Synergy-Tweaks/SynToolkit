@@ -37,7 +37,7 @@
                 <Border
                     Grid.Column="1"
                     Padding="8,2"
-                    Background="{x:Bind Item.Risk, Converter={StaticResource NvidiaRiskToBrushConverter}}"
+                    Background="{x:Bind Item.Risk, Mode=OneWay, Converter={StaticResource NvidiaRiskToBrushConverter}}"
                     CornerRadius="10">
                     <TextBlock FontSize="11" Text="{x:Bind Item.RiskText, Mode=OneWay}" />
                 </Border>

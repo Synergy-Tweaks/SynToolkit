@@ -224,18 +224,26 @@ namespace SynToolkit.Utils
             subKeyNames = key?.GetSubKeyNames() ?? [];
         }
 
-        public static bool KeyExists(string keyPath)
+        /// <summary>Returns false only for unexpected failures (e.g. access denied), not for missing keys.</summary>
+        public static bool TryKeyExists(string keyPath, out bool exists)
         {
             try
             {
                 using RegistryKey? key = OpenKey(keyPath);
-                return key is not null;
+                exists = key is not null;
+                return true;
             }
             catch (Exception exception)
             {
                 App.logger.Warn(exception, $"[REGHELPER] Unable to inspect registry key: {keyPath}");
+                exists = false;
                 return false;
             }
+        }
+
+        public static bool KeyExists(string keyPath)
+        {
+            return TryKeyExists(keyPath, out bool exists) && exists;
         }
 
         private static bool TryConvertInteger(object? value, out decimal number)

@@ -250,7 +250,33 @@ public sealed class UninstallerWorkflowService : IUninstallerWorkflowService
 
             using var timeoutSource = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
             timeoutSource.CancelAfter(AppxUninstallTimeout);
-            await removeOperation.AsTask(timeoutSource.Token);
+            DeploymentResult deploymentResult;
+            try
+            {
+                deploymentResult = await removeOperation.AsTask(timeoutSource.Token);
+            }
+            catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
+            {
+                return new UninstallExecutionResult(
+                    false,
+                    -1,
+                    $"Uninstallation timed out after {AppxUninstallTimeout.TotalMinutes:0} minutes.",
+                    null,
+                    null);
+            }
+
+            if (deploymentResult.ExtendedErrorCode is not null)
+            {
+                string reason = string.IsNullOrWhiteSpace(deploymentResult.ErrorText)
+                    ? deploymentResult.ExtendedErrorCode.Message
+                    : deploymentResult.ErrorText;
+                return new UninstallExecutionResult(
+                    false,
+                    deploymentResult.ExtendedErrorCode.HResult,
+                    reason,
+                    null,
+                    null);
+            }
 
             // Best-effort: remove provisioned copy too when elevated.
             if (IsRunningElevated() && !string.IsNullOrWhiteSpace(app.AppxPackageName))
@@ -363,12 +389,13 @@ public sealed class UninstallerWorkflowService : IUninstallerWorkflowService
         }
         catch (OperationCanceledException)
         {
+            // A cancelled or timed-out uninstaller must not keep running in the background.
+            TryKillProcessTree(process);
             if (cancellationToken.IsCancellationRequested)
             {
                 throw;
             }
 
-            TryKillProcessTree(process);
             return new UninstallExecutionResult(
                 false,
                 -1,

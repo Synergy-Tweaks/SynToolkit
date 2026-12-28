@@ -23,7 +23,7 @@ namespace SynToolkit.Services.ConfigurationServices
         IMultiOptionConfigurationServices,
         IPromptingMultiOptionConfigurationService
     {
-        private const string KeyPath = @"HKLM\SYSTEM\ControlSet001\Control\PriorityControl";
+        private const string KeyPath = @"HKLM\SYSTEM\CurrentControlSet\Control\PriorityControl";
         private const string ValueName = "Win32PrioritySeparation";
 
         private readonly MultiOptionConfigurationStore _store;

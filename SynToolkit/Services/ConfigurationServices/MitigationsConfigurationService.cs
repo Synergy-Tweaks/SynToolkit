@@ -60,6 +60,12 @@ namespace SynToolkit.Services.ConfigurationServices
             string detectedStatus = Status();
             _mitigationsConfigurationService.CurrentSetting = detectedStatus;
 
+            if (detectedStatus == options[3] && GetCoreProcessMitigations().Count == 0)
+            {
+                throw new InvalidOperationException(
+                    "Unable to inspect Windows process mitigations; the requested profile could not be verified.");
+            }
+
             if (!string.Equals(detectedStatus, options[status], StringComparison.Ordinal))
             {
                 throw new InvalidOperationException("Windows did not report the requested mitigation profile.");

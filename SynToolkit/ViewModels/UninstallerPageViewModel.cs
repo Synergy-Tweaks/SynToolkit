@@ -431,7 +431,10 @@ public partial class UninstallerPageViewModel : ObservableObject
             QueueStatusText = IsCancelRequested
                 ? "Uninstall queue cancelled."
                 : "Uninstall queue finished.";
-            QueueSummaryText = $"{removed} removed, {failed} failed, {skipped} skipped";
+            int plainSkipped = Math.Max(0, skipped - cancelled);
+            QueueSummaryText = cancelled > 0
+                ? $"{removed} removed, {failed} failed, {plainSkipped} skipped, {cancelled} cancelled"
+                : $"{removed} removed, {failed} failed, {plainSkipped} skipped";
             QueueSummaryHasFailures = failed > 0;
             HasQueueSummary = true;
             IsUninstallQueueRunning = false;

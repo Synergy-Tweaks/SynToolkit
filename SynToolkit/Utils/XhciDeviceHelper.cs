@@ -234,14 +234,14 @@ public static class XhciDeviceHelper
                         {
                             ulong addr = BitConverter.ToUInt64(data, 8);
                             CM_Free_Res_Des_Handle(resDes);
+                            resDes = IntPtr.Zero;
                             return addr;
                         }
                     }
                 }
             }
 
-            if (resDes != IntPtr.Zero)
-                CM_Free_Res_Des_Handle(resDes);
+            // resDes is already freed by the loop exit above (break happens after the free).
         }
         finally
         {

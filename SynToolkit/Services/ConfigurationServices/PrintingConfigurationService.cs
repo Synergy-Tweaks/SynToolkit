@@ -158,6 +158,19 @@ namespace SynToolkit.Services.ConfigurationServices
             _ => 3
         };
 
+        private static bool TryGetDelayedAutoStart(string serviceName)
+        {
+            try
+            {
+                return ServiceHelper.GetDelayedAutoStart(serviceName);
+            }
+            catch (Exception exception) when (exception is System.ComponentModel.Win32Exception or InvalidOperationException)
+            {
+                // Per-user services are not in the SCM; they do not support delayed auto-start.
+                return false;
+            }
+        }
+
         private static void TryRunServiceAction(Action action)
         {
             try
@@ -212,9 +225,13 @@ namespace SynToolkit.Services.ConfigurationServices
                 return;
             }
 
-            ServiceStartMode startMode = ServiceHelper.GetStartupType(serviceName);
-            bool delayedAutoStart = startMode == ServiceStartMode.Automatic &&
-                ServiceHelper.GetDelayedAutoStart(serviceName);
+            if (!TryGetStartupType(serviceName, out ServiceStartMode startMode))
+            {
+                throw new InvalidOperationException(
+                    $"Could not read the startup type for printing service '{serviceName}'. No services were disabled.");
+            }
+
+            bool delayedAutoStart = startMode == ServiceStartMode.Automatic && TryGetDelayedAutoStart(serviceName);
             bool wasRunning = ServiceHelper.TryGetStatus(serviceName, out ServiceControllerStatus status) &&
                 status == ServiceControllerStatus.Running;
 

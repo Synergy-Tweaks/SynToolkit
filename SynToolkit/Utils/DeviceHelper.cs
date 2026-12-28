@@ -34,7 +34,7 @@ namespace SynToolkit.Utils
             {
                 if (device["Status"] is "OK")
                 {
-                    _ = device.InvokeMethod("Disable", new ManagementObject(), new InvokeMethodOptions());
+                    InvokeDeviceMethod(device, "Disable", deviceName);
                 }
             }
         }
@@ -48,8 +48,19 @@ namespace SynToolkit.Utils
             {
                 if (device["Status"] is not "OK")
                 {
-                    _ = device.InvokeMethod("Enable", new ManagementObject(), new InvokeMethodOptions());
+                    InvokeDeviceMethod(device, "Enable", deviceName);
                 }
+            }
+        }
+
+        private static void InvokeDeviceMethod(ManagementObject device, string methodName, string deviceName)
+        {
+            using ManagementBaseObject result = device.InvokeMethod(methodName, new ManagementObject(), new InvokeMethodOptions());
+            object returnValue = result?["ReturnValue"];
+            if (returnValue is null || Convert.ToInt32(returnValue) != 0)
+            {
+                throw new InvalidOperationException(
+                    $"Failed to {methodName.ToLowerInvariant()} device '{deviceName}' (WMI return value: {returnValue ?? "none"}).");
             }
         }
 
@@ -64,7 +75,8 @@ namespace SynToolkit.Utils
                 Context = context
             };
 
-            return new("root\\CIMV2", $"SELECT * FROM Win32_PnPEntity WHERE Name LIKE '{deviceName}'", options);
+            string escapedDeviceName = deviceName.Replace("\\", "\\\\").Replace("'", "\\'");
+            return new("root\\CIMV2", $"SELECT * FROM Win32_PnPEntity WHERE Name LIKE '{escapedDeviceName}'", options);
         }
     }
 }

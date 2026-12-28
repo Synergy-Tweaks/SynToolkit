@@ -63,7 +63,13 @@ namespace SynToolkit.Services.ConfigurationServices
 
         public bool IsEnabled()
         {
-            return !RegistryHelper.IsMatch(WINDOWS_UPDATE_KEY_NAME, EXCLUDE_WU_DRIVERS_IN_QUALITY_UPDATE_VALUE_NAME, 1)
+            return !RegistryHelper.IsMatch(DEVICE_UPDATE_KEY_NAME, EXCLUDE_WU_DRIVERS_IN_QUALITY_UPDATE_VALUE_NAME, 1)
+                && !RegistryHelper.IsMatch(DEFAULT_UPDATE_KEY_NAME, EXCLUDE_WU_DRIVERS_IN_QUALITY_UPDATE_VALUE_NAME, 1)
+                && !RegistryHelper.IsMatch(SETTINGS_KEY_NAME, EXCLUDE_WU_DRIVERS_IN_QUALITY_UPDATE_VALUE_NAME, 1)
+                && !RegistryHelper.IsMatch(WINDOWS_UPDATE_KEY_NAME, EXCLUDE_WU_DRIVERS_IN_QUALITY_UPDATE_VALUE_NAME, 1)
+                && !RegistryHelper.IsMatch(EXCLUDE_WU_DRIVERS_IN_QUALITY_UPDATE_KEY_NAME, VALUE_VALUE_NAME, 1)
+                && !RegistryHelper.IsMatch(DEVICE_METADATA_KEY_NAME, PREVENT_DEVICE_METADATA_FROM_NETWORK_VALUE_NAME, 1)
+                && !RegistryHelper.IsMatch(DRIVER_SEARCHING_KEY_NAME, SEARCH_ORDER_CONFIG_VALUE_NAME, 0)
                 && !RegistryHelper.IsMatch(DRIVER_SEARCHING_KEY_NAME, DONT_SEARCH_WINDOWS_UPDATE_VALUE_NAME, 1);
         }
     }
