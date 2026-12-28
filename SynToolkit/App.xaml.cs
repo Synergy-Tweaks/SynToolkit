@@ -286,6 +286,13 @@ namespace SynToolkit
             bool shutdownForUpdateRequested = arguments.Any(argument =>
                 argument.Equals("--shutdown-for-update", StringComparison.OrdinalIgnoreCase));
 
+            if (arguments.Any(argument =>
+                    argument.Equals(XhciImodStartupTask.ApplyArgument, StringComparison.OrdinalIgnoreCase)))
+            {
+                RunHeadlessImodReapply();
+                return;
+            }
+
             if (!TryAcquireInstanceMutex())
             {
                 SendRequestToExistingInstance(shutdownForUpdateRequested
@@ -343,6 +350,44 @@ namespace SynToolkit
             catch (AbandonedMutexException)
             {
                 return true;
+            }
+        }
+
+        /// <summary>
+        /// Headless logon-task path: IMOD registers reset on every reboot, so
+        /// the scheduled task re-writes the disable state without any UI.
+        /// </summary>
+        private static void RunHeadlessImodReapply()
+        {
+            try
+            {
+                using var key = Microsoft.Win32.Registry.LocalMachine.OpenSubKey(@"SOFTWARE\SynToolkit\XhciImod");
+                if (key?.GetValue("GlobalState") is int state && state == 0)
+                {
+                    // Controllers or the access driver may still be settling at logon.
+                    for (int attempt = 1; attempt <= 5; attempt++)
+                    {
+                        try
+                        {
+                            XhciDeviceHelper.DisableAllImod();
+                            logger.Info("[XhciImod] IMOD disable re-applied at logon.");
+                            break;
+                        }
+                        catch (Exception ex) when (attempt < 5)
+                        {
+                            logger.Warn($"[XhciImod] Logon re-apply attempt {attempt} failed: {ex.Message}");
+                            Thread.Sleep(2000);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                logger.Warn($"[XhciImod] Logon IMOD re-apply could not run: {ex.Message}");
+            }
+            finally
+            {
+                Environment.Exit(0);
             }
         }
 

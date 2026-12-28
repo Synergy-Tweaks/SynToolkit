@@ -584,10 +584,35 @@ begin
     Log('Could not reopen {#MyAppName}: ' + SysErrorMessage(ResultCode));
 end;
 
+procedure UpdateImodReapplyTask();
+var
+  ResultCode: Integer;
+begin
+  // The IMOD logon re-apply task (registered by the app when the user disables
+  // XHCI interrupt moderation) carries the installed exe path. Re-point it at
+  // this install in case {app} changed. Only touched when it exists, so users
+  // who re-enabled IMOD (the app removes the task) are left alone.
+  if Exec(ExpandConstant('{sys}\schtasks.exe'), '/Query /TN SynToolkitImodReapply',
+      ExpandConstant('{sys}'), SW_HIDE, ewWaitUntilTerminated, ResultCode) and
+     (ResultCode = 0) then
+  begin
+    if Exec(ExpandConstant('{sys}\schtasks.exe'),
+        '/Change /TN SynToolkitImodReapply /TR "\"' +
+        ExpandConstant('{app}\{#MyAppExeName}') + '\" --apply-imod"',
+        ExpandConstant('{sys}'), SW_HIDE, ewWaitUntilTerminated, ResultCode) then
+      Log('Re-pointed the IMOD logon re-apply task at this install.')
+    else
+      Log('Could not re-point the IMOD logon re-apply task.');
+  end;
+end;
+
 procedure CurStepChanged(CurStep: TSetupStep);
 begin
   if CurStep = ssPostInstall then
-    RunPostInstallPreparation()
+  begin
+    RunPostInstallPreparation();
+    UpdateImodReapplyTask();
+  end
   else if CurStep = ssDone then
     RelaunchAfterAppUpdate();
 end;
@@ -714,9 +739,16 @@ end;
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 var
   ShellIcon29: String;
+  ResultCode: Integer;
 begin
   if CurUninstallStep = usPostUninstall then
   begin
+    // Logon re-apply task created by the app's XHCI IMOD tweak; without this
+    // it would outlive the app and fail at every logon.
+    if not Exec(ExpandConstant('{sys}\schtasks.exe'),
+        '/Delete /F /TN SynToolkitImodReapply',
+        ExpandConstant('{sys}'), SW_HIDE, ewWaitUntilTerminated, ResultCode) then
+      Log('Could not remove the IMOD logon re-apply task.');
     // "Open SynToolkit" Explorer verbs owned by the Settings toggle.
     RegDeleteKeyIncludingSubkeys(HKLM, 'SOFTWARE\Classes\DesktopBackground\shell\SynToolkit');
     RegDeleteKeyIncludingSubkeys(HKLM, 'SOFTWARE\Classes\Directory\shell\SynToolkit');

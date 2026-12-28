@@ -65,6 +65,7 @@ internal class XhciImodConfigurationService : IConfigurationService
             
             _store.CurrentSetting = true;
             App.logger.Info("[XhciImod] IMOD enabled on all XHCI controllers (default)");
+            XhciImodStartupTask.TryRemove();
         }
         catch (Exception ex)
         {
@@ -89,6 +90,7 @@ internal class XhciImodConfigurationService : IConfigurationService
             
             _store.CurrentSetting = false;
             App.logger.Info("[XhciImod] IMOD disabled on all XHCI controllers");
+            XhciImodStartupTask.TryEnsureExists();
         }
         catch (Exception ex)
         {
