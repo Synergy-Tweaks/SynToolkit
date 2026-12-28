@@ -40,7 +40,7 @@ namespace SynToolkit.Services.ConfigurationServices
             {
                 ServiceHelper.SetStartupType("DiagTrack", ServiceStartMode.Automatic);
             }
-            catch
+            catch when (!ServiceHelper.ServiceExists("DiagTrack"))
             {
                 // Service may be absent on hardened images.
             }
@@ -63,7 +63,7 @@ namespace SynToolkit.Services.ConfigurationServices
                 ServiceHelper.StopService("DiagTrack");
                 ServiceHelper.SetStartupType("DiagTrack", ServiceStartMode.Disabled);
             }
-            catch
+            catch when (!ServiceHelper.ServiceExists("DiagTrack"))
             {
                 // Service may be absent on hardened images.
             }
@@ -73,6 +73,9 @@ namespace SynToolkit.Services.ConfigurationServices
 
         public bool IsEnabled() =>
             RegistryHelper.IsMatch(DATA_COLLECTION, "AllowTelemetry", 0)
-            && RegistryHelper.IsMatch(STORE_KEY, "state", 1);
+            && RegistryHelper.IsMatch(STORE_KEY, "state", 1)
+            && (!ServiceHelper.ServiceExists("DiagTrack")
+                || (ServiceHelper.TryGetStartupType("DiagTrack", out ServiceStartMode diagTrackStart)
+                    && diagTrackStart == ServiceStartMode.Disabled));
     }
 }

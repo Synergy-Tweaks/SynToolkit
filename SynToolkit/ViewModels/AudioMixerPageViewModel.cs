@@ -17,6 +17,7 @@ namespace SynToolkit.ViewModels
         private readonly AudioMixerHotkeyService _hotkeyService;
         private readonly DispatcherQueue _dispatcherQueue;
         private bool _isInitialized;
+        private bool _isSubscribed;
         private bool _suppressMasterApply;
         private bool _suppressHotkeyApply;
         private bool _suppressDeviceApply;
@@ -151,14 +152,22 @@ namespace SynToolkit.ViewModels
                 return;
             }
 
-            _audioMixerService.SessionsChanged += AudioMixerService_SessionsChanged;
-            _audioMixerService.MasterVolumeChanged += AudioMixerService_MasterVolumeChanged;
-            _audioMixerService.ErrorOccurred += AudioMixerService_ErrorOccurred;
-            _audioMixerService.DevicesChanged += AudioMixerService_DevicesChanged;
-            _mediaSessionService.SessionsChanged += MediaSessionService_SessionsChanged;
-            _mediaSessionService.ErrorOccurred += MediaSessionService_ErrorOccurred;
+            if (!_isSubscribed)
+            {
+                _audioMixerService.SessionsChanged += AudioMixerService_SessionsChanged;
+                _audioMixerService.MasterVolumeChanged += AudioMixerService_MasterVolumeChanged;
+                _audioMixerService.ErrorOccurred += AudioMixerService_ErrorOccurred;
+                _audioMixerService.DevicesChanged += AudioMixerService_DevicesChanged;
+                _mediaSessionService.SessionsChanged += MediaSessionService_SessionsChanged;
+                _mediaSessionService.ErrorOccurred += MediaSessionService_ErrorOccurred;
+                _isSubscribed = true;
+            }
 
             await _mediaSessionService.StartAsync();
+            if (!_isSubscribed)
+            {
+                return; // The page unloaded while media session startup was pending.
+            }
             RefreshFromService();
             _audioMixerService.RequestRefresh();
             _mediaSessionService.RequestRefresh();
@@ -173,11 +182,15 @@ namespace SynToolkit.ViewModels
 
         public void Deactivate()
         {
-            if (!_isInitialized)
+            // Unsubscribe even when initialization failed or is still pending, otherwise the
+            // singleton services keep the unloaded page alive.
+            if (!_isSubscribed)
             {
+                _isInitialized = false;
                 return;
             }
 
+            _isSubscribed = false;
             _audioMixerService.SessionsChanged -= AudioMixerService_SessionsChanged;
             _audioMixerService.MasterVolumeChanged -= AudioMixerService_MasterVolumeChanged;
             _audioMixerService.ErrorOccurred -= AudioMixerService_ErrorOccurred;

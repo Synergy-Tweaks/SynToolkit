@@ -55,6 +55,13 @@ namespace SynToolkit.Services.ConfigurationServices
                     $"Microsoft Defender rejected the change. Check Tamper Protection and administrator permissions. {result.CombinedOutput}".Trim());
             }
 
+            // PowerShell reports success even when Set-MpPreference fails non-terminating, so confirm the state.
+            if (IsEnabled() == disabled)
+            {
+                throw new InvalidOperationException(
+                    $"Microsoft Defender did not apply the change. Check Tamper Protection and administrator permissions. {result.CombinedOutput}".Trim());
+            }
+
             _defenderConfigurationStore.CurrentSetting = IsEnabled();
         }
     }

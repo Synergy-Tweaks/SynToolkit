@@ -22,7 +22,7 @@ namespace SynToolkit.Services.ConfigurationServices
         private const string ADVANCED_EXPLORER_KEY_NAME = @"HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced";
 
         private const string NO_INSTRUMENTATION_VALUE_NAME = "NoInstrumentation";
-        private const string CLEAR_RECENT_DOCS_ON_EXIT_VALUE_NAME = "ClearRecentDocOnExit";
+        private const string CLEAR_RECENT_DOCS_ON_EXIT_VALUE_NAME = "ClearRecentDocsOnExit";
         private const string NO_RECENT_DOCS_HISTORY_VALUE_NAME = "NoRecentDocsHistory";
         private const string NO_REMOTE_DESTINATIONS_VALUE_NAME = "NoRemoteDestinations";
         private const string NO_START_MENU_MFU_PROGRAMS_LIST_VALUE_NAME = "NoStartMenuMFUprogramsList";

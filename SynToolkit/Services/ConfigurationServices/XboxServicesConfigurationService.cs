@@ -76,6 +76,17 @@ namespace SynToolkit.Services.ConfigurationServices
 
             foreach ((string serviceName, ServiceSnapshot snapshot) in restoreStates)
             {
+                if (!HasSnapshot(serviceName))
+                {
+                    // Never snapshotted: only re-enable a disabled service and leave running state untouched.
+                    if (ServiceHelper.TryGetStartupType(serviceName, out ServiceStartMode currentMode)
+                        && currentMode == ServiceStartMode.Disabled)
+                    {
+                        ServiceHelper.SetStartupType(serviceName, ServiceStartMode.Manual);
+                    }
+                    continue;
+                }
+
                 ServiceHelper.SetStartupType(serviceName, snapshot.StartMode);
                 if (snapshot.StartMode == ServiceStartMode.Automatic)
                 {
@@ -93,6 +104,17 @@ namespace SynToolkit.Services.ConfigurationServices
 
             foreach ((string serviceName, ServiceSnapshot snapshot) in restoreStates)
             {
+                if (!HasSnapshot(serviceName))
+                {
+                    if (ServiceHelper.TryGetStartupType(serviceName, out ServiceStartMode currentMode)
+                        && currentMode == ServiceStartMode.Disabled)
+                    {
+                        throw new InvalidOperationException(
+                            $"Windows did not re-enable Xbox service '{serviceName}'.");
+                    }
+                    continue;
+                }
+
                 if (!ServiceHelper.IsStartupTypeMatch(serviceName, snapshot.StartMode) ||
                     (snapshot.StartMode == ServiceStartMode.Automatic &&
                      ServiceHelper.GetDelayedAutoStart(serviceName) != snapshot.DelayedAutoStart) ||

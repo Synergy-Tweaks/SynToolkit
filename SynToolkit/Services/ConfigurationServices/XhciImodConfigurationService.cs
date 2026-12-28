@@ -42,10 +42,10 @@ internal class XhciImodConfigurationService : IConfigurationService
             if (key != null)
             {
                 var state = key.GetValue("GlobalState");
-                // GlobalState 1 = IMOD enabled, 0 = IMOD disabled
-                return state == null || Convert.ToInt32(state) == 1;
+                // GlobalState 1 = IMOD enabled, 0 = IMOD disabled. Unknown state is not reported as enabled.
+                return state is int value && value == 1;
             }
-            return true; // Default to enabled
+            return false; // Default to disabled when state cannot be confirmed
         }
     }
 

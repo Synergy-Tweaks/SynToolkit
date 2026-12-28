@@ -44,13 +44,13 @@ namespace SynToolkit.Services.ConfigurationServices
             }
 
             TweakChangeScope.MarkUnjournaled("DmaRemappingCompatible of device services");
+            SaveBackup(backup);
             foreach (BackupEntry entry in backup)
             {
                 using RegistryKey? key = OpenServicesSubKey(entry.Key, writable: true);
                 key?.SetValue(TARGET_VALUE, 0, RegistryValueKind.DWord);
             }
 
-            SaveBackup(backup);
             RegistryHelper.SetValue(STORE_KEY, "state", 0, RegistryValueKind.DWord);
             _store.CurrentSetting = IsEnabled();
         }

@@ -52,23 +52,30 @@ namespace SynToolkit.Services.ConfigurationServices
         public void Enable()
         {
             bool hasSnapshot = RegistryHelper.IsMatch(SynToolkitStoreKey, BackupCapturedValue, 1);
+            bool restored = true;
             if (hasSnapshot)
             {
-                RestoreSnapshot(GameConfigStoreKey, "GameDVR_Enabled", ReadSnapshot("GameDvrEnabled"));
-                RestoreSnapshot(GameDvrKey, "AppCaptureEnabled", ReadSnapshot("AppCaptureEnabled"));
-                RestoreSnapshot(GameDvrPolicyKey, "AllowGameDVR", ReadSnapshot("AllowGameDvr"));
+                DwordSnapshot gameDvr = ReadSnapshot("GameDvrEnabled");
+                DwordSnapshot appCapture = ReadSnapshot("AppCaptureEnabled");
+                DwordSnapshot allowGameDvr = ReadSnapshot("AllowGameDvr");
+                RestoreSnapshot(GameConfigStoreKey, "GameDVR_Enabled", gameDvr);
+                RestoreSnapshot(GameDvrKey, "AppCaptureEnabled", appCapture);
+                RestoreSnapshot(GameDvrPolicyKey, "AllowGameDVR", allowGameDvr);
+                restored = MatchesSnapshot(GameConfigStoreKey, "GameDVR_Enabled", gameDvr)
+                    && MatchesSnapshot(GameDvrKey, "AppCaptureEnabled", appCapture)
+                    && MatchesSnapshot(GameDvrPolicyKey, "AllowGameDVR", allowGameDvr);
             }
             else
             {
                 RegistryHelper.DeleteValue(GameConfigStoreKey, "GameDVR_Enabled");
                 RegistryHelper.DeleteValue(GameDvrKey, "AppCaptureEnabled");
                 RegistryHelper.DeleteValue(GameDvrPolicyKey, "AllowGameDVR");
+                restored = IsEnabled();
             }
 
             RegistryHelper.SetValue(SynToolkitStoreKey, StateValue, 1, RegistryValueKind.DWord);
-            bool detected = IsEnabled();
-            _store.CurrentSetting = detected;
-            if (!detected)
+            _store.CurrentSetting = IsEnabled();
+            if (!restored)
             {
                 throw new InvalidOperationException(
                     "Windows did not restore Xbox Game Bar settings. The saved state was retained.");
@@ -183,6 +190,19 @@ namespace SynToolkit.Services.ConfigurationServices
             {
                 RegistryHelper.DeleteValue(keyPath, valueName);
             }
+        }
+
+        private static bool MatchesSnapshot(string keyPath, string valueName, DwordSnapshot snapshot)
+        {
+            bool hasValue = RegistryHelper.TryReadValue(keyPath, valueName, out object? raw) && raw is not null;
+            if (!snapshot.Existed)
+            {
+                return !hasValue;
+            }
+
+            return hasValue
+                && HagsDetection.TryConvertToUInt32(raw, out uint value)
+                && unchecked((int)value) == snapshot.Value;
         }
 
         private static void ClearSnapshots()

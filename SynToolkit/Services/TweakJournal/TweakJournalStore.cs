@@ -66,13 +66,19 @@ public sealed class TweakJournalStore
 
         lock (_sync)
         {
+            List<JournalEntry> trimmed = new();
+            List<string> addedOriginalValues = new();
+            List<string> addedOriginalServices = new();
             _document.Entries.Add(entry);
 
             foreach (RegistryChange change in entry.Changes)
             {
                 if (change.ServiceName is not null && change.ServiceBefore is not null)
                 {
-                    _document.OriginalServices.TryAdd(change.ServiceName, change.ServiceBefore);
+                    if (_document.OriginalServices.TryAdd(change.ServiceName, change.ServiceBefore))
+                    {
+                        addedOriginalServices.Add(change.ServiceName);
+                    }
                     continue;
                 }
 
@@ -85,15 +91,41 @@ public sealed class TweakJournalStore
                 if (!_document.OriginalValues.ContainsKey(originalKey))
                 {
                     _document.OriginalValues[originalKey] = change.Before;
+                    addedOriginalValues.Add(originalKey);
                 }
             }
 
             while (_document.Entries.Count > _maxEntries)
             {
+                trimmed.Add(_document.Entries[0]);
                 _document.Entries.RemoveAt(0);
             }
 
-            SaveUnsafe();
+            try
+            {
+                SaveUnsafe();
+            }
+            catch
+            {
+                // Keep memory identical to disk so a failed save is not treated as captured by undo.
+                _document.Entries.Remove(entry);
+                for (int i = trimmed.Count - 1; i >= 0; i--)
+                {
+                    _document.Entries.Insert(0, trimmed[i]);
+                }
+
+                foreach (string originalKey in addedOriginalValues)
+                {
+                    _document.OriginalValues.Remove(originalKey);
+                }
+
+                foreach (string serviceName in addedOriginalServices)
+                {
+                    _document.OriginalServices.Remove(serviceName);
+                }
+
+                throw;
+            }
         }
     }
 
@@ -188,6 +220,14 @@ public sealed class TweakJournalStore
         }
 
         document.Entries ??= new List<JournalEntry>();
+        document.Entries.RemoveAll(entry => entry is null);
+        foreach (JournalEntry entry in document.Entries)
+        {
+            entry.Changes ??= new List<RegistryChange>();
+            entry.Changes.RemoveAll(change => change is null);
+            entry.UnjournaledNotes ??= new List<string>();
+        }
+
         document.OriginalValues = new Dictionary<string, RegistryValueSnapshot>(
             document.OriginalValues ?? new Dictionary<string, RegistryValueSnapshot>(),
             StringComparer.OrdinalIgnoreCase);
@@ -200,9 +240,18 @@ public sealed class TweakJournalStore
     private void Quarantine(Exception? exception, string reason)
     {
         string backupPath = _journalPath + ".corrupt-" + DateTime.Now.ToString("yyyyMMddHHmmss");
-        File.Copy(_journalPath, backupPath, overwrite: true);
+        string backupNote = backupPath;
+        try
+        {
+            File.Copy(_journalPath, backupPath, overwrite: true);
+        }
+        catch (Exception copyException)
+        {
+            // A failed backup must not stop the journal from recovering from an unreadable file.
+            backupNote = $"unavailable ({copyException.Message})";
+        }
 
-        string message = $"[TWEAKJOURNAL] {reason} Starting fresh. Backup: {backupPath}";
+        string message = $"[TWEAKJOURNAL] {reason} Starting fresh. Backup: {backupNote}";
         if (exception is null)
         {
             App.logger.Warn(message);

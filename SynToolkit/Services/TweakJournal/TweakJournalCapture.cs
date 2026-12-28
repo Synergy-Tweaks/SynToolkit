@@ -27,7 +27,13 @@ internal static class TweakJournalCapture
 
         try
         {
-            if (RegistryHelper.KeyExists(keyPath))
+            if (!RegistryHelper.TryKeyExists(keyPath, out bool keyExists))
+            {
+                TweakChangeScope.MarkUnjournaled($"key creation: {keyPath}");
+                return;
+            }
+
+            if (keyExists)
             {
                 return;
             }
@@ -37,7 +43,13 @@ internal static class TweakJournalCapture
             for (int length = 2; length <= parts.Length; length++)
             {
                 string path = string.Join('\\', parts[..length]);
-                if (!RegistryHelper.KeyExists(path))
+                if (!RegistryHelper.TryKeyExists(path, out bool pathExists))
+                {
+                    TweakChangeScope.MarkUnjournaled($"key creation: {path}");
+                    return;
+                }
+
+                if (!pathExists)
                 {
                     TweakChangeScope.TryRecordKeyCreation(path);
                 }
@@ -61,6 +73,7 @@ internal static class TweakJournalCapture
         {
             // An unreadable value must not be journaled as absent: undo would then delete real data.
             if (!RegistryHelper.TryReadValueWithKind(keyPath, valueName, out object? value, out RegistryValueKind? kind)
+                || (value is null && kind is not null)
                 || (value is not null && !IsSupported(kind)))
             {
                 TweakChangeScope.MarkUnjournaled($"unreadable: {keyPath}\\{valueName}");

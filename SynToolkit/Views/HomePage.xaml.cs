@@ -295,37 +295,7 @@ namespace SynToolkit.Views
             var result = await dialog.ShowAsync();
             if (result == ContentDialogResult.Primary)
             {
-                _ = RestartPCPrompt();
                 _viewModel.SetProfileCommand.Execute(this);
-            }
-        }
-
-        /// <summary>
-        /// Prompts the user to restart their PC
-        /// </summary>
-        private async Task RestartPCPrompt()
-        {
-            ContentDialog dialog = new ContentDialog();
-
-            dialog.XamlRoot = this.XamlRoot;
-            dialog.Style = Application.Current.Resources["DefaultContentDialogStyle"] as Style;
-            dialog.Title = App.GetValueFromItemList("RestartPCPromptHeader");
-            dialog.PrimaryButtonText = App.GetValueFromItemList("Restart"); ;
-            dialog.CloseButtonText = App.GetValueFromItemList("Later"); ;
-            dialog.DefaultButton = ContentDialogButton.Primary;
-            dialog.PrimaryButtonCommand = new RelayCommand(ComputerStateHelper.RestartComputer);
-
-            try
-            {
-                var result = await dialog.ShowAsync();
-                if (result == ContentDialogResult.Primary)
-                {
-                    ComputerStateHelper.RestartComputer();
-                }
-            }
-            catch (Exception exception)
-            {
-                App.logger.Error(exception, "[Home] The restart prompt could not be shown.");
             }
         }
 
@@ -355,6 +325,7 @@ namespace SynToolkit.Views
                 App.logger.Error(exception, "[Home] The new profile dialog could not be shown.");
             }
             Name = "";
+            _viewModel.Name = string.Empty;
         }
 
         private void Button_Click(object sender, RoutedEventArgs e)

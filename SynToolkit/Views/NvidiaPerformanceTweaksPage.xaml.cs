@@ -520,7 +520,18 @@ public sealed partial class NvidiaPerformanceTweaksPage : Page
 
     private async Task OpenInRegeditAsync(string tweakId)
     {
-        (bool success, string message, IReadOnlyList<NvidiaResolvedTarget> targets) = await _service.ResolveTargetsAsync(null, tweakId);
+        bool success;
+        string message;
+        IReadOnlyList<NvidiaResolvedTarget> targets;
+        try
+        {
+            (success, message, targets) = await _service.ResolveTargetsAsync(null, tweakId);
+        }
+        catch (Exception ex)
+        {
+            ViewModel.ShowResult("Unavailable", ex.Message, InfoBarSeverity.Error);
+            return;
+        }
         if (!success)
         {
             ViewModel.ShowResult("Unavailable", message, InfoBarSeverity.Warning);
@@ -551,7 +562,18 @@ public sealed partial class NvidiaPerformanceTweaksPage : Page
 
     private async Task CopyRegistryPathAsync(string tweakId)
     {
-        (bool success, string message, IReadOnlyList<NvidiaResolvedTarget> targets) = await _service.ResolveTargetsAsync(null, tweakId);
+        bool success;
+        string message;
+        IReadOnlyList<NvidiaResolvedTarget> targets;
+        try
+        {
+            (success, message, targets) = await _service.ResolveTargetsAsync(null, tweakId);
+        }
+        catch (Exception ex)
+        {
+            ViewModel.ShowResult("Unavailable", ex.Message, InfoBarSeverity.Error);
+            return;
+        }
         if (!success)
         {
             ViewModel.ShowResult("Unavailable", message, InfoBarSeverity.Warning);
@@ -567,7 +589,15 @@ public sealed partial class NvidiaPerformanceTweaksPage : Page
             $"{(t.Hive == RegistryHive.LocalMachine ? "HKLM" : "HKCU")}\\{t.Path}\\{t.ValueName}"));
         DataPackage package = new();
         package.SetText(text);
-        Clipboard.SetContent(package);
+        try
+        {
+            Clipboard.SetContent(package);
+        }
+        catch (Exception ex)
+        {
+            ViewModel.ShowResult("Copy failed", ex.Message, InfoBarSeverity.Error);
+            return;
+        }
         ViewModel.ShowResult("Copied", "Registry path copied to clipboard.", InfoBarSeverity.Success);
     }
 

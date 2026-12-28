@@ -87,6 +87,12 @@ internal static class TweakJournalUndo
             return TweakUndoStatus.NotFound;
         }
 
+        List<JournalEntry> active = GetActiveEntries(entries, out _);
+        if (active.Any(entry => entry.TweakKey == tweakKey && entry.Direction == "RestoreOriginal"))
+        {
+            return TweakUndoStatus.AlreadyUndone;
+        }
+
         if (own.Any(entry => entry.UnjournaledNotes.Count > 0))
         {
             return TweakUndoStatus.NotRestorable;
@@ -94,7 +100,7 @@ internal static class TweakJournalUndo
 
         // Values shared with another tweak that is still applied belong to that tweak now.
         List<RegistryChange> changes = GetOriginalChanges(store, own);
-        bool shared = GetActiveEntries(entries, out _)
+        bool shared = active
             .Where(entry => entry.TweakKey != tweakKey)
             .Any(entry => Overlaps(changes, entry.Changes));
         return shared ? TweakUndoStatus.ChangedLater : TweakUndoStatus.Ready;

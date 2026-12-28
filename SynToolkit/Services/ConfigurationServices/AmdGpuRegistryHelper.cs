@@ -140,14 +140,40 @@ namespace SynToolkit.Services.ConfigurationServices
                 return;
             }
 
-            object? current = RegistryHelper.GetValue(keyPath, valueName);
-            SnapshotEntry entry = current switch
+            if (!RegistryHelper.TryReadValueWithKind(keyPath, valueName, out object? current, out RegistryValueKind? kind))
             {
-                int i => new SnapshotEntry((int)RegistryValueKind.DWord, i.ToString(), false),
-                string s => new SnapshotEntry((int)RegistryValueKind.String, s, false),
-                null => new SnapshotEntry(0, null, true),
-                _ => new SnapshotEntry(0, null, true), // unknown kind: restore = delete
+                return; // unreadable: no snapshot, restore leaves the value alone instead of guessing
+            }
+
+            if (current is null && kind is null)
+            {
+                RegistryHelper.SetValue(
+                    SnapshotStoreKey,
+                    snapshotName,
+                    Newtonsoft.Json.JsonConvert.SerializeObject(new SnapshotEntry(0, null, true)));
+                return;
+            }
+
+            string? data = current switch
+            {
+                int i => i.ToString(System.Globalization.CultureInfo.InvariantCulture),
+                long l => l.ToString(System.Globalization.CultureInfo.InvariantCulture),
+                string s => s,
+                string[] parts => string.Join('\0', parts),
+                byte[] bytes => Convert.ToBase64String(bytes),
+                _ => null,
             };
+
+            if (data is null)
+            {
+                // Unsupported or null registry data: keep the entry but restore will leave the current value.
+                App.logger.Warn($"[AMD] Cannot snapshot {valueName}; kind {kind} is not supported for restore.");
+            }
+
+            SnapshotEntry entry = new(
+                kind is null ? 0 : (int)kind.Value,
+                data,
+                false);
 
             RegistryHelper.SetValue(
                 SnapshotStoreKey,
@@ -169,20 +195,40 @@ namespace SynToolkit.Services.ConfigurationServices
                 SnapshotEntry? entry = Newtonsoft.Json.JsonConvert.DeserializeObject<SnapshotEntry>(json);
                 if (entry is null)
                 {
-                    return false;
+                    return true; // snapshot unusable: do not fall through to delete
                 }
 
-                if (entry.WasAbsent || entry.Data is null)
+                if (entry.WasAbsent)
                 {
                     RegistryHelper.DeleteValue(keyPath, valueName);
                 }
-                else if (entry.Kind == (int)RegistryValueKind.String)
+                else if (entry.Data is null)
                 {
-                    RegistryHelper.SetValue(keyPath, valueName, entry.Data, RegistryValueKind.String);
+                    App.logger.Warn($"[AMD] Snapshot for {valueName} has no data; leaving current value.");
+                    return true;
                 }
                 else
                 {
-                    RegistryHelper.SetValue(keyPath, valueName, int.Parse(entry.Data), RegistryValueKind.DWord);
+                    RegistryValueKind kind = Enum.IsDefined(typeof(RegistryValueKind), entry.Kind)
+                        ? (RegistryValueKind)entry.Kind
+                        : RegistryValueKind.Unknown;
+                    object? restored = kind switch
+                    {
+                        RegistryValueKind.String => entry.Data,
+                        RegistryValueKind.ExpandString => entry.Data,
+                        RegistryValueKind.DWord => int.Parse(entry.Data, System.Globalization.CultureInfo.InvariantCulture),
+                        RegistryValueKind.QWord => long.Parse(entry.Data, System.Globalization.CultureInfo.InvariantCulture),
+                        RegistryValueKind.MultiString => entry.Data.Split('\0'),
+                        RegistryValueKind.Binary => Convert.FromBase64String(entry.Data),
+                        _ => null,
+                    };
+                    if (restored is null)
+                    {
+                        App.logger.Warn($"[AMD] Snapshot for {valueName} has unsupported kind {entry.Kind}; leaving current value.");
+                        return true;
+                    }
+
+                    RegistryHelper.SetValue(keyPath, valueName, restored, kind);
                 }
 
                 RegistryHelper.DeleteValue(SnapshotStoreKey, snapshotName);

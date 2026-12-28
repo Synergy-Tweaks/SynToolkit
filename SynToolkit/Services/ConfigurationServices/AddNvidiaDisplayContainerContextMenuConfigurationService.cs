@@ -110,7 +110,7 @@ namespace SynToolkit.Services.ConfigurationServices
         {
             if (!GpuDetectionService.HasNvidiaGpu())
             {
-                throw new InvalidOperationException("No NVIDIA GPU was detected on this system.");
+                return false;
             }
 
             try
