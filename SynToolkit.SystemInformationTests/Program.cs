@@ -132,6 +132,7 @@ internal static class Program
         Run("SystemResponsiveness uint conversion", SystemResponsivenessTests.UIntConversionHandlesSignedNegativeOne);
         Run("Context menu service tests", ContextMenuServiceTests.RunAll);
         Run("Uninstaller queue tests", UninstallerQueueTests.RunAll);
+        Run("Expiring cache tests", ExpiringCacheTests.RunAll);
         Run("Release notes preview tests", ReleaseNotesTextTests.RunAll);
         Run("Thai strings keep every English key and placeholder", ThaiStringsTests.MatchEnglish);
         Run("Every language file is usable", ThaiStringsTests.EveryLanguageIsUsable);
