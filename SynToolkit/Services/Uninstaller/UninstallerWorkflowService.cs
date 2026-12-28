@@ -47,7 +47,7 @@ public sealed record UninstallExecutionResult(
 
 public interface IUninstallerWorkflowService
 {
-    Task<IReadOnlyList<UninstallableAppInfo>> GetInstalledAppsAsync(CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<UninstallableAppInfo>> GetInstalledAppsAsync(CancellationToken cancellationToken = default, bool forceRefresh = false);
     Task<UninstallExecutionResult> UninstallAsync(UninstallableAppInfo app, CancellationToken cancellationToken = default);
 }
 
@@ -74,6 +74,7 @@ public sealed class UninstallerWorkflowService : IUninstallerWorkflowService
     ];
 
     private readonly IDismService _dismService;
+    private readonly ExpiringCache<IReadOnlyList<UninstallableAppInfo>> _appCache = new();
 
     public UninstallerWorkflowService(IDismService dismService)
     {
@@ -81,8 +82,17 @@ public sealed class UninstallerWorkflowService : IUninstallerWorkflowService
     }
 
     public async Task<IReadOnlyList<UninstallableAppInfo>> GetInstalledAppsAsync(
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default,
+        bool forceRefresh = false)
     {
+        // The full registry + Appx scan takes seconds; cache it in this singleton so
+        // revisiting the page is instant. Invalidated after uninstalls and by the
+        // manual scan button (forceRefresh).
+        if (!forceRefresh && _appCache.Peek() is { } cachedApps)
+        {
+            return cachedApps;
+        }
+
         // Registry and PackageManager reads are independent; run them side by side.
         Task<IReadOnlyList<UninstallableAppInfo>> win32Task = Task.Run(ReadWin32Apps, cancellationToken);
         Task<IReadOnlyList<UninstallableAppInfo>> appxTask = Task.Run(() => ReadAppxApps(cancellationToken), cancellationToken);
@@ -92,7 +102,7 @@ public sealed class UninstallerWorkflowService : IUninstallerWorkflowService
         IEnumerable<UninstallableAppInfo> appxApps = appxTask.Result
             .Where(appx => !IsShellExtensionOfWin32App(appx, win32Apps));
 
-        return win32Apps
+        IReadOnlyList<UninstallableAppInfo> result = win32Apps
             .Concat(appxApps)
             .GroupBy(
                 app => app.Kind + "|" + app.DisplayName.Trim(),
@@ -102,6 +112,10 @@ public sealed class UninstallerWorkflowService : IUninstallerWorkflowService
                 .First())
             .OrderBy(app => app.DisplayName, StringComparer.OrdinalIgnoreCase)
             .ToArray();
+
+        _appCache.Store(result);
+
+        return result;
     }
 
     public async Task<UninstallExecutionResult> UninstallAsync(
@@ -109,6 +123,9 @@ public sealed class UninstallerWorkflowService : IUninstallerWorkflowService
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(app);
+
+        // The installed-app list changed after this uninstall.
+        _appCache.Invalidate();
 
         return app.Kind switch
         {

@@ -220,9 +220,20 @@ public sealed partial class ConfigPage : Page
 
         if (index < 0) return;
 
-        // Get the item SettingsCard
-        var container = ConfigItemsControl.ContainerFromIndex(index) as ContentPresenter;
+        // Get the item SettingsCard (GetOrCreateElement realizes it even when
+        // virtualized away; layout must run before the transform is valid).
+        UIElement container = null;
+        try
+        {
+            container = ConfigItemsControl.GetOrCreateElement(index);
+        }
+        catch (InvalidOperationException)
+        {
+            return;
+        }
         if (container == null) return;
+
+        UpdateLayout();
 
         var settingsCard = FindDescendant<SettingsCard>(container);
         if (settingsCard == null) return;

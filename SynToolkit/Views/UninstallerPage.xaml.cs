@@ -66,7 +66,7 @@ namespace SynToolkit.Views
 
             try
             {
-                await _viewModel.ScanAsync(_lifetimeCancellation.Token);
+                await _viewModel.ScanAsync(_lifetimeCancellation.Token, forceRefresh: true);
                 _ = LoadIconsAsync();
             }
             catch (OperationCanceledException) { /* navigation cancelled the installed-app scan */ }

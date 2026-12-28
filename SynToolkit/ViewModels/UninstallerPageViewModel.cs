@@ -257,7 +257,7 @@ public partial class UninstallerPageViewModel : ObservableObject
         RefreshSelectionState();
     }
 
-    public async Task ScanAsync(CancellationToken cancellationToken = default)
+    public async Task ScanAsync(CancellationToken cancellationToken = default, bool forceRefresh = false)
     {
         IsScanning = true;
         HasError = false;
@@ -267,7 +267,7 @@ public partial class UninstallerPageViewModel : ObservableObject
         try
         {
             IReadOnlyList<UninstallableAppInfo> applications =
-                await _workflowService.GetInstalledAppsAsync(cancellationToken);
+                await _workflowService.GetInstalledAppsAsync(cancellationToken, forceRefresh);
 
             foreach (InstalledAppItemViewModel app in _allApps)
             {

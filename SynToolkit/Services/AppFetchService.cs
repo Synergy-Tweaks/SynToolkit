@@ -384,6 +384,11 @@ namespace SynToolkit.Services
                         return;
                     }
 
+                    // Registry enumeration is cheap; the AppxManifest XML and .pri
+                    // resource loads are the slow part, so only those run in parallel
+                    // (stable order kept via the subkey index).
+                    var candidates = new List<(int Index, string FullName, string InstallLocation)>();
+                    int index = 0;
                     foreach (string subKeyName in dataKey.GetSubKeyNames())
                     {
                         using RegistryKey? subKey = dataKey.OpenSubKey(subKeyName);
@@ -394,67 +399,29 @@ namespace SynToolkit.Services
 
                         string? fullName = (string?)subKey.GetValue("PackageFullName", null);
                         string? installLocation = (string?)subKey.GetValue("InstalledLocation", null);
-                        if (fullName == null || installLocation == null || !File.Exists(Path.Combine(installLocation, "AppxManifest.xml")))
+                        if (fullName == null || installLocation == null)
                         {
                             continue;
                         }
 
-                        XDocument doc = XDocument.Load(Path.Combine(installLocation, "AppxManifest.xml"));
-                        XNamespace ns = doc.Root!.GetDefaultNamespace();
+                        candidates.Add((index++, fullName, installLocation));
+                    }
 
-                        XElement identityElement = doc.Root!.Element(ns + "Identity")!;
-                        string identityVersion = identityElement!.Attribute("Version")!.Value;
-
-                        XElement propertiesElement = doc.Root!.Element(ns + "Properties")!;
-
-                        string displayName = propertiesElement!.Element(ns + "DisplayName")!.Value;
-                        if (displayName.StartsWith("ms-resource:"))
+                    var parsed = new System.Collections.Concurrent.ConcurrentBag<(int Index, InstalledPackage Package)>();
+                    System.Threading.Tasks.Parallel.ForEach(
+                        candidates,
+                        candidate =>
                         {
-                            string? resource = LoadResource(displayName, fullName, Path.Combine(installLocation, "resources.pri"));
-                            if (resource == null)
+                            InstalledPackage? package = TryLoadPackageManifest(candidate.FullName, candidate.InstallLocation);
+                            if (package is not null)
                             {
-                                continue;
+                                parsed.Add((candidate.Index, package));
                             }
-                            displayName = resource;
-                        }
-                        string publisherDisplayName = propertiesElement!.Element(ns + "PublisherDisplayName")!.Value;
-                        if (publisherDisplayName.StartsWith("ms-resource:"))
-                        {
-                            string? resource = LoadResource(publisherDisplayName, fullName, Path.Combine(installLocation, "resources.pri"));
-                            if (resource == null)
-                            {
-                                continue;
-                            }
-                            publisherDisplayName = resource;
-                        }
-
-                        InstalledPackages.Add(new InstalledPackage()
-                        {
-                            Title = displayName,
-                            PublisherName = publisherDisplayName,
-                            Version = identityVersion,
-                            FullName = fullName,
-                            ApplicationTitles = new List<string>(),
                         });
 
-                        IEnumerable<XElement> applicationElements = doc.Root!.Element(ns + "Applications")?.Elements(ns + "Application")! ?? Enumerable.Empty<XElement>();
-                        foreach (XElement applicationElement in applicationElements)
-                        {
-                            string? applicationDisplayName = applicationElement.Elements().FirstOrDefault(x => x.Name.LocalName == "VisualElements")?.Attribute("DisplayName")?.Value;
-                            if (!string.IsNullOrWhiteSpace(applicationDisplayName))
-                            {
-                                if (applicationDisplayName.StartsWith("ms-resource:"))
-                                {
-                                    string? resource = LoadResource(applicationDisplayName, fullName, Path.Combine(installLocation, "resources.pri"));
-                                    if (resource == null)
-                                    {
-                                        continue;
-                                    }
-                                    applicationDisplayName = resource;
-                                }
-                                InstalledPackages[^1].ApplicationTitles.Add(applicationDisplayName);
-                            }
-                        }
+                    foreach (InstalledPackage package in parsed.OrderBy(entry => entry.Index).Select(entry => entry.Package))
+                    {
+                        InstalledPackages.Add(package);
                     }
                 }
                 catch (Exception exception)
@@ -462,6 +429,73 @@ namespace SynToolkit.Services
                     App.logger.Debug(exception, "[AppFetch] Unable to enumerate installed packages.");
                 }
             });
+        }
+
+        private static InstalledPackage? TryLoadPackageManifest(string fullName, string installLocation)
+        {
+            if (!File.Exists(Path.Combine(installLocation, "AppxManifest.xml")))
+            {
+                return null;
+            }
+
+            XDocument doc = XDocument.Load(Path.Combine(installLocation, "AppxManifest.xml"));
+            XNamespace ns = doc.Root!.GetDefaultNamespace();
+
+            XElement identityElement = doc.Root!.Element(ns + "Identity")!;
+            string identityVersion = identityElement!.Attribute("Version")!.Value;
+
+            XElement propertiesElement = doc.Root!.Element(ns + "Properties")!;
+
+            string displayName = propertiesElement!.Element(ns + "DisplayName")!.Value;
+            if (displayName.StartsWith("ms-resource:"))
+            {
+                string? resource = LoadResource(displayName, fullName, Path.Combine(installLocation, "resources.pri"));
+                if (resource == null)
+                {
+                    return null;
+                }
+                displayName = resource;
+            }
+            string publisherDisplayName = propertiesElement!.Element(ns + "PublisherDisplayName")!.Value;
+            if (publisherDisplayName.StartsWith("ms-resource:"))
+            {
+                string? resource = LoadResource(publisherDisplayName, fullName, Path.Combine(installLocation, "resources.pri"));
+                if (resource == null)
+                {
+                    return null;
+                }
+                publisherDisplayName = resource;
+            }
+
+            var package = new InstalledPackage()
+            {
+                Title = displayName,
+                PublisherName = publisherDisplayName,
+                Version = identityVersion,
+                FullName = fullName,
+                ApplicationTitles = new List<string>(),
+            };
+
+            IEnumerable<XElement> applicationElements = doc.Root!.Element(ns + "Applications")?.Elements(ns + "Application")! ?? Enumerable.Empty<XElement>();
+            foreach (XElement applicationElement in applicationElements)
+            {
+                string? applicationDisplayName = applicationElement.Elements().FirstOrDefault(x => x.Name.LocalName == "VisualElements")?.Attribute("DisplayName")?.Value;
+                if (!string.IsNullOrWhiteSpace(applicationDisplayName))
+                {
+                    if (applicationDisplayName.StartsWith("ms-resource:"))
+                    {
+                        string? resource = LoadResource(applicationDisplayName, fullName, Path.Combine(installLocation, "resources.pri"));
+                        if (resource == null)
+                        {
+                            continue;
+                        }
+                        applicationDisplayName = resource;
+                    }
+                    package.ApplicationTitles.Add(applicationDisplayName);
+                }
+            }
+
+            return package;
         }
 
         private static string? LoadResource(string resourceKey, string packageFullName, string resourcesFile)

@@ -1,6 +1,7 @@
 #nullable enable
 
 using SynToolkit.Models.GpuDrivers;
+using SynToolkit.Utils;
 
 namespace SynToolkit.Services.GpuDrivers;
 
@@ -52,7 +53,24 @@ public interface IGpuDriverPackageService
 
 public sealed class GpuDriverCatalogService : IGpuDriverCatalogService
 {
-    public Task<IReadOnlyList<GpuDeviceInfo>> GetGpuDevicesAsync() => GpuDriverService.GetGpuDevicesAsync();
+    // Win32_PnPSignedDriver WMI queries take seconds; cache the device list in
+    // this singleton so page revisits don't re-run discovery. Short TTL keeps
+    // HasInstalledDriver fresh after a driver install.
+    private static readonly TimeSpan CacheTtl = TimeSpan.FromMinutes(2);
+    private readonly ExpiringCache<IReadOnlyList<GpuDeviceInfo>> _deviceCache = new(CacheTtl);
+
+    public async Task<IReadOnlyList<GpuDeviceInfo>> GetGpuDevicesAsync()
+    {
+        if (_deviceCache.Peek() is { } cachedDevices)
+        {
+            return cachedDevices;
+        }
+
+        IReadOnlyList<GpuDeviceInfo> devices = await GpuDriverService.GetGpuDevicesAsync();
+        _deviceCache.Store(devices);
+
+        return devices;
+    }
 
     public Task<GpuDriverLookupResult> GetDriversAsync(GpuDeviceInfo device) => GpuDriverService.GetDriversAsync(device);
 }

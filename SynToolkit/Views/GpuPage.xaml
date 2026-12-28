@@ -392,8 +392,13 @@
                                 </StackPanel>
                             </controls:SettingsCard>
 
-                            <ItemsControl ItemsSource="{Binding NvidiaProfiles}">
-                                <ItemsControl.ItemTemplate>
+                            <!-- ItemsRepeater keeps large .nip catalogs responsive
+                                 (nested ItemsControl realizes every row at once). -->
+                            <ItemsRepeater ItemsSource="{Binding NvidiaProfiles}">
+                                <ItemsRepeater.Layout>
+                                    <StackLayout />
+                                </ItemsRepeater.Layout>
+                                <ItemsRepeater.ItemTemplate>
                                     <DataTemplate x:DataType="nvidia:NvidiaProfile">
                                         <controls:SettingsExpander Margin="0,0,0,6" Description="{Binding ExecutablesSummary}" Header="{Binding ProfileName}">
                                             <controls:SettingsExpander.HeaderIcon>
@@ -402,8 +407,8 @@
                                             <TextBlock VerticalAlignment="Center" Text="{Binding Settings.Count}" />
                                             <controls:SettingsExpander.Items>
                                                 <controls:SettingsCard ContentAlignment="Left">
-                                                    <ItemsControl ItemsSource="{Binding Settings}">
-                                                        <ItemsControl.ItemTemplate>
+                                                    <ItemsRepeater ItemsSource="{Binding Settings}">
+                                                        <ItemsRepeater.ItemTemplate>
                                                             <DataTemplate x:DataType="nvidia:NvidiaProfileSetting">
                                                                 <Grid Margin="0,4,0,4">
                                                                     <Grid.ColumnDefinitions>
@@ -414,14 +419,14 @@
                                                                     <TextBlock Grid.Column="1" Margin="10,0,0,0" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{Binding SettingValue}" />
                                                                 </Grid>
                                                             </DataTemplate>
-                                                        </ItemsControl.ItemTemplate>
-                                                    </ItemsControl>
+                                                        </ItemsRepeater.ItemTemplate>
+                                                    </ItemsRepeater>
                                                 </controls:SettingsCard>
                                             </controls:SettingsExpander.Items>
                                         </controls:SettingsExpander>
                                     </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
+                                </ItemsRepeater.ItemTemplate>
+                            </ItemsRepeater>
 
                             <StackPanel Margin="0,10,0,0" Orientation="Horizontal" Spacing="10">
                                 <Button x:Name="ApplyNvidiaProfilesButton" Click="ApplyNvidiaProfilesButton_Click" Content="Apply to NVIDIA driver" Style="{StaticResource AccentButtonStyle}" local:LocalizedText.ContentKey="GpuPageContentFDAEF53F2C20" />

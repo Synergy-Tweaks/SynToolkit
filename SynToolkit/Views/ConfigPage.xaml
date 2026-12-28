@@ -179,7 +179,16 @@
                     Margin="0,0,36,18"
                     IsClosable="True"
                     IsOpen="False" />
-                <ItemsControl x:Name="ConfigItemsControl" ItemTemplateSelector="{StaticResource DataTemplateSelector}" ItemsSource="{Binding ConfigurationItems}" />
+                <!-- ItemsRepeater + StackLayout virtualizes the long tweak list; the
+                     per-card spacing lives in ConfigurationSettingsCardTemplate. -->
+                <ItemsRepeater
+                    x:Name="ConfigItemsControl"
+                    ItemTemplate="{StaticResource DataTemplateSelector}"
+                    ItemsSource="{Binding ConfigurationItems}">
+                    <ItemsRepeater.Layout>
+                        <StackLayout />
+                    </ItemsRepeater.Layout>
+                </ItemsRepeater>
             </StackPanel>
         </ScrollViewer>
     </Grid>

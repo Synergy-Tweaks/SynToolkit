@@ -36,7 +36,8 @@ namespace SynToolkit.Views
             _viewModel = App._host.Services.GetRequiredService<HomePageViewModel>();
             this.DataContext = _viewModel;
             LoadText();
-            LoadFavorites();
+            // Favorites (HKLM read + id migration) defer to Loaded so the first
+            // frame does not wait on registry I/O.
             Loaded += HomePage_Loaded;
             Unloaded += HomePage_Unloaded;
 
@@ -47,6 +48,7 @@ namespace SynToolkit.Views
         private async void HomePage_Loaded(object sender, RoutedEventArgs e)
         {
             App.logger.Info("[Startup] HomePage loaded (+{0} ms)", App.StartupClock.ElapsedMilliseconds);
+            LoadFavorites();
             if (_lifetimeCancellation.IsCancellationRequested)
             {
                 _lifetimeCancellation.Dispose();

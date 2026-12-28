@@ -167,39 +167,45 @@ namespace SynToolkit.Views
                 return;
             }
 
+            // Probes are independent reads (registry/WMI/powercfg), so they run in
+            // parallel; only bounded DOP to keep powercfg process spawns in check.
             System.Collections.Generic.List<System.Action> applies =
                 await System.Threading.Tasks.Task.Run(() =>
                 {
-                    var list = new System.Collections.Generic.List<System.Action>();
-                    foreach (ConfigurationItemViewModel item in _viewModel.ConfigurationItems)
-                    {
-                        int version = item.StateVersion;
-                        try
+                    var list = new System.Collections.Concurrent.ConcurrentQueue<System.Action>();
+                    System.Threading.Tasks.Parallel.ForEach(
+                        _viewModel.ConfigurationItems,
+                        item =>
                         {
-                            bool detected = item.ProbeCurrentSetting();
-                            list.Add(() => item.TryApplyProbedSetting(detected, version));
-                        }
-                        catch (Exception exception)
-                        {
-                            list.Add(() => item.TryApplyProbeFailure(exception, version));
-                        }
-                    }
+                            int version = item.StateVersion;
+                            try
+                            {
+                                bool detected = item.ProbeCurrentSetting();
+                                list.Enqueue(() => item.TryApplyProbedSetting(detected, version));
+                            }
+                            catch (Exception exception)
+                            {
+                                list.Enqueue(() => item.TryApplyProbeFailure(exception, version));
+                            }
+                        });
 
-                    foreach (MultiOptionConfigurationItemViewModel item in _viewModel.MultiOptionConfigurationItems)
-                    {
-                        int version = item.StateVersion;
-                        try
+                    System.Threading.Tasks.Parallel.ForEach(
+                        _viewModel.MultiOptionConfigurationItems,
+                        item =>
                         {
-                            string detected = item.ProbeCurrentSetting();
-                            list.Add(() => item.TryApplyProbedSetting(detected, version));
-                        }
-                        catch (Exception exception)
-                        {
-                            list.Add(() => item.TryApplyProbeFailure(exception, version));
-                        }
-                    }
+                            int version = item.StateVersion;
+                            try
+                            {
+                                string detected = item.ProbeCurrentSetting();
+                                list.Enqueue(() => item.TryApplyProbedSetting(detected, version));
+                            }
+                            catch (Exception exception)
+                            {
+                                list.Enqueue(() => item.TryApplyProbeFailure(exception, version));
+                            }
+                        });
 
-                    return list;
+                    return list.ToList();
                 });
 
             if (!IsLoaded)
