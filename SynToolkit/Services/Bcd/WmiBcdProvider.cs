@@ -1,5 +1,6 @@
 using System;
 using System.Management;
+using System.Runtime.InteropServices;
 
 namespace SynToolkit.Services.Bcd
 {
@@ -17,7 +18,17 @@ namespace SynToolkit.Services.Bcd
             using ManagementObject bcdObject = OpenObject(objectId);
             using ManagementBaseObject input = bcdObject.GetMethodParameters("GetElement");
             input["Type"] = elementType;
-            using ManagementBaseObject output = Invoke(bcdObject, "GetElement", input);
+            ManagementBaseObject output;
+            try
+            {
+                output = Invoke(bcdObject, "GetElement", input);
+            }
+            catch (COMException exception) when (exception.HResult == unchecked((int)0xD0000225))
+            {
+                // The real BCD WMI provider throws STATUS_NOT_FOUND for absent elements
+                // instead of returning ReturnValue=false, so absence maps to null here.
+                return null;
+            }
 
             if (!ReturnedSuccess(output))
             {
