@@ -8,6 +8,7 @@ using Microsoft.Extensions.Hosting;
 using System;
 using SynToolkit.Services.Bcd;
 using SynToolkit.Services.GpuDrivers;
+using SynToolkit.Services.GpuTuning;
 using SynToolkit.Services.Games;
 using SynToolkit.Services.Games.Providers;
 using SynToolkit.Services.Uninstaller;
@@ -38,6 +39,8 @@ namespace SynToolkit.HostBuilder
                 services.AddSingleton<IGpuDriverCatalogService, GpuDriverCatalogService>();
                 services.AddSingleton<IGpuDriverPackageService, GpuDriverPackageService>();
                 services.AddSingleton<INvidiaPerformanceTweaksService, NvidiaPerformanceTweaksService>();
+                services.AddSingleton<GpuTuningSafetyStore>();
+                services.AddSingleton<GpuTuningSession>();
                 services.AddSingleton<GameLibraryStore>();
                 services.AddSingleton<IGameLibraryProvider, SteamGameLibraryProvider>();
                 services.AddSingleton<IGameLibraryProvider, EpicGameLibraryProvider>();

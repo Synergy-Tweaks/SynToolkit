@@ -16,6 +16,8 @@
 
     <Page.Resources>
         <local:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+        <local:BoolToVisibilityInverseConverter x:Key="BoolToVisibilityInverseConverter" />
+        <local:ImageSourceConverter x:Key="ImageSourceConverter" />
         <Style x:Key="GroupHeader" TargetType="TextBlock">
             <Setter Property="FontSize" Value="18" />
             <Setter Property="FontWeight" Value="SemiBold" />
@@ -87,6 +89,8 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
@@ -94,12 +98,12 @@
             Grid.Row="0"
             Margin="0,24,36,8"
             Style="{StaticResource PageTitleTextStyle}"
-            Text="Graphics Processing Unit"
+            Text="GPU Tuner"
             local:LocalizedText.TextKey="GpuPage_Title" />
-        <StackPanel Grid.Row="1" Margin="0,0,36,18">
+        <StackPanel Grid.Row="1" Margin="0,0,36,12">
             <TextBlock
                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                Text="Download vendor drivers, slim installation packages, apply NVIDIA profile settings, and remove leftover GPU driver components when needed."
+                Text="Tune clocks, power, and fans when the driver allows it, or manage AMD and NVIDIA drivers and tweaks."
                 TextWrapping="Wrap"
                 local:LocalizedText.TextKey="GpuPage_Description" />
             <TextBlock
@@ -109,20 +113,151 @@
                 Text="{Binding DetectedGpuSummary}" />
         </StackPanel>
 
+        <StackPanel Grid.Row="2" Margin="0,0,36,12" Spacing="8">
+            <InfoBar
+                x:Name="GpuTunerWarningBar"
+                IsClosable="False"
+                IsOpen="{Binding Tuner.HasDiscreteAmdOrNvidia}"
+                Message="{Binding Tuner.OverheatWarningMessage}"
+                Severity="Warning"
+                Title="Overheating risk"
+                local:LocalizedText.TitleKey="GpuTuner_WarningTitleOverheat" />
+            <InfoBar
+                IsClosable="False"
+                IsOpen="{Binding Tuner.ShowLaptopWarning}"
+                Message="{Binding Tuner.LaptopWarningMessage}"
+                Severity="Warning"
+                Title="Laptop warning"
+                local:LocalizedText.TitleKey="GpuTuner_WarningTitleLaptop" />
+            <InfoBar
+                IsClosable="False"
+                IsOpen="{Binding Tuner.ShowUnsupportedWarning}"
+                Message="{Binding Tuner.UnsupportedWarningMessage}"
+                Severity="Informational"
+                Title="GPU Tuner"
+                local:LocalizedText.TitleKey="GpuPage_Title" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Margin="0,0,36,12" Orientation="Horizontal" Spacing="8">
+            <Button x:Name="TuningMainTabButton" Click="TuningMainTab_Click" Style="{StaticResource BreadcrumbTabActive}" Content="Tuning" local:LocalizedText.ContentKey="GpuTuner_TabTuning" />
+            <Button x:Name="AmdMainTabButton" Click="AmdMainTab_Click" Style="{StaticResource BreadcrumbTabInactive}" Content="AMD Drivers &amp; Tweaks" local:LocalizedText.ContentKey="GpuTuner_TabAmd" />
+            <Button x:Name="NvidiaMainTabButton" Click="NvidiaMainTab_Click" Style="{StaticResource BreadcrumbTabInactive}" Content="NVIDIA Drivers &amp; Tweaks" local:LocalizedText.ContentKey="GpuTuner_TabNvidia" />
+        </StackPanel>
+
         <InfoBar
             x:Name="ErrorInfoBar"
-            Grid.Row="2"
+            Grid.Row="4"
             Margin="0,0,36,18"
             IsClosable="True"
             IsOpen="{Binding HasError}"
             Message="{Binding StatusMessage}"
             Severity="Error"
-            Title="Graphics Processing Unit"
+            Title="GPU Tuner"
             local:LocalizedText.TitleKey="GpuPage_Title" />
 
-        <ScrollViewer Grid.Row="3">
+        <ScrollViewer Grid.Row="5">
             <StackPanel Margin="0,0,36,48">
-                <StackPanel x:Name="VendorLandingPanel" Spacing="4">
+                <StackPanel x:Name="TuningPanel" Spacing="10">
+                    <InfoBar
+                        IsClosable="False"
+                        IsOpen="{Binding Tuner.HasApiInfo}"
+                        Message="{Binding Tuner.ApiInfoMessage}"
+                        Severity="Informational" />
+                    <InfoBar
+                        IsClosable="True"
+                        IsOpen="{Binding Tuner.HasStatus}"
+                        Message="{Binding Tuner.StatusMessage}"
+                        Severity="Error" />
+                    <controls:SettingsCard
+                        Header="{Binding Tuner.SelectedGpuName}"
+                        Description="{Binding Tuner.SupportBadgeText}"
+                        Style="{StaticResource ConfigurationSettingsCardTemplate}">
+                        <controls:SettingsCard.HeaderIcon>
+                            <ImageIcon Source="{Binding Tuner.SelectedGpuIconPath, Mode=OneWay, Converter={StaticResource ImageSourceConverter}}" />
+                        </controls:SettingsCard.HeaderIcon>
+                        <ComboBox
+                            MinWidth="220"
+                            DisplayMemberPath="DisplayName"
+                            ItemsSource="{Binding Tuner.Devices}"
+                            SelectedItem="{Binding Tuner.SelectedDevice, Mode=TwoWay}"
+                            SelectionChanged="TunerGpuComboBox_SelectionChanged"
+                            Visibility="{Binding Tuner.ShowDeviceSelector, Converter={StaticResource BoolToVisibilityConverter}}" />
+                    </controls:SettingsCard>
+                    <Grid ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <controls:SettingsCard Grid.Column="0" Header="Core" Description="{Binding Tuner.CoreStat}" Style="{StaticResource ConfigurationSettingsCardTemplate}" local:LocalizedText.HeaderKey="GpuTuner_Core" />
+                        <controls:SettingsCard Grid.Column="1" Header="Memory" Description="{Binding Tuner.MemoryStat}" Style="{StaticResource ConfigurationSettingsCardTemplate}" local:LocalizedText.HeaderKey="GpuTuner_Memory" />
+                        <controls:SettingsCard Grid.Column="2" Header="Temp" Description="{Binding Tuner.TempStat}" Style="{StaticResource ConfigurationSettingsCardTemplate}" local:LocalizedText.HeaderKey="GpuTuner_Temp" />
+                        <controls:SettingsCard Grid.Column="3" Header="Power" Description="{Binding Tuner.PowerStat}" Style="{StaticResource ConfigurationSettingsCardTemplate}" local:LocalizedText.HeaderKey="GpuTuner_Power" />
+                        <controls:SettingsCard Grid.Column="4" Header="Fan" Description="{Binding Tuner.FanStat}" Style="{StaticResource ConfigurationSettingsCardTemplate}" local:LocalizedText.HeaderKey="GpuTuner_Fan" />
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button Content="Stock" Click="StockPreset_Click" IsEnabled="{Binding Tuner.CanWrite}" local:LocalizedText.ContentKey="GpuTuner_PresetStock" />
+                        <Button Content="Custom" Click="CustomPreset_Click" local:LocalizedText.ContentKey="GpuTuner_PresetCustom" />
+                    </StackPanel>
+                    <controls:SettingsCard Header="Core clock offset" Description="{Binding Tuner.CoreValueText}" Style="{StaticResource ConfigurationSettingsCardTemplate}" local:LocalizedText.HeaderKey="GpuTuner_CoreOffset">
+                        <StackPanel MinWidth="240">
+                            <Slider Minimum="{Binding Tuner.CoreMin}" Maximum="{Binding Tuner.CoreMax}" StepFrequency="{Binding Tuner.CoreStep}" Value="{Binding Tuner.CoreValue, Mode=TwoWay}" IsEnabled="{Binding Tuner.CoreEnabled}" />
+                            <TextBlock FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{Binding Tuner.CoreLockReason}" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </controls:SettingsCard>
+                    <controls:SettingsCard Header="Memory clock" Description="{Binding Tuner.MemoryValueText}" Style="{StaticResource ConfigurationSettingsCardTemplate}" local:LocalizedText.HeaderKey="GpuTuner_MemoryClock">
+                        <StackPanel MinWidth="240">
+                            <Slider Minimum="{Binding Tuner.MemoryMin}" Maximum="{Binding Tuner.MemoryMax}" StepFrequency="{Binding Tuner.MemoryStep}" Value="{Binding Tuner.MemoryValue, Mode=TwoWay}" IsEnabled="{Binding Tuner.MemoryEnabled}" />
+                            <TextBlock FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{Binding Tuner.MemoryLockReason}" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </controls:SettingsCard>
+                    <controls:SettingsCard Header="Power limit" Description="{Binding Tuner.PowerValueText}" Style="{StaticResource ConfigurationSettingsCardTemplate}" local:LocalizedText.HeaderKey="GpuTuner_PowerLimit">
+                        <StackPanel MinWidth="240">
+                            <Slider Minimum="{Binding Tuner.PowerMin}" Maximum="{Binding Tuner.PowerMax}" StepFrequency="{Binding Tuner.PowerStep}" Value="{Binding Tuner.PowerValue, Mode=TwoWay}" IsEnabled="{Binding Tuner.PowerEnabled}" />
+                            <TextBlock FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{Binding Tuner.PowerLockReason}" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </controls:SettingsCard>
+                    <controls:SettingsCard Header="Temperature target" Description="{Binding Tuner.TempValueText}" Style="{StaticResource ConfigurationSettingsCardTemplate}" local:LocalizedText.HeaderKey="GpuTuner_TempTarget">
+                        <StackPanel MinWidth="240">
+                            <Slider Minimum="{Binding Tuner.TempMin}" Maximum="{Binding Tuner.TempMax}" StepFrequency="{Binding Tuner.TempStep}" Value="{Binding Tuner.TempValue, Mode=TwoWay}" IsEnabled="{Binding Tuner.TempEnabled}" />
+                            <TextBlock FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{Binding Tuner.TempLockReason}" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </controls:SettingsCard>
+                    <controls:SettingsCard Header="Fan mode" Style="{StaticResource ConfigurationSettingsCardTemplate}" local:LocalizedText.HeaderKey="GpuTuner_FanMode">
+                        <ComboBox MinWidth="180" IsEnabled="{Binding Tuner.CanWrite}" SelectedIndex="{Binding Tuner.FanModeIndex, Mode=TwoWay}">
+                            <ComboBoxItem Content="Automatic" local:LocalizedText.ContentKey="GpuTuner_FanAutomatic" />
+                            <ComboBoxItem Content="Manual" local:LocalizedText.ContentKey="GpuTuner_FanManual" />
+                            <ComboBoxItem Content="Custom curve" local:LocalizedText.ContentKey="GpuTuner_FanCurve" IsEnabled="{Binding Tuner.FanCurveEnabled}" />
+                        </ComboBox>
+                    </controls:SettingsCard>
+                    <TextBlock FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{Binding Tuner.FanCurveLockReason}" TextWrapping="Wrap" />
+                    <controls:SettingsCard Header="Fan speed" Description="{Binding Tuner.FanValueText}" Style="{StaticResource ConfigurationSettingsCardTemplate}" local:LocalizedText.HeaderKey="GpuTuner_FanSpeed">
+                        <StackPanel MinWidth="240">
+                            <Slider Minimum="{Binding Tuner.FanMin}" Maximum="{Binding Tuner.FanMax}" StepFrequency="{Binding Tuner.FanStep}" Value="{Binding Tuner.FanValue, Mode=TwoWay}" IsEnabled="{Binding Tuner.FanEnabled}" />
+                            <TextBlock FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{Binding Tuner.FanLockReason}" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </controls:SettingsCard>
+                    <CheckBox Content="Apply this kept profile at startup" IsChecked="{Binding Tuner.ApplyProfileAtStartup, Mode=TwoWay}" IsEnabled="{Binding Tuner.CanWrite}" local:LocalizedText.ContentKey="GpuTuner_ApplyAtStartup" />
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button Content="Apply" Style="{StaticResource AccentButtonStyle}" Click="TunerApply_Click" IsEnabled="{Binding Tuner.CanApply}" local:LocalizedText.ContentKey="GpuTuner_Apply" />
+                        <Button Content="Reset to stock" Click="TunerReset_Click" IsEnabled="{Binding Tuner.CanWrite}" local:LocalizedText.ContentKey="GpuTuner_ResetStock" />
+                        <Button Content="Save profile" Click="TunerSaveProfile_Click" IsEnabled="{Binding Tuner.CanWrite}" local:LocalizedText.ContentKey="GpuTuner_SaveProfile" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="8" Visibility="{Binding Tuner.ShowCountdown, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <TextBlock VerticalAlignment="Center" Text="{Binding Tuner.CountdownText}" />
+                        <Button Content="Keep" Style="{StaticResource AccentButtonStyle}" Click="TunerKeep_Click" local:LocalizedText.ContentKey="GpuTuner_Keep" />
+                        <Button Content="Revert" Click="TunerRevert_Click" local:LocalizedText.ContentKey="GpuTuner_Revert" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="8" Visibility="{Binding Tuner.IsMonitoringOnly, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <Button Content="Open Power Plans" Click="TunerOpenPowerPlans_Click" local:LocalizedText.ContentKey="GpuTuner_OpenPowerPlans" />
+                        <Button Content="Get driver" Click="TunerGetDriver_Click" local:LocalizedText.ContentKey="GpuTuner_GetDriver" />
+                        <Button Content="Check again" Click="TunerCheckAgain_Click" local:LocalizedText.ContentKey="GpuTuner_CheckAgain" />
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel x:Name="VendorLandingPanel" Spacing="4" Visibility="Collapsed">
                     <controls:SettingsCard
                         Margin="0,0,0,10"
                         Click="AmdVendorCard_Click"
@@ -185,7 +320,8 @@
                         Margin="0,0,0,16"
                         Click="BackToLandingPage_Click"
                         Background="Transparent"
-                        BorderThickness="0">
+                        BorderThickness="0"
+                        Visibility="Collapsed">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <FontIcon FontSize="12" Glyph="&#xE72B;" />
                             <TextBlock Text="Back to GPU selection" local:LocalizedText.TextKey="GpuPageTextAD7C77BDBC99" />

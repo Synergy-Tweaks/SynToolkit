@@ -21,6 +21,7 @@ using Windows.Security.Cryptography.Core;
 using Windows.Devices.WiFi;
 using SynToolkit.Commands.ConfigurationButtonsCommand;
 using SynToolkit.Services.GpuDrivers;
+using SynToolkit.Services.GpuTuning;
 using SynToolkit.Utils;
 using SynToolkit.Models.ProfileModels;
 using Newtonsoft.Json;
@@ -483,7 +484,8 @@ namespace SynToolkit.HostBuilder
             return new GpuPageViewModel(
                 serviceProvider.GetRequiredService<IGpuDriverCatalogService>(),
                 serviceProvider.GetRequiredService<IGpuDriverPackageService>(),
-                serviceProvider.GetRequiredService<IEnumerable<ConfigurationItemViewModel>>());
+                serviceProvider.GetRequiredService<IEnumerable<ConfigurationItemViewModel>>(),
+                serviceProvider.GetRequiredService<GpuTuningSession>());
         }
         private static ConfigurationSubMenuViewModel CreateConfigurationSubMenuViewModel(
           IServiceProvider serviceProvider, ObservableCollection<ConfigurationItemViewModel> configurationItemViewModels, ObservableCollection<MultiOptionConfigurationItemViewModel> multiOptionConfigurationItemViewModel, ObservableCollection<LinksViewModel> linksViewModel, object key, ConfigurationSubMenu configuration, ObservableCollection<ConfigurationSubMenuViewModel> configurationSubMenuViewModel, ObservableCollection<ConfigurationButtonViewModel> configurationButtonViewModels)

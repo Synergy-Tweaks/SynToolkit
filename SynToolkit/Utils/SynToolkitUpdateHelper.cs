@@ -318,7 +318,7 @@ namespace SynToolkit.Utils
             {
                 Timeout = TimeSpan.FromSeconds(10)
             };
-            client.DefaultRequestHeaders.UserAgent.ParseAdd("SynToolkit/1.9");
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("SynToolkit/1.0");
             client.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
             return client;
         }

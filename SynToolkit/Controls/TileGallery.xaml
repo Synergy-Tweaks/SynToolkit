@@ -139,9 +139,9 @@
                     Spacing="12">
                     <local:HeaderTile
                         x:Name="UpdateNotesTile"
-                        AutomationProperties.HelpText="Open local release notes for SynToolkit 1.9.0"
+                        AutomationProperties.HelpText="Open local release notes for SynToolkit 1.0.0"
                         Click="UpdateNotesTile_Click"
-                        ToolTipService.ToolTip="Open SynToolkit 1.9.0 update notes">
+                        ToolTipService.ToolTip="Open SynToolkit 1.0.0 update notes">
                         <local:HeaderTile.Source>
                             <Image
                                 Width="56"
@@ -226,14 +226,14 @@
             x:Name="UpdateNotesDialog"
             CloseButtonText="Close"
             DefaultButton="Close"
-            Title="SynToolkit 1.9.0 Update Notes">
+            Title="SynToolkit 1.0.0 Update Notes">
             <ScrollViewer MaxHeight="460" VerticalScrollBarVisibility="Auto">
                 <StackPanel MaxWidth="500" Spacing="18">
                     <StackPanel Spacing="4">
                         <TextBlock
                             FontSize="16"
                             FontWeight="SemiBold"
-                            Text="SynToolkit 1.9.0" />
+                            Text="SynToolkit 1.0.0" />
                         <TextBlock
                             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                             Text="This release adds tweak undo and history, an opt-in winter theme, missing-driver detection, new installer tools, a grouped menu, and a round of layout, language, and stability fixes."

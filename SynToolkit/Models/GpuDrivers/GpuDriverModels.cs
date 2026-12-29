@@ -16,6 +16,7 @@ public sealed class GpuDeviceInfo
     public string PnpDeviceId { get; init; } = string.Empty;
     public bool IsNvidia => VendorId.Equals("10DE", StringComparison.OrdinalIgnoreCase);
     public bool IsAmd => VendorId.Equals("1002", StringComparison.OrdinalIgnoreCase);
+    public bool IsIntel => VendorId.Equals("8086", StringComparison.OrdinalIgnoreCase);
     public bool IsTunable => IsNvidia || IsAmd;
     public bool IsMicrosoftBasicDisplayAdapter =>
         Name.Contains("Microsoft Basic Display Adapter", StringComparison.OrdinalIgnoreCase) ||

@@ -1,0 +1,365 @@
+#nullable enable
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+using SynToolkit.Models.GpuTuning;
+using SynToolkit.Services.GpuDrivers;
+
+namespace SynToolkit.Services.GpuTuning;
+
+public sealed class GpuTuningSession : IDisposable
+{
+    private readonly NvidiaGpuTuningProvider _nvidia = new();
+    private readonly AmdGpuTuningProvider _amd = new();
+    private readonly MonitoringOnlyGpuTuningProvider _monitoring;
+    private readonly MockGpuTuningProvider? _mock;
+    private readonly GpuTuningSafetyStore _safetyStore;
+    private readonly Dictionary<string, IGpuTuningProvider> _providersByDevice = new(StringComparer.OrdinalIgnoreCase);
+
+    public GpuTuningSession(IGpuDriverCatalogService catalogService, GpuTuningSafetyStore safetyStore)
+    {
+        _monitoring = new MonitoringOnlyGpuTuningProvider(catalogService);
+        _safetyStore = safetyStore;
+        string? mockMode = MockGpuTuningProvider.ReadModeFromCommandLine();
+        if (!string.IsNullOrWhiteSpace(mockMode))
+        {
+            _mock = new MockGpuTuningProvider(mockMode);
+        }
+    }
+
+    public bool IsLaptop { get; } = GpuTunerLaptopDetector.IsLaptop();
+
+    public GpuTuningSafetyStore SafetyStore => _safetyStore;
+
+    public async Task<IReadOnlyList<GpuTuningDevice>> DiscoverAsync(CancellationToken cancellationToken = default)
+    {
+        _providersByDevice.Clear();
+        if (_mock is not null)
+        {
+            IReadOnlyList<GpuTuningDevice> mockDevices = await _mock.DiscoverAsync(cancellationToken).ConfigureAwait(false);
+            foreach (GpuTuningDevice device in mockDevices)
+            {
+                _providersByDevice[device.Id] = _mock;
+            }
+
+            if (_safetyStore.ReadPending() is null)
+            {
+                await CaptureStockBaselinesAsync(mockDevices, cancellationToken).ConfigureAwait(false);
+            }
+
+            return mockDevices;
+        }
+
+        List<GpuTuningDevice> devices = [];
+        try
+        {
+            devices.AddRange(await _nvidia.DiscoverAsync(cancellationToken).ConfigureAwait(false));
+        }
+        catch (Exception exception)
+        {
+            App.logger.Warn(exception, "[GPU Tuner] NVIDIA discovery failed.");
+        }
+
+        try
+        {
+            devices.AddRange(await _amd.DiscoverAsync(cancellationToken).ConfigureAwait(false));
+        }
+        catch (Exception exception)
+        {
+            App.logger.Warn(exception, "[GPU Tuner] AMD discovery failed.");
+        }
+
+        foreach (GpuTuningDevice device in devices)
+        {
+            _providersByDevice[device.Id] = device.ProviderKey == "nvidia" ? _nvidia : _amd;
+        }
+
+        _monitoring.SetClaimedNames(devices.Select(device => device.DisplayName));
+        try
+        {
+            IReadOnlyList<GpuTuningDevice> fallback = await _monitoring.DiscoverAsync(cancellationToken).ConfigureAwait(false);
+            foreach (GpuTuningDevice device in fallback)
+            {
+                if (_providersByDevice.ContainsKey(device.Id))
+                {
+                    continue;
+                }
+
+                devices.Add(device);
+                _providersByDevice[device.Id] = _monitoring;
+            }
+        }
+        catch (Exception exception)
+        {
+            App.logger.Warn(exception, "[GPU Tuner] Monitoring-only discovery failed.");
+        }
+
+        List<GpuTuningDevice> discovered = devices
+            .OrderByDescending(GpuTuningCapabilityPolicy.CanWrite)
+            .ThenByDescending(GpuTuningCapabilityPolicy.IsDiscreteAmdOrNvidia)
+            .ThenBy(device => device.DisplayName, StringComparer.OrdinalIgnoreCase)
+            .ToList();
+
+        if (_safetyStore.ReadPending() is null)
+        {
+            await CaptureStockBaselinesAsync(discovered, cancellationToken).ConfigureAwait(false);
+        }
+
+        return discovered;
+    }
+
+    public Task<GpuTuningSnapshot> ReadAsync(string deviceId, CancellationToken cancellationToken = default) =>
+        Resolve(deviceId).ReadAsync(deviceId, cancellationToken);
+
+    public async Task<GpuTuningWriteResult> ApplyWithSafetyAsync(GpuTuningApplyRequest request, CancellationToken cancellationToken = default)
+    {
+        GpuTuningWriteResult? blocked = await RejectIfNotWritableAsync(request.DeviceId, cancellationToken).ConfigureAwait(false);
+        if (blocked is not null)
+        {
+            return blocked;
+        }
+
+        IGpuTuningProvider provider = Resolve(request.DeviceId);
+        GpuTuningApplyRequest? previous = await provider.CaptureCurrentAsync(request.DeviceId, cancellationToken).ConfigureAwait(false);
+        _safetyStore.WritePending(new GpuTuningPendingState
+        {
+            DeviceId = request.DeviceId,
+            ProviderKey = provider.ProviderKey,
+            Previous = previous,
+        });
+
+        GpuTuningWriteResult result = await provider.ApplyAsync(request, cancellationToken).ConfigureAwait(false);
+        if (!result.Success)
+        {
+            if (previous is not null)
+            {
+                await provider.ApplyAsync(previous, cancellationToken).ConfigureAwait(false);
+            }
+            else
+            {
+                await provider.ResetToStockAsync(request.DeviceId, cancellationToken).ConfigureAwait(false);
+            }
+
+            _safetyStore.ClearPending();
+        }
+
+        return result;
+    }
+
+    public async Task<GpuTuningWriteResult> KeepAsync(GpuTuningSavedProfile? profile)
+    {
+        _safetyStore.ClearPending();
+        if (profile is not null)
+        {
+            profile.Kept = true;
+            _safetyStore.SaveProfile(profile);
+        }
+
+        await Task.CompletedTask.ConfigureAwait(false);
+        return GpuTuningWriteResult.Ok();
+    }
+
+    public async Task<GpuTuningWriteResult> RevertAsync(CancellationToken cancellationToken = default)
+    {
+        GpuTuningPendingState? pending = _safetyStore.ReadPending();
+        if (pending is null)
+        {
+            return GpuTuningWriteResult.Ok();
+        }
+
+        GpuTuningWriteResult? blocked = await RejectIfNotWritableAsync(pending.DeviceId, cancellationToken).ConfigureAwait(false);
+        if (blocked is not null)
+        {
+            _safetyStore.ClearPending();
+            return blocked;
+        }
+
+        IGpuTuningProvider provider = Resolve(pending.DeviceId);
+        GpuTuningWriteResult result = pending.Previous is not null
+            ? await provider.ApplyAsync(pending.Previous, cancellationToken).ConfigureAwait(false)
+            : await provider.ResetToStockAsync(pending.DeviceId, cancellationToken).ConfigureAwait(false);
+        _safetyStore.ClearPending();
+        return result;
+    }
+
+    public async Task<GpuTuningWriteResult> ResetToStockAsync(string deviceId, CancellationToken cancellationToken = default)
+    {
+        GpuTuningWriteResult? blocked = await RejectIfNotWritableAsync(deviceId, cancellationToken).ConfigureAwait(false);
+        if (blocked is not null)
+        {
+            return blocked;
+        }
+
+        GpuTuningSavedProfile? stock = _safetyStore.ReadStock(deviceId);
+        if (stock is not null)
+        {
+            return await ApplyWithSafetyAsync(ToApplyRequest(stock), cancellationToken).ConfigureAwait(false);
+        }
+
+        return await Resolve(deviceId).ResetToStockAsync(deviceId, cancellationToken).ConfigureAwait(false);
+    }
+
+    public void SaveProfile(GpuTuningSavedProfile profile) => _safetyStore.SaveProfile(profile);
+
+    public GpuTuningSavedProfile? ReadProfile() => _safetyStore.ReadProfile();
+
+    public GpuTuningSavedProfile? ReadStock(string deviceId) => _safetyStore.ReadStock(deviceId);
+
+    public async Task RestorePendingOnLaunchAsync()
+    {
+        GpuTuningPendingState? pending = _safetyStore.ReadPending();
+        if (pending is null)
+        {
+            GpuTuningSavedProfile? profile = _safetyStore.ReadProfile();
+            if (profile is { ApplyAtStartup: true, Kept: true })
+            {
+                await DiscoverAsync().ConfigureAwait(false);
+                GpuTuningWriteResult? blocked = await RejectIfNotWritableAsync(profile.DeviceId).ConfigureAwait(false);
+                if (blocked is not null)
+                {
+                    App.logger.Warn("[GPU Tuner] Startup profile was skipped because the saved GPU cannot be tuned.");
+                    return;
+                }
+
+                await Resolve(profile.DeviceId).ApplyAsync(new GpuTuningApplyRequest
+                {
+                    DeviceId = profile.DeviceId,
+                    Preset = GpuTunerPreset.Custom,
+                    CoreClock = profile.CoreClock,
+                    MemoryClock = profile.MemoryClock,
+                    PowerLimit = profile.PowerLimit,
+                    TemperatureTarget = profile.TemperatureTarget,
+                    FanSpeed = profile.FanSpeed,
+                    FanMode = profile.FanMode,
+                }).ConfigureAwait(false);
+            }
+
+            return;
+        }
+
+        await DiscoverAsync().ConfigureAwait(false);
+        try
+        {
+            GpuTuningWriteResult? blocked = await RejectIfNotWritableAsync(pending.DeviceId).ConfigureAwait(false);
+            if (blocked is null)
+            {
+                GpuTuningSavedProfile? stock = _safetyStore.ReadStock(pending.DeviceId);
+                if (stock is not null)
+                {
+                    await Resolve(pending.DeviceId).ApplyAsync(ToApplyRequest(stock)).ConfigureAwait(false);
+                }
+                else
+                {
+                    await Resolve(pending.DeviceId).ResetToStockAsync(pending.DeviceId).ConfigureAwait(false);
+                }
+            }
+        }
+        catch (Exception exception)
+        {
+            App.logger.Warn(exception, "[GPU Tuner] Pending GPU settings could not be restored to stock.");
+        }
+        finally
+        {
+            _safetyStore.ClearPending();
+        }
+    }
+
+    public void Dispose()
+    {
+        _amd.Dispose();
+    }
+
+    private IGpuTuningProvider Resolve(string deviceId)
+    {
+        if (_providersByDevice.TryGetValue(deviceId, out IGpuTuningProvider? provider))
+        {
+            return provider;
+        }
+
+        if (_mock is not null)
+        {
+            return _mock;
+        }
+
+        if (deviceId.StartsWith("nvidia:", StringComparison.OrdinalIgnoreCase))
+        {
+            return _nvidia;
+        }
+
+        if (deviceId.Contains("VEN_1002", StringComparison.OrdinalIgnoreCase) ||
+            deviceId.StartsWith("amd:", StringComparison.OrdinalIgnoreCase))
+        {
+            return _amd;
+        }
+
+        return _monitoring;
+    }
+
+    private async Task<GpuTuningWriteResult?> RejectIfNotWritableAsync(string deviceId, CancellationToken cancellationToken = default)
+    {
+        GpuTuningSnapshot snapshot = await ReadAsync(deviceId, cancellationToken).ConfigureAwait(false);
+        if (GpuTuningCapabilityPolicy.CanWrite(snapshot.Device))
+        {
+            return null;
+        }
+
+        string reason = string.IsNullOrWhiteSpace(snapshot.Device.SupportReason)
+            ? GpuTuningCapabilityPolicy.NotConfirmedDiscreteLockReason
+            : snapshot.Device.SupportReason;
+        return GpuTuningWriteResult.Fail(reason);
+    }
+
+    private async Task CaptureStockBaselinesAsync(IReadOnlyList<GpuTuningDevice> devices, CancellationToken cancellationToken)
+    {
+        foreach (GpuTuningDevice device in devices.Where(GpuTuningCapabilityPolicy.CanWrite))
+        {
+            if (_safetyStore.ReadStock(device.Id) is not null)
+            {
+                continue;
+            }
+
+            try
+            {
+                GpuTuningSnapshot snapshot = await ReadAsync(device.Id, cancellationToken).ConfigureAwait(false);
+                if (!GpuTuningCapabilityPolicy.CanWrite(snapshot.Device))
+                {
+                    continue;
+                }
+
+                _safetyStore.SaveStock(FromSnapshot(snapshot));
+            }
+            catch (Exception exception)
+            {
+                App.logger.Warn(exception, "[GPU Tuner] Stock GPU settings could not be captured.");
+            }
+        }
+    }
+
+    private static GpuTuningSavedProfile FromSnapshot(GpuTuningSnapshot snapshot) => new()
+    {
+        DeviceId = snapshot.Device.Id,
+        DeviceName = snapshot.Device.DisplayName,
+        CoreClock = snapshot.CoreClock.IsSupported ? snapshot.CoreClock.Value : null,
+        MemoryClock = snapshot.MemoryClock.IsSupported ? snapshot.MemoryClock.Value : null,
+        PowerLimit = snapshot.PowerLimit.IsSupported ? snapshot.PowerLimit.Value : null,
+        TemperatureTarget = snapshot.TemperatureTarget.IsSupported ? snapshot.TemperatureTarget.Value : null,
+        FanSpeed = snapshot.FanSpeed.IsSupported ? snapshot.FanSpeed.Value : null,
+        FanMode = snapshot.CurrentFanMode,
+        Kept = false,
+    };
+
+    private static GpuTuningApplyRequest ToApplyRequest(GpuTuningSavedProfile profile) => new()
+    {
+        DeviceId = profile.DeviceId,
+        Preset = GpuTunerPreset.Custom,
+        CoreClock = profile.CoreClock,
+        MemoryClock = profile.MemoryClock,
+        PowerLimit = profile.PowerLimit,
+        TemperatureTarget = profile.TemperatureTarget,
+        FanSpeed = profile.FanSpeed,
+        FanMode = profile.FanMode,
+    };
+}

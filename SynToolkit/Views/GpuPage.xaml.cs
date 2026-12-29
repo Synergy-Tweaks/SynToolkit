@@ -26,6 +26,7 @@ namespace SynToolkit.Views
         private readonly PropertyChangedEventHandler _viewModelPropertyChangedHandler;
         private bool _isViewModelPropertyChangedSubscribed;
         private int _currentTabIndex;
+        private int _mainTabIndex;
         private GpuPageUiRestoreState? _pendingRestore;
 
         public GpuPage()
@@ -37,6 +38,7 @@ namespace SynToolkit.Views
             Loaded += GpuPage_Loaded;
             Unloaded += GpuPage_Unloaded;
             SwitchVendorTab(0);
+            SwitchMainTab(0);
             UpdateVendorPanelVisibility();
             RefreshDebloatLists();
         }
@@ -61,6 +63,7 @@ namespace SynToolkit.Views
             BundledProfilesComboBox.PlaceholderText = App.GetValueFromItemList("GpuPage_NoBundledProfiles");
 
             await _viewModel.LoadGpuDevicesAsync();
+            await _viewModel.Tuner.LoadAsync();
 
             if (_pendingRestore is not null)
             {
@@ -68,6 +71,11 @@ namespace SynToolkit.Views
                 _pendingRestore = null;
                 await _viewModel.RestoreUiStateAsync(restore);
                 SwitchVendorTab(restore.TabIndex);
+                SwitchMainTab(restore.MainTabIndex);
+            }
+            else
+            {
+                SwitchMainTab(_mainTabIndex);
             }
 
             UpdateVendorPanelVisibility();
@@ -76,6 +84,7 @@ namespace SynToolkit.Views
 
         private void GpuPage_Unloaded(object sender, RoutedEventArgs e)
         {
+            _viewModel.Tuner.StopPolling();
             if (_isViewModelPropertyChangedSubscribed)
             {
                 _viewModel.PropertyChanged -= _viewModelPropertyChangedHandler;
@@ -97,11 +106,94 @@ namespace SynToolkit.Views
             }
         }
 
+        private async void SwitchMainTab(int mainTabIndex)
+        {
+            _mainTabIndex = mainTabIndex;
+            Style activeStyle = (Style)Resources["BreadcrumbTabActive"];
+            Style inactiveStyle = (Style)Resources["BreadcrumbTabInactive"];
+            TuningMainTabButton.Style = mainTabIndex == 0 ? activeStyle : inactiveStyle;
+            AmdMainTabButton.Style = mainTabIndex == 1 ? activeStyle : inactiveStyle;
+            NvidiaMainTabButton.Style = mainTabIndex == 2 ? activeStyle : inactiveStyle;
+            TuningPanel.Visibility = mainTabIndex == 0 ? Visibility.Visible : Visibility.Collapsed;
+            VendorLandingPanel.Visibility = Visibility.Collapsed;
+            VendorWorkspacePanel.Visibility = mainTabIndex == 0 ? Visibility.Collapsed : Visibility.Visible;
+
+            if (mainTabIndex == 0)
+            {
+                _viewModel.Tuner.StartPolling();
+            }
+            else
+            {
+                _viewModel.Tuner.StopPolling();
+            }
+
+            if (mainTabIndex == 1)
+            {
+                await EnterVendorWorkspaceAsync(GpuVendorSelection.AMD);
+            }
+            else if (mainTabIndex == 2)
+            {
+                await EnterVendorWorkspaceAsync(GpuVendorSelection.NVIDIA);
+            }
+        }
+
+        private void TuningMainTab_Click(object sender, RoutedEventArgs e) => SwitchMainTab(0);
+        private void AmdMainTab_Click(object sender, RoutedEventArgs e) => SwitchMainTab(1);
+        private void NvidiaMainTab_Click(object sender, RoutedEventArgs e) => SwitchMainTab(2);
+
+        private async void TunerGpuComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (TunerGpuComboBoxSafeSelected() is SynToolkit.Models.GpuTuning.GpuTuningDevice device)
+            {
+                await _viewModel.Tuner.SelectDeviceAsync(device);
+            }
+        }
+
+        private SynToolkit.Models.GpuTuning.GpuTuningDevice? TunerGpuComboBoxSafeSelected()
+        {
+            return _viewModel.Tuner.SelectedDevice;
+        }
+
+        private void CustomPreset_Click(object sender, RoutedEventArgs e) => _viewModel.Tuner.ApplyPreset(SynToolkit.Models.GpuTuning.GpuTunerPreset.Custom);
+        private async void StockPreset_Click(object sender, RoutedEventArgs e) => await _viewModel.Tuner.ResetToStockAsync();
+        private async void TunerApply_Click(object sender, RoutedEventArgs e) => await _viewModel.Tuner.ApplyAsync();
+        private async void TunerReset_Click(object sender, RoutedEventArgs e) => await _viewModel.Tuner.ResetToStockAsync();
+        private void TunerSaveProfile_Click(object sender, RoutedEventArgs e) => _viewModel.Tuner.SaveProfile();
+        private async void TunerKeep_Click(object sender, RoutedEventArgs e) => await _viewModel.Tuner.KeepAsync();
+        private async void TunerRevert_Click(object sender, RoutedEventArgs e) => await _viewModel.Tuner.RevertAsync();
+        private async void TunerCheckAgain_Click(object sender, RoutedEventArgs e) => await _viewModel.Tuner.CheckAgainAsync();
+
+        private void TunerOpenPowerPlans_Click(object sender, RoutedEventArgs e)
+        {
+            if (App.m_window is MainWindow mainWindow)
+            {
+                mainWindow.NavigateToPage(typeof(PowerPlansPage), "SynToolkit.Views.PowerPlansPage");
+            }
+        }
+
+        private async void TunerGetDriver_Click(object sender, RoutedEventArgs e)
+        {
+            if (_viewModel.HasAmdGpu)
+            {
+                SwitchMainTab(1);
+                return;
+            }
+
+            if (_viewModel.HasNvidiaGpu)
+            {
+                SwitchMainTab(2);
+                return;
+            }
+
+            await Windows.System.Launcher.LaunchUriAsync(new Uri("ms-settings:windowsupdate"));
+        }
+
         private void UpdateVendorPanelVisibility()
         {
-            bool showWorkspace = _viewModel.SelectedVendor != GpuVendorSelection.None;
-            VendorLandingPanel.Visibility = showWorkspace ? Visibility.Collapsed : Visibility.Visible;
+            bool showWorkspace = _mainTabIndex != 0;
+            VendorLandingPanel.Visibility = Visibility.Collapsed;
             VendorWorkspacePanel.Visibility = showWorkspace ? Visibility.Visible : Visibility.Collapsed;
+            TuningPanel.Visibility = _mainTabIndex == 0 ? Visibility.Visible : Visibility.Collapsed;
             NvidiaOverviewExtrasPanel.Visibility = _viewModel.IsNvidiaVendorSelected ? Visibility.Visible : Visibility.Collapsed;
             AmdManualImportCard.Visibility = _viewModel.IsAmdVendorSelected ? Visibility.Visible : Visibility.Collapsed;
             AmdTweaksOverviewCard.Visibility = _viewModel.IsAmdVendorSelected ? Visibility.Visible : Visibility.Collapsed;
@@ -297,10 +389,13 @@ namespace SynToolkit.Views
                 DispatcherQueue,
                 captureState: () =>
                 {
+                    if (_mainTabIndex == 0 && _viewModel.SelectedVendor == GpuVendorSelection.None)
+                        return _viewModel.CaptureUiState(_currentTabIndex, _mainTabIndex);
+
                     if (_viewModel.SelectedVendor == GpuVendorSelection.None)
                         return null;
 
-                    return _viewModel.CaptureUiState(_currentTabIndex);
+                    return _viewModel.CaptureUiState(_currentTabIndex, _mainTabIndex);
                 },
                 rebuild: state =>
                 {

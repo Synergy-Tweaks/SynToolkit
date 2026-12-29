@@ -9,6 +9,7 @@ namespace SynToolkit.Models.GpuDrivers;
 public sealed class GpuPageUiRestoreState
 {
     public GpuVendorSelectionSnapshot SelectedVendor { get; init; } = GpuVendorSelectionSnapshot.None;
+    public int MainTabIndex { get; init; }
     public int TabIndex { get; init; }
     public string? SelectedGpuPnpDeviceId { get; init; }
     public string? SelectedGpuDisplayName { get; init; }

@@ -308,7 +308,7 @@ namespace SynToolkit
                 notice.ViewReleaseLabel);
         }
 
-        /// <summary>Drops the empty fourth part of an assembly version: 1.9.0.0 becomes 1.9.0.</summary>
+        /// <summary>Drops the empty fourth part of an assembly version: 1.0.0.0 becomes 1.0.0.</summary>
         private static string ShortVersion(string version) =>
             Version.TryParse(version, out Version parsed) && parsed.Revision == 0 ? parsed.ToString(3) : version;
 
@@ -891,7 +891,7 @@ namespace SynToolkit
                 "SynToolkit.Views.PowerPlansPage" => "Power Plans",
                 "SynToolkit.Views.GamesPage" => "Games",
                 "SynToolkit.Views.AdjustmentsPage" => "Adjustments",
-                "SynToolkit.Views.GpuPage" => "GPU",
+                "SynToolkit.Views.GpuPage" => "GPU Tuner",
                 "SynToolkit.Views.DisplayPage" => "Display",
                 "SynToolkit.Views.SpecsPage" => "Specs",
                 "SynToolkit.Views.DrivesCleanerPage" => "Drives Cleaner",
@@ -1264,6 +1264,15 @@ namespace SynToolkit
                 return;
             }
 
+            string gpuTunerSearchName = App.GetValueFromItemList("Gpu");
+            if (string.Equals(name, gpuTunerSearchName, StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(name, "GPU Tuner", StringComparison.OrdinalIgnoreCase))
+            {
+                NavigateToPage(typeof(Views.GpuPage), "SynToolkit.Views.GpuPage");
+                SearchBox.Text = string.Empty;
+                return;
+            }
+
             var configItem = RootList.Where(item => item.Name == name).FirstOrDefault();
             if (configItem is null) return;
             
@@ -1336,13 +1345,20 @@ namespace SynToolkit
             {
                 var suitableItems = new List<string>();
                 var splitText = sender.Text.ToLower().Split(" ");
+                string gpuTunerSearchName = App.GetValueFromItemList("Gpu");
+                if (!string.IsNullOrWhiteSpace(gpuTunerSearchName) &&
+                    splitText.All(key => gpuTunerSearchName.ToLower().Contains(key) || "gpu tuner".Contains(key)))
+                {
+                    suitableItems.Add(gpuTunerSearchName);
+                }
+
                 foreach (var viewModel in RootList)
                 {
                     var found = splitText.All((key) =>
                     {
                         return viewModel.Name.ToLower().Contains(key);
                     });
-                    if (found)
+                    if (found && !suitableItems.Contains(viewModel.Name))
                     {
                         suitableItems.Add(viewModel.Name);
                     }

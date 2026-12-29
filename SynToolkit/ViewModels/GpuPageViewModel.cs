@@ -12,6 +12,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using SynToolkit.Enums;
 using SynToolkit.Models.GpuDrivers;
 using SynToolkit.Services.GpuDrivers;
+using SynToolkit.Services.GpuTuning;
 using SynToolkit.Services.NvidiaProfileInspector;
 
 namespace SynToolkit.ViewModels
@@ -198,13 +199,17 @@ namespace SynToolkit.ViewModels
 
         public ObservableCollection<ConfigurationItemViewModel> AmdGpuTweaks { get; } = new();
 
+        public GpuTunerViewModel Tuner { get; }
+
         public GpuPageViewModel(
             IGpuDriverCatalogService gpuDriverCatalogService,
             IGpuDriverPackageService gpuDriverPackageService,
-            IEnumerable<ConfigurationItemViewModel> configurationItemViewModels)
+            IEnumerable<ConfigurationItemViewModel> configurationItemViewModels,
+            GpuTuningSession gpuTuningSession)
         {
             _gpuDriverCatalogService = gpuDriverCatalogService;
             _gpuDriverPackageService = gpuDriverPackageService;
+            Tuner = new GpuTunerViewModel(gpuTuningSession);
 
             string stripped = L("GpuPage_DebloatStripped");
             DebloatModeOptions.Add(stripped);
@@ -469,7 +474,7 @@ namespace SynToolkit.ViewModels
             }
         }
 
-        public GpuPageUiRestoreState CaptureUiState(int tabIndex)
+        public GpuPageUiRestoreState CaptureUiState(int tabIndex, int mainTabIndex = 0)
         {
             return new GpuPageUiRestoreState
             {
@@ -479,6 +484,7 @@ namespace SynToolkit.ViewModels
                     GpuVendorSelection.NVIDIA => GpuVendorSelectionSnapshot.NVIDIA,
                     _ => GpuVendorSelectionSnapshot.None,
                 },
+                MainTabIndex = mainTabIndex,
                 TabIndex = tabIndex,
                 SelectedGpuPnpDeviceId = SelectedGpuDevice?.PnpDeviceId,
                 SelectedGpuDisplayName = SelectedGpuDevice?.DisplayName,

@@ -15,6 +15,7 @@ using NLog;
 using NLog.Config;
 using NLog.Targets;
 using SynToolkit.Services;
+using SynToolkit.Services.GpuTuning;
 using SynToolkit.Utils;
 using System.Collections.Generic;
 using System.Globalization;
@@ -345,6 +346,7 @@ namespace SynToolkit
                 SynToolkitInstalledVersion.GetInstalledSynToolkitVersion;
 
             AppStartupTask.TryRepairIfNeeded();
+            GpuTunerStartup.RestorePendingOrApplyKeptProfile();
             _startedFromStartup = startupLaunch;
 
             if (startupLaunch)
@@ -1007,7 +1009,7 @@ namespace SynToolkit
         {
             System.Version assemblyVersion = Assembly.GetExecutingAssembly().GetName().Version;
             string versionNumber = assemblyVersion is null
-                ? "1.9.0"
+                ? "1.0.0"
                 : $"{assemblyVersion.Major}.{assemblyVersion.Minor}.{assemblyVersion.Build}";
 
             return $"{versionNumber} {AppChannel}";
