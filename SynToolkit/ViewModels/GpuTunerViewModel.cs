@@ -306,7 +306,7 @@ public partial class GpuTunerViewModel : ObservableObject
     partial void OnTempValueChanged(double value) => TempValueText = Format(value, TempEnabled, "°C");
     private string _fanUnit = "%";
     public bool FanSliderEnabled => FanEnabled && FanModeIndex != 0;
-    public string CoreHeader => L(SelectedDevice?.ProviderKey == "amd" ? "GpuTuner_Core" : "GpuTuner_CoreOffset");
+    public string CoreHeader => L(SelectedDevice?.ProviderKey is "amd" or "adl" ? "GpuTuner_Core" : "GpuTuner_CoreOffset");
     partial void OnFanModeIndexChanged(int value) => OnPropertyChanged(nameof(FanSliderEnabled));
     partial void OnFanValueChanged(double value) => FanValueText = Format(value, FanEnabled, _fanUnit);
     partial void OnApplyProfileAtStartupChanged(bool value)

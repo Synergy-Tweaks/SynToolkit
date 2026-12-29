@@ -8,6 +8,8 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../../SynToolkit/Models/GpuTuning/GpuTuningModels.cs" />
+    <Compile Include="$(Tuning)/AdlNative.cs" />
+    <Compile Include="$(Tuning)/AdlGpuTuningProvider.cs" />
     <Compile Include="$(Tuning)/Adlx/*.cs" />
     <PackageReference Include="NvAPIWrapper.Net" Version="0.8.1.101" />
     <Compile Include="$(Tuning)/NvidiaGpuTuningProvider.cs" />

@@ -13,6 +13,7 @@ namespace SynToolkit.Services.GpuTuning;
 public sealed class GpuTuningSession : IDisposable
 {
     private readonly NvidiaGpuTuningProvider _nvidia = new();
+    private readonly AdlGpuTuningProvider _adl = new();
     private readonly AmdGpuTuningProvider _amd = new();
     private readonly MonitoringOnlyGpuTuningProvider _monitoring;
     private readonly MockGpuTuningProvider? _mock;
@@ -72,13 +73,34 @@ public sealed class GpuTuningSession : IDisposable
             App.logger.Warn(exception, "[GPU Tuner] AMD discovery failed.");
         }
 
+        // Keep writable ADLX devices preferred. Never route a saved ADLX profile to ADL.
+        if (!devices.Any(d => d.ProviderKey == "amd") || devices.Any(d => d.ProviderKey == "amd" && !d.CanWrite))
+        {
+            var legacy = await _adl.DiscoverAsync(cancellationToken).ConfigureAwait(false);
+            foreach (var adapter in legacy)
+            {
+                bool SameGpu(GpuTuningDevice d) => d.ProviderKey == "amd" &&
+                    string.Equals(d.DisplayName, adapter.DisplayName, StringComparison.OrdinalIgnoreCase);
+                if (devices.Any(d => SameGpu(d) && (d.CanWrite || !adapter.CanWrite))) continue;
+                devices.RemoveAll(SameGpu);
+                devices.Add(adapter);
+            }
+        }
+
         foreach (GpuTuningDevice device in devices)
         {
-            _providersByDevice[device.Id] = device.ProviderKey == "nvidia" ? _nvidia : _amd;
+            _providersByDevice[device.Id] = device.ProviderKey switch
+            {
+                "nvidia" => _nvidia,
+                "adl" => _adl,
+                _ => _amd,
+            };
         }
 
         _monitoring.NvidiaError = _nvidia.InitializationError;
-        _monitoring.AmdError = _amd.InitializationError;
+        _monitoring.AmdError = _adl.InitializationError is string error
+            ? $"{_amd.InitializationError} ADL fallback: {error}".Trim()
+            : _amd.InitializationError;
         _monitoring.SetClaimedNames(devices.Select(device => device.DisplayName));
         try
         {
@@ -126,9 +148,9 @@ public sealed class GpuTuningSession : IDisposable
 
         IGpuTuningProvider provider = Resolve(request.DeviceId);
         GpuTuningApplyRequest? previous = await provider.CaptureCurrentAsync(request.DeviceId, cancellationToken).ConfigureAwait(false);
-        if ((provider == _amd || provider == _nvidia) && !GpuTuningAdmin.IsAdministrator())
+        if ((provider == _amd || provider == _adl || provider == _nvidia) && !GpuTuningAdmin.IsAdministrator())
             return GpuTuningWriteResult.Fail(GpuTuningAdmin.AdminRequiredMessage);
-        if ((provider == _amd || provider == _nvidia) && previous is null)
+        if ((provider == _amd || provider == _adl || provider == _nvidia) && previous is null)
             return GpuTuningWriteResult.Fail("Could not capture GPU settings for rollback.");
 
         _safetyStore.WritePending(new GpuTuningPendingState
@@ -256,6 +278,7 @@ public sealed class GpuTuningSession : IDisposable
 
     public void Dispose()
     {
+        _adl.Dispose();
         _amd.Dispose();
     }
 
@@ -270,6 +293,8 @@ public sealed class GpuTuningSession : IDisposable
         {
             return _mock;
         }
+
+        if (deviceId.StartsWith("adl:", StringComparison.OrdinalIgnoreCase)) return _adl;
 
         if (deviceId.StartsWith("nvidia:", StringComparison.OrdinalIgnoreCase))
         {
