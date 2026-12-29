@@ -178,8 +178,9 @@
                         <ComboBox
                             MinWidth="220"
                             DisplayMemberPath="DisplayName"
+                            IsEnabled="{Binding Tuner.CanEdit}"
                             ItemsSource="{Binding Tuner.Devices}"
-                            SelectedItem="{Binding Tuner.SelectedDevice, Mode=TwoWay}"
+                            SelectedItem="{Binding Tuner.SelectedDevice, Mode=OneWay}"
                             SelectionChanged="TunerGpuComboBox_SelectionChanged"
                             Visibility="{Binding Tuner.ShowDeviceSelector, Converter={StaticResource BoolToVisibilityConverter}}" />
                     </controls:SettingsCard>
@@ -197,54 +198,58 @@
                         <controls:SettingsCard Grid.Column="3" Header="Power" Description="{Binding Tuner.PowerStat}" Style="{StaticResource ConfigurationSettingsCardTemplate}" local:LocalizedText.HeaderKey="GpuTuner_Power" />
                         <controls:SettingsCard Grid.Column="4" Header="Fan" Description="{Binding Tuner.FanStat}" Style="{StaticResource ConfigurationSettingsCardTemplate}" local:LocalizedText.HeaderKey="GpuTuner_Fan" />
                     </Grid>
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                        <Button Content="Stock" Click="StockPreset_Click" IsEnabled="{Binding Tuner.CanWrite}" local:LocalizedText.ContentKey="GpuTuner_PresetStock" />
-                        <Button Content="Custom" Click="CustomPreset_Click" local:LocalizedText.ContentKey="GpuTuner_PresetCustom" />
-                    </StackPanel>
-                    <controls:SettingsCard Header="Core clock offset" Description="{Binding Tuner.CoreValueText}" Style="{StaticResource ConfigurationSettingsCardTemplate}" local:LocalizedText.HeaderKey="GpuTuner_CoreOffset">
-                        <StackPanel MinWidth="240">
-                            <Slider Minimum="{Binding Tuner.CoreMin}" Maximum="{Binding Tuner.CoreMax}" StepFrequency="{Binding Tuner.CoreStep}" Value="{Binding Tuner.CoreValue, Mode=TwoWay}" IsEnabled="{Binding Tuner.CoreEnabled}" />
-                            <TextBlock FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{Binding Tuner.CoreLockReason}" TextWrapping="Wrap" />
+                    <ContentControl IsEnabled="{Binding Tuner.CanEdit}" HorizontalContentAlignment="Stretch">
+                        <StackPanel Spacing="10">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button Content="Stock" Click="StockPreset_Click" IsEnabled="{Binding Tuner.CanWrite}" local:LocalizedText.ContentKey="GpuTuner_PresetStock" />
+                                <Button Content="Custom" Click="CustomPreset_Click" local:LocalizedText.ContentKey="GpuTuner_PresetCustom" />
+                            </StackPanel>
+                            <controls:SettingsCard Header="{Binding Tuner.CoreHeader}" Description="{Binding Tuner.CoreValueText}" Style="{StaticResource ConfigurationSettingsCardTemplate}">
+                                <StackPanel MinWidth="240">
+                                    <Slider Minimum="{Binding Tuner.CoreMin}" Maximum="{Binding Tuner.CoreMax}" StepFrequency="{Binding Tuner.CoreStep}" Value="{Binding Tuner.CoreValue, Mode=TwoWay}" IsEnabled="{Binding Tuner.CoreEnabled}" />
+                                    <TextBlock FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{Binding Tuner.CoreLockReason}" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </controls:SettingsCard>
+                            <controls:SettingsCard Header="Memory clock" Description="{Binding Tuner.MemoryValueText}" Style="{StaticResource ConfigurationSettingsCardTemplate}" local:LocalizedText.HeaderKey="GpuTuner_MemoryClock">
+                                <StackPanel MinWidth="240">
+                                    <Slider Minimum="{Binding Tuner.MemoryMin}" Maximum="{Binding Tuner.MemoryMax}" StepFrequency="{Binding Tuner.MemoryStep}" Value="{Binding Tuner.MemoryValue, Mode=TwoWay}" IsEnabled="{Binding Tuner.MemoryEnabled}" />
+                                    <TextBlock FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{Binding Tuner.MemoryLockReason}" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </controls:SettingsCard>
+                            <controls:SettingsCard Header="Power limit" Description="{Binding Tuner.PowerValueText}" Style="{StaticResource ConfigurationSettingsCardTemplate}" local:LocalizedText.HeaderKey="GpuTuner_PowerLimit">
+                                <StackPanel MinWidth="240">
+                                    <Slider Minimum="{Binding Tuner.PowerMin}" Maximum="{Binding Tuner.PowerMax}" StepFrequency="{Binding Tuner.PowerStep}" Value="{Binding Tuner.PowerValue, Mode=TwoWay}" IsEnabled="{Binding Tuner.PowerEnabled}" />
+                                    <TextBlock FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{Binding Tuner.PowerLockReason}" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </controls:SettingsCard>
+                            <controls:SettingsCard Header="Temperature target" Description="{Binding Tuner.TempValueText}" Style="{StaticResource ConfigurationSettingsCardTemplate}" local:LocalizedText.HeaderKey="GpuTuner_TempTarget">
+                                <StackPanel MinWidth="240">
+                                    <Slider Minimum="{Binding Tuner.TempMin}" Maximum="{Binding Tuner.TempMax}" StepFrequency="{Binding Tuner.TempStep}" Value="{Binding Tuner.TempValue, Mode=TwoWay}" IsEnabled="{Binding Tuner.TempEnabled}" />
+                                    <TextBlock FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{Binding Tuner.TempLockReason}" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </controls:SettingsCard>
+                            <controls:SettingsCard Header="Fan mode" Style="{StaticResource ConfigurationSettingsCardTemplate}" local:LocalizedText.HeaderKey="GpuTuner_FanMode">
+                                <ComboBox MinWidth="180" IsEnabled="{Binding Tuner.CanWrite}" SelectedIndex="{Binding Tuner.FanModeIndex, Mode=TwoWay}">
+                                    <ComboBoxItem Content="Automatic" IsEnabled="{Binding Tuner.FanAutomaticEnabled}" local:LocalizedText.ContentKey="GpuTuner_FanAutomatic" />
+                                    <ComboBoxItem Content="Manual" IsEnabled="{Binding Tuner.FanManualEnabled}" local:LocalizedText.ContentKey="GpuTuner_FanManual" />
+                                    <ComboBoxItem Content="Custom curve" local:LocalizedText.ContentKey="GpuTuner_FanCurve" IsEnabled="{Binding Tuner.FanCurveEnabled}" />
+                                </ComboBox>
+                            </controls:SettingsCard>
+                            <TextBlock FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{Binding Tuner.FanCurveLockReason}" TextWrapping="Wrap" />
+                            <controls:SettingsCard Header="Fan speed" Description="{Binding Tuner.FanValueText}" Style="{StaticResource ConfigurationSettingsCardTemplate}" local:LocalizedText.HeaderKey="GpuTuner_FanSpeed">
+                                <StackPanel MinWidth="240">
+                                    <Slider Minimum="{Binding Tuner.FanMin}" Maximum="{Binding Tuner.FanMax}" StepFrequency="{Binding Tuner.FanStep}" Value="{Binding Tuner.FanValue, Mode=TwoWay}" IsEnabled="{Binding Tuner.FanSliderEnabled}" />
+                                    <TextBlock FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{Binding Tuner.FanLockReason}" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </controls:SettingsCard>
+                            <CheckBox Content="Apply this kept profile at startup" IsChecked="{Binding Tuner.ApplyProfileAtStartup, Mode=TwoWay}" IsEnabled="{Binding Tuner.CanWrite}" local:LocalizedText.ContentKey="GpuTuner_ApplyAtStartup" />
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button Content="Apply" Style="{StaticResource AccentButtonStyle}" Click="TunerApply_Click" IsEnabled="{Binding Tuner.CanApply}" local:LocalizedText.ContentKey="GpuTuner_Apply" />
+                                <Button Content="Reset to stock" Click="TunerReset_Click" IsEnabled="{Binding Tuner.CanWrite}" local:LocalizedText.ContentKey="GpuTuner_ResetStock" />
+                                <Button Content="Save profile" Click="TunerSaveProfile_Click" IsEnabled="{Binding Tuner.CanWrite}" local:LocalizedText.ContentKey="GpuTuner_SaveProfile" />
+                            </StackPanel>
                         </StackPanel>
-                    </controls:SettingsCard>
-                    <controls:SettingsCard Header="Memory clock" Description="{Binding Tuner.MemoryValueText}" Style="{StaticResource ConfigurationSettingsCardTemplate}" local:LocalizedText.HeaderKey="GpuTuner_MemoryClock">
-                        <StackPanel MinWidth="240">
-                            <Slider Minimum="{Binding Tuner.MemoryMin}" Maximum="{Binding Tuner.MemoryMax}" StepFrequency="{Binding Tuner.MemoryStep}" Value="{Binding Tuner.MemoryValue, Mode=TwoWay}" IsEnabled="{Binding Tuner.MemoryEnabled}" />
-                            <TextBlock FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{Binding Tuner.MemoryLockReason}" TextWrapping="Wrap" />
-                        </StackPanel>
-                    </controls:SettingsCard>
-                    <controls:SettingsCard Header="Power limit" Description="{Binding Tuner.PowerValueText}" Style="{StaticResource ConfigurationSettingsCardTemplate}" local:LocalizedText.HeaderKey="GpuTuner_PowerLimit">
-                        <StackPanel MinWidth="240">
-                            <Slider Minimum="{Binding Tuner.PowerMin}" Maximum="{Binding Tuner.PowerMax}" StepFrequency="{Binding Tuner.PowerStep}" Value="{Binding Tuner.PowerValue, Mode=TwoWay}" IsEnabled="{Binding Tuner.PowerEnabled}" />
-                            <TextBlock FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{Binding Tuner.PowerLockReason}" TextWrapping="Wrap" />
-                        </StackPanel>
-                    </controls:SettingsCard>
-                    <controls:SettingsCard Header="Temperature target" Description="{Binding Tuner.TempValueText}" Style="{StaticResource ConfigurationSettingsCardTemplate}" local:LocalizedText.HeaderKey="GpuTuner_TempTarget">
-                        <StackPanel MinWidth="240">
-                            <Slider Minimum="{Binding Tuner.TempMin}" Maximum="{Binding Tuner.TempMax}" StepFrequency="{Binding Tuner.TempStep}" Value="{Binding Tuner.TempValue, Mode=TwoWay}" IsEnabled="{Binding Tuner.TempEnabled}" />
-                            <TextBlock FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{Binding Tuner.TempLockReason}" TextWrapping="Wrap" />
-                        </StackPanel>
-                    </controls:SettingsCard>
-                    <controls:SettingsCard Header="Fan mode" Style="{StaticResource ConfigurationSettingsCardTemplate}" local:LocalizedText.HeaderKey="GpuTuner_FanMode">
-                        <ComboBox MinWidth="180" IsEnabled="{Binding Tuner.CanWrite}" SelectedIndex="{Binding Tuner.FanModeIndex, Mode=TwoWay}">
-                            <ComboBoxItem Content="Automatic" local:LocalizedText.ContentKey="GpuTuner_FanAutomatic" />
-                            <ComboBoxItem Content="Manual" local:LocalizedText.ContentKey="GpuTuner_FanManual" />
-                            <ComboBoxItem Content="Custom curve" local:LocalizedText.ContentKey="GpuTuner_FanCurve" IsEnabled="{Binding Tuner.FanCurveEnabled}" />
-                        </ComboBox>
-                    </controls:SettingsCard>
-                    <TextBlock FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{Binding Tuner.FanCurveLockReason}" TextWrapping="Wrap" />
-                    <controls:SettingsCard Header="Fan speed" Description="{Binding Tuner.FanValueText}" Style="{StaticResource ConfigurationSettingsCardTemplate}" local:LocalizedText.HeaderKey="GpuTuner_FanSpeed">
-                        <StackPanel MinWidth="240">
-                            <Slider Minimum="{Binding Tuner.FanMin}" Maximum="{Binding Tuner.FanMax}" StepFrequency="{Binding Tuner.FanStep}" Value="{Binding Tuner.FanValue, Mode=TwoWay}" IsEnabled="{Binding Tuner.FanEnabled}" />
-                            <TextBlock FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{Binding Tuner.FanLockReason}" TextWrapping="Wrap" />
-                        </StackPanel>
-                    </controls:SettingsCard>
-                    <CheckBox Content="Apply this kept profile at startup" IsChecked="{Binding Tuner.ApplyProfileAtStartup, Mode=TwoWay}" IsEnabled="{Binding Tuner.CanWrite}" local:LocalizedText.ContentKey="GpuTuner_ApplyAtStartup" />
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                        <Button Content="Apply" Style="{StaticResource AccentButtonStyle}" Click="TunerApply_Click" IsEnabled="{Binding Tuner.CanApply}" local:LocalizedText.ContentKey="GpuTuner_Apply" />
-                        <Button Content="Reset to stock" Click="TunerReset_Click" IsEnabled="{Binding Tuner.CanWrite}" local:LocalizedText.ContentKey="GpuTuner_ResetStock" />
-                        <Button Content="Save profile" Click="TunerSaveProfile_Click" IsEnabled="{Binding Tuner.CanWrite}" local:LocalizedText.ContentKey="GpuTuner_SaveProfile" />
-                    </StackPanel>
+                    </ContentControl>
                     <StackPanel Orientation="Horizontal" Spacing="8" Visibility="{Binding Tuner.ShowCountdown, Converter={StaticResource BoolToVisibilityConverter}}">
                         <TextBlock VerticalAlignment="Center" Text="{Binding Tuner.CountdownText}" />
                         <Button Content="Keep" Style="{StaticResource AccentButtonStyle}" Click="TunerKeep_Click" local:LocalizedText.ContentKey="GpuTuner_Keep" />

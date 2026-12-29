@@ -24,6 +24,9 @@ public sealed class MonitoringOnlyGpuTuningProvider : IGpuTuningProvider
 
     public string ProviderKey => "monitoring";
 
+    internal string? NvidiaError { get; set; }
+    internal string? AmdError { get; set; }
+
     public void SetClaimedNames(IEnumerable<string> names)
     {
         _claimedNames.Clear();
@@ -48,9 +51,9 @@ public sealed class MonitoringOnlyGpuTuningProvider : IGpuTuningProvider
                 SupportReason = device.IsIntel
                     ? GpuTuningCapabilityPolicy.IntelLockReason
                     : device.IsNvidia
-                        ? "NVIDIA tuning APIs did not initialize for this GPU."
+                        ? NvidiaError ?? "NVAPI did not enumerate this GPU."
                         : device.IsAmd
-                            ? "AMD ADLX did not initialize for this GPU."
+                            ? AmdError ?? "ADLX did not enumerate this GPU."
                             : GpuTuningCapabilityPolicy.UnsupportedVendorLockReason,
                 ProviderKey = ProviderKey,
             })

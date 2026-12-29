@@ -162,11 +162,12 @@ public partial class GpuTunerViewModel : ObservableObject
         _pollCancellation?.Cancel();
         _pollCancellation?.Dispose();
         _pollCancellation = null;
-        StopCountdown(keepVisible: true);
+        // The safety countdown must also run while the page is hidden.
     }
 
     public async Task SelectDeviceAsync(GpuTuningDevice? device)
     {
+        CanApply = CanWrite = false;
         SelectedDevice = device;
         UpdateSelectedGpuCard();
         await RefreshSnapshotAsync(applySliderValues: true).ConfigureAwait(true);
@@ -199,7 +200,31 @@ public partial class GpuTunerViewModel : ObservableObject
         };
     }
 
-    public async Task ApplyAsync()
+    private bool _writing;
+    public bool CanEdit => !_writing && !ShowCountdown;
+
+    partial void OnShowCountdownChanged(bool value) => OnPropertyChanged(nameof(CanEdit));
+
+    private async Task RunWriteAsync(Func<Task> write)
+    {
+        if (!CanEdit) return;
+        _writing = true;
+        OnPropertyChanged(nameof(CanEdit));
+        try
+        {
+            await write();
+        }
+        finally
+        {
+            _writing = false;
+            OnPropertyChanged(nameof(CanEdit));
+        }
+    }
+
+    public Task ApplyAsync() => RunWriteAsync(ApplyCoreAsync);
+    public Task ResetToStockAsync() => RunWriteAsync(ResetCoreAsync);
+
+    private async Task ApplyCoreAsync()
     {
         if (SelectedDevice is null || !CanWrite)
         {
@@ -214,10 +239,10 @@ public partial class GpuTunerViewModel : ObservableObject
         }
 
         StartCountdown();
-        await RefreshSnapshotAsync(applySliderValues: false).ConfigureAwait(true);
+        await RefreshSnapshotAsync(applySliderValues: true).ConfigureAwait(true);
     }
 
-    public async Task ResetToStockAsync()
+    private async Task ResetCoreAsync()
     {
         if (SelectedDevice is null || !CanWrite)
         {
@@ -248,7 +273,7 @@ public partial class GpuTunerViewModel : ObservableObject
 
     public async Task KeepAsync()
     {
-        StopCountdown(keepVisible: false);
+        StopCountdown();
         GpuTuningSavedProfile profile = BuildProfile(kept: true);
         profile.ApplyAtStartup = ApplyProfileAtStartup;
         await _session.KeepAsync(profile).ConfigureAwait(true);
@@ -256,11 +281,15 @@ public partial class GpuTunerViewModel : ObservableObject
 
     public async Task RevertAsync()
     {
-        StopCountdown(keepVisible: false);
+        _countdownTimer?.Stop();
         GpuTuningWriteResult result = await _session.RevertAsync().ConfigureAwait(true);
         if (!result.Success)
         {
             SetStatus(result.Message, error: true);
+        }
+        else
+        {
+            ShowCountdown = false;
         }
 
         await RefreshSnapshotAsync(applySliderValues: true).ConfigureAwait(true);
@@ -275,7 +304,11 @@ public partial class GpuTunerViewModel : ObservableObject
     partial void OnMemoryValueChanged(double value) => MemoryValueText = Format(value, MemoryEnabled, "MHz");
     partial void OnPowerValueChanged(double value) => PowerValueText = Format(value, PowerEnabled, PowerEnabled ? "%" : string.Empty);
     partial void OnTempValueChanged(double value) => TempValueText = Format(value, TempEnabled, "°C");
-    partial void OnFanValueChanged(double value) => FanValueText = Format(value, FanEnabled, "%");
+    private string _fanUnit = "%";
+    public bool FanSliderEnabled => FanEnabled && FanModeIndex != 0;
+    public string CoreHeader => L(SelectedDevice?.ProviderKey == "amd" ? "GpuTuner_Core" : "GpuTuner_CoreOffset");
+    partial void OnFanModeIndexChanged(int value) => OnPropertyChanged(nameof(FanSliderEnabled));
+    partial void OnFanValueChanged(double value) => FanValueText = Format(value, FanEnabled, _fanUnit);
     partial void OnApplyProfileAtStartupChanged(bool value)
     {
         GpuTuningSavedProfile? profile = _session.ReadProfile();
@@ -313,8 +346,12 @@ public partial class GpuTunerViewModel : ObservableObject
             return;
         }
 
-        GpuTuningSnapshot snapshot = await _session.ReadAsync(SelectedDevice.Id).ConfigureAwait(true);
-        SelectedDevice = snapshot.Device;
+        var device = SelectedDevice;
+        GpuTuningSnapshot snapshot = await _session.ReadAsync(device.Id).ConfigureAwait(true);
+        if (device != SelectedDevice) return;
+        // Keep the exact item from Devices selected while polling.
+        OnPropertyChanged(nameof(CoreHeader));
+        _fanUnit = snapshot.FanSpeed.Unit;
         UpdateSelectedGpuCard();
         SupportBadgeText = snapshot.Device.SupportLevel switch
         {
@@ -353,6 +390,12 @@ public partial class GpuTunerViewModel : ObservableObject
             };
         }
 
+        OnPropertyChanged(nameof(FanSliderEnabled));
+        OnCoreValueChanged(CoreValue);
+        OnMemoryValueChanged(MemoryValue);
+        OnPowerValueChanged(PowerValue);
+        OnTempValueChanged(TempValue);
+        OnFanValueChanged(FanValue);
         CanApply = CanWrite && (CoreEnabled || MemoryEnabled || PowerEnabled || TempEnabled || FanEnabled);
     }
 
@@ -403,6 +446,7 @@ public partial class GpuTunerViewModel : ObservableObject
     {
         DeviceId = SelectedDevice?.Id ?? string.Empty,
         DeviceName = SelectedDevice?.DisplayName ?? string.Empty,
+        TuningSchemaVersion = 1,
         CoreClock = CoreEnabled ? CoreValue : null,
         MemoryClock = MemoryEnabled ? MemoryValue : null,
         PowerLimit = PowerEnabled ? PowerValue : null,
@@ -442,13 +486,10 @@ public partial class GpuTunerViewModel : ObservableObject
         CountdownText = string.Format(CultureInfo.CurrentCulture, L("GpuTuner_KeepCountdown"), _countdownSeconds);
     }
 
-    private void StopCountdown(bool keepVisible)
+    private void StopCountdown()
     {
         _countdownTimer?.Stop();
-        if (!keepVisible)
-        {
-            ShowCountdown = false;
-        }
+        ShowCountdown = false;
     }
 
     private void SetStatus(string message, bool error)

@@ -20,19 +20,31 @@ public sealed class AmdGpuTuningProvider : IGpuTuningProvider, IDisposable
     public string ProviderKey => "amd";
 
     public Task<IReadOnlyList<GpuTuningDevice>> DiscoverAsync(CancellationToken cancellationToken = default) =>
-        Task.Run(() => DiscoverCore(), cancellationToken);
+        RunLocked(() => DiscoverCore(), cancellationToken);
 
     public Task<GpuTuningSnapshot> ReadAsync(string deviceId, CancellationToken cancellationToken = default) =>
-        Task.Run(() => ReadCore(deviceId), cancellationToken);
+        RunLocked(() => ReadCore(deviceId), cancellationToken);
 
     public Task<GpuTuningWriteResult> ApplyAsync(GpuTuningApplyRequest request, CancellationToken cancellationToken = default) =>
-        Task.Run(() => ApplyCore(request), cancellationToken);
+        RunLocked(() => ApplyCore(request), cancellationToken);
 
     public Task<GpuTuningWriteResult> ResetToStockAsync(string deviceId, CancellationToken cancellationToken = default) =>
-        Task.Run(() => ResetCore(deviceId), cancellationToken);
+        RunLocked(() => ResetCore(deviceId), cancellationToken);
 
     public Task<GpuTuningApplyRequest?> CaptureCurrentAsync(string deviceId, CancellationToken cancellationToken = default) =>
-        Task.Run(() => CaptureCore(deviceId), cancellationToken);
+        RunLocked(() => CaptureCore(deviceId), cancellationToken);
+
+    internal string? InitializationError => _initError;
+
+    private Task<T> RunLocked<T>(Func<T> action, CancellationToken token) =>
+        Task.Run(() =>
+        {
+            lock (_gate)
+            {
+                token.ThrowIfCancellationRequested();
+                return action();
+            }
+        }, token);
 
     public void Dispose()
     {
@@ -45,6 +57,12 @@ public sealed class AmdGpuTuningProvider : IGpuTuningProvider, IDisposable
 
     private IReadOnlyList<GpuTuningDevice> DiscoverCore()
     {
+        // Check again must retry a previous load/initialization failure.
+        if (_initError is not null)
+        {
+            _session?.Dispose();
+            _session = null;
+        }
         if (!TryEnsureSession(out AdlxSession session))
         {
             return [];
@@ -123,17 +141,7 @@ public sealed class AmdGpuTuningProvider : IGpuTuningProvider, IDisposable
 
                 if (request.Preset is GpuTunerPreset.Quiet or GpuTunerPreset.Performance)
                 {
-                    GpuTuningWriteResult presetResult = ApplyPreset(tuning, gpu.Pointer, request.Preset);
-                    if (presetResult.Success)
-                    {
-                        return presetResult;
-                    }
-
-                    failures.AddRange(presetResult.Failures);
-                    if (failures.Count == 0)
-                    {
-                        failures.Add(presetResult.Message);
-                    }
+                    return ApplyPreset(tuning, gpu.Pointer, request.Preset);
                 }
 
                 ApplyManual(tuning, gpu.Pointer, request, failures);
@@ -268,7 +276,7 @@ public sealed class AmdGpuTuningProvider : IGpuTuningProvider, IDisposable
                 memory = ReadVram(tuning, gpu.Pointer);
                 power = ReadPower(tuning, gpu.Pointer);
                 (fan, fanAuto, fanManual, fanCurve, fanCurveReason, fanMode) = ReadFan(tuning, gpu.Pointer);
-                (quiet, quietReason, performance, performanceReason) = ReadPresets(tuning, gpu.Pointer, core, power, fan);
+                (quiet, quietReason, performance, performanceReason) = ReadPresets(tuning, gpu.Pointer);
             }
         }
         finally
@@ -276,6 +284,7 @@ public sealed class AmdGpuTuningProvider : IGpuTuningProvider, IDisposable
             AdlxNative.Release(tuning);
         }
 
+        bool hasTuning = tuning != IntPtr.Zero;
         int writable = new[] { core, memory, power, fan }.Count(control => control.IsSupported);
         GpuTuningSupportLevel level = writable == 0
             ? GpuTuningSupportLevel.MonitoringOnly
@@ -293,11 +302,14 @@ public sealed class AmdGpuTuningProvider : IGpuTuningProvider, IDisposable
                 HardwareClass = gpu.HardwareClass,
                 SupportLevel = level,
                 SupportReason = level == GpuTuningSupportLevel.MonitoringOnly
-                    ? "ADLX reported no writable tuning controls for this GPU."
+                    ? hasTuning ? "ADLX reported no writable tuning controls for this GPU." : "ADLX GPU tuning services are unavailable."
                     : string.Empty,
                 ProviderKey = ProviderKey,
             },
             Stats = stats,
+            ApiStatusMessage = core.IsSupported || memory.IsSupported
+                ? "ADLX clock settings are maximum frequencies in MHz. Live clocks vary with load."
+                : string.Empty,
             CoreClock = core,
             MemoryClock = memory,
             PowerLimit = power,
@@ -422,7 +434,7 @@ public sealed class AmdGpuTuningProvider : IGpuTuningProvider, IDisposable
             bool hasDefaults = AdlxNative.TryQueryInterface(manual, "IADLXManualGraphicsTuning2_1", out gfx);
             if (!hasDefaults && !AdlxNative.TryQueryInterface(manual, "IADLXManualGraphicsTuning2", out gfx))
             {
-                return GpuTuningControl.Locked("This driver does not expose IADLXManualGraphicsTuning2.");
+                return AccessClockStates(manual, "Graphics");
             }
 
             result = AdlxNative.GetMethod<AdlxNative.GetRangeFn>(gfx, 6)(gfx, out AdlxNative.AdlxIntRange range);
@@ -485,7 +497,7 @@ public sealed class AmdGpuTuningProvider : IGpuTuningProvider, IDisposable
             bool hasDefault = AdlxNative.TryQueryInterface(manual, "IADLXManualVRAMTuning2_1", out vram);
             if (!hasDefault && !AdlxNative.TryQueryInterface(manual, "IADLXManualVRAMTuning2", out vram))
             {
-                return GpuTuningControl.Locked("This driver does not expose IADLXManualVRAMTuning2.");
+                return AccessClockStates(manual, "VRAM");
             }
 
             result = AdlxNative.GetMethod<AdlxNative.GetRangeFn>(vram, 7)(vram, out AdlxNative.AdlxIntRange range);
@@ -552,7 +564,7 @@ public sealed class AmdGpuTuningProvider : IGpuTuningProvider, IDisposable
             }
 
             result = AdlxNative.GetMethod<AdlxNative.GetRangeFn>(power, 3)(power, out AdlxNative.AdlxIntRange range);
-            if (!AdlxNative.Succeeded(result) || range.MaxValue < range.MinValue)
+            if (!AdlxNative.Succeeded(result) || range.MaxValue <= range.MinValue)
             {
                 return GpuTuningControl.Locked("The driver did not report a usable power-limit range.");
             }
@@ -617,79 +629,29 @@ public sealed class AmdGpuTuningProvider : IGpuTuningProvider, IDisposable
                 return (locked, false, false, false, locked.LockReason, GpuFanMode.Automatic);
             }
 
-            bool curve = false;
-            string curveReason = "The driver did not return fan-curve states.";
-            IntPtr states = IntPtr.Zero;
-            try
+            result = AdlxNative.GetMethod<AdlxNative.GetSupportedFlagFn>(fan, 19)(fan, out byte target);
+            if (AdlxNative.Succeeded(result) && target != 0 &&
+                AdlxNative.Succeeded(AdlxNative.GetMethod<AdlxNative.GetRangeFn>(fan, 20)(fan, out var range)) &&
+                range.MaxValue > range.MinValue &&
+                AdlxNative.Succeeded(AdlxNative.GetMethod<AdlxNative.GetIntFn>(fan, 21)(fan, out int current)))
             {
-                result = AdlxNative.GetMethod<AdlxNative.FanGetStatesFn>(fan, 4)(fan, out states);
-                curve = AdlxNative.Succeeded(result) && states != IntPtr.Zero;
-                if (curve)
+                int stock = current;
+                bool canRestore = hasDefaults &&
+                    AdlxNative.Succeeded(AdlxNative.GetMethod<AdlxNative.GetIntFn>(fan, 26)(fan, out stock));
+                var control = new GpuTuningControl
                 {
-                    curveReason = string.Empty;
-                }
-            }
-            finally
-            {
-                AdlxNative.Release(states);
-            }
-
-            bool targetSupported = false;
-            result = AdlxNative.GetMethod<AdlxNative.GetSupportedFlagFn>(fan, 19)(fan, out byte targetFlag);
-            targetSupported = AdlxNative.Succeeded(result) && targetFlag != 0;
-
-            GpuTuningControl fanControl = locked;
-            if (targetSupported)
-            {
-                result = AdlxNative.GetMethod<AdlxNative.GetRangeFn>(fan, 20)(fan, out AdlxNative.AdlxIntRange range);
-                int currentResult = AdlxNative.GetMethod<AdlxNative.GetIntFn>(fan, 21)(fan, out int current);
-                if (AdlxNative.Succeeded(result) && AdlxNative.Succeeded(currentResult) && range.MaxValue >= range.MinValue)
-                {
-                    int defaultValue = current;
-                    if (hasDefaults)
-                    {
-                        AdlxNative.GetMethod<AdlxNative.GetIntFn>(fan, 26)(fan, out defaultValue);
-                    }
-
-                    fanControl = new GpuTuningControl
-                    {
-                        IsSupported = true,
-                        Min = range.MinValue,
-                        Max = range.MaxValue,
-                        Step = range.Step <= 0 ? 1 : range.Step,
-                        Value = current,
-                        DefaultValue = defaultValue,
-                        Unit = "RPM",
-                    };
-                }
-                else
-                {
-                    fanControl = GpuTuningControl.Locked("The driver did not report a usable target fan-speed range.");
-                }
-            }
-            else
-            {
-                result = AdlxNative.GetMethod<AdlxNative.FanGetRangesFn>(fan, 3)(fan, out AdlxNative.AdlxIntRange speedRange, out _);
-                if (AdlxNative.Succeeded(result) && speedRange.MaxValue >= speedRange.MinValue)
-                {
-                    fanControl = new GpuTuningControl
-                    {
-                        IsSupported = true,
-                        Min = speedRange.MinValue,
-                        Max = speedRange.MaxValue,
-                        Step = speedRange.Step <= 0 ? 1 : speedRange.Step,
-                        Value = speedRange.MinValue,
-                        DefaultValue = speedRange.MinValue,
-                        Unit = "%",
-                    };
-                }
-                else
-                {
-                    fanControl = GpuTuningControl.Locked("The driver did not report a usable fan-speed range.");
-                }
+                    IsSupported = true, Min = range.MinValue, Max = range.MaxValue,
+                    Step = Math.Max(1, range.Step), Value = current,
+                    DefaultValue = canRestore ? stock : current, Unit = "RPM",
+                };
+                return (control, canRestore, true, false, "ADLX target speed in RPM.",
+                    canRestore && current == stock ? GpuFanMode.Automatic : GpuFanMode.Manual);
             }
 
-            return (fanControl, true, fanControl.IsSupported, curve, curveReason, curve ? GpuFanMode.CustomCurve : GpuFanMode.Automatic);
+            var curve = AccessLastState(fan, 3, "Fan", null);
+            return (curve, false, false, curve.IsSupported,
+                curve.IsSupported ? "Adjusts fan speed at the hottest curve point only." : curve.LockReason,
+                curve.IsSupported ? GpuFanMode.CustomCurve : GpuFanMode.Automatic);
         }
         catch (Exception exception)
         {
@@ -705,10 +667,7 @@ public sealed class AmdGpuTuningProvider : IGpuTuningProvider, IDisposable
 
     private static (bool Quiet, string QuietReason, bool Performance, string PerformanceReason) ReadPresets(
         IntPtr tuning,
-        IntPtr gpu,
-        GpuTuningControl core,
-        GpuTuningControl power,
-        GpuTuningControl fan)
+        IntPtr gpu)
     {
         bool quiet = false;
         bool performance = false;
@@ -751,18 +710,6 @@ public sealed class AmdGpuTuningProvider : IGpuTuningProvider, IDisposable
             }
         }
 
-        if (!quiet && (core.IsSupported || power.IsSupported || fan.IsSupported))
-        {
-            quiet = true;
-            quietReason = string.Empty;
-        }
-
-        if (!performance && (core.IsSupported || power.IsSupported || fan.IsSupported))
-        {
-            performance = true;
-            performanceReason = string.Empty;
-        }
-
         return (quiet, quietReason, performance, performanceReason);
     }
 
@@ -777,7 +724,7 @@ public sealed class AmdGpuTuningProvider : IGpuTuningProvider, IDisposable
                 presetInterface == IntPtr.Zero ||
                 !AdlxNative.TryQueryInterface(presetInterface, "IADLXGPUPresetTuning", out presetObj))
             {
-                return GpuTuningWriteResult.Fail("ADLX preset tuning is unavailable; using driver ranges instead.");
+                return GpuTuningWriteResult.Fail("ADLX preset tuning is unavailable.");
             }
 
             int methodIndex = preset == GpuTunerPreset.Quiet ? 14 : 16;
@@ -807,24 +754,66 @@ public sealed class AmdGpuTuningProvider : IGpuTuningProvider, IDisposable
         }
     }
 
-    private static void ApplyManual(IntPtr tuning, IntPtr gpu, GpuTuningApplyRequest request, List<string> failures)
+    internal static void ApplyManual(IntPtr tuning, IntPtr gpu, GpuTuningApplyRequest request, List<string> failures)
     {
-        if (request.CoreClock is double core)
+        var writes = new List<(string Name, int Value, Action Write, Func<GpuTuningControl> Read)>();
+        void Prepare(string name, double? requested, GpuTuningControl control, Action<int> write, Func<GpuTuningControl> read)
         {
-            WriteGfx(tuning, gpu, (int)Math.Round(core), failures);
+            if (requested is not double value || value == control.Value && control.IsSupported) return;
+            if (!control.IsSupported || !double.IsFinite(value) || value < control.Min || value > control.Max ||
+                (value - control.Min) % control.Step != 0)
+            {
+                failures.Add($"{name}: {(!control.IsSupported ? control.LockReason : "value outside ADLX range or step.")}");
+                return;
+            }
+            writes.Add((name, (int)value, () => write((int)value), read));
         }
 
-        if (request.MemoryClock is double memory)
+        if (request.CoreClock.HasValue)
+            Prepare("Core", request.CoreClock, ReadGfx(tuning, gpu),
+                value => WriteGfx(tuning, gpu, value, failures), () => ReadGfx(tuning, gpu));
+        if (request.MemoryClock.HasValue)
+            Prepare("VRAM", request.MemoryClock, ReadVram(tuning, gpu),
+                value => WriteVram(tuning, gpu, value, failures), () => ReadVram(tuning, gpu));
+        if (request.PowerLimit.HasValue)
+            Prepare("Power", request.PowerLimit, ReadPower(tuning, gpu),
+                value => WritePower(tuning, gpu, value, failures), () => ReadPower(tuning, gpu));
+        if (request.FanSpeed.HasValue || request.FanMode != GpuFanMode.Automatic)
         {
-            WriteVram(tuning, gpu, (int)Math.Round(memory), failures);
+            var fan = ReadFan(tuning, gpu);
+            bool supported = request.FanMode switch
+            {
+                GpuFanMode.Automatic => fan.Auto,
+                GpuFanMode.Manual => fan.Manual,
+                GpuFanMode.CustomCurve => fan.Curve,
+                _ => false,
+            };
+            if (!supported || request.FanSpeed is null)
+                failures.Add("ADLX cannot apply this fan mode or speed.");
+            else
+                Prepare("Fan", request.FanMode == GpuFanMode.Automatic ? fan.Fan.DefaultValue : request.FanSpeed,
+                    fan.Fan, value => WriteFan(tuning, gpu, request.FanMode, value, failures), () => ReadFan(tuning, gpu).Fan);
         }
 
-        if (request.PowerLimit is double power)
+        if (failures.Count != 0) return;
+        foreach (var item in writes)
         {
-            WritePower(tuning, gpu, (int)Math.Round(power), failures);
+            item.Write();
+            if (failures.Count != 0) return;
         }
 
-        WriteFan(tuning, gpu, request, failures);
+        // Read configured limits, not instantaneous clocks under load.
+        foreach (var item in writes)
+        {
+            var actual = item.Read();
+            for (int retry = 0; retry < 3 && (!actual.IsSupported || actual.Value != item.Value); retry++)
+            {
+                Thread.Sleep(100);
+                actual = item.Read();
+            }
+            if (!actual.IsSupported || actual.Value != item.Value)
+                failures.Add($"ADLX {item.Name}: requested {item.Value}, read back {(actual.IsSupported ? actual.Value.ToString() : actual.LockReason)}.");
+        }
     }
 
     private static void WriteGfx(IntPtr tuning, IntPtr gpu, int value, List<string> failures)
@@ -838,7 +827,8 @@ public sealed class AmdGpuTuningProvider : IGpuTuningProvider, IDisposable
                 (!AdlxNative.TryQueryInterface(manual, "IADLXManualGraphicsTuning2_1", out gfx) &&
                  !AdlxNative.TryQueryInterface(manual, "IADLXManualGraphicsTuning2", out gfx)))
             {
-                failures.Add("Core clock write is unavailable.");
+                var state = AccessClockStates(manual, "Graphics", value);
+                if (!state.IsSupported) failures.Add(state.LockReason);
                 return;
             }
 
@@ -870,7 +860,8 @@ public sealed class AmdGpuTuningProvider : IGpuTuningProvider, IDisposable
                 (!AdlxNative.TryQueryInterface(manual, "IADLXManualVRAMTuning2_1", out vram) &&
                  !AdlxNative.TryQueryInterface(manual, "IADLXManualVRAMTuning2", out vram)))
             {
-                failures.Add("Memory clock write is unavailable.");
+                var state = AccessClockStates(manual, "VRAM", value);
+                if (!state.IsSupported) failures.Add(state.LockReason);
                 return;
             }
 
@@ -923,91 +914,115 @@ public sealed class AmdGpuTuningProvider : IGpuTuningProvider, IDisposable
         }
     }
 
-    private static void WriteFan(IntPtr tuning, IntPtr gpu, GpuTuningApplyRequest request, List<string> failures)
+    private static void WriteFan(IntPtr tuning, IntPtr gpu, GpuFanMode mode, int value, List<string> failures)
     {
         IntPtr manual = IntPtr.Zero;
         IntPtr fan = IntPtr.Zero;
-        IntPtr states = IntPtr.Zero;
         try
         {
             int result = AdlxNative.GetMethod<AdlxNative.TuningGetInterfaceFn>(tuning, 16)(tuning, gpu, out manual);
-            bool hasFanDefaults = false;
             if (!AdlxNative.Succeeded(result) ||
-                (!(hasFanDefaults = AdlxNative.TryQueryInterface(manual, "IADLXManualFanTuning1", out fan)) &&
+                (!AdlxNative.TryQueryInterface(manual, "IADLXManualFanTuning1", out fan) &&
                  !AdlxNative.TryQueryInterface(manual, "IADLXManualFanTuning", out fan)))
             {
-                if (request.FanMode != GpuFanMode.Automatic || request.FanSpeed is not null)
-                {
-                    failures.Add("Fan write is unavailable.");
-                }
-
+                failures.Add($"ADLX fan tuning unavailable ({result}).");
                 return;
             }
 
-            if (request.FanMode == GpuFanMode.Automatic)
+            if (mode == GpuFanMode.CustomCurve)
             {
-                if (!hasFanDefaults)
-                {
-                    return;
-                }
-
-                result = AdlxNative.GetMethod<AdlxNative.FanGetStatesFn>(fan, 23)(fan, out states);
-                if (AdlxNative.Succeeded(result) && states != IntPtr.Zero)
-                {
-                    result = AdlxNative.GetMethod<AdlxNative.FanSetStatesFn>(fan, 7)(fan, states);
-                    if (!AdlxNative.Succeeded(result))
-                    {
-                        failures.Add($"Automatic fan restore failed ({result}).");
-                    }
-                }
-
+                var curve = AccessLastState(fan, 3, "Fan", value);
+                if (!curve.IsSupported) failures.Add(curve.LockReason);
                 return;
             }
 
-            if (request.FanMode == GpuFanMode.CustomCurve)
-            {
-                result = AdlxNative.GetMethod<AdlxNative.FanGetStatesFn>(fan, 4)(fan, out states);
-                if (!AdlxNative.Succeeded(result) || states == IntPtr.Zero)
-                {
-                    failures.Add("Custom fan curve states are unavailable.");
-                    return;
-                }
-
-                result = AdlxNative.GetMethod<AdlxNative.FanSetStatesFn>(fan, 7)(fan, states);
-                if (!AdlxNative.Succeeded(result))
-                {
-                    failures.Add($"Custom fan curve write failed ({result}).");
-                }
-
-                return;
-            }
-
-            if (request.FanSpeed is double fanSpeed)
-            {
-                result = AdlxNative.GetMethod<AdlxNative.GetSupportedFlagFn>(fan, 19)(fan, out byte targetFlag);
-                if (AdlxNative.Succeeded(result) && targetFlag != 0)
-                {
-                    result = AdlxNative.GetMethod<AdlxNative.SetIntFn>(fan, 22)(fan, (int)Math.Round(fanSpeed));
-                    if (!AdlxNative.Succeeded(result))
-                    {
-                        failures.Add($"Target fan speed write failed ({result}).");
-                    }
-                }
-                else
-                {
-                    failures.Add("Manual target fan speed is not supported on this GPU.");
-                }
-            }
+            result = AdlxNative.GetMethod<AdlxNative.SetIntFn>(fan, 22)(fan, value);
+            if (!AdlxNative.Succeeded(result)) failures.Add($"Target fan speed write failed ({result}).");
         }
-        catch (Exception exception)
+        finally
         {
-            failures.Add(exception.Message);
+            AdlxNative.Release(fan);
+            AdlxNative.Release(manual);
+        }
+    }
+
+    private static GpuTuningControl AccessClockStates(IntPtr manual, string kind, int? requested = null)
+    {
+        if (!AdlxNative.TryQueryInterface(manual, $"IADLXManual{kind}Tuning1", out var states))
+            return GpuTuningControl.Locked($"No compatible ADLX {kind} tuning interface.");
+
+        try
+        {
+            return AccessLastState(states, kind == "Graphics" ? 3 : 7, kind, requested);
         }
         finally
         {
             AdlxNative.Release(states);
-            AdlxNative.Release(fan);
-            AdlxNative.Release(manual);
+        }
+    }
+
+    // IGPUManualGFXTuning.h, IGPUManualVRAMTuning.h and IGPUManualFanTuning.h
+    // share the range, current list, empty list, validate and commit sequence.
+    internal static GpuTuningControl AccessLastState(IntPtr source, int first, string kind, int? requested)
+    {
+        IntPtr list = IntPtr.Zero;
+        IntPtr state = IntPtr.Zero;
+        IntPtr previous = IntPtr.Zero;
+        GpuTuningControl Error(string detail) => GpuTuningControl.Locked($"ADLX {kind}: {detail}");
+        try
+        {
+            int result = AdlxNative.GetMethod<AdlxNative.GetRangesFn>(source, first)(source, out var range, out _);
+            if (!AdlxNative.Succeeded(result) || range.MaxValue <= range.MinValue)
+                return Error($"invalid range ({result}).");
+
+            result = AdlxNative.GetMethod<AdlxNative.GetStatesFn>(source, first + 1)(source, out list);
+            if (!AdlxNative.Succeeded(result) || list == IntPtr.Zero) return Error($"cannot read states ({result}).");
+            uint count = AdlxNative.GetMethod<AdlxNative.ListSizeFn>(list, 3)(list);
+            if (count == 0) return Error("empty state list.");
+
+            var at = AdlxNative.GetMethod<AdlxNative.StateListAtFn>(list, 11);
+            result = at(list, count - 1, out state);
+            if (!AdlxNative.Succeeded(result) || state == IntPtr.Zero) return Error($"missing final state ({result}).");
+            result = AdlxNative.GetMethod<AdlxNative.GetIntFn>(state, 3)(state, out int current);
+            if (!AdlxNative.Succeeded(result)) return Error($"cannot read final state ({result}).");
+
+            int step = Math.Max(1, range.Step);
+            int min = range.MinValue;
+            if (count > 1)
+            {
+                result = at(list, count - 2, out previous);
+                if (!AdlxNative.Succeeded(result) || previous == IntPtr.Zero ||
+                    !AdlxNative.Succeeded(AdlxNative.GetMethod<AdlxNative.GetIntFn>(previous, 3)(previous, out int lower)))
+                    return Error("cannot read preceding state.");
+                if (lower > min) min += (int)Math.Ceiling((lower - (double)min) / step) * step;
+            }
+            if (min >= range.MaxValue || current < min || current > range.MaxValue)
+                return Error("no usable final state range.");
+
+            if (requested is int value && value != current)
+            {
+                if (value < min || value > range.MaxValue || (value - min) % step != 0)
+                    return Error("value outside driver range or step.");
+                result = AdlxNative.GetMethod<AdlxNative.SetIntFn>(state, 4)(state, value);
+                if (!AdlxNative.Succeeded(result)) return Error($"cannot edit final state ({result}).");
+                result = AdlxNative.GetMethod<AdlxNative.ValidateStatesFn>(source, first + 3)(source, list, out int invalid);
+                if (!AdlxNative.Succeeded(result) || invalid != -1)
+                    return Error($"driver rejected state {invalid} ({result}).");
+                result = AdlxNative.GetMethod<AdlxNative.SetStatesFn>(source, first + 4)(source, list);
+                if (!AdlxNative.Succeeded(result)) return Error($"state write failed ({result}).");
+            }
+
+            return new GpuTuningControl
+            {
+                IsSupported = true, Min = min, Max = range.MaxValue, Step = step,
+                Value = requested ?? current, DefaultValue = current, Unit = kind == "Fan" ? "%" : "MHz",
+            };
+        }
+        finally
+        {
+            AdlxNative.Release(previous);
+            AdlxNative.Release(state);
+            AdlxNative.Release(list);
         }
     }
 
@@ -1086,17 +1101,13 @@ public sealed class AmdGpuTuningProvider : IGpuTuningProvider, IDisposable
 
     private static AdlxGpuHandle? FindGpu(AdlxSession session, string deviceId)
     {
-        foreach (AdlxGpuHandle gpu in EnumerateGpus(session))
+        var devices = EnumerateGpus(session);
+        var match = devices.FirstOrDefault(gpu => string.Equals(gpu.Id, deviceId, StringComparison.OrdinalIgnoreCase));
+        foreach (var gpu in devices)
         {
-            if (string.Equals(gpu.Id, deviceId, StringComparison.OrdinalIgnoreCase))
-            {
-                return gpu;
-            }
-
-            gpu.Dispose();
+            if (gpu != match) gpu.Dispose();
         }
-
-        return null;
+        return match;
     }
 
     private static GpuTuningSnapshot MonitoringSnapshot(string deviceId, string reason) => new()

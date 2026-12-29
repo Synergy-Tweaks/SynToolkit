@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Tuning>../../SynToolkit/Services/GpuTuning</Tuning>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../SynToolkit/Models/GpuTuning/GpuTuningModels.cs" />
+    <Compile Include="$(Tuning)/Adlx/*.cs" />
+    <PackageReference Include="NvAPIWrapper.Net" Version="0.8.1.101" />
+    <Compile Include="$(Tuning)/NvidiaGpuTuningProvider.cs" />
+    <Compile Include="$(Tuning)/AmdGpuTuningProvider.cs" />
+    <Compile Include="$(Tuning)/IGpuTuningProvider.cs" />
+    <Compile Include="$(Tuning)/GpuTuningCapabilityPolicy.cs" />
+  </ItemGroup>
+</Project>

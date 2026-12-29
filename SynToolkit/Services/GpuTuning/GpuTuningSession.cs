@@ -77,6 +77,8 @@ public sealed class GpuTuningSession : IDisposable
             _providersByDevice[device.Id] = device.ProviderKey == "nvidia" ? _nvidia : _amd;
         }
 
+        _monitoring.NvidiaError = _nvidia.InitializationError;
+        _monitoring.AmdError = _amd.InitializationError;
         _monitoring.SetClaimedNames(devices.Select(device => device.DisplayName));
         try
         {
@@ -124,6 +126,11 @@ public sealed class GpuTuningSession : IDisposable
 
         IGpuTuningProvider provider = Resolve(request.DeviceId);
         GpuTuningApplyRequest? previous = await provider.CaptureCurrentAsync(request.DeviceId, cancellationToken).ConfigureAwait(false);
+        if ((provider == _amd || provider == _nvidia) && !GpuTuningAdmin.IsAdministrator())
+            return GpuTuningWriteResult.Fail(GpuTuningAdmin.AdminRequiredMessage);
+        if ((provider == _amd || provider == _nvidia) && previous is null)
+            return GpuTuningWriteResult.Fail("Could not capture GPU settings for rollback.");
+
         _safetyStore.WritePending(new GpuTuningPendingState
         {
             DeviceId = request.DeviceId,
@@ -134,14 +141,11 @@ public sealed class GpuTuningSession : IDisposable
         GpuTuningWriteResult result = await provider.ApplyAsync(request, cancellationToken).ConfigureAwait(false);
         if (!result.Success)
         {
-            if (previous is not null)
-            {
-                await provider.ApplyAsync(previous, cancellationToken).ConfigureAwait(false);
-            }
-            else
-            {
-                await provider.ResetToStockAsync(request.DeviceId, cancellationToken).ConfigureAwait(false);
-            }
+            var rollback = previous is not null
+                ? await provider.ApplyAsync(previous, CancellationToken.None).ConfigureAwait(false)
+                : await provider.ResetToStockAsync(request.DeviceId, CancellationToken.None).ConfigureAwait(false);
+            if (!rollback.Success)
+                return GpuTuningWriteResult.Fail($"{result.Message} Rollback failed: {rollback.Message}");
 
             _safetyStore.ClearPending();
         }
@@ -173,7 +177,6 @@ public sealed class GpuTuningSession : IDisposable
         GpuTuningWriteResult? blocked = await RejectIfNotWritableAsync(pending.DeviceId, cancellationToken).ConfigureAwait(false);
         if (blocked is not null)
         {
-            _safetyStore.ClearPending();
             return blocked;
         }
 
@@ -181,7 +184,7 @@ public sealed class GpuTuningSession : IDisposable
         GpuTuningWriteResult result = pending.Previous is not null
             ? await provider.ApplyAsync(pending.Previous, cancellationToken).ConfigureAwait(false)
             : await provider.ResetToStockAsync(pending.DeviceId, cancellationToken).ConfigureAwait(false);
-        _safetyStore.ClearPending();
+        if (result.Success) _safetyStore.ClearPending();
         return result;
     }
 
@@ -224,17 +227,8 @@ public sealed class GpuTuningSession : IDisposable
                     return;
                 }
 
-                await Resolve(profile.DeviceId).ApplyAsync(new GpuTuningApplyRequest
-                {
-                    DeviceId = profile.DeviceId,
-                    Preset = GpuTunerPreset.Custom,
-                    CoreClock = profile.CoreClock,
-                    MemoryClock = profile.MemoryClock,
-                    PowerLimit = profile.PowerLimit,
-                    TemperatureTarget = profile.TemperatureTarget,
-                    FanSpeed = profile.FanSpeed,
-                    FanMode = profile.FanMode,
-                }).ConfigureAwait(false);
+                var restored = await Resolve(profile.DeviceId).ApplyAsync(ToApplyRequest(profile)).ConfigureAwait(false);
+                if (!restored.Success) App.logger.Warn($"[GPU Tuner] Startup profile failed: {restored.Message}");
             }
 
             return;
@@ -243,27 +237,20 @@ public sealed class GpuTuningSession : IDisposable
         await DiscoverAsync().ConfigureAwait(false);
         try
         {
-            GpuTuningWriteResult? blocked = await RejectIfNotWritableAsync(pending.DeviceId).ConfigureAwait(false);
-            if (blocked is null)
-            {
-                GpuTuningSavedProfile? stock = _safetyStore.ReadStock(pending.DeviceId);
-                if (stock is not null)
-                {
-                    await Resolve(pending.DeviceId).ApplyAsync(ToApplyRequest(stock)).ConfigureAwait(false);
-                }
-                else
-                {
-                    await Resolve(pending.DeviceId).ResetToStockAsync(pending.DeviceId).ConfigureAwait(false);
-                }
-            }
+            var blocked = await RejectIfNotWritableAsync(pending.DeviceId).ConfigureAwait(false);
+            if (blocked is not null) return;
+
+            var provider = Resolve(pending.DeviceId);
+            var stock = _safetyStore.ReadStock(pending.DeviceId);
+            var restored = stock is not null
+                ? await provider.ApplyAsync(ToApplyRequest(stock)).ConfigureAwait(false)
+                : await provider.ResetToStockAsync(pending.DeviceId).ConfigureAwait(false);
+            if (restored.Success) _safetyStore.ClearPending();
+            else App.logger.Warn($"[GPU Tuner] Pending restore failed: {restored.Message}");
         }
         catch (Exception exception)
         {
-            App.logger.Warn(exception, "[GPU Tuner] Pending GPU settings could not be restored to stock.");
-        }
-        finally
-        {
-            _safetyStore.ClearPending();
+            App.logger.Warn(exception, "[GPU Tuner] Pending GPU settings could not be restored.");
         }
     }
 
@@ -316,7 +303,8 @@ public sealed class GpuTuningSession : IDisposable
     {
         foreach (GpuTuningDevice device in devices.Where(GpuTuningCapabilityPolicy.CanWrite))
         {
-            if (_safetyStore.ReadStock(device.Id) is not null)
+            var existing = _safetyStore.ReadStock(device.Id);
+            if (existing is not null && (device.ProviderKey is not ("amd" or "nvidia") || existing.TuningSchemaVersion >= 1))
             {
                 continue;
             }
@@ -329,7 +317,15 @@ public sealed class GpuTuningSession : IDisposable
                     continue;
                 }
 
-                _safetyStore.SaveStock(FromSnapshot(snapshot));
+                var baseline = FromSnapshot(snapshot);
+                if (existing is not null && device.ProviderKey == "amd")
+                {
+                    // Older ADLX builds saved the minimum of the range as the fan reading.
+                    baseline.CoreClock = existing.CoreClock ?? baseline.CoreClock;
+                    baseline.MemoryClock = existing.MemoryClock ?? baseline.MemoryClock;
+                    baseline.PowerLimit = existing.PowerLimit ?? baseline.PowerLimit;
+                }
+                _safetyStore.SaveStock(baseline);
             }
             catch (Exception exception)
             {
@@ -342,6 +338,7 @@ public sealed class GpuTuningSession : IDisposable
     {
         DeviceId = snapshot.Device.Id,
         DeviceName = snapshot.Device.DisplayName,
+        TuningSchemaVersion = 1,
         CoreClock = snapshot.CoreClock.IsSupported ? snapshot.CoreClock.Value : null,
         MemoryClock = snapshot.MemoryClock.IsSupported ? snapshot.MemoryClock.Value : null,
         PowerLimit = snapshot.PowerLimit.IsSupported ? snapshot.PowerLimit.Value : null,
@@ -351,15 +348,23 @@ public sealed class GpuTuningSession : IDisposable
         Kept = false,
     };
 
-    private static GpuTuningApplyRequest ToApplyRequest(GpuTuningSavedProfile profile) => new()
+    private GpuTuningApplyRequest ToApplyRequest(GpuTuningSavedProfile profile)
     {
-        DeviceId = profile.DeviceId,
-        Preset = GpuTunerPreset.Custom,
-        CoreClock = profile.CoreClock,
-        MemoryClock = profile.MemoryClock,
-        PowerLimit = profile.PowerLimit,
-        TemperatureTarget = profile.TemperatureTarget,
-        FanSpeed = profile.FanSpeed,
-        FanMode = profile.FanMode,
-    };
+        var provider = Resolve(profile.DeviceId);
+        // Legacy NVIDIA profiles contain boost-curve points and sometimes raw PCM.
+        // Legacy AMD profiles stored a placeholder instead of a measured fan speed.
+        bool legacyNvidia = profile.TuningSchemaVersion < 1 && provider == _nvidia;
+        bool skipFan = profile.TuningSchemaVersion < 1 && (provider == _amd || provider == _nvidia);
+        return new GpuTuningApplyRequest
+        {
+            DeviceId = profile.DeviceId,
+            Preset = GpuTunerPreset.Custom,
+            CoreClock = legacyNvidia ? null : profile.CoreClock,
+            MemoryClock = legacyNvidia ? null : profile.MemoryClock,
+            PowerLimit = legacyNvidia && profile.PowerLimit > 1000 ? profile.PowerLimit / 1000 : profile.PowerLimit,
+            TemperatureTarget = profile.TemperatureTarget,
+            FanSpeed = skipFan ? null : profile.FanSpeed,
+            FanMode = skipFan ? GpuFanMode.Automatic : profile.FanMode,
+        };
+    }
 }

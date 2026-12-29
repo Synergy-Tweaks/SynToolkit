@@ -24,19 +24,31 @@ public sealed class NvidiaGpuTuningProvider : IGpuTuningProvider
     public string ProviderKey => "nvidia";
 
     public Task<IReadOnlyList<GpuTuningDevice>> DiscoverAsync(CancellationToken cancellationToken = default) =>
-        Task.Run(() => DiscoverCore(), cancellationToken);
+        RunLocked(() => DiscoverCore(), cancellationToken);
 
     public Task<GpuTuningSnapshot> ReadAsync(string deviceId, CancellationToken cancellationToken = default) =>
-        Task.Run(() => ReadCore(deviceId), cancellationToken);
+        RunLocked(() => ReadCore(deviceId), cancellationToken);
 
     public Task<GpuTuningWriteResult> ApplyAsync(GpuTuningApplyRequest request, CancellationToken cancellationToken = default) =>
-        Task.Run(() => ApplyCore(request), cancellationToken);
+        RunLocked(() => ApplyCore(request), cancellationToken);
 
     public Task<GpuTuningWriteResult> ResetToStockAsync(string deviceId, CancellationToken cancellationToken = default) =>
-        Task.Run(() => ResetCore(deviceId), cancellationToken);
+        RunLocked(() => ResetCore(deviceId), cancellationToken);
 
     public Task<GpuTuningApplyRequest?> CaptureCurrentAsync(string deviceId, CancellationToken cancellationToken = default) =>
-        Task.Run(() => CaptureCore(deviceId), cancellationToken);
+        RunLocked(() => CaptureCore(deviceId), cancellationToken);
+
+    internal string? InitializationError => _initError;
+
+    private static Task<T> RunLocked<T>(Func<T> action, CancellationToken token) =>
+        Task.Run(() =>
+        {
+            lock (NvApiGate)
+            {
+                token.ThrowIfCancellationRequested();
+                return action();
+            }
+        }, token);
 
     private IReadOnlyList<GpuTuningDevice> DiscoverCore()
     {
@@ -47,13 +59,18 @@ public sealed class NvidiaGpuTuningProvider : IGpuTuningProvider
 
         try
         {
-            return PhysicalGPU.GetPhysicalGPUs()
-                .Select(gpu => ReadGpu(gpu).Device)
-                .ToList();
+            _initError = null;
+            var devices = new List<GpuTuningDevice>();
+            foreach (var gpu in PhysicalGPU.GetPhysicalGPUs())
+            {
+                try { devices.Add(ReadGpu(gpu).Device); }
+                catch (Exception exception) { _initError = Describe(exception); }
+            }
+            return devices;
         }
         catch (Exception exception)
         {
-            _initError = exception.Message;
+            _initError = Describe(exception);
             return [];
         }
     }
@@ -84,46 +101,7 @@ public sealed class NvidiaGpuTuningProvider : IGpuTuningProvider
             return GpuTuningWriteResult.Fail(lockReason);
         }
 
-        if (request.Preset == GpuTunerPreset.Stock)
-        {
-            return ResetGpu(gpu);
-        }
-
-        GpuTuningSnapshot snapshot = ReadGpu(gpu);
-        List<string> failures = [];
-
-        if (request.Preset is GpuTunerPreset.Quiet or GpuTunerPreset.Performance)
-        {
-            ApplyRangePreset(gpu, snapshot, request.Preset, failures);
-        }
-        else
-        {
-            if (request.CoreClock is double core)
-            {
-                WriteClockOffset(gpu, PublicClockDomain.Graphics, core, failures);
-            }
-
-            if (request.MemoryClock is double memory)
-            {
-                WriteClockOffset(gpu, PublicClockDomain.Memory, memory, failures);
-            }
-
-            if (request.PowerLimit is double power)
-            {
-                WritePowerLimit(gpu, power, failures);
-            }
-
-            if (request.TemperatureTarget is double temp)
-            {
-                WriteTempTarget(gpu, temp, failures);
-            }
-        }
-
-        WriteFan(gpu, request, failures);
-
-        return failures.Count == 0
-            ? GpuTuningWriteResult.Ok()
-            : GpuTuningWriteResult.Fail(string.Join(" ", failures), failures);
+        return ApplySettings(gpu, request);
     }
 
     private GpuTuningWriteResult ResetCore(string deviceId)
@@ -165,6 +143,12 @@ public sealed class NvidiaGpuTuningProvider : IGpuTuningProvider
         };
     }
 
+    // NVIDIAApiException.Message calls back into NVAPI, which can itself be unavailable.
+    private static string Describe(Exception exception) =>
+        exception is NvAPIWrapper.Native.Exceptions.NVIDIAApiException api
+            ? $"NVAPI returned {api.Status}."
+            : exception.Message;
+
     private bool TryInitialize()
     {
         lock (NvApiGate)
@@ -183,7 +167,7 @@ public sealed class NvidiaGpuTuningProvider : IGpuTuningProvider
             }
             catch (Exception exception)
             {
-                _initError = exception.Message;
+                _initError = Describe(exception);
                 return false;
             }
         }
@@ -203,7 +187,7 @@ public sealed class NvidiaGpuTuningProvider : IGpuTuningProvider
         }
         catch (Exception exception)
         {
-            _initError = exception.Message;
+            _initError = Describe(exception);
             return null;
         }
     }
@@ -253,8 +237,6 @@ public sealed class NvidiaGpuTuningProvider : IGpuTuningProvider
                 ? GpuTuningSupportLevel.PartialSupport
                 : GpuTuningSupportLevel.TuningSupported;
 
-        bool quiet = core.IsSupported || power.IsSupported || fan.IsSupported;
-        bool performance = quiet;
 
         return new GpuTuningSnapshot
         {
@@ -276,16 +258,14 @@ public sealed class NvidiaGpuTuningProvider : IGpuTuningProvider
             PowerLimit = power,
             TemperatureTarget = temp,
             FanSpeed = fan,
-            QuietPresetSupported = quiet,
-            PerformancePresetSupported = performance,
-            QuietPresetLockReason = quiet ? string.Empty : "The driver did not report usable ranges or defaults for a Quiet preset.",
-            PerformancePresetLockReason = performance ? string.Empty : "The driver did not report usable ranges or defaults for a Performance preset.",
+            QuietPresetLockReason = "NVAPI does not expose a Quiet preset.",
+            PerformancePresetLockReason = "NVAPI does not expose a Performance preset.",
             FanAutomaticSupported = fanAuto,
             FanManualSupported = fanManual,
             FanCurveSupported = fanCurve,
             FanCurveLockReason = fanCurve ? string.Empty : curveReason,
             CurrentFanMode = fanMode,
-            ApiStatusMessage = _initError ?? string.Empty,
+            ApiStatusMessage = string.Empty,
         };
     }
 
@@ -317,7 +297,8 @@ public sealed class NvidiaGpuTuningProvider : IGpuTuningProvider
 
         try
         {
-            int level = gpu.ThermalInformation.CurrentThermalLevel;
+            int level = gpu.ThermalInformation.ThermalSensors
+                .FirstOrDefault(sensor => sensor.Target == ThermalSettingsTarget.GPU)?.CurrentTemperature ?? 0;
             if (level > 0)
             {
                 temp = $"{level.ToString(CultureInfo.CurrentCulture)} °C";
@@ -380,94 +361,47 @@ public sealed class NvidiaGpuTuningProvider : IGpuTuningProvider
     {
         try
         {
-            PrivateClockBoostRangesV1 ranges = GPUApi.GetClockBoostRanges(gpu.Handle);
-            PrivateClockBoostTableV1 table = GPUApi.GetClockBoostTable(gpu.Handle);
-            int index = ClockIndex(domain);
-            if (ranges.ClockBoostRanges is null ||
-                table.GPUDeltas is null ||
-                index >= ranges.ClockBoostRanges.Length ||
-                index >= table.GPUDeltas.Length)
-            {
+            var states = GPUApi.GetPerformanceStates20(gpu.Handle);
+            if (!states.Clocks.TryGetValue(PerformanceStateId.P0_3DPerformance, out var clocks))
                 return GpuTuningControl.Locked(missingReason);
-            }
 
-            PrivateClockBoostRangesV1.ClockBoostRange range = ranges.ClockBoostRanges[index];
-            if (range.MaximumInkHz <= range.MinimumInkHz)
-            {
-                return GpuTuningControl.Locked(missingReason);
-            }
-
-            double minMhz = range.MinimumInkHz / 1000d;
-            double maxMhz = range.MaximumInkHz / 1000d;
-            double currentMhz = table.GPUDeltas[index].FrequencyDeltaInkHz / 1000d;
-            return new GpuTuningControl
-            {
-                IsSupported = true,
-                Min = minMhz,
-                Max = maxMhz,
-                Step = 1,
-                Value = currentMhz,
-                DefaultValue = 0,
-                Unit = "MHz",
-            };
+            var clock = clocks.FirstOrDefault(entry => entry.DomainId == domain);
+            if (clock is null || !clock.IsEditable) return GpuTuningControl.Locked(missingReason);
+            var delta = clock.FrequencyDeltaInkHz;
+            return Limit(delta.DeltaRange.Minimum / 1000d, delta.DeltaRange.Maximum / 1000d,
+                delta.DeltaValue / 1000d, 0, "MHz");
         }
         catch (Exception exception)
         {
-            return GpuTuningControl.Locked(exception.Message);
+            return GpuTuningControl.Locked(Describe(exception));
         }
+    }
+
+    internal static GpuTuningControl Limit(double min, double max, double current, double stock, string unit)
+    {
+        if (max <= min || current < min || current > max)
+            return GpuTuningControl.Locked("NVAPI returned an unusable range or current value.");
+        return new GpuTuningControl
+        {
+            IsSupported = true, Min = min, Max = max, Step = 1,
+            Value = current, DefaultValue = stock, Unit = unit,
+        };
     }
 
     private static GpuTuningControl ReadPowerLimit(PhysicalGPU gpu)
     {
         try
         {
-            GPUPowerLimitInfo? info = gpu.PerformanceControl.PowerLimitInformation.FirstOrDefault();
-            GPUPowerLimitPolicy? policy = gpu.PerformanceControl.PowerLimitPolicies.FirstOrDefault();
-            if (info is not null && info.MaximumPowerInPercent > info.MinimumPowerInPercent)
-            {
-                return new GpuTuningControl
-                {
-                    IsSupported = true,
-                    Min = info.MinimumPowerInPercent,
-                    Max = info.MaximumPowerInPercent,
-                    Step = 1,
-                    Value = policy?.PowerTargetInPercent ?? info.DefaultPowerInPercent,
-                    DefaultValue = info.DefaultPowerInPercent,
-                    Unit = "%",
-                };
-            }
-
-            PrivatePowerPoliciesInfoV1 nativeInfo = GPUApi.ClientPowerPoliciesGetInfo(gpu.Handle);
-            PrivatePowerPoliciesStatusV1 status = GPUApi.ClientPowerPoliciesGetStatus(gpu.Handle);
-            if (nativeInfo.PowerPolicyInfoEntries is null || nativeInfo.PowerPolicyInfoEntries.Length == 0)
-            {
-                return GpuTuningControl.Locked("The NVIDIA driver did not report a usable power-limit range.");
-            }
-
-            PrivatePowerPoliciesInfoV1.PowerPolicyInfoEntry entry = nativeInfo.PowerPolicyInfoEntries[0];
-            if (entry.MaximumPowerInPCM <= entry.MinimumPowerInPCM)
-            {
-                return GpuTuningControl.Locked("The NVIDIA driver did not report a usable power-limit range.");
-            }
-
-            uint currentPcm = status.PowerPolicyStatusEntries is { Length: > 0 }
-                ? status.PowerPolicyStatusEntries[0].PowerTargetInPCM
-                : entry.DefaultPowerInPCM;
-
-            return new GpuTuningControl
-            {
-                IsSupported = true,
-                Min = entry.MinimumPowerInPCM,
-                Max = entry.MaximumPowerInPCM,
-                Step = 1,
-                Value = currentPcm,
-                DefaultValue = entry.DefaultPowerInPCM,
-                Unit = "PCM",
-            };
+            var info = GPUApi.ClientPowerPoliciesGetInfo(gpu.Handle).PowerPolicyInfoEntries
+                .First(entry => entry.PerformanceStateId == PerformanceStateId.P0_3DPerformance);
+            var status = GPUApi.ClientPowerPoliciesGetStatus(gpu.Handle).PowerPolicyStatusEntries
+                .First(entry => entry.PerformanceStateId == info.PerformanceStateId);
+            return Limit(info.MinimumPowerInPCM / 1000d, info.MaximumPowerInPCM / 1000d,
+                status.PowerTargetInPCM / 1000d, info.DefaultPowerInPCM / 1000d, "%");
         }
         catch (Exception exception)
         {
-            return GpuTuningControl.Locked(exception.Message);
+            return GpuTuningControl.Locked($"NVAPI power policy unavailable: {Describe(exception)}");
         }
     }
 
@@ -475,75 +409,15 @@ public sealed class NvidiaGpuTuningProvider : IGpuTuningProvider
     {
         try
         {
-            GPUThermalLimitInfo? info = gpu.PerformanceControl.ThermalLimitInformation.FirstOrDefault();
-            if (info is not null && info.MaximumTemperature > info.MinimumTemperature)
-            {
-                int current = info.DefaultTemperature;
-                try
-                {
-                    PrivateThermalPoliciesStatusV2 status = GPUApi.GetThermalPoliciesStatus(gpu.Handle);
-                    if (status.ThermalPoliciesStatusEntries is { Length: > 0 })
-                    {
-                        current = status.ThermalPoliciesStatusEntries[0].TargetTemperature;
-                    }
-                }
-                catch
-                {
-                    // Keep default if status cannot be read.
-                }
-
-                return new GpuTuningControl
-                {
-                    IsSupported = true,
-                    Min = info.MinimumTemperature,
-                    Max = info.MaximumTemperature,
-                    Step = 1,
-                    Value = current,
-                    DefaultValue = info.DefaultTemperature,
-                    Unit = "°C",
-                };
-            }
-
-            PrivateThermalPoliciesInfoV2 nativeInfo = GPUApi.GetThermalPoliciesInfo(gpu.Handle);
-            if (nativeInfo.ThermalPoliciesInfoEntries is null || nativeInfo.ThermalPoliciesInfoEntries.Length == 0)
-            {
-                return GpuTuningControl.Locked("The NVIDIA driver did not report a usable temperature-target range.");
-            }
-
-            PrivateThermalPoliciesInfoV2.ThermalPoliciesInfoEntry nativeEntry = nativeInfo.ThermalPoliciesInfoEntries[0];
-            if (nativeEntry.MaximumTemperature <= nativeEntry.MinimumTemperature)
-            {
-                return GpuTuningControl.Locked("The NVIDIA driver did not report a usable temperature-target range.");
-            }
-
-            int nativeCurrent = nativeEntry.DefaultTemperature;
-            try
-            {
-                PrivateThermalPoliciesStatusV2 status = GPUApi.GetThermalPoliciesStatus(gpu.Handle);
-                if (status.ThermalPoliciesStatusEntries is { Length: > 0 })
-                {
-                    nativeCurrent = status.ThermalPoliciesStatusEntries[0].TargetTemperature;
-                }
-            }
-            catch
-            {
-                // Keep default.
-            }
-
-            return new GpuTuningControl
-            {
-                IsSupported = true,
-                Min = nativeEntry.MinimumTemperature,
-                Max = nativeEntry.MaximumTemperature,
-                Step = 1,
-                Value = nativeCurrent,
-                DefaultValue = nativeEntry.DefaultTemperature,
-                Unit = "°C",
-            };
+            var info = GPUApi.GetThermalPoliciesInfo(gpu.Handle).ThermalPoliciesInfoEntries.First();
+            var status = GPUApi.GetThermalPoliciesStatus(gpu.Handle).ThermalPoliciesStatusEntries
+                .First(entry => entry.Controller == info.Controller);
+            return Limit(info.MinimumTemperature, info.MaximumTemperature,
+                status.TargetTemperature, info.DefaultTemperature, "�C");
         }
         catch (Exception exception)
         {
-            return GpuTuningControl.Locked(exception.Message);
+            return GpuTuningControl.Locked($"NVAPI thermal policy unavailable: {Describe(exception)}");
         }
     }
 
@@ -558,283 +432,207 @@ public sealed class NvidiaGpuTuningProvider : IGpuTuningProvider
         automatic = false;
         manual = false;
         curve = false;
-        curveReason = "NvAPIWrapper cooler policy tables are unavailable on this GPU.";
+        curveReason = "NVIDIA fan control supports automatic and manual modes.";
         mode = GpuFanMode.Automatic;
 
         try
         {
-            GPUCooler? cooler = gpu.CoolerInformation.Coolers.FirstOrDefault();
-            if (cooler is null)
-            {
-                return GpuTuningControl.Locked("The NVIDIA driver did not report a GPU cooler.");
-            }
+            var coolers = gpu.CoolerInformation.Coolers.ToArray();
+            if (coolers.Length == 0 || coolers.Any(c => c.ControlMode != CoolerControlMode.Variable))
+                return GpuTuningControl.Locked("No adjustable NVIDIA fan group was reported.");
 
-            automatic = true;
-            int min = cooler.CurrentMinimumLevel > 0 ? cooler.CurrentMinimumLevel : cooler.DefaultMinimumLevel;
-            int max = cooler.CurrentMaximumLevel > 0 ? cooler.CurrentMaximumLevel : cooler.DefaultMaximumLevel;
-            if (max <= min)
+            bool isManual = coolers[0].CurrentPolicy == CoolerPolicy.Manual;
+            int level = coolers[0].CurrentLevel;
+            if (isManual && TryReadFanControl(gpu, out var control))
             {
-                min = 0;
-                max = 100;
+                var entries = control.FanCoolersControlEntries;
+                if (entries.Length != coolers.Length || entries.Any(e => e.ControlMode != FanCoolersControlMode.Manual ||
+                    e.Level != entries[0].Level))
+                    return GpuTuningControl.Locked("Independent fan settings cannot be restored by a single slider.");
+                level = checked((int)entries[0].Level);
             }
+            else if (coolers.Any(c => (c.CurrentPolicy == CoolerPolicy.Manual) != isManual ||
+                (isManual && c.CurrentLevel != coolers[0].CurrentLevel)))
+                return GpuTuningControl.Locked("Independent fan settings cannot be restored by a single slider.");
 
-            manual = cooler.ControlMode == CoolerControlMode.Variable || max > min;
-            try
-            {
-                uint policyCount = 0;
-                GPUApi.GetCoolerPolicyTable(gpu.Handle, CoolerPolicy.TemperatureContinuous, (uint)cooler.CoolerId, out policyCount);
-                curve = true;
-                curveReason = string.Empty;
-            }
-            catch (Exception exception)
-            {
-                curve = false;
-                curveReason = exception.Message;
-            }
+            int min = coolers.Max(c => c.CurrentMinimumLevel);
+            int max = coolers.Min(c => c.CurrentMaximumLevel);
+            if (min < 0 || max > 100 || max <= min ||
+                (isManual && (level < min || level > max)))
+                return GpuTuningControl.Locked("No common fan speed range was reported.");
 
-            mode = cooler.CurrentPolicy == CoolerPolicy.Manual ? GpuFanMode.Manual : GpuFanMode.Automatic;
-            return new GpuTuningControl
-            {
-                IsSupported = manual,
-                LockReason = manual ? string.Empty : "Manual fan control is not supported on this cooler.",
-                Min = min,
-                Max = max,
-                Step = 1,
-                Value = cooler.CurrentLevel,
-                DefaultValue = cooler.DefaultMaximumLevel,
-                Unit = "%",
-            };
+            automatic = manual = true;
+            mode = isManual ? GpuFanMode.Manual : GpuFanMode.Automatic;
+            return Limit(min, max, Math.Clamp(level, min, max), max, "%");
         }
         catch (Exception exception)
         {
-            return GpuTuningControl.Locked(exception.Message);
+            return GpuTuningControl.Locked(Describe(exception));
         }
     }
 
-    private static void ApplyRangePreset(PhysicalGPU gpu, GpuTuningSnapshot snapshot, GpuTunerPreset preset, List<string> failures)
+    private GpuTuningWriteResult ResetGpu(PhysicalGPU gpu) =>
+        ApplySettings(gpu, new() { Preset = GpuTunerPreset.Stock });
+
+    private GpuTuningWriteResult ApplySettings(PhysicalGPU gpu, GpuTuningApplyRequest request)
     {
-        bool quiet = preset == GpuTunerPreset.Quiet;
-        if (snapshot.CoreClock.IsSupported)
+        if (request.Preset is GpuTunerPreset.Quiet or GpuTunerPreset.Performance)
+            return GpuTuningWriteResult.Fail("NVAPI does not expose this preset.");
+
+        var before = ReadGpu(gpu);
+        if (!before.Device.CanWrite) return GpuTuningWriteResult.Fail(before.Device.SupportReason);
+        bool reset = request.Preset == GpuTunerPreset.Stock;
+        var errors = new List<string>();
+        double? Change(string label, GpuTuningControl control, double? requested)
         {
-            WriteClockOffset(gpu, PublicClockDomain.Graphics, quiet ? snapshot.CoreClock.Min : snapshot.CoreClock.Max, failures);
+            if (reset) requested = control.IsSupported ? control.DefaultValue : null;
+            if (requested is not double value) return null;
+            if (!Accepts(control, value))
+            {
+                errors.Add($"{label} is unavailable or outside the NVAPI range.");
+                return null;
+            }
+            return value == control.Value ? null : value;
         }
 
-        if (snapshot.MemoryClock.IsSupported)
+        double? core = Change("Core", before.CoreClock, request.CoreClock);
+        double? memory = Change("Memory", before.MemoryClock, request.MemoryClock);
+        double? power = Change("Power", before.PowerLimit, request.PowerLimit);
+        double? temp = Change("Temperature", before.TemperatureTarget, request.TemperatureTarget);
+        var mode = reset ? GpuFanMode.Automatic : request.FanMode;
+        bool changeFan = (reset || request.FanSpeed.HasValue || mode != GpuFanMode.Automatic) &&
+            (mode != before.CurrentFanMode || mode == GpuFanMode.Manual && request.FanSpeed != before.FanSpeed.Value);
+        if (changeFan && !(mode == GpuFanMode.Automatic && before.FanAutomaticSupported ||
+            mode == GpuFanMode.Manual && before.FanManualSupported && request.FanSpeed is double speed &&
+            Accepts(before.FanSpeed, speed) && speed == Math.Round(speed)))
+            errors.Add("NVAPI fan mode or speed is unavailable.");
+        if (errors.Count > 0) return GpuTuningWriteResult.Fail(string.Join(" ", errors), errors);
+
+        try
         {
-            WriteClockOffset(gpu, PublicClockDomain.Memory, quiet ? snapshot.MemoryClock.Min : snapshot.MemoryClock.DefaultValue, failures);
+            if (core.HasValue || memory.HasValue)
+                GPUApi.SetPerformanceStates20(gpu.Handle, ClockChanges(core, memory));
+            if (power is double percent)
+            {
+                var entries = GPUApi.ClientPowerPoliciesGetStatus(gpu.Handle).PowerPolicyStatusEntries;
+                SetPowerTarget(entries, percent);
+                GPUApi.ClientPowerPoliciesSetStatus(gpu.Handle, new PrivatePowerPoliciesStatusV1(entries));
+            }
+            if (temp is double target)
+            {
+                var controller = GPUApi.GetThermalPoliciesInfo(gpu.Handle).ThermalPoliciesInfoEntries.First().Controller;
+                var entries = GPUApi.GetThermalPoliciesStatus(gpu.Handle).ThermalPoliciesStatusEntries;
+                int index = Array.FindIndex(entries, entry => entry.Controller == controller);
+                entries[index] = new(entries[index].PerformanceStateId, controller, checked((int)target));
+                GPUApi.SetThermalPoliciesStatus(gpu.Handle, new PrivateThermalPoliciesStatusV2(entries));
+            }
+            if (changeFan)
+            {
+                WriteFan(gpu, mode, (int)(request.FanSpeed ?? 0), before);
+            }
+        }
+        catch (Exception exception)
+        {
+            return GpuTuningWriteResult.Fail($"NVAPI write failed: {Describe(exception)}");
         }
 
-        if (snapshot.PowerLimit.IsSupported)
+        for (int retry = 0; retry < 4; retry++)
         {
-            WritePowerLimit(gpu, quiet ? snapshot.PowerLimit.Min : snapshot.PowerLimit.Max, failures);
+            if (retry > 0) Thread.Sleep(150);
+            var actual = ReadGpu(gpu);
+            errors.Clear();
+            void Verify(string name, double? expected, GpuTuningControl control)
+            {
+                if (expected is double value && (!control.IsSupported || Math.Abs(control.Value - value) > 0.001))
+                    errors.Add($"NVAPI {name}: requested {value}, read back {(control.IsSupported ? control.Value.ToString() : control.LockReason)}.");
+            }
+            Verify("core", core, actual.CoreClock);
+            Verify("memory", memory, actual.MemoryClock);
+            Verify("power", power, actual.PowerLimit);
+            Verify("temperature", temp, actual.TemperatureTarget);
+            if (changeFan)
+            {
+                if (!actual.FanSpeed.IsSupported || actual.CurrentFanMode != mode) errors.Add("Fan mode did not change.");
+                if (mode == GpuFanMode.Manual) Verify("fan", request.FanSpeed, actual.FanSpeed);
+            }
+            if (errors.Count == 0) return GpuTuningWriteResult.Ok();
         }
+        return GpuTuningWriteResult.Fail(string.Join(" ", errors), errors);
+    }
 
-        if (snapshot.TemperatureTarget.IsSupported)
+    private static bool TryReadFanControl(PhysicalGPU gpu, out PrivateFanCoolersControlV1 control)
+    {
+        try
         {
-            WriteTempTarget(gpu, quiet ? snapshot.TemperatureTarget.Min : snapshot.TemperatureTarget.Max, failures);
+            control = GPUApi.GetClientFanCoolersControl(gpu.Handle);
+            return control.FanCoolersControlEntries.Length > 0;
+        }
+        catch
+        {
+            control = default;
+            return false;
         }
     }
 
-    private static void WriteClockOffset(PhysicalGPU gpu, PublicClockDomain domain, double mhz, List<string> failures)
+    internal static PrivateFanCoolersControlV1 FanChanges(PrivateFanCoolersControlV1 current, GpuFanMode mode, int level) =>
+        new(current.FanCoolersControlEntries.Select(entry =>
+            mode == GpuFanMode.Manual
+                ? new PrivateFanCoolersControlV1.FanCoolersControlEntry(entry.CoolerId, FanCoolersControlMode.Manual, checked((uint)level))
+                : new PrivateFanCoolersControlV1.FanCoolersControlEntry(entry.CoolerId, FanCoolersControlMode.Auto))
+            .ToArray(), current.UnknownUInt);
+
+    private static void WriteFan(PhysicalGPU gpu, GpuFanMode mode, int level, GpuTuningSnapshot before)
     {
+        var fans = gpu.CoolerInformation;
+        var ids = fans.Coolers.Select(c => c.CoolerId).OrderBy(id => id).ToArray();
+        if (TryReadFanControl(gpu, out var current) &&
+            current.FanCoolersControlEntries.Select(c => (int)c.CoolerId).OrderBy(id => id).SequenceEqual(ids))
+        {
+            GPUApi.SetClientFanCoolersControl(gpu.Handle, FanChanges(current, mode, level));
+            return;
+        }
+
+        // The legacy API addresses one cooler at a time. Undo a partial group write.
+        void SetGroup(GpuFanMode fanMode, int speed)
+        {
+            if (fanMode == GpuFanMode.Automatic) fans.RestoreCoolerSettingsToDefault(ids);
+            else foreach (int id in ids) fans.SetCoolerSettings(id, CoolerPolicy.Manual, speed);
+        }
         try
         {
-            PrivateClockBoostTableV1 table = GPUApi.GetClockBoostTable(gpu.Handle);
-            PrivateClockBoostTableV1.GPUDelta[] deltas = table.GPUDeltas.ToArray();
-            int index = ClockIndex(domain);
-            if (index >= deltas.Length)
-            {
-                failures.Add("Clock boost table does not contain the requested domain.");
-                return;
-            }
-
-            deltas[index] = new PrivateClockBoostTableV1.GPUDelta((int)Math.Round(mhz * 1000d));
-            GPUApi.SetClockBoostTable(gpu.Handle, new PrivateClockBoostTableV1(deltas));
+            SetGroup(mode, level);
         }
-        catch (Exception exception)
+        catch
         {
-            failures.Add(exception.Message);
+            SetGroup(before.CurrentFanMode, (int)before.FanSpeed.Value);
+            throw;
         }
     }
 
-    private static void WritePowerLimit(PhysicalGPU gpu, double value, List<string> failures)
+    internal static bool Accepts(GpuTuningControl control, double value) =>
+        control.IsSupported && double.IsFinite(value) && value >= control.Min && value <= control.Max;
+
+    internal static void SetPowerTarget(PrivatePowerPoliciesStatusV1.PowerPolicyStatusEntry[] entries, double percent)
     {
-        try
-        {
-            PrivatePowerPoliciesInfoV1 info = GPUApi.ClientPowerPoliciesGetInfo(gpu.Handle);
-            PrivatePowerPoliciesStatusV1 status = GPUApi.ClientPowerPoliciesGetStatus(gpu.Handle);
-            if (info.PowerPolicyInfoEntries is null || info.PowerPolicyInfoEntries.Length == 0)
-            {
-                failures.Add("Power policy info is unavailable.");
-                return;
-            }
-
-            PrivatePowerPoliciesInfoV1.PowerPolicyInfoEntry infoEntry = info.PowerPolicyInfoEntries[0];
-
-            uint pcm;
-            GPUPowerLimitInfo? managed = gpu.PerformanceControl.PowerLimitInformation.FirstOrDefault();
-            if (managed is not null && managed.MaximumPowerInPercent > managed.MinimumPowerInPercent && value <= managed.MaximumPowerInPercent + 0.1)
-            {
-                double spanPercent = managed.MaximumPowerInPercent - managed.MinimumPowerInPercent;
-                double spanPcm = infoEntry.MaximumPowerInPCM - infoEntry.MinimumPowerInPCM;
-                double ratio = spanPercent <= 0 ? 0 : (value - managed.MinimumPowerInPercent) / spanPercent;
-                pcm = (uint)Math.Round(infoEntry.MinimumPowerInPCM + (ratio * spanPcm));
-            }
-            else
-            {
-                pcm = (uint)Math.Round(value);
-            }
-
-            PrivatePowerPoliciesStatusV1.PowerPolicyStatusEntry[] entries = status.PowerPolicyStatusEntries
-                .Select(_ => new PrivatePowerPoliciesStatusV1.PowerPolicyStatusEntry(pcm))
-                .ToArray();
-            if (entries.Length == 0)
-            {
-                entries = [new PrivatePowerPoliciesStatusV1.PowerPolicyStatusEntry(pcm)];
-            }
-
-            GPUApi.ClientPowerPoliciesSetStatus(gpu.Handle, new PrivatePowerPoliciesStatusV1(entries));
-        }
-        catch (Exception exception)
-        {
-            failures.Add(exception.Message);
-        }
+        int index = Array.FindIndex(entries, entry => entry.PerformanceStateId == PerformanceStateId.P0_3DPerformance);
+        if (index < 0) throw new InvalidOperationException("NVAPI P0 power policy is unavailable.");
+        entries[index] = new(checked((uint)Math.Round(percent * 1000)));
     }
 
-    private static void WriteTempTarget(PhysicalGPU gpu, double value, List<string> failures)
+    // Boost table positions are voltage/frequency points. P0 deltas are keyed by clock domain.
+    internal static PerformanceStates20InfoV3 ClockChanges(double? core, double? memory)
     {
-        try
+        var clocks = new List<PerformanceStates20ClockEntryV1>();
+        void Add(PublicClockDomain domain, double? mhz)
         {
-            PrivateThermalPoliciesInfoV2 info = GPUApi.GetThermalPoliciesInfo(gpu.Handle);
-            if (info.ThermalPoliciesInfoEntries is null || info.ThermalPoliciesInfoEntries.Length == 0)
-            {
-                failures.Add("Thermal policy info is unavailable.");
-                return;
-            }
-
-            PrivateThermalPoliciesInfoV2.ThermalPoliciesInfoEntry entry = info.ThermalPoliciesInfoEntries[0];
-
-            GPUApi.SetThermalPoliciesStatus(
-                gpu.Handle,
-                new PrivateThermalPoliciesStatusV2(
-                [
-                    new PrivateThermalPoliciesStatusV2.ThermalPoliciesStatusEntry(entry.Controller, (int)Math.Round(value)),
-                ]));
+            if (mhz is double value)
+                clocks.Add(new(domain, new PerformanceStates20ParameterDelta(checked((int)Math.Round(value * 1000)))));
         }
-        catch (Exception exception)
-        {
-            failures.Add(exception.Message);
-        }
+        Add(PublicClockDomain.Graphics, core);
+        Add(PublicClockDomain.Memory, memory);
+        var state = new PerformanceStates20InfoV1.PerformanceState20(PerformanceStateId.P0_3DPerformance, clocks.ToArray(), []);
+        return new([state], (uint)clocks.Count, 0);
     }
-
-    private static void WriteFan(PhysicalGPU gpu, GpuTuningApplyRequest request, List<string> failures)
-    {
-        try
-        {
-            if (request.FanMode == GpuFanMode.Automatic)
-            {
-                gpu.CoolerInformation.RestoreCoolerSettingsToDefault();
-                return;
-            }
-
-            if (request.FanMode == GpuFanMode.CustomCurve)
-            {
-                GPUCooler? cooler = gpu.CoolerInformation.Coolers.FirstOrDefault();
-                uint count = 0;
-                PrivateCoolerPolicyTableV1 table = GPUApi.GetCoolerPolicyTable(
-                    gpu.Handle,
-                    CoolerPolicy.TemperatureContinuous,
-                    (uint)(cooler?.CoolerId ?? 0),
-                    out count);
-                GPUApi.SetCoolerPolicyTable(gpu.Handle, (uint)(cooler?.CoolerId ?? 0), table, count);
-                return;
-            }
-
-            if (request.FanSpeed is double fanSpeed)
-            {
-                gpu.CoolerInformation.SetCoolerSettings((int)Math.Round(fanSpeed), CoolerPolicy.Manual);
-            }
-        }
-        catch (Exception exception)
-        {
-            failures.Add(exception.Message);
-        }
-    }
-
-    private static GpuTuningWriteResult ResetGpu(PhysicalGPU gpu)
-    {
-        List<string> failures = [];
-        try
-        {
-            PrivateClockBoostTableV1 table = GPUApi.GetClockBoostTable(gpu.Handle);
-            PrivateClockBoostTableV1.GPUDelta[] deltas = table.GPUDeltas
-                .Select(_ => new PrivateClockBoostTableV1.GPUDelta(0))
-                .ToArray();
-            GPUApi.SetClockBoostTable(gpu.Handle, new PrivateClockBoostTableV1(deltas));
-        }
-        catch (Exception exception)
-        {
-            failures.Add(exception.Message);
-        }
-
-        try
-        {
-            PrivatePowerPoliciesInfoV1 info = GPUApi.ClientPowerPoliciesGetInfo(gpu.Handle);
-            if (info.PowerPolicyInfoEntries is { Length: > 0 })
-            {
-                PrivatePowerPoliciesInfoV1.PowerPolicyInfoEntry entry = info.PowerPolicyInfoEntries[0];
-                GPUApi.ClientPowerPoliciesSetStatus(
-                    gpu.Handle,
-                    new PrivatePowerPoliciesStatusV1(
-                    [
-                        new PrivatePowerPoliciesStatusV1.PowerPolicyStatusEntry(entry.DefaultPowerInPCM),
-                    ]));
-            }
-        }
-        catch (Exception exception)
-        {
-            failures.Add(exception.Message);
-        }
-
-        try
-        {
-            PrivateThermalPoliciesInfoV2 info = GPUApi.GetThermalPoliciesInfo(gpu.Handle);
-            if (info.ThermalPoliciesInfoEntries is { Length: > 0 })
-            {
-                PrivateThermalPoliciesInfoV2.ThermalPoliciesInfoEntry entry = info.ThermalPoliciesInfoEntries[0];
-                GPUApi.SetThermalPoliciesStatus(
-                    gpu.Handle,
-                    new PrivateThermalPoliciesStatusV2(
-                    [
-                        new PrivateThermalPoliciesStatusV2.ThermalPoliciesStatusEntry(entry.Controller, entry.DefaultTemperature),
-                    ]));
-            }
-        }
-        catch (Exception exception)
-        {
-            failures.Add(exception.Message);
-        }
-
-        try
-        {
-            gpu.CoolerInformation.RestoreCoolerSettingsToDefault();
-        }
-        catch (Exception exception)
-        {
-            failures.Add(exception.Message);
-        }
-
-        return failures.Count == 0
-            ? GpuTuningWriteResult.Ok()
-            : GpuTuningWriteResult.Fail(string.Join(" ", failures), failures);
-    }
-
-    private static int ClockIndex(PublicClockDomain domain) => domain switch
-    {
-        PublicClockDomain.Graphics => 0,
-        PublicClockDomain.Memory => 4,
-        _ => (int)domain,
-    };
 
     private static string FormatClockMhz(uint frequency)
     {

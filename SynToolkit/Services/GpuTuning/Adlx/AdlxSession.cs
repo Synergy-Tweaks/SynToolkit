@@ -1,6 +1,7 @@
 #nullable enable
 
 using System;
+using System.IO;
 using System.Runtime.InteropServices;
 
 namespace SynToolkit.Services.GpuTuning.Adlx;
@@ -27,10 +28,10 @@ internal sealed class AdlxSession : IDisposable
 
         _initialized = true;
         string dllName = Environment.Is64BitProcess ? "amdadlx64.dll" : "amdadlx32.dll";
-        _module = AdlxNative.LoadLibrary(dllName);
+        _module = AdlxNative.LoadLibrary(Path.Combine(Environment.SystemDirectory, dllName));
         if (_module == IntPtr.Zero)
         {
-            InitError = $"The AMD ADLX library ({dllName}) was not found.";
+            InitError = $"The AMD ADLX library ({dllName}) could not be loaded (Windows error {Marshal.GetLastWin32Error()}).";
             return false;
         }
 
@@ -39,9 +40,8 @@ internal sealed class AdlxSession : IDisposable
             IntPtr queryPtr = AdlxNative.GetProcAddress(_module, "ADLXQueryFullVersion");
             IntPtr initPtr = AdlxNative.GetProcAddress(_module, "ADLXInitialize");
             IntPtr terminatePtr = AdlxNative.GetProcAddress(_module, "ADLXTerminate");
-            IntPtr incompatiblePtr = AdlxNative.GetProcAddress(_module, "ADLXInitializeWithIncompatibleDriver");
-
-            if (initPtr == IntPtr.Zero || terminatePtr == IntPtr.Zero)
+            IntPtr init2Ptr = AdlxNative.GetProcAddress(_module, "ADLXInitialize2");
+            if ((init2Ptr == IntPtr.Zero && initPtr == IntPtr.Zero) || terminatePtr == IntPtr.Zero)
             {
                 InitError = "The AMD ADLX library is missing required entry points.";
                 return false;
@@ -51,21 +51,16 @@ internal sealed class AdlxSession : IDisposable
             if (queryPtr != IntPtr.Zero)
             {
                 var query = Marshal.GetDelegateForFunctionPointer<AdlxNative.AdlxQueryFullVersionFn>(queryPtr);
-                if (AdlxNative.Succeeded(query(out ulong dllVersion)) && dllVersion != 0)
+                if (AdlxNative.Succeeded(query(out ulong installed)) && installed != 0)
                 {
-                    version = dllVersion;
+                    version = Math.Min(version, installed);
                 }
             }
 
-            var initialize = Marshal.GetDelegateForFunctionPointer<AdlxNative.AdlxInitializeFn>(initPtr);
-            _terminate = Marshal.GetDelegateForFunctionPointer<AdlxNative.AdlxTerminateFn>(terminatePtr);
-
-            int result = initialize(version, out IntPtr system);
-            if (!AdlxNative.Succeeded(result) && incompatiblePtr != IntPtr.Zero)
-            {
-                initialize = Marshal.GetDelegateForFunctionPointer<AdlxNative.AdlxInitializeFn>(incompatiblePtr);
-                result = initialize(version, out system);
-            }
+            IntPtr system;
+            int result = init2Ptr != IntPtr.Zero
+                ? Marshal.GetDelegateForFunctionPointer<AdlxNative.AdlxInitialize2Fn>(init2Ptr)(version, out system, out _)
+                : Marshal.GetDelegateForFunctionPointer<AdlxNative.AdlxInitializeFn>(initPtr)(version, out system);
 
             if (!AdlxNative.Succeeded(result) || system == IntPtr.Zero)
             {
@@ -73,6 +68,10 @@ internal sealed class AdlxSession : IDisposable
                 return false;
             }
 
+            if (result != AdlxNative.AdlxAlreadyInitialized)
+            {
+                _terminate = Marshal.GetDelegateForFunctionPointer<AdlxNative.AdlxTerminateFn>(terminatePtr);
+            }
             System = system;
             return true;
         }
@@ -88,6 +87,7 @@ internal sealed class AdlxSession : IDisposable
         try
         {
             _terminate?.Invoke();
+            _terminate = null;
         }
         catch
         {

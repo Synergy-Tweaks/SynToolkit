@@ -141,6 +141,7 @@ public sealed class GpuTuningSavedProfile
     public double? TemperatureTarget { get; set; }
     public double? FanSpeed { get; set; }
     public GpuFanMode FanMode { get; set; } = GpuFanMode.Automatic;
+    public int TuningSchemaVersion { get; set; }
     public bool ApplyAtStartup { get; set; }
     public bool Kept { get; set; }
 }

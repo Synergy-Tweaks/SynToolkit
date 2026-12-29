@@ -31,6 +31,9 @@ internal static class AdlxNative
     internal delegate int AdlxQueryFullVersionFn(out ulong fullVersion);
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    internal delegate int AdlxInitialize2Fn(ulong version, out IntPtr system, out IntPtr mapping);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     internal delegate int AdlxInitializeFn(ulong version, out IntPtr system);
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
@@ -112,19 +115,19 @@ internal static class AdlxNative
     internal delegate int MetricsGetDoubleFn(IntPtr pThis, out double data);
 
     [UnmanagedFunctionPointer(CallingConvention.StdCall)]
-    internal delegate int FanGetRangesFn(IntPtr pThis, out AdlxIntRange speedRange, out AdlxIntRange temperatureRange);
+    internal delegate int GetRangesFn(IntPtr pThis, out AdlxIntRange speedRange, out AdlxIntRange temperatureRange);
 
     [UnmanagedFunctionPointer(CallingConvention.StdCall)]
-    internal delegate int FanGetStatesFn(IntPtr pThis, out IntPtr ppStates);
+    internal delegate int GetStatesFn(IntPtr pThis, out IntPtr ppStates);
 
     [UnmanagedFunctionPointer(CallingConvention.StdCall)]
-    internal delegate int FanSetStatesFn(IntPtr pThis, IntPtr states);
+    internal delegate int SetStatesFn(IntPtr pThis, IntPtr states);
 
     [UnmanagedFunctionPointer(CallingConvention.StdCall)]
-    internal delegate int FanStateListAtFn(IntPtr pThis, uint location, out IntPtr ppItem);
+    internal delegate int StateListAtFn(IntPtr pThis, uint location, out IntPtr ppItem);
 
     [UnmanagedFunctionPointer(CallingConvention.StdCall)]
-    internal delegate int FanStateSetIntFn(IntPtr pThis, int value);
+    internal delegate int ValidateStatesFn(IntPtr pThis, IntPtr states, out int errorIndex);
 
     [DllImport("kernel32", CharSet = CharSet.Unicode, SetLastError = true)]
     internal static extern IntPtr LoadLibrary(string lpFileName);

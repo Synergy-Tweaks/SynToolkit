@@ -143,15 +143,11 @@ namespace SynToolkit.Views
 
         private async void TunerGpuComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (TunerGpuComboBoxSafeSelected() is SynToolkit.Models.GpuTuning.GpuTuningDevice device)
+            if (e.AddedItems.Count > 0 && e.AddedItems[0] is SynToolkit.Models.GpuTuning.GpuTuningDevice device &&
+                device != _viewModel.Tuner.SelectedDevice)
             {
                 await _viewModel.Tuner.SelectDeviceAsync(device);
             }
-        }
-
-        private SynToolkit.Models.GpuTuning.GpuTuningDevice? TunerGpuComboBoxSafeSelected()
-        {
-            return _viewModel.Tuner.SelectedDevice;
         }
 
         private void CustomPreset_Click(object sender, RoutedEventArgs e) => _viewModel.Tuner.ApplyPreset(SynToolkit.Models.GpuTuning.GpuTunerPreset.Custom);
