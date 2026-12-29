@@ -1,7 +1,5 @@
 #nullable enable
 
-using System.Diagnostics;
-
 namespace SynToolkit.Utils;
 
 /// <summary>
@@ -17,58 +15,46 @@ internal static class XhciImodStartupTask
     internal const string ApplyArgument = "--apply-imod";
 
     /// <summary>
-    /// Creates or updates the logon task. Best effort: the immediate register
-    /// write has already succeeded, a failure here only costs persistence.
+    /// Creates or updates the logon task. Throws when Windows refuses it, because the
+    /// registers go back to their defaults at the next restart without the task.
     /// </summary>
-    public static void TryEnsureExists()
+    public static void EnsureExists()
     {
-        try
-        {
-            string executable = Environment.ProcessPath
-                ?? typeof(App).Assembly.Location;
-            // The app already requires an administrator account, so HIGHEST
-            // runs the re-apply silently at logon without a UAC prompt.
-            RunSchtasks($"/Create /F /TN {TaskName} /SC ONLOGON /RL HIGHEST /TR \"\"{executable}\" {ApplyArgument}\"");
-        }
-        catch (Exception ex)
-        {
-            App.logger.Warn($"[XhciImod] Could not register the logon re-apply task; the disable will not survive reboot: {ex.Message}");
-        }
+        string executable = Environment.ProcessPath
+            ?? throw new InvalidOperationException("The path of SynToolkit.exe is unknown.");
+        RequireSuccess(RunSchtasks(BuildCreateArguments(executable)));
     }
 
     /// <summary>
     /// Removes the logon task when IMOD is re-enabled (Windows default).
     /// </summary>
-    public static void TryRemove()
+    public static void Remove()
     {
-        try
+        if (RunSchtasks(["/Query", "/TN", TaskName]).ExitCode == 0)
         {
-            RunSchtasks($"/Delete /F /TN {TaskName}");
-        }
-        catch (Exception ex)
-        {
-            App.logger.Warn($"[XhciImod] Could not remove the logon re-apply task: {ex.Message}");
+            RequireSuccess(RunSchtasks(["/Delete", "/F", "/TN", TaskName]));
         }
     }
 
-    private static void RunSchtasks(string arguments)
-    {
-        using var process = Process.Start(new ProcessStartInfo("schtasks", arguments)
-        {
-            CreateNoWindow = true,
-            UseShellExecute = false,
-            RedirectStandardError = true,
-        });
-        if (process is null)
-        {
-            throw new InvalidOperationException("schtasks.exe could not be started.");
-        }
+    /// <summary>
+    /// The path is quoted inside the /TR value, otherwise the task command ends at the space
+    /// in "Program Files". The app already requires an administrator account, so HIGHEST runs
+    /// the re-apply at logon without a UAC prompt.
+    /// </summary>
+    internal static string[] BuildCreateArguments(string executable) =>
+    [
+        "/Create", "/F", "/TN", TaskName, "/SC", "ONLOGON", "/RL", "HIGHEST",
+        "/TR", $"\"{executable}\" {ApplyArgument}",
+    ];
 
-        string error = process.StandardError.ReadToEnd();
-        process.WaitForExit(15000);
-        if (process.ExitCode != 0)
+    private static CommandResult RunSchtasks(string[] arguments) =>
+        CommandPromptHelper.RunProcessResult("schtasks.exe", arguments, 15_000);
+
+    private static void RequireSuccess(CommandResult result)
+    {
+        if (!result.Succeeded)
         {
-            throw new InvalidOperationException($"schtasks failed (exit {process.ExitCode}): {error.Trim()}");
+            throw new InvalidOperationException($"schtasks failed (exit {result.ExitCode}): {result.CombinedOutput}");
         }
     }
 }

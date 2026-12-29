@@ -1,59 +1,57 @@
-using SynToolkit.Stores;
-using SynToolkit.Utils;
+#nullable enable
+
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Win32;
+using SynToolkit.Services.Bcd;
+using SynToolkit.Stores;
 
 namespace SynToolkit.Services.ConfigurationServices
 {
     /// <summary>
-    /// SynergyOS sets bcdedit disabledynamictick yes.
+    /// SynergyOS sets the boot option disabledynamictick to yes.
     /// Toggle on = dynamic tick enabled (Windows default); off = disabled (SOS).
+    /// Uses the BCD provider because bcdedit prints Yes and No in the Windows language.
     /// </summary>
     internal class DynamicTickConfigurationService : IConfigurationService
     {
         private readonly ConfigurationStore _store;
+        private readonly IBcdService _bcdService;
 
         public DynamicTickConfigurationService(
-            [FromKeyedServices("DynamicTick")] ConfigurationStore store)
+            [FromKeyedServices("DynamicTick")] ConfigurationStore store,
+            IBcdService bcdService)
         {
             _store = store;
+            _bcdService = bcdService;
         }
 
         public void Disable()
         {
-            CommandPromptHelper.RunCommand("bcdedit /set disabledynamictick yes");
-            App.ContentDialogCaller("restart");
+            _bcdService.SetBooleanElement(
+                WellKnownObjectIdentifiers.Current,
+                WellKnownElementTypes.DisableDynamicTick,
+                true);
             _store.CurrentSetting = IsEnabled();
+            App.ContentDialogCaller("restart");
         }
 
         public void Enable()
         {
-            // Deleting an absent element exits non-zero (the stock default),
-            // so skip the call when there is nothing to restore.
             if (IsEnabled())
             {
                 _store.CurrentSetting = true;
                 return;
             }
 
-            CommandPromptHelper.RunCommand("bcdedit /deletevalue disabledynamictick");
-            App.ContentDialogCaller("restart");
+            _bcdService.DeleteElement(
+                WellKnownObjectIdentifiers.Current,
+                WellKnownElementTypes.DisableDynamicTick);
             _store.CurrentSetting = IsEnabled();
+            App.ContentDialogCaller("restart");
         }
 
-        public bool IsEnabled()
-        {
-            string output = CommandPromptHelper.RunCommand("bcdedit /enum {current}");
-            // When disabledynamictick is Yes, dynamic tick is off.
-            foreach (string line in output.Split('\n'))
-            {
-                if (line.IndexOf("disabledynamictick", System.StringComparison.OrdinalIgnoreCase) >= 0
-                    && line.IndexOf("Yes", System.StringComparison.OrdinalIgnoreCase) >= 0)
-                {
-                    return false;
-                }
-            }
-            return true;
-        }
+        public bool IsEnabled() =>
+            _bcdService.GetElementValue(
+                WellKnownObjectIdentifiers.Current,
+                WellKnownElementTypes.DisableDynamicTick) is not true;
     }
 }

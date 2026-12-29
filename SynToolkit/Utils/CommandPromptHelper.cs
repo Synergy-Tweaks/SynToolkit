@@ -33,10 +33,7 @@ namespace SynToolkit.Utils
             if (!waitForExit)
             {
                 ProcessStartInfo detachedStartInfo = CreateStartInfo("cmd.exe", noWindow);
-                detachedStartInfo.ArgumentList.Add("/d");
-                detachedStartInfo.ArgumentList.Add("/s");
-                detachedStartInfo.ArgumentList.Add("/c");
-                detachedStartInfo.ArgumentList.Add(command);
+                detachedStartInfo.Arguments = BuildCmdArguments(command);
 
                 TweakChangeScope.MarkUnjournaled($"command: {command}");
                 using Process detachedProcess = Process.Start(detachedStartInfo)
@@ -59,12 +56,17 @@ namespace SynToolkit.Utils
             int timeoutMilliseconds = DEFAULT_TIMEOUT_MILLISECONDS,
             bool noWindow = true)
         {
-            return RunProcessResult(
-                "cmd.exe",
-                ["/d", "/s", "/c", command],
-                timeoutMilliseconds,
-                noWindow);
+            ProcessStartInfo startInfo = CreateStartInfo("cmd.exe", noWindow);
+            startInfo.Arguments = BuildCmdArguments(command);
+            return RunAndCapture(startInfo, timeoutMilliseconds);
         }
+
+        /// <summary>
+        /// Passes the command to cmd.exe exactly as written; /s removes only the outer quotes.
+        /// ArgumentList would turn inner quotes into \", and a program such as PowerShell then
+        /// receives its command as a quoted string: it prints the text and still exits with 0.
+        /// </summary>
+        internal static string BuildCmdArguments(string command) => $"/d /s /c \"{command}\"";
 
         /// <summary>
         /// Runs a trusted batch file without embedding a quoted path in the command string.
@@ -94,24 +96,33 @@ namespace SynToolkit.Utils
         {
             ArgumentException.ThrowIfNullOrWhiteSpace(fileName);
 
-            if (timeoutMilliseconds <= 0)
-            {
-                throw new ArgumentOutOfRangeException(nameof(timeoutMilliseconds));
-            }
-
             ProcessStartInfo startInfo = CreateStartInfo(fileName, noWindow);
-            startInfo.RedirectStandardOutput = true;
-            startInfo.RedirectStandardError = true;
-
             foreach (string argument in arguments)
             {
                 startInfo.ArgumentList.Add(argument);
             }
 
+            return RunAndCapture(startInfo, timeoutMilliseconds);
+        }
+
+        private static CommandResult RunAndCapture(ProcessStartInfo startInfo, int timeoutMilliseconds)
+        {
+            if (timeoutMilliseconds <= 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(timeoutMilliseconds));
+            }
+
+            string fileName = startInfo.FileName;
+            string argumentText = startInfo.ArgumentList.Count > 0
+                ? string.Join(' ', startInfo.ArgumentList)
+                : startInfo.Arguments;
+            startInfo.RedirectStandardOutput = true;
+            startInfo.RedirectStandardError = true;
+
             // Stopping a process changes no settings, so restarting Explorer must not block undo.
             if (!fileName.Equals("taskkill.exe", StringComparison.OrdinalIgnoreCase))
             {
-                TweakChangeScope.MarkUnjournaled($"command: {fileName} {string.Join(' ', startInfo.ArgumentList)}");
+                TweakChangeScope.MarkUnjournaled($"command: {fileName} {argumentText}");
             }
 
             StringBuilder standardOutput = new();
@@ -163,10 +174,7 @@ namespace SynToolkit.Utils
         public static void RunCommandToUpdate(string command, bool exitEnv = true)
         {
             ProcessStartInfo startInfo = CreateStartInfo("cmd.exe", noWindow: true);
-            startInfo.ArgumentList.Add("/d");
-            startInfo.ArgumentList.Add("/s");
-            startInfo.ArgumentList.Add("/c");
-            startInfo.ArgumentList.Add(command);
+            startInfo.Arguments = BuildCmdArguments(command);
 
             using (Process.Start(startInfo))
             { }
