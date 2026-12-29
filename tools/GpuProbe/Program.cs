@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using SynToolkit.Services.GpuTuning.Adlx;
 using SynToolkit.Services.GpuTuning;
 
 if (args.Contains("--self-test"))
@@ -10,14 +11,17 @@ if (args.Contains("--self-test"))
 
 using var amd = new AmdGpuTuningProvider();
 var nvidia = new NvidiaGpuTuningProvider();
-var dll = Path.Combine(Environment.SystemDirectory, Environment.Is64BitProcess ? "amdadlx64.dll" : "amdadlx32.dll");
-var report = new List<string> { $"ADLX runtime: {(File.Exists(dll) ? FileVersionInfo.GetVersionInfo(dll).FileVersion : "missing")}" };
+var report = new List<string>();
+foreach (var candidate in AdlxSession.RuntimePaths(Environment.Is64BitProcess ? "amdadlx64.dll" : "amdadlx32.dll"))
+    report.Add($"ADLX candidate {candidate}: {(File.Exists(candidate) ? FileVersionInfo.GetVersionInfo(candidate).FileVersion : "missing")}");
+report.Add($"Legacy AMD ADL installed: {File.Exists(Path.Combine(Environment.SystemDirectory, Environment.Is64BitProcess ? "atiadlxx.dll" : "atiadlxy.dll"))}");
 var nvDll = Path.Combine(Environment.SystemDirectory, Environment.Is64BitProcess ? "nvapi64.dll" : "nvapi.dll");
 report.Add($"NVAPI runtime: {(File.Exists(nvDll) ? FileVersionInfo.GetVersionInfo(nvDll).FileVersion : "missing")}");
 foreach (var provider in new IGpuTuningProvider[] { amd, nvidia })
 {
     report.Add(provider.ProviderKey);
     var devices = await provider.DiscoverAsync();
+    if (provider == amd && amd.RuntimePath != null) report.Add($"Loaded {amd.RuntimePath}");
     if (devices.Count == 0) report.Add((provider == amd ? amd.InitializationError : nvidia.InitializationError) ?? "No GPUs reported.");
     foreach (var device in devices)
     {

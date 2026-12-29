@@ -1,6 +1,7 @@
 using System.Runtime.InteropServices;
 using SynToolkit.Models.GpuTuning;
 using SynToolkit.Services.GpuTuning;
+using SynToolkit.Services.GpuTuning.Adlx;
 using static SynToolkit.Services.GpuTuning.Adlx.AdlxNative;
 
 internal sealed class AdlxTests : IDisposable
@@ -30,6 +31,10 @@ internal sealed class AdlxTests : IDisposable
 
     public static void Run()
     {
+        var root = Path.Combine(Environment.SystemDirectory, @"DriverStore\FileRepository");
+        Check(AdlxSession.DriverDirectory(Path.Combine(root, @"amd.inf_123\B123\driver.dll")) != null);
+        Check(AdlxSession.DriverDirectory(Path.Combine(root, @"..\other\driver.dll")) == null);
+        Check(AdlxSession.DriverDirectory("driver.dll") == null);
         using var test = new AdlxTests();
         foreach (string kind in new[] { "Graphics", "VRAM", "Fan" }) test.CheckStates(kind);
         test.CheckPower();

@@ -34,6 +34,7 @@ public sealed class AmdGpuTuningProvider : IGpuTuningProvider, IDisposable
     public Task<GpuTuningApplyRequest?> CaptureCurrentAsync(string deviceId, CancellationToken cancellationToken = default) =>
         RunLocked(() => CaptureCore(deviceId), cancellationToken);
 
+    internal string? RuntimePath => _session?.RuntimePath;
     internal string? InitializationError => _initError;
 
     private Task<T> RunLocked<T>(Func<T> action, CancellationToken token) =>

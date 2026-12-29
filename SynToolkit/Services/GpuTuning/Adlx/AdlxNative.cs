@@ -130,7 +130,7 @@ internal static class AdlxNative
     internal delegate int ValidateStatesFn(IntPtr pThis, IntPtr states, out int errorIndex);
 
     [DllImport("kernel32", CharSet = CharSet.Unicode, SetLastError = true)]
-    internal static extern IntPtr LoadLibrary(string lpFileName);
+    internal static extern IntPtr LoadLibraryEx(string lpFileName, IntPtr file, uint flags);
 
     [DllImport("kernel32", CharSet = CharSet.Ansi, SetLastError = true)]
     internal static extern IntPtr GetProcAddress(IntPtr hModule, string procName);
