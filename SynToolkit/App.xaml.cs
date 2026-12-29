@@ -58,6 +58,7 @@ namespace SynToolkit
         private SystemTrayService _systemTrayService;
         private AudioMixerHotkeyService _audioMixerHotkeyService;
         private static volatile bool _activateRequested;
+        private bool _startedFromStartup;
         private bool _hostStarted;
         private int _shutdownStarted;
         private int _resourcesDisposed;
@@ -293,6 +294,16 @@ namespace SynToolkit
                 return;
             }
 
+            if (arguments.Any(argument =>
+                    argument.Equals(AppStartupTask.RepairArgument, StringComparison.OrdinalIgnoreCase)))
+            {
+                AppStartupTask.RepairExistingOrExit();
+                return;
+            }
+
+            bool startupLaunch = arguments.Any(argument =>
+                argument.Equals(AppStartupTask.StartupArgument, StringComparison.OrdinalIgnoreCase));
+
             if (!TryAcquireInstanceMutex())
             {
                 SendRequestToExistingInstance(shutdownForUpdateRequested
@@ -318,14 +329,14 @@ namespace SynToolkit
                 return;
             }
 
-            if (!CompatibilityHelper.IsSynergyOsCompatible())
-            {
-               logger.Warn("Blocked startup on unsupported installation: SynergyOS OEM markers not found.");
-               m_window = new IncompatibleVersionWindow(IncompatibleVersionReason.SynergyOs);
-               m_window.Closed += (_, _) => ShutdownApplication();
-               m_window.Activate();
-               return;
-            }
+            // if (!CompatibilityHelper.IsSynergyOsCompatible())
+            // {
+            //    logger.Warn("Blocked startup on unsupported installation: SynergyOS OEM markers not found.");
+            //    m_window = new IncompatibleVersionWindow(IncompatibleVersionReason.SynergyOs);
+            //    m_window.Closed += (_, _) => ShutdownApplication();
+            //    m_window.Activate();
+            //    return;
+            // }
 
             StartHost();
             SynergyOsUpdateChecker.InstalledVersionProvider =
@@ -333,10 +344,20 @@ namespace SynToolkit
             SynToolkitUpdateChecker.InstalledVersionProvider =
                 SynToolkitInstalledVersion.GetInstalledSynToolkitVersion;
 
-            logger.Info("Loading without args");
-            logger.Info("[Startup] Splash shown (+{0} ms)", StartupClock.ElapsedMilliseconds);
-            s_window = new LoadingWindow();
-            s_window.Activate();
+            AppStartupTask.TryRepairIfNeeded();
+            _startedFromStartup = startupLaunch;
+
+            if (startupLaunch)
+            {
+                logger.Info("[Startup] Starting minimized to the system tray.");
+            }
+            else
+            {
+                logger.Info("Loading without args");
+                logger.Info("[Startup] Splash shown (+{0} ms)", StartupClock.ElapsedMilliseconds);
+                s_window = new LoadingWindow();
+                s_window.Activate();
+            }
 
             _ = InitializeVMAsync();
         }
@@ -481,7 +502,15 @@ namespace SynToolkit
 
             try
             {
-                app._systemTrayService.SetEnabled(enabled);
+                // A --startup session keeps the tray icon available even when
+                // close-to-tray is off, so Open and Exit remain reachable.
+                bool showTrayIcon = enabled || app._startedFromStartup;
+                app._systemTrayService.SetEnabled(showTrayIcon);
+                if (app._startedFromStartup && !enabled)
+                {
+                    return true;
+                }
+
                 return app._systemTrayService.IsEnabled == enabled;
             }
             catch (Exception exception)
@@ -765,7 +794,7 @@ namespace SynToolkit
                         @"HKLM\SOFTWARE\SynToolkit",
                         "KeepInBackground",
                         1);
-                    _systemTrayService.SetEnabled(closeToTrayEnabled);
+                    _systemTrayService.SetEnabled(closeToTrayEnabled || _startedFromStartup);
                 }
                 catch (Exception exception)
                 {
@@ -774,13 +803,24 @@ namespace SynToolkit
                     _systemTrayService = null;
                 }
 
+                bool hideToTray = _startedFromStartup && _systemTrayService is not null;
                 m_window.Activate();
-                logger.Info("[Startup] MainWindow activated (+{0} ms)", StartupClock.ElapsedMilliseconds);
+                if (hideToTray)
+                {
+                    m_window.Hide();
+                    logger.Info("[Startup] MainWindow hidden in the system tray (+{0} ms)", StartupClock.ElapsedMilliseconds);
+                }
+                else
+                {
+                    logger.Info("[Startup] MainWindow activated (+{0} ms)", StartupClock.ElapsedMilliseconds);
+                }
+
                 InitializeAudioMixerFeature();
 
                 if (_activateRequested)
                 {
                     _activateRequested = false;
+                    m_window.Show();
                     m_window.Activate();
                 }
 

@@ -32,6 +32,8 @@ namespace SynToolkit.Views
         public bool KeepBackground_State { get; private set; }
         public bool DiscordRpc_State { get; private set; }
         private ContextMenuState _contextMenuState;
+        private bool _isUpdatingRunAtStartup;
+        private string? _runAtStartupLoadError;
 
         public string Version
         {
@@ -70,6 +72,8 @@ namespace SynToolkit.Views
             // change must never be interpreted as a user preference change.
             BackgroundToggle.IsOn = KeepBackground_State;
             BackgroundToggle.Toggled += KeepBackground_Toggled;
+
+            LoadRunAtStartupState();
 
             LoadAppThemeSelection();
 
@@ -132,8 +136,14 @@ namespace SynToolkit.Views
 
             _isPageLoaded = true;
 
-            // Refresh context menu state when page regains focus
+            // Refresh context menu and startup-task state when the page is shown.
             RefreshContextMenuState();
+            LoadRunAtStartupState();
+            if (!string.IsNullOrWhiteSpace(_runAtStartupLoadError))
+            {
+                _ = ShowRunAtStartupErrorAsync(_runAtStartupLoadError);
+                _runAtStartupLoadError = null;
+            }
         }
 
         private void SettingsPage_Unloaded(object sender, RoutedEventArgs e)
@@ -150,6 +160,8 @@ namespace SynToolkit.Views
                 TitleTxt.Text = App.GetValueFromItemList("Settings");
                 BehaviorHeader.Text = App.GetValueFromItemList("Behavior");
                 BackgroundDescription.Header = App.GetValueFromItemList("Settings_BackgroundDesc");
+                RunAtStartupCard.Header = App.GetValueFromItemList("Settings_RunAtStartup");
+                RunAtStartupCard.Description = App.GetValueFromItemList("Settings_RunAtStartupDesc");
                 AppThemeCard.Header = App.GetValueFromItemList("Settings_AppTheme");
                 AppThemeCard.Description = App.GetValueFromItemList("Settings_AppThemeDesc");
                 AppThemeSystemItem.Content = App.GetValueFromItemList("Settings_AppTheme_System");
@@ -248,6 +260,116 @@ namespace SynToolkit.Views
         private void KeepBackground_Toggled(object sender, RoutedEventArgs e)
         {
             SettingsBehaviorHelper.KeepBackground_Toggled(sender, e);
+        }
+
+        private void LoadRunAtStartupState()
+        {
+            _isUpdatingRunAtStartup = true;
+            RunAtStartupToggle.Toggled -= RunAtStartupToggle_Toggled;
+            try
+            {
+                RunAtStartupToggle.IsOn = AppStartupTask.IsEnabled();
+                _runAtStartupLoadError = null;
+            }
+            catch (Exception exception)
+            {
+                App.logger.Error(exception, "Failed to read the run-at-startup task state.");
+                RunAtStartupToggle.IsOn = false;
+                _runAtStartupLoadError = App.GetValueFromItemList("Settings_RunAtStartupQueryFailed")
+                    + " " + exception.Message;
+            }
+            finally
+            {
+                RunAtStartupToggle.Toggled += RunAtStartupToggle_Toggled;
+                _isUpdatingRunAtStartup = false;
+            }
+        }
+
+        private async void RunAtStartupToggle_Toggled(object sender, RoutedEventArgs e)
+        {
+            if (_isUpdatingRunAtStartup || sender is not ToggleSwitch toggle)
+            {
+                return;
+            }
+
+            bool requestedState = toggle.IsOn;
+            toggle.IsEnabled = false;
+
+            try
+            {
+                await Task.Run(() =>
+                {
+                    if (requestedState)
+                    {
+                        AppStartupTask.Enable();
+                    }
+                    else
+                    {
+                        AppStartupTask.Disable();
+                    }
+                });
+
+                if (!_isPageLoaded)
+                {
+                    return;
+                }
+
+                bool actualState = AppStartupTask.IsEnabled();
+                if (actualState != requestedState)
+                {
+                    throw new InvalidOperationException(
+                        requestedState
+                            ? App.GetValueFromItemList("Settings_RunAtStartupEnableFailed")
+                            : App.GetValueFromItemList("Settings_RunAtStartupDisableFailed"));
+                }
+            }
+            catch (Exception exception)
+            {
+                App.logger.Error(exception, "Unable to change the run-at-startup task.");
+
+                if (_isPageLoaded)
+                {
+                    string message = requestedState
+                        ? App.GetValueFromItemList("Settings_RunAtStartupEnableFailed")
+                        : App.GetValueFromItemList("Settings_RunAtStartupDisableFailed");
+                    if (!string.IsNullOrWhiteSpace(exception.Message))
+                    {
+                        message += " " + exception.Message;
+                    }
+
+                    await ShowRunAtStartupErrorAsync(message);
+                    LoadRunAtStartupState();
+                }
+            }
+            finally
+            {
+                if (_isPageLoaded)
+                {
+                    toggle.IsEnabled = true;
+                }
+            }
+        }
+
+        private async Task ShowRunAtStartupErrorAsync(string message)
+        {
+            try
+            {
+                ContentDialog dialog = new()
+                {
+                    XamlRoot = XamlRoot ?? App.XamlRoot,
+                    Style = Application.Current.Resources["DefaultContentDialogStyle"] as Style,
+                    Title = App.GetValueFromItemList("Settings_RunAtStartupErrorTitle"),
+                    Content = message,
+                    CloseButtonText = App.GetValueFromItemList("Ok"),
+                    DefaultButton = ContentDialogButton.Close
+                };
+
+                await dialog.ShowAsync();
+            }
+            catch (Exception exception)
+            {
+                App.logger.Error(exception, "Unable to show the run-at-startup error dialog.");
+            }
         }
 
         private bool _appThemeReady;

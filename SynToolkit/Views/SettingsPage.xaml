@@ -36,6 +36,13 @@
                         </controls:SettingsCard.HeaderIcon>
                         <ToggleSwitch x:Name="BackgroundToggle" />
                     </controls:SettingsCard>
+                    <!--  Run at Windows sign-in  -->
+                    <controls:SettingsCard x:Name="RunAtStartupCard" Style="{StaticResource ConfigurationSettingsCardTemplate}">
+                        <controls:SettingsCard.HeaderIcon>
+                            <ImageIcon Source="ms-appx:///assets/Icons/Startup.png" />
+                        </controls:SettingsCard.HeaderIcon>
+                        <ToggleSwitch x:Name="RunAtStartupToggle" />
+                    </controls:SettingsCard>
                     <!--  App theme  -->
                     <controls:SettingsCard x:Name="AppThemeCard" Style="{StaticResource ConfigurationSettingsCardTemplate}">
                         <controls:SettingsCard.HeaderIcon>

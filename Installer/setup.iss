@@ -606,12 +606,33 @@ begin
   end;
 end;
 
+procedure UpdateStartupTask();
+var
+  ResultCode: Integer;
+begin
+  // The run-at-startup task is created by the Settings toggle and carries the
+  // installed exe path, working directory, and --startup argument. Ask the
+  // newly installed app to recreate it when the task already exists.
+  if Exec(ExpandConstant('{sys}\schtasks.exe'), '/Query /TN SynToolkitStartup',
+      ExpandConstant('{sys}'), SW_HIDE, ewWaitUntilTerminated, ResultCode) and
+     (ResultCode = 0) then
+  begin
+    if Exec(ExpandConstant('{app}\{#MyAppExeName}'), '--repair-startup-task',
+        ExpandConstant('{app}'), SW_HIDE, ewWaitUntilTerminated, ResultCode) and
+       (ResultCode = 0) then
+      Log('Re-pointed the SynToolkit run-at-startup task at this install.')
+    else
+      Log('Could not re-point the SynToolkit run-at-startup task.');
+  end;
+end;
+
 procedure CurStepChanged(CurStep: TSetupStep);
 begin
   if CurStep = ssPostInstall then
   begin
     RunPostInstallPreparation();
     UpdateImodReapplyTask();
+    UpdateStartupTask();
   end
   else if CurStep = ssDone then
     RelaunchAfterAppUpdate();
@@ -749,6 +770,12 @@ begin
         '/Delete /F /TN SynToolkitImodReapply',
         ExpandConstant('{sys}'), SW_HIDE, ewWaitUntilTerminated, ResultCode) then
       Log('Could not remove the IMOD logon re-apply task.');
+    // Run-at-startup task created by the Settings toggle; without this it
+    // would outlive the app and fail at every logon.
+    if not Exec(ExpandConstant('{sys}\schtasks.exe'),
+        '/Delete /F /TN SynToolkitStartup',
+        ExpandConstant('{sys}'), SW_HIDE, ewWaitUntilTerminated, ResultCode) then
+      Log('Could not remove the SynToolkit run-at-startup task.');
     // "Open SynToolkit" Explorer verbs owned by the Settings toggle.
     RegDeleteKeyIncludingSubkeys(HKLM, 'SOFTWARE\Classes\DesktopBackground\shell\SynToolkit');
     RegDeleteKeyIncludingSubkeys(HKLM, 'SOFTWARE\Classes\Directory\shell\SynToolkit');
