@@ -36,7 +36,10 @@ namespace SynToolkit.Services.ConfigurationServices
         {
             string output = CommandPromptHelper.RunCommand(
                 "powershell.exe -NoProfile -Command \"(Get-MMAgent).MemoryCompression\"");
-            return output.Trim().Equals("True", System.StringComparison.OrdinalIgnoreCase);
+            return bool.TryParse(output.Trim(), out bool enabled)
+                ? enabled
+                : throw new System.InvalidOperationException(
+                    $"Windows returned an unexpected memory compression state: {output.Trim()}");
         }
     }
 }

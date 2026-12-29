@@ -26,6 +26,7 @@ namespace SynToolkit.Services.Bcd
         internal const uint NoBootUxText = 0x16000068;
         internal const uint NoBootUxProgress = 0x16000069;
         internal const uint SafeBoot = 0x25000080;
+        internal const uint DisableDynamicTick = 0x260000A5;
         internal const uint SafeBootAlternateShell = 0x26000081;
         internal const uint BootMenuPolicyWinload = 0x250000C2;
         internal const uint BootStatusPolicy = 0x250000E0;

@@ -65,7 +65,9 @@ internal class XhciImodConfigurationService : IConfigurationService
             
             _store.CurrentSetting = true;
             App.logger.Info("[XhciImod] IMOD enabled on all XHCI controllers (default)");
-            XhciImodStartupTask.TryRemove();
+            UpdateStartupTask(
+                XhciImodStartupTask.Remove,
+                "IMOD is on now, but the startup task that turns it off again could not be removed.");
         }
         catch (Exception ex)
         {
@@ -90,12 +92,26 @@ internal class XhciImodConfigurationService : IConfigurationService
             
             _store.CurrentSetting = false;
             App.logger.Info("[XhciImod] IMOD disabled on all XHCI controllers");
-            XhciImodStartupTask.TryEnsureExists();
+            UpdateStartupTask(
+                XhciImodStartupTask.EnsureExists,
+                "IMOD is off now, but it will be on again after a restart because the startup task could not be created.");
         }
         catch (Exception ex)
         {
             App.logger.Error($"[XhciImod] Failed to disable IMOD: {ex.Message}");
             throw;
+        }
+    }
+
+    private static void UpdateStartupTask(System.Action update, string failureMessage)
+    {
+        try
+        {
+            update();
+        }
+        catch (Exception exception)
+        {
+            throw new InvalidOperationException($"{failureMessage} {exception.Message}", exception);
         }
     }
 }

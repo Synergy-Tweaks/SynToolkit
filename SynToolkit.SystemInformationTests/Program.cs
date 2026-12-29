@@ -48,6 +48,11 @@ internal static class Program
         Run("BCD WMI path keys are escaped", BcdWmiPathKeysAreEscaped);
         Run("BCD writes are read back and verified", BcdWritesAreVerified);
         Run("Deleting an absent BCD element is idempotent", BcdDeleteIsIdempotent);
+        Run("Quoted PowerShell commands run instead of being printed", TweakCommandTests.QuotedPowerShellCommandsRun);
+        Run("Quoted commands reach the program unchanged", TweakCommandTests.QuotedCommandsReachTheProgramUnchanged);
+        Run("IMOD startup task quotes the program path", TweakCommandTests.ImodStartupTaskQuotesTheProgramPath);
+        Run("Dynamic tick BCD element is boolean", TweakCommandTests.DynamicTickElementIsBoolean);
+        Run("TCP acknowledgement settings change only requested adapters", TweakCommandTests.TcpAckSettingsChangeOnlyRequestedAdapters);
         Run("Async commands prevent concurrent execution", AsyncCommandPreventsConcurrentExecution);
         Run("Async command failures are contained and logged", AsyncCommandFailureIsContained);
         Run("Batch file paths with spaces execute correctly", BatchFilePathsWithSpacesExecuteCorrectly);

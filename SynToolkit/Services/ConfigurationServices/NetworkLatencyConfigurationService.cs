@@ -1,7 +1,13 @@
+#nullable enable
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Management;
+using Microsoft.Extensions.DependencyInjection;
+using SynToolkit.Services.Network;
 using SynToolkit.Stores;
 using SynToolkit.Utils;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Win32;
 
 namespace SynToolkit.Services.ConfigurationServices
 {
@@ -12,8 +18,8 @@ namespace SynToolkit.Services.ConfigurationServices
     /// </summary>
     internal class NetworkLatencyConfigurationService : IConfigurationService
     {
-        private const string STORE_KEY = @"HKLM\SOFTWARE\SynToolkit\Services\NetworkLatency";
         private readonly ConfigurationStore _store;
+        private readonly TcpAckSettings _tcpAckSettings = new();
 
         public NetworkLatencyConfigurationService(
             [FromKeyedServices("NetworkLatency")] ConfigurationStore store)
@@ -23,22 +29,33 @@ namespace SynToolkit.Services.ConfigurationServices
 
         public void Disable()
         {
-            CommandPromptHelper.RunCommand(
-                "powershell.exe -NoProfile -Command \"Get-ChildItem 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces' | ForEach-Object { Remove-ItemProperty -Path $_.PSPath -Name TcpAckFrequency,TcpDelAckTicks -ErrorAction SilentlyContinue }\"");
+            _tcpAckSettings.Remove();
             CommandPromptHelper.RunCommand("netsh int tcp set global timestamps=default");
-            RegistryHelper.SetValue(STORE_KEY, "state", 0, RegistryValueKind.DWord);
             _store.CurrentSetting = IsEnabled();
         }
 
         public void Enable()
         {
-            CommandPromptHelper.RunCommand(
-                "powershell.exe -NoProfile -Command \"Get-CimInstance Win32_NetworkAdapter | Where-Object { $_.GUID } | ForEach-Object { $p = 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces\\' + $_.GUID; if (Test-Path $p) { New-ItemProperty -Path $p -Name TcpAckFrequency -PropertyType DWord -Value 1 -Force | Out-Null; New-ItemProperty -Path $p -Name TcpDelAckTicks -PropertyType DWord -Value 0 -Force | Out-Null } }\"");
+            if (_tcpAckSettings.Apply(GetAdapterIds()) == 0)
+            {
+                throw new InvalidOperationException("No network adapter with TCP settings was found.");
+            }
+
             CommandPromptHelper.RunCommand("netsh int tcp set global timestamps=disabled");
-            RegistryHelper.SetValue(STORE_KEY, "state", 1, RegistryValueKind.DWord);
             _store.CurrentSetting = IsEnabled();
         }
 
-        public bool IsEnabled() => RegistryHelper.IsMatch(STORE_KEY, "state", 1);
+        // Reads the adapters themselves, so changes made by the SynergyOS playbook show too.
+        public bool IsEnabled() => _tcpAckSettings.IsAppliedToAnyAdapter();
+
+        private static List<string> GetAdapterIds()
+        {
+            using ManagementObjectSearcher searcher = new("SELECT GUID FROM Win32_NetworkAdapter WHERE GUID IS NOT NULL");
+            using ManagementObjectCollection adapters = searcher.Get();
+            return adapters.Cast<ManagementBaseObject>()
+                .Select(adapter => adapter["GUID"] as string)
+                .OfType<string>()
+                .ToList();
+        }
     }
 }
