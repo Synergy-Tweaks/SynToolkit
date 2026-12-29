@@ -1171,7 +1171,16 @@ namespace SynToolkit.ViewModels
         }
 
         [RelayCommand]
-        private void CancelInstallQueue() => _installQueueCancellationTokenSource?.Cancel();
+        private void CancelInstallQueue()
+        {
+            if (_installQueueCancellationTokenSource is null || !IsInstallingQueue)
+            {
+                return;
+            }
+
+            QueueSummary = "Canceling. An installer that is already running finishes first.";
+            _installQueueCancellationTokenSource.Cancel();
+        }
 
         [RelayCommand]
         private async Task RetryFailedAsync()

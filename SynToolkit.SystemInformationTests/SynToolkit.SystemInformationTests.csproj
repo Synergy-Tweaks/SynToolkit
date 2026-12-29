@@ -51,6 +51,7 @@
     <Compile Include="..\SynToolkit\Services\NeedsAttentionIgnorePolicy.cs" Link="Services\NeedsAttentionIgnorePolicy.cs" />
     <Compile Include="..\SynToolkit\Utils\CommandPromptHelper.cs" Link="Utils\CommandPromptHelper.cs" />
     <Compile Include="..\SynToolkit\Utils\XhciImodStartupTask.cs" Link="Utils\XhciImodStartupTask.cs" />
+    <Compile Include="..\SynToolkit\Services\GpuDrivers\GpuDriverService.AmdSecurity.cs" Link="Services\GpuDrivers\GpuDriverService.AmdSecurity.cs" />
     <Compile Include="..\SynToolkit\Services\Network\TcpAckSettings.cs" Link="Services\Network\TcpAckSettings.cs" />
     <Compile Include="..\SynToolkit\Services\Win32Priority\Win32PrioritySeparationValues.cs" Link="Services\Win32Priority\Win32PrioritySeparationValues.cs" />
     <Compile Include="..\SynToolkit\Services\Mmcss\SystemResponsivenessValues.cs" Link="Services\Mmcss\SystemResponsivenessValues.cs" />

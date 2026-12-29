@@ -1,6 +1,8 @@
 #nullable enable
 
+using System;
 using System.IO;
+using System.Linq;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography.X509Certificates;
 
@@ -23,13 +25,22 @@ public static partial class GpuDriverService
         }
     }
 
-    private static void EnsureTrustedAmdInstaller(string installerPath)
+    private static void EnsureTrustedAmdInstaller(string installerPath) =>
+        EnsureSignedBy(installerPath, "AMD", ["Advanced Micro Devices", "ATI Technologies"]);
+
+    /// <summary>
+    /// Checks the installer itself, because it sits in the temp folder before it runs as administrator.
+    /// </summary>
+    internal static void EnsureTrustedNvidiaInstaller(string installerPath) =>
+        EnsureSignedBy(installerPath, "NVIDIA", ["NVIDIA Corporation"]);
+
+    private static void EnsureSignedBy(string installerPath, string vendor, string[] publishers)
     {
         if (!File.Exists(installerPath))
-            throw new FileNotFoundException("The AMD installer could not be verified.", installerPath);
+            throw new FileNotFoundException($"The {vendor} installer could not be verified.", installerPath);
 
         if (!HasValidEmbeddedSignature(installerPath))
-            throw new InvalidOperationException("The AMD driver installer has an invalid or untrusted digital signature.");
+            throw new InvalidOperationException($"The {vendor} driver installer has an invalid or untrusted digital signature.");
 
         string publisher;
         try
@@ -39,11 +50,10 @@ public static partial class GpuDriverService
         }
         catch (Exception ex)
         {
-            throw new InvalidOperationException("The AMD driver installer publisher could not be verified.", ex);
+            throw new InvalidOperationException($"The {vendor} driver installer publisher could not be verified.", ex);
         }
 
-        if (!publisher.Contains("Advanced Micro Devices", StringComparison.OrdinalIgnoreCase) &&
-            !publisher.Contains("ATI Technologies", StringComparison.OrdinalIgnoreCase))
+        if (!publishers.Any(name => publisher.Contains(name, StringComparison.OrdinalIgnoreCase)))
         {
             throw new InvalidOperationException(
                 $"The downloaded driver is signed by an unexpected publisher: {publisher}.");

@@ -48,6 +48,7 @@ internal static class Program
         Run("BCD WMI path keys are escaped", BcdWmiPathKeysAreEscaped);
         Run("BCD writes are read back and verified", BcdWritesAreVerified);
         Run("Deleting an absent BCD element is idempotent", BcdDeleteIsIdempotent);
+        Run("Only valid NVIDIA signatures pass", DriverSignatureTests.OnlyValidNvidiaSignaturesPass);
         Run("Quoted PowerShell commands run instead of being printed", TweakCommandTests.QuotedPowerShellCommandsRun);
         Run("Quoted commands reach the program unchanged", TweakCommandTests.QuotedCommandsReachTheProgramUnchanged);
         Run("IMOD startup task quotes the program path", TweakCommandTests.ImodStartupTaskQuotesTheProgramPath);

@@ -25,6 +25,7 @@ namespace SynToolkit.Services
     /// </summary>
     public sealed class PortableAppService
     {
+        private static readonly TimeSpan SetupTimeout = TimeSpan.FromMinutes(30);
         private static readonly HttpClient GitHubClient = CreateGitHubClient();
         private static readonly string PortableAppsRoot = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
@@ -339,10 +340,8 @@ namespace SynToolkit.Services
                 }
 
                 progress?.Report(0.9);
-                int exitCode = await RunElevatedSetupAsync(
-                    setupPath,
-                    definition.SilentArguments,
-                    cancellationToken);
+                cancellationToken.ThrowIfCancellationRequested();
+                int exitCode = await RunElevatedSetupAsync(setupPath, definition.SilentArguments);
 
                 if (exitCode != 0)
                 {
@@ -1186,10 +1185,11 @@ namespace SynToolkit.Services
             return null;
         }
 
-        private static async Task<int> RunElevatedSetupAsync(
-            string setupPath,
-            string silentArguments,
-            CancellationToken cancellationToken)
+        /// <summary>
+        /// Waits for the installer and cannot be canceled: stopping halfway could leave a broken
+        /// app, and giving up on the wait would report "canceled" while the installer still runs.
+        /// </summary>
+        private static async Task<int> RunElevatedSetupAsync(string setupPath, string silentArguments)
         {
             ProcessStartInfo startInfo = new()
             {
@@ -1204,7 +1204,17 @@ namespace SynToolkit.Services
             {
                 using Process process = Process.Start(startInfo)
                     ?? throw new InvalidOperationException("The installer process could not be started.");
-                await process.WaitForExitAsync(cancellationToken);
+                using CancellationTokenSource timeout = new(SetupTimeout);
+                try
+                {
+                    await process.WaitForExitAsync(timeout.Token);
+                }
+                catch (OperationCanceledException)
+                {
+                    throw new TimeoutException(
+                        $"The installer is still running after {SetupTimeout.TotalMinutes:0} minutes. Check it in Task Manager.");
+                }
+
                 return process.ExitCode;
             }
             catch (System.ComponentModel.Win32Exception exception) when (exception.NativeErrorCode == 1223)

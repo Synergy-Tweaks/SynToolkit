@@ -1,25 +1,16 @@
 #nullable enable
 
-using System.Diagnostics;
 using System.Threading.Tasks;
 
 namespace SynToolkit.Commands.ConfigurationButtonsCommand
 {
+    /// <summary>Asks first; the dialog restarts the PC.</summary>
     public class RestartToBiosCommand : AsyncCommandBase
     {
-        protected override async Task ExecuteAsync(object? parameter)
+        protected override Task ExecuteAsync(object? parameter)
         {
-            await Task.Run(() =>
-            {
-                var startInfo = new ProcessStartInfo
-                {
-                    FileName = "shutdown.exe",
-                    Arguments = "-r -fw -t 0",
-                    UseShellExecute = false,
-                    CreateNoWindow = true
-                };
-                Process.Start(startInfo);
-            });
+            App.ContentDialogCaller("restartToBios");
+            return Task.CompletedTask;
         }
     }
 }
