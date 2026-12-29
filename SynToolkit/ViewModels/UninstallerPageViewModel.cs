@@ -221,6 +221,12 @@ public partial class UninstallerPageViewModel : ObservableObject
     public bool CanUninstallSelected => SelectedCount > 0 && !IsUninstallQueueRunning;
     public int SelectedCount => _allApps.Count(app => app.IsSelected);
 
+    /// <summary>
+    /// The view model whose queue is running, if any. The queue keeps going when the user opens
+    /// another page, so a new page must show this one instead of starting a second queue.
+    /// </summary>
+    public static UninstallerPageViewModel? Running { get; private set; }
+
     public UninstallerPageViewModel(IUninstallerWorkflowService workflowService)
     {
         _workflowService = workflowService;
@@ -322,7 +328,7 @@ public partial class UninstallerPageViewModel : ObservableObject
             return new UninstallBatchResult(0, 0, 0, 0, Array.Empty<UninstallFailureDetail>());
         }
 
-        if (IsUninstallQueueRunning)
+        if (Running is not null)
         {
             throw new InvalidOperationException("Uninstall queue is already running.");
         }
@@ -335,6 +341,7 @@ public partial class UninstallerPageViewModel : ObservableObject
             app.IsProcessing = false;
         }
 
+        Running = this;
         IsUninstallQueueRunning = true;
         IsCancelRequested = false;
         HasQueueSummary = false;
@@ -437,6 +444,7 @@ public partial class UninstallerPageViewModel : ObservableObject
                 : $"{removed} removed, {failed} failed, {plainSkipped} skipped";
             QueueSummaryHasFailures = failed > 0;
             HasQueueSummary = true;
+            Running = null;
             IsUninstallQueueRunning = false;
             IsCancelRequested = false;
             RefreshSelectionState();

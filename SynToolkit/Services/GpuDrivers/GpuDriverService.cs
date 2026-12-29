@@ -421,6 +421,18 @@ public static partial class GpuDriverService
                     File.Delete(installerPath);
                 }
             }
+            else if (driver.Vendor == GpuDriverCatalogVendor.Nvidia)
+            {
+                try
+                {
+                    await Task.Run(() => EnsureTrustedNvidiaInstaller(installerPath), cancellationToken);
+                }
+                catch (Exception ex) when (ex is not OperationCanceledException)
+                {
+                    App.logger.Warn(ex, "[GPU] The cached NVIDIA installer was rejected and will be downloaded again.");
+                    File.Delete(installerPath);
+                }
+            }
 
             if (File.Exists(installerPath))
             {
@@ -540,6 +552,10 @@ public static partial class GpuDriverService
                 throw;
             }
         }
+        else if (driver.Vendor == GpuDriverCatalogVendor.Nvidia)
+        {
+            await Task.Run(() => EnsureTrustedNvidiaInstaller(partialPath), cancellationToken);
+        }
     }
 
     private static void TryDeleteFile(string path)
@@ -553,17 +569,6 @@ public static partial class GpuDriverService
         {
             // The original operation reports the actionable failure.
         }
-    }
-
-    public static void LaunchInstaller(string installerPath)
-    {
-        if (string.IsNullOrWhiteSpace(installerPath) || !File.Exists(installerPath))
-            throw new FileNotFoundException("The NVIDIA installer could not be found.", installerPath);
-
-        Process.Start(new ProcessStartInfo(installerPath)
-        {
-            UseShellExecute = true
-        });
     }
 
     public static async Task<GpuPreparedPackage> PrepareNvidiaPackageAsync(
@@ -672,6 +677,8 @@ public static partial class GpuDriverService
         if (!File.Exists(setupPath))
             throw new FileNotFoundException("The extracted NVIDIA setup.exe could not be found.", setupPath);
 
+        EnsureTrustedNvidiaInstaller(setupPath);
+
         Process.Start(new ProcessStartInfo(setupPath)
         {
             UseShellExecute = true,
@@ -689,6 +696,8 @@ public static partial class GpuDriverService
     {
         if (string.IsNullOrWhiteSpace(installerPath) || !File.Exists(installerPath))
             throw new FileNotFoundException("The NVIDIA installer could not be found.", installerPath);
+
+        await Task.Run(() => EnsureTrustedNvidiaInstaller(installerPath), cancellationToken);
 
         if (Directory.Exists(extractedPath))
             Directory.Delete(extractedPath, recursive: true);

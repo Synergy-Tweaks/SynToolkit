@@ -995,6 +995,8 @@ namespace SynToolkit
         private async Task ContentDialogCoreAsync(string type)
         {
             string title = "", desc = "", primBtnTxt = "";
+            string closeBtnTxt = App.GetValueFromItemList("Later");
+            ContentDialogButton defaultButton = ContentDialogButton.Primary;
             ICommand command = null;
 
             switch (type)
@@ -1008,8 +1010,16 @@ namespace SynToolkit
                 case "restart":
                     title = App.GetValueFromItemList("RestartPC");
                     desc = App.GetValueFromItemList("RestartPCDesc");
-                    primBtnTxt = App.GetValueFromItemList("RestartAppBtn");
+                    primBtnTxt = App.GetValueFromItemList("RestartBtn");
                     command = new RelayCommand(ComputerStateHelper.RestartComputer);
+                    break;
+                case "restartToBios":
+                    title = App.GetValueFromItemList("RestartToBios");
+                    desc = App.GetValueFromItemList("RestartToBiosDesc");
+                    primBtnTxt = App.GetValueFromItemList("RestartBtn");
+                    closeBtnTxt = App.GetValueFromItemList("Cancel");
+                    defaultButton = ContentDialogButton.Close;
+                    command = new AsyncRelayCommand(ComputerStateHelper.RestartToBiosAsync);
                     break;
                 case "logoff":
                     title = App.GetValueFromItemList("RelogApply");
@@ -1046,8 +1056,8 @@ namespace SynToolkit
                 dialog.Title = title;
                 dialog.Content = desc;
                 dialog.PrimaryButtonText = primBtnTxt;
-                dialog.CloseButtonText = App.GetValueFromItemList("Later");
-                dialog.DefaultButton = ContentDialogButton.Primary;
+                dialog.CloseButtonText = closeBtnTxt;
+                dialog.DefaultButton = defaultButton;
                 dialog.PrimaryButtonCommand = command;
 
                 try

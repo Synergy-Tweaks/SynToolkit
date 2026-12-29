@@ -1089,6 +1089,19 @@ public sealed partial class DisplayPageViewModel : ObservableObject
         var temporary = await DisplayApplyService.ApplyTemporaryAsync(plan).ConfigureAwait(true);
         if (!temporary.Success)
         {
+            // Displays are changed one by one, so an earlier one may already have its new mode.
+            var stateBefore = _temporaryApplied ? _appliedReadBack ?? restoreBaseline : restoreBaseline;
+            if (!await LiveMatchesChainBaselineAsync(stateBefore).ConfigureAwait(true))
+            {
+                var partialRevert = await RevertInternalAsync().ConfigureAwait(true);
+                await FailCycle(restoreBaseline, wasMakePrimary).ConfigureAwait(true);
+                if (!partialRevert.Success && !IsCountdownActive)
+                    BarMessage = partialRevert.Message;
+                ShowStatus($"{temporary.Message} {partialRevert.Message}", DisplayNoticeKind.Failure);
+                Announce($"{temporary.Message} {partialRevert.Message}");
+                return;
+            }
+
             await FailCycle(restoreBaseline, wasMakePrimary).ConfigureAwait(true);
             ShowStatus(temporary.Message, DisplayNoticeKind.Failure);
             Announce(temporary.Message);

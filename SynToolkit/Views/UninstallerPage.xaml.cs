@@ -24,7 +24,8 @@ namespace SynToolkit.Views
         public UninstallerPage()
         {
             InitializeComponent();
-            _viewModel = App._host.Services.GetRequiredService<UninstallerPageViewModel>();
+            _viewModel = UninstallerPageViewModel.Running
+                ?? App._host.Services.GetRequiredService<UninstallerPageViewModel>();
             DataContext = _viewModel;
             Unloaded += Page_Unloaded;
         }
@@ -37,6 +38,12 @@ namespace SynToolkit.Views
             }
 
             _hasScanned = true;
+            if (_viewModel.IsUninstallQueueRunning)
+            {
+                // A scan would replace the list the running queue reports on.
+                return;
+            }
+
             if (_lifetimeCancellation.IsCancellationRequested)
             {
                 _lifetimeCancellation.Dispose();
@@ -182,10 +189,11 @@ namespace SynToolkit.Views
 
             try
             {
-                UninstallBatchResult result = await _viewModel.RunUninstallQueueAsync(selectedApps, _lifetimeCancellation.Token);
+                // Not tied to the page: leaving it would stop an uninstaller halfway.
+                // The Cancel button stops the queue before the next app.
+                UninstallBatchResult result = await _viewModel.RunUninstallQueueAsync(selectedApps);
                 await ShowQueueSummaryAsync(result);
             }
-            catch (OperationCanceledException) { /* navigation cancelled the uninstall queue */ }
             catch (Exception exception)
             {
                 App.logger.Error(exception, "[Uninstaller] Queue uninstall failed.");
@@ -254,6 +262,8 @@ namespace SynToolkit.Views
 
         private async Task ShowQueueSummaryAsync(UninstallBatchResult result)
         {
+            // The user may be on another page when the queue ends.
+            XamlRoot root = IsLoaded ? XamlRoot : App.XamlRoot;
             string summary = $"{result.Removed} removed, {result.Failed} failed, {result.Skipped} skipped";
             ContentDialog summaryDialog = new()
             {
@@ -262,7 +272,7 @@ namespace SynToolkit.Views
                 PrimaryButtonText = "Close",
                 SecondaryButtonText = result.Failures.Count > 0 ? "Show details" : string.Empty,
                 DefaultButton = ContentDialogButton.Primary,
-                XamlRoot = XamlRoot
+                XamlRoot = root
             };
 
             ContentDialogResult dialogResult = await summaryDialog.ShowAsync();
@@ -290,7 +300,7 @@ namespace SynToolkit.Views
                     Content = detailsPanel
                 },
                 CloseButtonText = "Close",
-                XamlRoot = XamlRoot
+                XamlRoot = root
             };
             await detailDialog.ShowAsync();
         }
