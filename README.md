@@ -76,6 +76,12 @@ Get the installer from [GitHub Releases](https://github.com/Synergy-Tweaks/SynTo
 > [!IMPORTANT]
 > Only download SynToolkit from this repository or the official Discord. We are not responsible for modified or repackaged copies.
 
+> [!NOTE]
+> SynToolkit is not code signed yet, so Windows may show it as coming from an **unknown publisher** when you download, install, or launch it.
+> - If you see **Windows protected your PC** (SmartScreen), select **More info**, then **Run anyway**.
+> - The administrator (UAC) prompt will list the publisher as **Unknown**.
+> - Smart App Control on Windows 11 may block unsigned apps without offering a way to run them.
+>
 ## 💻 Requirements
 
 - [SynergyOS](https://github.com/Synergy-Tweaks/SynergyOS), the supported environment
